@@ -1,0 +1,88 @@
+{
+  "slug": "creality-k1-max-esun-etpu-95a-settings",
+  "status": "completed",
+  "printer": {
+    "name": "Creality K1 Max",
+    "slug": "creality-k1-max",
+    "vendor": "Creality",
+    "maxNozzleTempC": 300,
+    "maxBedTempC": 100,
+    "enclosed": true,
+    "extruderType": "Direct Drive",
+    "defaultNozzleMaterial": "Hardened Steel",
+    "maxVolumetricFlowBaseline": 28
+  },
+  "filament": {
+    "name": "eSUN eTPU-95A",
+    "slug": "esun-etpu-95a",
+    "brand": "eSUN",
+    "materialType": "TPU",
+    "minNozzleTempC": 210,
+    "maxNozzleTempC": 230,
+    "minBedTempC": 45,
+    "maxBedTempC": 60,
+    "volumetricFlowLimitMm3s": 4.5,
+    "isAbrasive": false,
+    "isHygroscopic": true,
+    "requiresEnclosure": false
+  },
+  "deterministicMath": {
+    "recommendedNozzleTempC": 220,
+    "recommendedBedTempC": 53,
+    "effectiveVolumetricFlowMm3s": 4.5,
+    "calculatedMaxPrintSpeedMmS": 54,
+    "requiresHardenedNozzleUpgrade": false,
+    "requiresFilamentDryer": true,
+    "enclosureWarning": false
+  },
+  "generatedAt": "2026-11-28T15:38:33.235Z",
+  "compatibilityVerdict": "Optimal Match",
+  "heroSummary": "The Creality K1 Max handles eSUN eTPU-95A smoothly out of the box using its direct drive extruder, provided the volumetric flow is capped at 4.5 mm³/s to maintain a safe max print speed of 54 mm/s. For best results, print with the top lid removed or door cracked open to prevent heat creep, and bypass the stock reverse-Bowden tube by feeding directly into the toolhead.",
+  "retractionDistanceMm": 0.8,
+  "retractionSpeedMmS": 30,
+  "coolingFanMinPct": 40,
+  "coolingFanMaxPct": 80,
+  "firstLayerSpeedMmS": 25,
+  "bedSurfaceRecommendation": "Textured PEI Plate with PVP glue stick applied as a release agent to prevent permanent bonding.",
+  "slicerTweaks": [
+    "Set Maximum Volumetric Speed to 4.5 mm³/s under the Filament profile to prevent extruder jamming and under-extrusion at high speeds.",
+    "Enable 'Avoid Crossing Walls' and set 'Max Detour Length' to 0 to eliminate stringing and oozing across visible outer surfaces.",
+    "Disable pressure advance or tune it specifically for flexible filaments (typically set between 0.04 and 0.08 s) to avoid clumping at corner decelerations.",
+    "Set outer wall speed to 35 mm/s and inner walls/infill to 54 mm/s to ensure consistent surface finish and dimensional accuracy."
+  ],
+  "troubleshootingMatrix": [
+    {
+      "issue": "Filament wrapping around the extruder drive gears",
+      "rootCause": "Excessive backpressure inside the hotend caused by high print speeds, over-aggressive retraction, or heat creep in an enclosed chamber.",
+      "exactFix": "Ensure Maximum Volumetric Speed is capped at 4.5 mm³/s, reduce retraction distance to 0.6-0.8 mm at 30 mm/s, and remove the top glass lid during printing."
+    },
+    {
+      "issue": "Severe stringing and fine cobwebbing across perimeters",
+      "rootCause": "eTPU-95A is highly hygroscopic and absorbs ambient moisture rapidly, causing micro-boiling in the melt zone.",
+      "exactFix": "Dry the filament in a dedicated active dryer at 65°C for at least 6-8 hours before printing, and print directly from a sealed drybox."
+    },
+    {
+      "issue": "PEI sheet damage or part impossible to remove",
+      "rootCause": "TPU forms a chemical molecular bond with bare PEI coatings when heated.",
+      "exactFix": "Always apply a thin layer of washable glue stick or liquid release agent before printing; allow the bed to cool to room temperature before gently flexing the plate."
+    }
+  ],
+  "faq": [
+    {
+      "question": "Can I feed eSUN eTPU-95A through the stock K1 Max PTFE tube from the rear spool holder?",
+      "answer": "It is strongly advised against. The friction inside the long reverse-Bowden tube causes flexible TPU to stretch and bind, leading to severe under-extrusion. Mount an external spool directly above the toolhead for a straight, low-resistance downward feed."
+    },
+    {
+      "question": "Should the Creality K1 Max door and top lid stay closed when printing TPU?",
+      "answer": "No, keep the top lid removed and open the front door. TPU softens at relatively low temperatures, and the enclosed chamber can induce heat creep in the heat break, causing premature filament swelling and clogs."
+    },
+    {
+      "question": "Why is the printing speed restricted to 54 mm/s?",
+      "answer": "At standard 0.2mm layer heights and 0.42mm line widths, 54 mm/s corresponds directly to the 4.5 mm³/s safe volumetric flow limit. Pushing past this causes the flexible filament to buckle in the extruder drive cavity."
+    },
+    {
+      "question": "Does printing eSUN eTPU-95A require swapping the stock nozzle?",
+      "answer": "No, the K1 Max comes equipped with a high-performance hardened steel tipped nozzle that easily handles TPU, and eTPU-95A is non-abrasive so no nozzle upgrades are required."
+    }
+  ]
+}

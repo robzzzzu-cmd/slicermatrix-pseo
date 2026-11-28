@@ -1,0 +1,88 @@
+{
+  "slug": "bambu-lab-p1p-elegoo-rapid-pla-plus-settings",
+  "status": "completed",
+  "printer": {
+    "name": "Bambu Lab P1P",
+    "slug": "bambu-lab-p1p",
+    "vendor": "Bambu Lab",
+    "maxNozzleTempC": 300,
+    "maxBedTempC": 100,
+    "enclosed": false,
+    "extruderType": "Direct Drive",
+    "defaultNozzleMaterial": "Stainless Steel",
+    "maxVolumetricFlowBaseline": 24
+  },
+  "filament": {
+    "name": "Elegoo Rapid PLA+",
+    "slug": "elegoo-rapid-pla-plus",
+    "brand": "Elegoo",
+    "materialType": "HS-PLA+",
+    "minNozzleTempC": 210,
+    "maxNozzleTempC": 230,
+    "minBedTempC": 55,
+    "maxBedTempC": 65,
+    "volumetricFlowLimitMm3s": 25,
+    "isAbrasive": false,
+    "isHygroscopic": false,
+    "requiresEnclosure": false
+  },
+  "deterministicMath": {
+    "recommendedNozzleTempC": 220,
+    "recommendedBedTempC": 60,
+    "effectiveVolumetricFlowMm3s": 24,
+    "calculatedMaxPrintSpeedMmS": 286,
+    "requiresHardenedNozzleUpgrade": false,
+    "requiresFilamentDryer": false,
+    "enclosureWarning": false
+  },
+  "generatedAt": "2026-11-28T15:20:09.717Z",
+  "compatibilityVerdict": "Optimal Match",
+  "heroSummary": "The Bambu Lab P1P handles Elegoo Rapid PLA+ natively with exceptional performance, reaching a calculated safe max print speed of 286 mm/s at its 24 mm³/s volumetric limit. The open-frame design and stock stainless steel nozzle are perfectly suited for this non-abrasive high-speed material without requiring any hardware upgrades.",
+  "retractionDistanceMm": 0.8,
+  "retractionSpeedMmS": 35,
+  "coolingFanMinPct": 80,
+  "coolingFanMaxPct": 100,
+  "firstLayerSpeedMmS": 50,
+  "bedSurfaceRecommendation": "Textured PEI Plate (clean with IPA or warm dish soap, no adhesive required)",
+  "slicerTweaks": [
+    "Set Maximum Volumetric Speed to 24 mm³/s in the filament settings to maximize throughput without exceeding the hotend melt capacity.",
+    "Tune Pressure Advance (Linear Advance) to approximately 0.022-0.026 to prevent corner swelling at 286 mm/s travel speeds.",
+    "Enable Scarf Joint Seam or set Seam Gap to 10% to eliminate visible bumps during high-speed outer wall transitions.",
+    "Configure Bridge Fan Speed to 100% and enable 'Slow down for overhangs' to maintain sharp detail on steep geometry in the open P1P chassis."
+  ],
+  "troubleshootingMatrix": [
+    {
+      "issue": "Under-extrusion or matte banding at top print speeds",
+      "rootCause": "Hotend temperature dropping below the required melt rate when sustained near 24 mm³/s.",
+      "exactFix": "Increase nozzle temperature by 5-10°C (up to 230°C) or reduce outer wall speed to 200 mm/s in OrcaSlicer Quality settings."
+    },
+    {
+      "issue": "Fine wispy stringing across open travels",
+      "rootCause": "Excess melt pool pressure and slightly elevated temperature for high-speed PLA formulation.",
+      "exactFix": "Increase retraction length slightly to 0.9 mm and set retraction speed to 40 mm/s; enable 'Wipe while retracting' with 2 mm wipe distance."
+    },
+    {
+      "issue": "First layer lifting or corner warping on large flat parts",
+      "rootCause": "Draft exposure from the open P1P frame or residual oil contamination on the PEI surface.",
+      "exactFix": "Wash the Textured PEI plate with hot water and dish soap, bump the bed temperature to 65°C for the first layer, and set auxiliary fan to 0% for the first 5 layers."
+    }
+  ],
+  "faq": [
+    {
+      "question": "Can I print Elegoo Rapid PLA+ on the P1P using the generic High-Speed PLA profile?",
+      "answer": "Yes, but the generic profile usually caps volumetric flow at 18-20 mm³/s. Increasing the Max Volumetric Speed to 24 mm³/s in OrcaSlicer allows you to safely utilize the full 286 mm/s capability of Rapid PLA+."
+    },
+    {
+      "question": "Does printing this filament at 286 mm/s require a hardened steel nozzle upgrade?",
+      "answer": "No, Elegoo Rapid PLA+ contains no abrasive additives like carbon fiber or glass fiber, making the stock Bambu stainless steel nozzle fully durable and appropriate."
+    },
+    {
+      "question": "Should I keep the P1P top and sides open when printing Rapid PLA+?",
+      "answer": "Yes, open ventilation is ideal for PLA and HS-PLA+ to maximize heat dissipation, prevent heat creep in the direct drive extruder, and avoid curl on small features."
+    },
+    {
+      "question": "Why are top surfaces rough when printing rapidly?",
+      "answer": "High-speed infill patterns cause residual turbulence and high flow rates leave micro-ridges; set Top Surface Flow Ratio to 0.95 and cap Top Surface Speed at 150 mm/s in OrcaSlicer."
+    }
+  ]
+}

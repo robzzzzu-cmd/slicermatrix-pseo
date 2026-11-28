@@ -1,0 +1,88 @@
+{
+  "slug": "creality-k1c-polymaker-polymax-petg-settings",
+  "status": "completed",
+  "printer": {
+    "name": "Creality K1C",
+    "slug": "creality-k1c",
+    "vendor": "Creality",
+    "maxNozzleTempC": 300,
+    "maxBedTempC": 100,
+    "enclosed": true,
+    "extruderType": "Direct Drive",
+    "defaultNozzleMaterial": "Hardened Steel",
+    "maxVolumetricFlowBaseline": 26
+  },
+  "filament": {
+    "name": "Polymaker PolyMax PETG",
+    "slug": "polymaker-polymax-petg",
+    "brand": "Polymaker",
+    "materialType": "PETG",
+    "minNozzleTempC": 235,
+    "maxNozzleTempC": 250,
+    "minBedTempC": 70,
+    "maxBedTempC": 80,
+    "volumetricFlowLimitMm3s": 14,
+    "isAbrasive": false,
+    "isHygroscopic": true,
+    "requiresEnclosure": false
+  },
+  "deterministicMath": {
+    "recommendedNozzleTempC": 243,
+    "recommendedBedTempC": 75,
+    "effectiveVolumetricFlowMm3s": 14,
+    "calculatedMaxPrintSpeedMmS": 167,
+    "requiresHardenedNozzleUpgrade": false,
+    "requiresFilamentDryer": true,
+    "enclosureWarning": false
+  },
+  "generatedAt": "2026-11-28T16:13:05.912Z",
+  "compatibilityVerdict": "Optimal Match",
+  "heroSummary": "The Creality K1C handles Polymaker PolyMax PETG effortlessly out of the box with its direct-drive extruder and hardened steel nozzle, achieving a safe maximum print speed of 167 mm/s capped at 14 mm³/s volumetric flow. Because PETG requires minimal chamber heat to prevent heat creep, leave the top glass lid propped or the front door vented during extended high-speed prints.",
+  "retractionDistanceMm": 0.6,
+  "retractionSpeedMmS": 40,
+  "coolingFanMinPct": 20,
+  "coolingFanMaxPct": 60,
+  "firstLayerSpeedMmS": 35,
+  "bedSurfaceRecommendation": "Textured PEI Plate with a thin layer of PVA glue stick or Magigoo as a release agent",
+  "slicerTweaks": [
+    "Set Max Volumetric Speed to 14 mm³/s in the filament settings to ensure speed auto-throttles near 167 mm/s and prevents extruder skipping.",
+    "Enable 'Wipe while Retracting' with a 1.5 mm wipe distance and 0.2 mm Z-hop to eliminate stringing and nozzle whisker buildup on the K1C.",
+    "Lower the Creality side auxiliary part cooling fan to 0-20% to prevent rapid asymmetric cooling, which induces severe PETG layer delamination.",
+    "Set the First Layer Flow Ratio to 0.96 and first layer height to 0.24 mm to prevent aggressive bed over-adhesion and nozzle dragging."
+  ],
+  "troubleshootingMatrix": [
+    {
+      "issue": "Stringing and fine filament cobwebs across travel gaps",
+      "rootCause": "PolyMax PETG is hygroscopic and exhibits lower melt viscosity at 243°C, allowing oozing during unretracted rapid travels.",
+      "exactFix": "Dry the spool at 65°C for 6 hours; set OrcaSlicer retraction distance to 0.6 mm, retraction speed to 40 mm/s, and enable 'Avoid Crossing Walls'."
+    },
+    {
+      "issue": "Bed surface damage or PETG tearing PEI coating during removal",
+      "rootCause": "PETG creates an overly aggressive chemical bond with bare smooth or textured PEI when printed at 75°C.",
+      "exactFix": "Apply a uniform layer of PVA glue stick as a sacrificial release interface, and allow the bed to cool below 35°C before part removal."
+    },
+    {
+      "issue": "Extruder clicking, under-extrusion, or nozzle clogs midway through print",
+      "rootCause": "Heat creep caused by running an enclosed chamber with bed at 75°C, softening low-Tg PETG in the K1C cold zone.",
+      "exactFix": "Remove or prop open the top acrylic lid of the K1C and unlatch the front door slightly to keep chamber ambient temperatures below 40°C."
+    }
+  ],
+  "faq": [
+    {
+      "question": "Can I print Polymaker PolyMax PETG with the K1C enclosure fully closed?",
+      "answer": "It is not recommended. PolyMax PETG has a glass transition temperature around 79°C; a fully sealed K1C chamber with a 75°C bed easily reaches temperatures causing heat creep and cold-zone filament softening."
+    },
+    {
+      "question": "Why cap print speed at 167 mm/s when the K1C can reach 600 mm/s?",
+      "answer": "Polymaker PolyMax PETG has an effective maximum volumetric flow rate of 14 mm³/s on the K1C hotend; pushing beyond 167 mm/s at standard 0.2mm layer height and 0.42mm line width causes severe under-extrusion and weak layer bonding."
+    },
+    {
+      "question": "Does the stock hardened steel nozzle on the K1C affect PETG print temperatures?",
+      "answer": "Hardened steel has lower thermal conductivity than brass, which is why printing near the upper end of the material range (243°C target) ensures optimal melt flow and inter-layer fusion."
+    },
+    {
+      "question": "Is it safe to use the stock textured PEI sheet without a release agent?",
+      "answer": "No. PETG can chemically weld to PEI surfaces and tear the coating off upon part removal. Always apply a thin barrier layer of PVA glue stick or specialized bed adhesive."
+    }
+  ]
+}

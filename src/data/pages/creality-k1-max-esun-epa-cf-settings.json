@@ -1,0 +1,88 @@
+{
+  "slug": "creality-k1-max-esun-epa-cf-settings",
+  "status": "completed",
+  "printer": {
+    "name": "Creality K1 Max",
+    "slug": "creality-k1-max",
+    "vendor": "Creality",
+    "maxNozzleTempC": 300,
+    "maxBedTempC": 100,
+    "enclosed": true,
+    "extruderType": "Direct Drive",
+    "defaultNozzleMaterial": "Hardened Steel",
+    "maxVolumetricFlowBaseline": 28
+  },
+  "filament": {
+    "name": "eSUN ePA-CF",
+    "slug": "esun-epa-cf",
+    "brand": "eSUN",
+    "materialType": "PA-CF",
+    "minNozzleTempC": 265,
+    "maxNozzleTempC": 285,
+    "minBedTempC": 75,
+    "maxBedTempC": 90,
+    "volumetricFlowLimitMm3s": 11,
+    "isAbrasive": true,
+    "isHygroscopic": true,
+    "requiresEnclosure": true
+  },
+  "deterministicMath": {
+    "recommendedNozzleTempC": 275,
+    "recommendedBedTempC": 83,
+    "effectiveVolumetricFlowMm3s": 11,
+    "calculatedMaxPrintSpeedMmS": 131,
+    "requiresHardenedNozzleUpgrade": false,
+    "requiresFilamentDryer": true,
+    "enclosureWarning": false
+  },
+  "generatedAt": "2026-11-28T15:35:08.663Z",
+  "compatibilityVerdict": "Advanced Setup",
+  "heroSummary": "The Creality K1 Max prints eSUN ePA-CF reliably out of the box thanks to its enclosed build chamber and factory-installed hardened steel nozzle. Maximum print speed is bounded at 131 mm/s due to the material's viscous 11 mm³/s volumetric flow limit.",
+  "retractionDistanceMm": 0.6,
+  "retractionSpeedMmS": 30,
+  "coolingFanMinPct": 0,
+  "coolingFanMaxPct": 20,
+  "firstLayerSpeedMmS": 30,
+  "bedSurfaceRecommendation": "Textured PEI Plate with PVP glue stick or Magigoo PA release agent",
+  "slicerTweaks": [
+    "Set Maximum Volumetric Speed to 11 mm³/s under Filament Settings to prevent under-extrusion and extruder grinding at higher print speeds.",
+    "Disable the side auxiliary part fan completely and cap the model cooling fan between 0% and 20% to prevent thermal shock and warping.",
+    "Set Pressure Advance to 0.045 s with retraction distance tuned to 0.6 mm at 30 mm/s to eliminate oozing without grinding brittle carbon fibers.",
+    "Configure an outer brim width of 6 to 8 mm with 0 mm brim gap and set first layer bed temperature to 85°C to secure part corners."
+  ],
+  "troubleshootingMatrix": [
+    {
+      "issue": "Severe corner warping and build plate detachment",
+      "rootCause": "High crystallization shrinkage of nylon compounded by low chamber temperature or lack of an adhesive interface.",
+      "exactFix": "Clean plate with isopropyl alcohol, apply an even coat of PVP glue stick, raise bed temperature to 85°C, and keep the K1 Max door and lid closed."
+    },
+    {
+      "issue": "Brittle layer bonding and Z-axis splitting",
+      "rootCause": "Excessive part cooling or printing below the optimal melt temperature causing poor intermolecular fusion.",
+      "exactFix": "Turn off the auxiliary side fan, limit the toolhead fan to a maximum of 15%, and increase nozzle temperature to 280°C."
+    },
+    {
+      "issue": "Rough fuzzy skin, heavy stringing, and steam popping at nozzle",
+      "rootCause": "High moisture absorption in the hygroscopic nylon base resin.",
+      "exactFix": "Bake the filament spool in a dedicated active filament dryer at 70°C to 80°C for 8 to 12 hours before printing, then feed from a sealed dry box."
+    }
+  ],
+  "faq": [
+    {
+      "question": "Does the Creality K1 Max require a nozzle replacement to run eSUN ePA-CF?",
+      "answer": "No, the K1 Max comes stock with a hardened steel-tipped nozzle that is fully rated for abrasive carbon-fiber-filled filaments."
+    },
+    {
+      "question": "Should the top glass lid and front door remain closed during printing?",
+      "answer": "Yes, keeping the enclosure fully sealed retains heat and prevents draft-induced warping and layer separation in nylon."
+    },
+    {
+      "question": "Why can't I run ePA-CF at the K1 Max's advertised 600 mm/s print speed?",
+      "answer": "Carbon-fiber-filled nylon has a low melt flow rate capped at 11 mm³/s, which restricts realistic extrusion speed to roughly 131 mm/s at standard 0.2mm layer heights."
+    },
+    {
+      "question": "Can I print eSUN ePA-CF directly from the open spool holder?",
+      "answer": "No, PA-CF absorbs ambient humidity within hours; it must be thoroughly dried and fed directly from a heated enclosure or sealed dry box."
+    }
+  ]
+}

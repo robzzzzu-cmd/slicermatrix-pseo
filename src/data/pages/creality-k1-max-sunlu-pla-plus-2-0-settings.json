@@ -1,0 +1,88 @@
+{
+  "slug": "creality-k1-max-sunlu-pla-plus-2-0-settings",
+  "status": "completed",
+  "printer": {
+    "name": "Creality K1 Max",
+    "slug": "creality-k1-max",
+    "vendor": "Creality",
+    "maxNozzleTempC": 300,
+    "maxBedTempC": 100,
+    "enclosed": true,
+    "extruderType": "Direct Drive",
+    "defaultNozzleMaterial": "Hardened Steel",
+    "maxVolumetricFlowBaseline": 28
+  },
+  "filament": {
+    "name": "Sunlu PLA+ 2.0",
+    "slug": "sunlu-pla-plus-2-0",
+    "brand": "Sunlu",
+    "materialType": "PLA+",
+    "minNozzleTempC": 205,
+    "maxNozzleTempC": 230,
+    "minBedTempC": 55,
+    "maxBedTempC": 65,
+    "volumetricFlowLimitMm3s": 24,
+    "isAbrasive": false,
+    "isHygroscopic": false,
+    "requiresEnclosure": false
+  },
+  "deterministicMath": {
+    "recommendedNozzleTempC": 218,
+    "recommendedBedTempC": 60,
+    "effectiveVolumetricFlowMm3s": 24,
+    "calculatedMaxPrintSpeedMmS": 286,
+    "requiresHardenedNozzleUpgrade": false,
+    "requiresFilamentDryer": false,
+    "enclosureWarning": false
+  },
+  "generatedAt": "2026-11-28T15:43:32.138Z",
+  "compatibilityVerdict": "Optimal Match",
+  "heroSummary": "The Creality K1 Max is an optimal match for Sunlu PLA+ 2.0, effortlessly achieving safe print speeds up to 286 mm/s backed by a 24 mm³/s volumetric flow limit. Thanks to the stock direct drive extruder and factory hardened steel nozzle, high-speed PLA+ printing requires no physical hardware upgrades, though venting the top glass is recommended.",
+  "retractionDistanceMm": 0.6,
+  "retractionSpeedMmS": 40,
+  "coolingFanMinPct": 80,
+  "coolingFanMaxPct": 100,
+  "firstLayerSpeedMmS": 35,
+  "bedSurfaceRecommendation": "Textured PEI Plate (clean with Isopropyl Alcohol, no adhesive required)",
+  "slicerTweaks": [
+    "Set 'Max volumetric speed' to 24 mm³/s in the Filament Settings to cap extrusion and prevent high-speed underextrusion.",
+    "Calibrate Pressure Advance to approximately 0.038 s in OrcaSlicer to eliminate corner bulging at 286 mm/s travel speeds.",
+    "Configure Part Cooling Fan threshold to run at 100% and enable the side auxiliary cooling fan at 60-80% for overhangs and bridging.",
+    "Set outer wall speed to 150 mm/s and inner walls to 250 mm/s to balance superior surface finish with peak infill throughput."
+  ],
+  "troubleshootingMatrix": [
+    {
+      "issue": "Heat creep and extruder clogs during long prints",
+      "rootCause": "Trapped chamber heat softening PLA+ prematurely inside the direct drive heat break when printing enclosed.",
+      "exactFix": "Remove the top glass lid or prop the front door open during PLA+ printing to keep chamber temperatures below 35°C."
+    },
+    {
+      "issue": "Stringing and fine wisps across travels",
+      "rootCause": "Retraction distance slightly too low or nozzle temperature running too hot for rapid non-print moves.",
+      "exactFix": "Increase retraction distance to 0.8 mm, enable 'Wipe while retracting' (2 mm), and drop nozzle temp to 215°C."
+    },
+    {
+      "issue": "Corner lifting or first layer adhesion failure",
+      "rootCause": "Fingerprint oils on the PEI surface or draft cooling the first layer too rapidly.",
+      "exactFix": "Wash the PEI plate thoroughly with dish soap and warm water, set initial layer bed temp to 65°C, and ensure the part fan is off for the first 3 layers."
+    }
+  ],
+  "faq": [
+    {
+      "question": "Can I print Sunlu PLA+ 2.0 with the K1 Max chamber fully closed?",
+      "answer": "It is not recommended. PLA has a low glass transition temperature (~55-60°C); printing fully enclosed can cause heat creep and jam the direct drive cold side. Remove the top lid or crack the door open."
+    },
+    {
+      "question": "Does Sunlu PLA+ 2.0 require the stock hardened steel nozzle or can I use brass?",
+      "answer": "Sunlu PLA+ 2.0 is non-abrasive and can be printed with brass, but the K1 Max's stock hardened steel nozzle works exceptionally well—just maintain the 218°C target to offset the lower thermal conductivity of steel."
+    },
+    {
+      "question": "Why cap the speed at 286 mm/s if the K1 Max can advertise up to 600 mm/s?",
+      "answer": "At a standard 0.4 mm line width and 0.2 mm layer height, 286 mm/s reaches the 24 mm³/s volumetric flow ceiling of Sunlu PLA+ 2.0. Exceeding this without a higher-flow CHT nozzle will result in severe underextrusion."
+    },
+    {
+      "question": "Do I need to dry Sunlu PLA+ 2.0 before printing?",
+      "answer": "While PLA+ is not heavily hygroscopic, drying it at 45-50°C for 4 hours will reduce minor stringing and ensure optimal layer bonding, especially if the spool has been exposed to ambient humidity."
+    }
+  ]
+}

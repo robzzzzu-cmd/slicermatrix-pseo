@@ -1,0 +1,88 @@
+{
+  "slug": "creality-k1-max-polymaker-polylite-asa-settings",
+  "status": "completed",
+  "printer": {
+    "name": "Creality K1 Max",
+    "slug": "creality-k1-max",
+    "vendor": "Creality",
+    "maxNozzleTempC": 300,
+    "maxBedTempC": 100,
+    "enclosed": true,
+    "extruderType": "Direct Drive",
+    "defaultNozzleMaterial": "Hardened Steel",
+    "maxVolumetricFlowBaseline": 28
+  },
+  "filament": {
+    "name": "Polymaker PolyLite ASA",
+    "slug": "polymaker-polylite-asa",
+    "brand": "Polymaker",
+    "materialType": "ASA",
+    "minNozzleTempC": 240,
+    "maxNozzleTempC": 260,
+    "minBedTempC": 90,
+    "maxBedTempC": 105,
+    "volumetricFlowLimitMm3s": 17,
+    "isAbrasive": false,
+    "isHygroscopic": true,
+    "requiresEnclosure": true
+  },
+  "deterministicMath": {
+    "recommendedNozzleTempC": 250,
+    "recommendedBedTempC": 98,
+    "effectiveVolumetricFlowMm3s": 17,
+    "calculatedMaxPrintSpeedMmS": 202,
+    "requiresHardenedNozzleUpgrade": false,
+    "requiresFilamentDryer": true,
+    "enclosureWarning": false
+  },
+  "generatedAt": "2026-11-28T15:26:17.402Z",
+  "compatibilityVerdict": "Optimal Match",
+  "heroSummary": "The Creality K1 Max is an optimal match for Polymaker PolyLite ASA, effortlessly hitting print speeds up to 202 mm/s bounded by a safe 17 mm³/s volumetric flow rate. With its stock hardened steel nozzle, fully enclosed chamber, and 100°C heated bed, the printer requires no hardware modifications to produce strong, warp-free engineering prints.",
+  "retractionDistanceMm": 0.5,
+  "retractionSpeedMmS": 35,
+  "coolingFanMinPct": 0,
+  "coolingFanMaxPct": 20,
+  "firstLayerSpeedMmS": 30,
+  "bedSurfaceRecommendation": "Textured PEI Plate + PVP glue stick or liquid adhesive release agent",
+  "slicerTweaks": [
+    "Set the Bed Temperature to 98°C and let the chamber heat soak for 15 minutes before printing to prevent thermal contraction warping.",
+    "Cap Maximum Volumetric Speed at 17 mm³/s in OrcaSlicer to prevent under-extrusion at high travel speeds.",
+    "Configure Part Cooling Fan Min/Max to 0% and 20% respectively, keeping the auxiliary side fan completely disabled (0%) to eliminate layer separation.",
+    "Enable Pressure Advance at 0.038s (tuned for direct drive) and set Retraction Length to 0.5 mm with Z-hop disabled."
+  ],
+  "troubleshootingMatrix": [
+    {
+      "issue": "Corner lifting and bed detachment (Warpage)",
+      "rootCause": "Chamber ambient temperature is too low or first-layer adhesion to bare PEI is insufficient against thermal shrink stresses.",
+      "exactFix": "Preheat the bed to 98°C for 15 minutes with the chamber door and lid closed; apply a thin coat of glue stick to the PEI sheet and use a 5mm outer brim."
+    },
+    {
+      "issue": "Weak interlayer bonding and perimeter cracking",
+      "rootCause": "Excessive cooling from the side auxiliary fan or toolhead part fan causing brittle crystallization across layer boundaries.",
+      "exactFix": "Turn off the K1 Max side auxiliary fan entirely in the cooling tab and set the toolhead fan to 0% for standard layers, allowing a burst of max 20% only on overhangs under 30 seconds."
+    },
+    {
+      "issue": "Rough surface finish, popping sounds, and stringing",
+      "rootCause": "PolyLite ASA is hygroscopic and has absorbed ambient moisture, causing steam micro-explosions in the hotend.",
+      "exactFix": "Dry the filament in an active filament dryer at 70°C for 6 to 8 hours before printing, and store inside a sealed container below 20% relative humidity."
+    }
+  ],
+  "faq": [
+    {
+      "question": "Can I leave the Creality K1 Max top glass lid on while printing Polymaker PolyLite ASA?",
+      "answer": "Yes, always keep both the front door shut and top glass cover on. ASA shrinks readily under cool drafts, so retaining ambient chamber heat is essential to prevent part warpage and layer delamination."
+    },
+    {
+      "question": "Why cap the print speed at 202 mm/s if the K1 Max can theoretically hit 600 mm/s?",
+      "answer": "At standard 0.2mm layer height and 0.42mm line width, 202 mm/s reaches PolyLite ASA's reliable hotend melt ceiling of 17 mm³/s. Exceeding this causes under-extrusion and brittle layer bonding."
+    },
+    {
+      "question": "Do I need an air filter when printing PolyLite ASA on the K1 Max?",
+      "answer": "Yes, ASA releases styrene emissions during extrusion; ensure the K1 Max rear active carbon exhaust fan is enabled, or operate the machine in a dedicated, well-ventilated enclosure/room."
+    },
+    {
+      "question": "Why is glue stick necessary on a textured PEI plate for ASA?",
+      "answer": "ASA can weld itself tenaciously to smooth or textured PEI when printed at hot bed temperatures (98°C), risking tear damage to the sheet; glue stick acts primarily as a protective release barrier."
+    }
+  ]
+}

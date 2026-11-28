@@ -1,0 +1,88 @@
+{
+  "slug": "creality-k1-max-prusament-pla-settings",
+  "status": "completed",
+  "printer": {
+    "name": "Creality K1 Max",
+    "slug": "creality-k1-max",
+    "vendor": "Creality",
+    "maxNozzleTempC": 300,
+    "maxBedTempC": 100,
+    "enclosed": true,
+    "extruderType": "Direct Drive",
+    "defaultNozzleMaterial": "Hardened Steel",
+    "maxVolumetricFlowBaseline": 28
+  },
+  "filament": {
+    "name": "Prusament PLA",
+    "slug": "prusament-pla",
+    "brand": "Prusament",
+    "materialType": "PLA",
+    "minNozzleTempC": 205,
+    "maxNozzleTempC": 220,
+    "minBedTempC": 55,
+    "maxBedTempC": 60,
+    "volumetricFlowLimitMm3s": 20,
+    "isAbrasive": false,
+    "isHygroscopic": false,
+    "requiresEnclosure": false
+  },
+  "deterministicMath": {
+    "recommendedNozzleTempC": 213,
+    "recommendedBedTempC": 58,
+    "effectiveVolumetricFlowMm3s": 20,
+    "calculatedMaxPrintSpeedMmS": 238,
+    "requiresHardenedNozzleUpgrade": false,
+    "requiresFilamentDryer": false,
+    "enclosureWarning": false
+  },
+  "generatedAt": "2026-11-28T15:51:12.863Z",
+  "compatibilityVerdict": "Optimal Match",
+  "heroSummary": "The Creality K1 Max is an optimal match for Prusament PLA, achieving real-world print speeds up to 238 mm/s backed by a 20 mm³/s volumetric flow limit. While the stock hardened steel nozzle handles this cleanly, ensure the top glass lid is vented or removed to prevent heat creep inside the enclosed chamber.",
+  "retractionDistanceMm": 0.6,
+  "retractionSpeedMmS": 35,
+  "coolingFanMinPct": 80,
+  "coolingFanMaxPct": 100,
+  "firstLayerSpeedMmS": 40,
+  "bedSurfaceRecommendation": "Textured PEI Plate (clean with Isopropyl Alcohol, no adhesive required)",
+  "slicerTweaks": [
+    "Set Max Volumetric Speed to 20 mm³/s in the filament profile to cap extrusion demands within reliable melt limits.",
+    "Enable Auxiliary Part Cooling Fan at 60-80% to maintain rapid solidification during high-speed travel above 200 mm/s.",
+    "Set Pressure Advance to 0.026 s for Creality K1 Max direct drive extruder tuned to Prusament PLA.",
+    "Enable 'Keep fan always on' and set Slow Down for Overhangs threshold to 50% / 75% / 100% cooling ramps."
+  ],
+  "troubleshootingMatrix": [
+    {
+      "issue": "Extruder clicking and mid-print clogging (Heat Creep)",
+      "rootCause": "Enclosed chamber traps ambient heat above PLA glass transition temp (55-60°C), causing premature filament softening in the drive gears.",
+      "exactFix": "Remove the top glass cover and leave the front door cracked open during printing; set chamber exhaust fan to 100%."
+    },
+    {
+      "issue": "Stringing and whisker formation across travel moves",
+      "rootCause": "Retraction distance is too low for high-melt PLA or travel moves lack wipe pathing.",
+      "exactFix": "Increase retraction distance to 0.65 mm, set retraction speed to 35 mm/s, and enable 'Wipe while retracting' (2 mm wipe distance)."
+    },
+    {
+      "issue": "Corner curling and bottom edge warping",
+      "rootCause": "Excessive bed temperature combined with localized drafts or lack of early-layer adhesion.",
+      "exactFix": "Lock bed temperature strictly to 58°C, wipe the PEI plate thoroughly with 99% IPA, and turn off part cooling for the first 2 layers."
+    }
+  ],
+  "faq": [
+    {
+      "question": "Do I need to leave the lid off the Creality K1 Max when printing Prusament PLA?",
+      "answer": "Yes, leaving the top glass lid off or propped open is strongly recommended to keep the internal chamber below 35°C and prevent PLA heat creep clogs."
+    },
+    {
+      "question": "Can the stock hardened steel nozzle on the K1 Max handle Prusament PLA at 238 mm/s?",
+      "answer": "Yes, but because hardened steel has lower thermal conductivity than brass, maintain nozzle temperature near 215-220°C when operating at the maximum 20 mm³/s flow limit."
+    },
+    {
+      "question": "What is the recommended Pressure Advance value for Prusament PLA on the K1 Max?",
+      "answer": "The typical calibrated Pressure Advance value for this direct drive setup is between 0.024 and 0.028 s in OrcaSlicer."
+    },
+    {
+      "question": "Should I use glue stick on the K1 Max smooth or textured PEI sheet for PLA?",
+      "answer": "No glue stick is necessary for standard PLA on clean textured PEI; simple degreasing with dish soap or 99% IPA provides optimal release and adhesion."
+    }
+  ]
+}

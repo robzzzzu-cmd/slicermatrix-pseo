@@ -1,0 +1,88 @@
+{
+  "slug": "creality-k1-max-bambu-asa-cf-settings",
+  "status": "completed",
+  "printer": {
+    "name": "Creality K1 Max",
+    "slug": "creality-k1-max",
+    "vendor": "Creality",
+    "maxNozzleTempC": 300,
+    "maxBedTempC": 100,
+    "enclosed": true,
+    "extruderType": "Direct Drive",
+    "defaultNozzleMaterial": "Hardened Steel",
+    "maxVolumetricFlowBaseline": 28
+  },
+  "filament": {
+    "name": "Bambu ASA-CF",
+    "slug": "bambu-asa-cf",
+    "brand": "Bambu Lab",
+    "materialType": "ASA-CF",
+    "minNozzleTempC": 255,
+    "maxNozzleTempC": 280,
+    "minBedTempC": 90,
+    "maxBedTempC": 105,
+    "volumetricFlowLimitMm3s": 15,
+    "isAbrasive": true,
+    "isHygroscopic": true,
+    "requiresEnclosure": true
+  },
+  "deterministicMath": {
+    "recommendedNozzleTempC": 268,
+    "recommendedBedTempC": 98,
+    "effectiveVolumetricFlowMm3s": 15,
+    "calculatedMaxPrintSpeedMmS": 179,
+    "requiresHardenedNozzleUpgrade": false,
+    "requiresFilamentDryer": true,
+    "enclosureWarning": false
+  },
+  "generatedAt": "2026-11-28T15:33:46.049Z",
+  "compatibilityVerdict": "Optimal Match",
+  "heroSummary": "The Creality K1 Max is fully equipped to print Bambu ASA-CF out of the box thanks to its factory hardened steel nozzle and enclosed build chamber. It reliably delivers high-strength, UV-resistant parts at print speeds up to 179 mm/s, constrained by a safe maximum volumetric flow rate of 15 mm³/s.",
+  "retractionDistanceMm": 0.5,
+  "retractionSpeedMmS": 35,
+  "coolingFanMinPct": 10,
+  "coolingFanMaxPct": 25,
+  "firstLayerSpeedMmS": 30,
+  "bedSurfaceRecommendation": "Textured PEI Plate + PVP Glue Stick or Magigoo release agent",
+  "slicerTweaks": [
+    "Cap Maximum Volumetric Speed at 15 mm³/s in the Bambu ASA-CF filament profile to avoid extruder skipping and underextrusion.",
+    "Disable the side auxiliary chamber fan completely and set the part cooling fan to a 10-25% range with a 30-second minimum layer time threshold.",
+    "Enable a 5mm outer-only brim and ensure the chamber heats up by soaking the bed at 98°C for 15 minutes before initiating the print.",
+    "Set the Pressure Advance value to 0.038 s and enable wipe on retract with a 1.0mm distance to minimize carbon-fiber seam blobbing."
+  ],
+  "troubleshootingMatrix": [
+    {
+      "issue": "Corner lifting and warping off the build plate",
+      "rootCause": "Chamber air temperature is too low during early layers, combined with high thermal contraction of the ASA matrix.",
+      "exactFix": "Preheat the bed to 98°C with the lid and front door closed for 15-20 minutes, apply glue stick as an adhesion promoter, and add a 5mm brim."
+    },
+    {
+      "issue": "Weak interlayer bonding and brittle part Z-strength",
+      "rootCause": "Excessive part cooling or printing below the optimal polymer fusion temperature of 268°C.",
+      "exactFix": "Increase nozzle temperature to 270°C, turn off the K1 Max auxiliary side fan, and clamp maximum part cooling fan speed to 20%."
+    },
+    {
+      "issue": "Fuzzy surface texture, stringing, and extruder clicking",
+      "rootCause": "Moisture absorption by the filament compounding with micro-clogs from carbon fibers at high speeds.",
+      "exactFix": "Dry the filament spool at 80°C for 8 hours in an active blast dryer, and ensure printing speeds do not exceed the 15 mm³/s volumetric limit."
+    }
+  ],
+  "faq": [
+    {
+      "question": "Does the Creality K1 Max require a nozzle swap to run Bambu ASA-CF?",
+      "answer": "No, the K1 Max comes standard with a hardened steel-tipped nozzle capable of resisting the abrasive carbon fibers in Bambu ASA-CF."
+    },
+    {
+      "question": "Should I keep the top glass cover installed while printing Bambu ASA-CF?",
+      "answer": "Yes, always keep the top cover and front door fully closed to trap ambient heat and avoid rapid thermal contraction that causes warping."
+    },
+    {
+      "question": "Why is the print speed capped at 179 mm/s when the K1 Max can move faster?",
+      "answer": "The flow is mechanically limited by the filament's melt viscosity, safe up to 15 mm³/s; pushing beyond 179 mm/s at 0.2mm layer height causes severe underextrusion."
+    },
+    {
+      "question": "Do I need to use glue stick on the textured PEI build plate?",
+      "answer": "Yes, glue stick is necessary as a release agent to prevent high-adhesion ASA from permanently bonding to and damaging the PEI coating."
+    }
+  ]
+}

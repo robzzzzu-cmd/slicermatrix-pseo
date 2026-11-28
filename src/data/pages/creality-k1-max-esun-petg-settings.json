@@ -1,0 +1,88 @@
+{
+  "slug": "creality-k1-max-esun-petg-settings",
+  "status": "completed",
+  "printer": {
+    "name": "Creality K1 Max",
+    "slug": "creality-k1-max",
+    "vendor": "Creality",
+    "maxNozzleTempC": 300,
+    "maxBedTempC": 100,
+    "enclosed": true,
+    "extruderType": "Direct Drive",
+    "defaultNozzleMaterial": "Hardened Steel",
+    "maxVolumetricFlowBaseline": 28
+  },
+  "filament": {
+    "name": "eSUN PETG",
+    "slug": "esun-petg",
+    "brand": "eSUN",
+    "materialType": "PETG",
+    "minNozzleTempC": 230,
+    "maxNozzleTempC": 250,
+    "minBedTempC": 70,
+    "maxBedTempC": 85,
+    "volumetricFlowLimitMm3s": 14,
+    "isAbrasive": false,
+    "isHygroscopic": true,
+    "requiresEnclosure": false
+  },
+  "deterministicMath": {
+    "recommendedNozzleTempC": 240,
+    "recommendedBedTempC": 78,
+    "effectiveVolumetricFlowMm3s": 14,
+    "calculatedMaxPrintSpeedMmS": 167,
+    "requiresHardenedNozzleUpgrade": false,
+    "requiresFilamentDryer": true,
+    "enclosureWarning": false
+  },
+  "generatedAt": "2026-11-28T15:33:58.795Z",
+  "compatibilityVerdict": "Optimal Match",
+  "heroSummary": "The Creality K1 Max effortlessly processes eSUN PETG right out of the box, reliably achieving print speeds up to 167 mm/s capped by a safe volumetric flow limit of 14 mm³/s. Its direct drive extruder and stock hardened steel nozzle provide consistent extrusion, provided the chamber is adequately vented to prevent heat creep.",
+  "retractionDistanceMm": 0.6,
+  "retractionSpeedMmS": 40,
+  "coolingFanMinPct": 20,
+  "coolingFanMaxPct": 50,
+  "firstLayerSpeedMmS": 35,
+  "bedSurfaceRecommendation": "Textured PEI Plate + PVP Glue Stick (mandatory release agent to prevent PEI tear-out)",
+  "slicerTweaks": [
+    "Cap the Max Volumetric Speed at 14 mm³/s in the Filament Profile to prevent high-speed underextrusion.",
+    "Enable Wipe While Retracting with a distance of 1.5 mm to minimize PETG oozing and stringing across open travels.",
+    "Lower internal and external bridge fan speeds to 60% to avoid thermal shock and brittle perimeter junctions.",
+    "Set Pressure Advance to 0.042 s for eSUN PETG on the K1 Max direct drive system to eliminate corner bulging."
+  ],
+  "troubleshootingMatrix": [
+    {
+      "issue": "Stringing and Whispering Blobs",
+      "rootCause": "PETG is hygroscopic and exhibits low melt viscosity, exacerbated by excess nozzle dwell time and thermal accumulation.",
+      "exactFix": "Dry the filament at 65°C for 6 hours, increase travel speed to 400 mm/s, and reduce nozzle temperature by 5°C."
+    },
+    {
+      "issue": "Bed Surface Damage (PEI Tear-Out)",
+      "rootCause": "PETG chemically bonds too strongly to bare PEI when hot, pulling the coating off during part removal.",
+      "exactFix": "Apply a uniform layer of PVP glue stick as a sacrificial release barrier, and wait until bed temperature cools below 35°C before removing parts."
+    },
+    {
+      "issue": "Cold-End Clogging (Heat Creep)",
+      "rootCause": "Operating the K1 Max with the top glass lid and front door sealed causes excessive chamber ambient temperature, softening PETG inside the heatbreak.",
+      "exactFix": "Remove the top glass lid and crack open the front door during printing to keep the chamber below 40°C."
+    }
+  ],
+  "faq": [
+    {
+      "question": "Should I print eSUN PETG with the K1 Max enclosure fully closed?",
+      "answer": "No, remove the top glass cover or prop open the door; PETG has a low glass transition temperature (~75°C) and can prematurely soften in an enclosed chamber, causing heat creep clogs."
+    },
+    {
+      "question": "Why is the maximum speed restricted to 167 mm/s on a printer capable of 600 mm/s?",
+      "answer": "Standard eSUN PETG has a melt flow ceiling of approximately 14 mm³/s, which geometrically caps safe print speed to 167 mm/s at a 0.2mm layer height and 0.42mm line width to maintain inter-layer adhesion."
+    },
+    {
+      "question": "Do I need to adjust Z-offset higher for PETG compared to PLA?",
+      "answer": "Yes, PETG prefers to be laid down rather than squished; adjust the baby-step Z-offset upwards by roughly +0.02mm to +0.04mm to prevent excessive nozzle buildup and curling."
+    },
+    {
+      "question": "Does eSUN PETG need to be dried before printing on the K1 Max?",
+      "answer": "Yes, PETG absorbs ambient moisture quickly, leading to popping noises, micro-voids, and severe stringing. Dry the spool in a filament dryer at 65°C for at least 6 hours prior to critical prints."
+    }
+  ]
+}

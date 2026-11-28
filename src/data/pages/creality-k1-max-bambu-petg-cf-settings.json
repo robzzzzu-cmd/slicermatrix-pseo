@@ -1,0 +1,88 @@
+{
+  "slug": "creality-k1-max-bambu-petg-cf-settings",
+  "status": "completed",
+  "printer": {
+    "name": "Creality K1 Max",
+    "slug": "creality-k1-max",
+    "vendor": "Creality",
+    "maxNozzleTempC": 300,
+    "maxBedTempC": 100,
+    "enclosed": true,
+    "extruderType": "Direct Drive",
+    "defaultNozzleMaterial": "Hardened Steel",
+    "maxVolumetricFlowBaseline": 28
+  },
+  "filament": {
+    "name": "Bambu PETG-CF",
+    "slug": "bambu-petg-cf",
+    "brand": "Bambu Lab",
+    "materialType": "PETG-CF",
+    "minNozzleTempC": 240,
+    "maxNozzleTempC": 270,
+    "minBedTempC": 65,
+    "maxBedTempC": 80,
+    "volumetricFlowLimitMm3s": 15,
+    "isAbrasive": true,
+    "isHygroscopic": true,
+    "requiresEnclosure": false
+  },
+  "deterministicMath": {
+    "recommendedNozzleTempC": 255,
+    "recommendedBedTempC": 73,
+    "effectiveVolumetricFlowMm3s": 15,
+    "calculatedMaxPrintSpeedMmS": 179,
+    "requiresHardenedNozzleUpgrade": false,
+    "requiresFilamentDryer": true,
+    "enclosureWarning": false
+  },
+  "generatedAt": "2026-11-28T15:33:34.157Z",
+  "compatibilityVerdict": "Optimal Match",
+  "heroSummary": "The Creality K1 Max handles Bambu PETG-CF straight out of the box thanks to its factory-installed hardened steel nozzle and high-temperature direct drive extruder. Operating at an effective volumetric flow rate of 15 mm³/s, the printer reliably achieves safe print speeds up to 179 mm/s at standard 0.2mm layer heights.",
+  "retractionDistanceMm": 0.6,
+  "retractionSpeedMmS": 35,
+  "coolingFanMinPct": 20,
+  "coolingFanMaxPct": 50,
+  "firstLayerSpeedMmS": 35,
+  "bedSurfaceRecommendation": "Textured PEI Plate with thin layer of PVP glue stick or liquid release agent",
+  "slicerTweaks": [
+    "Set Max Volumetric Speed to 15 mm³/s under Filament Settings > Advanced to prevent under-extrusion at high print velocities.",
+    "Enable Wipe While Retracting (set distance to 2mm) and Retract Amount Before Wipe to 70% to eliminate abrasive carbon fiber nozzle whiskers.",
+    "Lower the Creality side auxiliary cooling fan speed to 0% and cap the toolhead part cooling fan between 20% and 50% to prevent layer separation.",
+    "Adjust Pressure Advance to approximately 0.038 s in OrcaSlicer filament overrides to sharpen corners without fiber clumping."
+  ],
+  "troubleshootingMatrix": [
+    {
+      "issue": "Severe stringing and stiff, fuzzy cobwebs between travel moves",
+      "rootCause": "PETG is inherently prone to stringing, exacerbated by moisture absorbed by the CF matrix and over-retraction causing cavitation.",
+      "exactFix": "Dry the filament in a dedicated dryer at 65°C for at least 8 hours, enable Z-hop type 'Spiral' at 0.4mm, and calibrate retraction down to 0.6mm."
+    },
+    {
+      "issue": "Intermittent extrusion or heat creep clogs during extended print runs",
+      "rootCause": "Printing with the K1 Max chamber completely sealed creates high ambient chamber temperatures, softening low-Tg PETG in the cold zone.",
+      "exactFix": "Prop open the top glass cover or remove it entirely, keep the front door cracked open, and maintain chamber air temperature below 40°C."
+    },
+    {
+      "issue": "Tearing or deep gouging of the PEI build surface upon print removal",
+      "rootCause": "PETG-CF forms a chemical bond with smooth and textured PEI coatings when printed at hot bed temperatures (70°C+).",
+      "exactFix": "Apply a uniform layer of PVP glue stick as a release barrier before printing, and let the bed cool below 30°C before flexing the plate."
+    }
+  ],
+  "faq": [
+    {
+      "question": "Can I use the stock 0.4mm nozzle on the Creality K1 Max for Bambu PETG-CF?",
+      "answer": "Yes, the K1 Max comes standard with a hardened steel-tipped nozzle that withstands abrasive carbon fiber, though keeping layer heights at or above 0.15mm is recommended to prevent fiber clogging."
+    },
+    {
+      "question": "Should the K1 Max chamber door and top lid be kept closed while printing PETG-CF?",
+      "answer": "No, you should remove the top glass lid or vent the front door; enclosing PETG raises the chamber temperature above its glass transition threshold, leading to heat creep and extruder jams."
+    },
+    {
+      "question": "Why is my first layer over-adhering or fusing to the textured PEI sheet?",
+      "answer": "PETG aggressively fuses to PEI coatings under heat; always apply an adhesive glue stick or specialized release interface to act as a sacrificial release layer."
+    },
+    {
+      "question": "What is the maximum realistic print speed for Bambu PETG-CF on this printer?",
+      "answer": "Constrained by the 15 mm³/s volumetric melt ceiling, the safe maximum linear speed is 179 mm/s using a 0.4mm nozzle at 0.2mm layer height and 0.42mm line width."
+    }
+  ]
+}

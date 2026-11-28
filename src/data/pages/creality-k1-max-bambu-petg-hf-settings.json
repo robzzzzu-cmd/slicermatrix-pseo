@@ -1,0 +1,88 @@
+{
+  "slug": "creality-k1-max-bambu-petg-hf-settings",
+  "status": "completed",
+  "printer": {
+    "name": "Creality K1 Max",
+    "slug": "creality-k1-max",
+    "vendor": "Creality",
+    "maxNozzleTempC": 300,
+    "maxBedTempC": 100,
+    "enclosed": true,
+    "extruderType": "Direct Drive",
+    "defaultNozzleMaterial": "Hardened Steel",
+    "maxVolumetricFlowBaseline": 28
+  },
+  "filament": {
+    "name": "Bambu PETG HF",
+    "slug": "bambu-petg-hf",
+    "brand": "Bambu Lab",
+    "materialType": "PETG",
+    "minNozzleTempC": 230,
+    "maxNozzleTempC": 260,
+    "minBedTempC": 65,
+    "maxBedTempC": 75,
+    "volumetricFlowLimitMm3s": 21,
+    "isAbrasive": false,
+    "isHygroscopic": true,
+    "requiresEnclosure": false
+  },
+  "deterministicMath": {
+    "recommendedNozzleTempC": 245,
+    "recommendedBedTempC": 70,
+    "effectiveVolumetricFlowMm3s": 21,
+    "calculatedMaxPrintSpeedMmS": 250,
+    "requiresHardenedNozzleUpgrade": false,
+    "requiresFilamentDryer": true,
+    "enclosureWarning": false
+  },
+  "generatedAt": "2026-11-28T15:32:57.168Z",
+  "compatibilityVerdict": "Optimal Match",
+  "heroSummary": "The Creality K1 Max is an optimal match for Bambu PETG HF, effortlessly achieving speeds up to 250 mm/s supported by its 21 mm³/s maximum volumetric flow rate. The stock direct-drive extruder and hardened steel nozzle handle this high-flow formulation straight out of the box with no hardware upgrades required.",
+  "retractionDistanceMm": 0.6,
+  "retractionSpeedMmS": 40,
+  "coolingFanMinPct": 20,
+  "coolingFanMaxPct": 60,
+  "firstLayerSpeedMmS": 35,
+  "bedSurfaceRecommendation": "Textured PEI Plate with PVP glue stick or liquid release agent",
+  "slicerTweaks": [
+    "Set Max Volumetric Speed to 21 mm³/s under Filament Settings > Advanced to prevent under-extrusion at high speeds.",
+    "Set Nozzle Temperature to 245°C for all layers, with First Layer Bed Temperature at 70°C and subsequent layers at 70°C.",
+    "Enable Pressure Advance with an initial value of 0.038 s to prevent bulging corners on the direct drive extruder.",
+    "Set Part Cooling Fan to 0% for the first 3 layers, ramping up to 20% minimum and 60% maximum for overhangs over 50%."
+  ],
+  "troubleshootingMatrix": [
+    {
+      "issue": "Severe stringing and fine cobwebs across travel moves",
+      "rootCause": "PETG HF absorbs ambient moisture rapidly, causing steam expansion and ooze during rapid travels.",
+      "exactFix": "Dry the spool at 65°C for 8 hours in an active filament dryer, and increase wipe distance to 2.0 mm in OrcaSlicer."
+    },
+    {
+      "issue": "Corner lifting and warping on large footprint parts",
+      "rootCause": "Excessive cooling fan engagement or excessive chamber air circulation causing premature thermal contraction.",
+      "exactFix": "Lower maximum fan speed to 40%, keep the top lid on, and turn off the side auxiliary cooling fan completely."
+    },
+    {
+      "issue": "First layer tearing or PEI sheet surface damage upon part removal",
+      "rootCause": "Excessive molecular adhesion between PETG and smooth PEI, bonded under high thermal contact.",
+      "exactFix": "Apply a uniform layer of glue stick as a sacrificial release interface and raise Z-offset by +0.02 mm."
+    }
+  ],
+  "faq": [
+    {
+      "question": "Can I print Bambu PETG HF on the K1 Max with the chamber door closed?",
+      "answer": "Yes, but ensure chamber temperatures remain below 40°C. If ambient temps run high, crack the front door or remove the top glass lid slightly to avoid heat creep in the direct drive cold zone."
+    },
+    {
+      "question": "Why is Bambu PETG HF capable of 250 mm/s when standard PETG prints much slower?",
+      "answer": "PETG HF contains rheology modifiers that lower melt viscosity and accelerate thermal conduction, enabling reliable extrusion up to 21 mm³/s compared to standard PETG's typical 12-14 mm³/s limit."
+    },
+    {
+      "question": "Should I use the K1 Max side auxiliary fan for PETG HF?",
+      "answer": "No. The auxiliary side fan causes uneven localized cooling that severely degrades layer adhesion and induces warping in PETG prints; keep it set to 0% in OrcaSlicer."
+    },
+    {
+      "question": "Do I need to calibrate Pressure Advance specifically for PETG HF on the K1 Max?",
+      "answer": "Yes. Due to the high-flow additives, the melt compressibility differs from standard PETG. Run OrcaSlicer's built-in PA Line or Pattern calibration, typically yielding an optimal value around 0.035 to 0.042 s."
+    }
+  ]
+}

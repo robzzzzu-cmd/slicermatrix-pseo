@@ -1,0 +1,88 @@
+{
+  "slug": "creality-k1-max-colorfabb-xt-cf20-settings",
+  "status": "completed",
+  "printer": {
+    "name": "Creality K1 Max",
+    "slug": "creality-k1-max",
+    "vendor": "Creality",
+    "maxNozzleTempC": 300,
+    "maxBedTempC": 100,
+    "enclosed": true,
+    "extruderType": "Direct Drive",
+    "defaultNozzleMaterial": "Hardened Steel",
+    "maxVolumetricFlowBaseline": 28
+  },
+  "filament": {
+    "name": "ColorFabb XT-CF20",
+    "slug": "colorfabb-xt-cf20",
+    "brand": "ColorFabb",
+    "materialType": "PETG-CF",
+    "minNozzleTempC": 245,
+    "maxNozzleTempC": 265,
+    "minBedTempC": 70,
+    "maxBedTempC": 80,
+    "volumetricFlowLimitMm3s": 12,
+    "isAbrasive": true,
+    "isHygroscopic": true,
+    "requiresEnclosure": false
+  },
+  "deterministicMath": {
+    "recommendedNozzleTempC": 255,
+    "recommendedBedTempC": 75,
+    "effectiveVolumetricFlowMm3s": 12,
+    "calculatedMaxPrintSpeedMmS": 143,
+    "requiresHardenedNozzleUpgrade": false,
+    "requiresFilamentDryer": true,
+    "enclosureWarning": false
+  },
+  "generatedAt": "2026-11-28T15:57:05.721Z",
+  "compatibilityVerdict": "Optimal Match",
+  "heroSummary": "The Creality K1 Max is an optimal match for ColorFabb XT-CF20 out of the box thanks to its factory hardened steel nozzle and direct drive extruder. Operating within the filament's 12 mm³/s volumetric flow limit yields a reliable maximum print speed of 143 mm/s at standard layer heights without risking severe under-extrusion.",
+  "retractionDistanceMm": 0.6,
+  "retractionSpeedMmS": 35,
+  "coolingFanMinPct": 20,
+  "coolingFanMaxPct": 45,
+  "firstLayerSpeedMmS": 30,
+  "bedSurfaceRecommendation": "Textured PEI Plate with PVP Glue Stick (acting as a release agent to prevent surface damage)",
+  "slicerTweaks": [
+    "Cap 'Max volumetric speed' at 12 mm³/s in the ColorFabb XT-CF20 filament profile to automatically constrain print speeds to around 143 mm/s.",
+    "Set Retraction Distance to 0.6 mm and Retraction Speed to 35 mm/s to prevent fiber jamming while mitigating stringing in the direct drive system.",
+    "Adjust Part Cooling Fan to 20% minimum and 45% maximum with a 30-second layer time threshold to maximize inter-layer adhesion on functional parts.",
+    "Keep the top lid slightly vented or remove it entirely if the enclosure chamber temperature exceeds 40°C to prevent PETG heat creep in the cold block."
+  ],
+  "troubleshootingMatrix": [
+    {
+      "issue": "Intermittent Under-Extrusion or Clogging",
+      "rootCause": "Volumetric flow rate set higher than 12 mm³/s causing extruder gear skipping, or carbon fibers clumping inside a cold nozzle.",
+      "exactFix": "Enforce a 12 mm³/s volumetric speed cap in OrcaSlicer, increase nozzle temperature to 255°C, and ensure filament is thoroughly dried."
+    },
+    {
+      "issue": "Bed Surface Tearing or Excessive Adhesion",
+      "rootCause": "PETG-based copolyester chemically bonding directly to the PEI coating upon cooling.",
+      "exactFix": "Apply a uniform layer of glue stick or liquid release agent before printing to act as a barrier between the bed and print."
+    },
+    {
+      "issue": "Brittle Layer Adhesion / Delamination",
+      "rootCause": "Excessive part cooling airflow or ambient drafts dropping inter-layer bonding temperatures.",
+      "exactFix": "Reduce maximum part cooling fan to 35-40%, ensure the front door remains closed, and bump nozzle temperature to 260°C."
+    }
+  ],
+  "faq": [
+    {
+      "question": "Can the Creality K1 Max print ColorFabb XT-CF20 without damaging the nozzle?",
+      "answer": "Yes, the Creality K1 Max comes stock with a hardened steel-tipped nozzle capable of resisting abrasive wear from the 20% carbon fiber fill in XT-CF20."
+    },
+    {
+      "question": "Should I keep the K1 Max enclosure door and top lid fully closed?",
+      "answer": "Keep the front door closed to prevent draft-induced warping, but crack or remove the top glass lid during prolonged prints to avoid heat creep, as XT-CF20 softens easily if chamber temps exceed 40°C."
+    },
+    {
+      "question": "Does ColorFabb XT-CF20 require drying before printing on the K1 Max?",
+      "answer": "Yes, XT-CF20 is hygroscopic. Dry the spool in a filament dryer at 65°C to 70°C for at least 6 to 8 hours before printing to prevent stringing, voids, and poor layer strength."
+    },
+    {
+      "question": "Why can't I print XT-CF20 at the K1 Max's top speed of 600 mm/s?",
+      "answer": "XT-CF20 is a viscous, fiber-loaded copolyester limited to roughly 12 mm³/s volumetric flow. At a standard 0.4mm nozzle and 0.2mm layer height, this caps safe printing speed at 143 mm/s."
+    }
+  ]
+}
