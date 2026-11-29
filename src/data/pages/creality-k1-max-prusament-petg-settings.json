@@ -1,0 +1,88 @@
+{
+  "slug": "creality-k1-max-prusament-petg-settings",
+  "status": "completed",
+  "printer": {
+    "name": "Creality K1 Max",
+    "slug": "creality-k1-max",
+    "vendor": "Creality",
+    "maxNozzleTempC": 300,
+    "maxBedTempC": 100,
+    "enclosed": true,
+    "extruderType": "Direct Drive",
+    "defaultNozzleMaterial": "Hardened Steel",
+    "maxVolumetricFlowBaseline": 28
+  },
+  "filament": {
+    "name": "Prusament PETG",
+    "slug": "prusament-petg",
+    "brand": "Prusament",
+    "materialType": "PETG",
+    "minNozzleTempC": 240,
+    "maxNozzleTempC": 255,
+    "minBedTempC": 75,
+    "maxBedTempC": 90,
+    "volumetricFlowLimitMm3s": 15,
+    "isAbrasive": false,
+    "isHygroscopic": true,
+    "requiresEnclosure": false
+  },
+  "deterministicMath": {
+    "recommendedNozzleTempC": 248,
+    "recommendedBedTempC": 83,
+    "effectiveVolumetricFlowMm3s": 15,
+    "calculatedMaxPrintSpeedMmS": 179,
+    "requiresHardenedNozzleUpgrade": false,
+    "requiresFilamentDryer": true,
+    "enclosureWarning": false
+  },
+  "generatedAt": "2026-11-29T17:05:06.272Z",
+  "compatibilityVerdict": "Optimal Match",
+  "heroSummary": "The Creality K1 Max is an optimal match for Prusament PETG, reliably delivering high-strength parts at speeds up to 179 mm/s constrained by a 15 mm³/s volumetric flow ceiling. Its direct drive extruder and factory-installed hardened nozzle handle the filament effortlessly, though venting the top glass lid is advised to avoid heat creep.",
+  "retractionDistanceMm": 0.6,
+  "retractionSpeedMmS": 35,
+  "coolingFanMinPct": 20,
+  "coolingFanMaxPct": 50,
+  "firstLayerSpeedMmS": 30,
+  "bedSurfaceRecommendation": "Textured PEI Plate with a thin glue stick barrier as a release agent",
+  "slicerTweaks": [
+    "Cap Max Volumetric Speed at 15 mm³/s within OrcaSlicer Filament Settings to automatically restrict peak speeds to 179 mm/s.",
+    "Enable 'Wipe while retracting' with a 1.0 mm wipe distance and 0.2 mm spiral Z-hop to curb oozing and whisker formation.",
+    "Set the Auxiliary Cooling Fan to 0% and configure part cooling fan speeds between 20% and 50% to prevent weak layer lamination.",
+    "Tune Pressure Advance to approximately 0.038 s in OrcaSlicer to compensate for PETG melt elasticity and sharpen exterior corners."
+  ],
+  "troubleshootingMatrix": [
+    {
+      "issue": "Excessive fine stringing and whisker formation across travel paths",
+      "rootCause": "Atmospheric moisture absorption in hygroscopic PETG coupled with insufficient retraction wipe distance",
+      "exactFix": "Dry the filament spool at 65°C for 6 hours, enable 'Avoid crossing walls', and configure 0.6 mm retraction at 35 mm/s with 1.0 mm wipe."
+    },
+    {
+      "issue": "First layer tearing or PEI coating delamination upon part removal",
+      "rootCause": "PETG chemically fuses to bare PEI surfaces due to thermal cross-bonding and excessive first-layer squish",
+      "exactFix": "Apply a uniform layer of PVP glue stick to serve as a sacrificial release agent and raise the Z-offset by +0.02 mm."
+    },
+    {
+      "issue": "Extruder gear clicking and cold-end clogging mid-print",
+      "rootCause": "Excessive chamber ambient temperature exceeding 40°C causing glass transition softening in the heat break",
+      "exactFix": "Remove the top glass lid or vent the front door slightly during printing to maintain lower enclosure air temperatures."
+    }
+  ],
+  "faq": [
+    {
+      "question": "Can I print Prusament PETG with the K1 Max top glass lid installed?",
+      "answer": "It is strongly recommended to remove or prop open the top lid, as high internal chamber temperatures can soften PETG before the melt zone and trigger heat creep clogs."
+    },
+    {
+      "question": "Why is the maximum speed limited to 179 mm/s when the K1 Max can move faster?",
+      "answer": "At standard 0.2 mm layer height and 0.42 mm line width, 179 mm/s saturates the 15 mm³/s volumetric melting capacity of PETG; exceeding it causes severe under-extrusion."
+    },
+    {
+      "question": "Does Prusament PETG require a separate Pressure Advance calibration on this printer?",
+      "answer": "Yes, PETG is noticeably more elastic than PLA, typically requiring a Pressure Advance value around 0.035 to 0.045 s on the K1 Max to prevent corner bulge and seam blobbing."
+    },
+    {
+      "question": "Is the stock hardened nozzle on the K1 Max suitable for Prusament PETG?",
+      "answer": "Yes, the hardened nozzle handles PETG without issue; although non-abrasive PETG does not strictly require hardened steel, the thermal profile holds stable at 248°C."
+    }
+  ]
+}

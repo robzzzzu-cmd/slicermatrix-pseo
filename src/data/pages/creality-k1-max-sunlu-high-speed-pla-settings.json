@@ -1,0 +1,88 @@
+{
+  "slug": "creality-k1-max-sunlu-high-speed-pla-settings",
+  "status": "completed",
+  "printer": {
+    "name": "Creality K1 Max",
+    "slug": "creality-k1-max",
+    "vendor": "Creality",
+    "maxNozzleTempC": 300,
+    "maxBedTempC": 100,
+    "enclosed": true,
+    "extruderType": "Direct Drive",
+    "defaultNozzleMaterial": "Hardened Steel",
+    "maxVolumetricFlowBaseline": 28
+  },
+  "filament": {
+    "name": "Sunlu High Speed PLA",
+    "slug": "sunlu-high-speed-pla",
+    "brand": "Sunlu",
+    "materialType": "HS-PLA",
+    "minNozzleTempC": 210,
+    "maxNozzleTempC": 235,
+    "minBedTempC": 55,
+    "maxBedTempC": 65,
+    "volumetricFlowLimitMm3s": 26,
+    "isAbrasive": false,
+    "isHygroscopic": false,
+    "requiresEnclosure": false
+  },
+  "deterministicMath": {
+    "recommendedNozzleTempC": 223,
+    "recommendedBedTempC": 60,
+    "effectiveVolumetricFlowMm3s": 26,
+    "calculatedMaxPrintSpeedMmS": 310,
+    "requiresHardenedNozzleUpgrade": false,
+    "requiresFilamentDryer": false,
+    "enclosureWarning": false
+  },
+  "generatedAt": "2026-11-29T16:34:23.000Z",
+  "compatibilityVerdict": "Optimal Match",
+  "heroSummary": "The Creality K1 Max is an optimal match for Sunlu High Speed PLA, reliably hitting safe print speeds of 310 mm/s supported by its high volumetric flow limit of 26 mm³/s. The printer's direct drive extruder and stock hardened steel nozzle handle this filament natively out of the box, though venting the top glass cover is recommended during long prints to prevent heat creep.",
+  "retractionDistanceMm": 0.5,
+  "retractionSpeedMmS": 35,
+  "coolingFanMinPct": 90,
+  "coolingFanMaxPct": 100,
+  "firstLayerSpeedMmS": 40,
+  "bedSurfaceRecommendation": "Textured PEI Plate (clean with Isopropyl Alcohol, no adhesive required)",
+  "slicerTweaks": [
+    "Set Maximum Volumetric Speed to 26 mm³/s in the OrcaSlicer filament profile to prevent underextrusion at high speeds.",
+    "Enable the side auxiliary cooling fan at 70% to 100% to ensure overhangs freeze rapidly at speeds up to 310 mm/s.",
+    "Calibrate Pressure Advance to approximately 0.024-0.028 for the K1 Max direct drive setup to eliminate bulging corners at high acceleration.",
+    "Set outer wall speed to 200 mm/s and inner wall/infill speed up to 310 mm/s with nozzle temperature pegged at 223°C for optimal layer bonding."
+  ],
+  "troubleshootingMatrix": [
+    {
+      "issue": "Heat Creep & Extruder Clogging",
+      "rootCause": "Printing PLA inside a fully sealed chamber causes the ambient enclosure temperature to exceed the glass transition point (~55°C), softening filament in the cold block.",
+      "exactFix": "Remove the top glass lid or prop open the front door during printing, and verify the hotend heatsink cooling fan is functioning properly."
+    },
+    {
+      "issue": "Matte Streaks or Poor Layer Adhesion at High Speeds",
+      "rootCause": "Extruder flow volume exceeds thermal transfer capabilities at rapid translation speeds, causing melt pool temperature to drop.",
+      "exactFix": "Increase nozzle temperature to 230°C-235°C or cap Max Volumetric Speed to 24-26 mm³/s in OrcaSlicer."
+    },
+    {
+      "issue": "Corner Ringing / Ghosting",
+      "rootCause": "High acceleration (up to 20000 mm/s²) exciting frame resonances on the CoreXY assembly with high-speed toolpath changes.",
+      "exactFix": "Re-run K1 Max input shaping self-calibration from the touchscreen and reduce outer wall acceleration in OrcaSlicer to 5000 mm/s²."
+    }
+  ],
+  "faq": [
+    {
+      "question": "Can I print Sunlu High Speed PLA with the K1 Max chamber door and lid fully closed?",
+      "answer": "It is not recommended; enclosed printing can quickly raise chamber temps past 40°C-45°C, causing low-temp PLA to swell in the drive gears and cause heat creep clogs. Keep the top lid propped or off."
+    },
+    {
+      "question": "Do I need glue stick on the stock K1 Max smooth or textured PEI sheet for HS-PLA?",
+      "answer": "No, Sunlu HS-PLA adheres firmly to a clean PEI sheet heated to 60°C and releases easily once cooled to room temperature without release agents."
+    },
+    {
+      "question": "Why does my print look glossy at the bottom and matte at the top?",
+      "answer": "This happens when layers print at significantly different speeds due to minimum layer time cooling triggers. Equalize inner/outer wall speeds or raise the nozzle temperature to 225°C-230°C to maintain consistent surface gloss."
+    },
+    {
+      "question": "What Pressure Advance value should I start with for Sunlu HS-PLA in OrcaSlicer?",
+      "answer": "Start with a Pressure Advance value of 0.026. The high melt flow index of Sunlu HS-PLA combined with the short melt path of the K1 Max extruder requires minimal compensation."
+    }
+  ]
+}

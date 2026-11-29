@@ -1,0 +1,88 @@
+{
+  "slug": "creality-k1-max-overture-rock-pla-settings",
+  "status": "completed",
+  "printer": {
+    "name": "Creality K1 Max",
+    "slug": "creality-k1-max",
+    "vendor": "Creality",
+    "maxNozzleTempC": 300,
+    "maxBedTempC": 100,
+    "enclosed": true,
+    "extruderType": "Direct Drive",
+    "defaultNozzleMaterial": "Hardened Steel",
+    "maxVolumetricFlowBaseline": 28
+  },
+  "filament": {
+    "name": "Overture Rock PLA",
+    "slug": "overture-rock-pla",
+    "brand": "Overture",
+    "materialType": "Matte PLA",
+    "minNozzleTempC": 195,
+    "maxNozzleTempC": 220,
+    "minBedTempC": 50,
+    "maxBedTempC": 60,
+    "volumetricFlowLimitMm3s": 16,
+    "isAbrasive": true,
+    "isHygroscopic": false,
+    "requiresEnclosure": false
+  },
+  "deterministicMath": {
+    "recommendedNozzleTempC": 208,
+    "recommendedBedTempC": 55,
+    "effectiveVolumetricFlowMm3s": 16,
+    "calculatedMaxPrintSpeedMmS": 190,
+    "requiresHardenedNozzleUpgrade": false,
+    "requiresFilamentDryer": false,
+    "enclosureWarning": false
+  },
+  "generatedAt": "2026-11-29T16:33:26.883Z",
+  "compatibilityVerdict": "Optimal Match",
+  "heroSummary": "The Creality K1 Max is an optimal match for Overture Rock PLA right out of the box thanks to its factory-installed hardened steel nozzle and high-flow direct drive extruder. Operating safely within an effective max volumetric flow limit of 16 mm³/s, this setup achieves high-quality matte stone finishes at speeds up to 190 mm/s without requiring hardware modifications.",
+  "retractionDistanceMm": 0.6,
+  "retractionSpeedMmS": 35,
+  "coolingFanMinPct": 80,
+  "coolingFanMaxPct": 100,
+  "firstLayerSpeedMmS": 40,
+  "bedSurfaceRecommendation": "Textured PEI Plate (clean with Isopropyl Alcohol, no adhesive required)",
+  "slicerTweaks": [
+    "Set Max Volumetric Speed to 16 mm³/s in the filament settings to automatically cap linear extrusion speed near 190 mm/s.",
+    "Configure Retraction Distance to 0.6 mm and Retraction Speed to 35 mm/s to prevent clogs with particulate-filled composite PLA.",
+    "Uncheck 'Keep Chamber Fan Always On' and leave the top glass lid propped or removed during long prints to prevent heat creep in PLA.",
+    "Set Pressure Advance to 0.034 s (calibrate via OrcaSlicer line method) to avoid blobbing around sharp corners."
+  ],
+  "troubleshootingMatrix": [
+    {
+      "issue": "Extruder clicking and under-extrusion during sustained high-speed infill",
+      "rootCause": "Exceeding the melt capacity (16 mm³/s) or heat creep causing composite particulate swelling inside the cold side of the hotend.",
+      "exactFix": "Ensure print speed does not exceed 190 mm/s at 0.2mm layer height, and vent the top glass cover to lower chamber ambient temperature below 35°C."
+    },
+    {
+      "issue": "Rough, uneven surface artifacts or stringing on outer walls",
+      "rootCause": "Over-retraction drawing matte additives into the transition zone, or printing too hot causing oozing.",
+      "exactFix": "Lower nozzle temperature to the nominal target of 208°C and tune retraction down to 0.5-0.6 mm at 35 mm/s."
+    },
+    {
+      "issue": "First layer peeling or corner warping",
+      "rootCause": "Contamination on the textured PEI bed or excessive auxiliary part cooling blowing directly onto the initial layers.",
+      "exactFix": "Wash the build plate with warm dish soap and water, set bed temperature to 55°C, and keep the side auxiliary cooling fan off for the first 3 layers."
+    }
+  ],
+  "faq": [
+    {
+      "question": "Do I need to swap out the stock Creality K1 Max nozzle for Overture Rock PLA?",
+      "answer": "No, the Creality K1 Max comes standard with a wear-resistant hardened steel/bimetallic nozzle assembly capable of handling the stone particulate abrasives in Rock PLA."
+    },
+    {
+      "question": "Should I print Overture Rock PLA with the K1 Max door and lid closed?",
+      "answer": "It is recommended to crack the front door open or remove/prop up the top glass lid to prevent chamber temperatures exceeding 35°C, which can cause PLA heat creep and cold-end jams."
+    },
+    {
+      "question": "Why cap the print speed at 190 mm/s when the K1 Max can theoretically hit 600 mm/s?",
+      "answer": "At standard line dimensions (0.42mm width, 0.2mm layer height), 190 mm/s matches the 16 mm³/s volumetric flow limit necessary for fully melting particle-filled matte filaments without skipping steps."
+    },
+    {
+      "question": "Does Overture Rock PLA require active filament drying before printing?",
+      "answer": "No, standard PLA and mineral-filled matte PLAs are minimally hygroscopic, though if stored in a humid environment for months, drying at 45°C for 4 hours will eliminate minor surface popping."
+    }
+  ]
+}

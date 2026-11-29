@@ -1,0 +1,88 @@
+{
+  "slug": "creality-k1-max-overture-petg-settings",
+  "status": "completed",
+  "printer": {
+    "name": "Creality K1 Max",
+    "slug": "creality-k1-max",
+    "vendor": "Creality",
+    "maxNozzleTempC": 300,
+    "maxBedTempC": 100,
+    "enclosed": true,
+    "extruderType": "Direct Drive",
+    "defaultNozzleMaterial": "Hardened Steel",
+    "maxVolumetricFlowBaseline": 28
+  },
+  "filament": {
+    "name": "Overture PETG",
+    "slug": "overture-petg",
+    "brand": "Overture",
+    "materialType": "PETG",
+    "minNozzleTempC": 230,
+    "maxNozzleTempC": 250,
+    "minBedTempC": 75,
+    "maxBedTempC": 85,
+    "volumetricFlowLimitMm3s": 14,
+    "isAbrasive": false,
+    "isHygroscopic": true,
+    "requiresEnclosure": false
+  },
+  "deterministicMath": {
+    "recommendedNozzleTempC": 240,
+    "recommendedBedTempC": 80,
+    "effectiveVolumetricFlowMm3s": 14,
+    "calculatedMaxPrintSpeedMmS": 167,
+    "requiresHardenedNozzleUpgrade": false,
+    "requiresFilamentDryer": true,
+    "enclosureWarning": false
+  },
+  "generatedAt": "2026-11-29T16:22:10.358Z",
+  "compatibilityVerdict": "Optimal Match",
+  "heroSummary": "The Creality K1 Max handles Overture PETG flawlessly out of the box using its direct drive extruder and hardened steel nozzle up to a safe maximum print speed of 167 mm/s based on a 14 mm³/s volumetric flow limit. While the printer features an enclosed chamber, keep the top lid vented or off to prevent heat creep and maintain proper thermal regulation during long runs.",
+  "retractionDistanceMm": 0.8,
+  "retractionSpeedMmS": 40,
+  "coolingFanMinPct": 20,
+  "coolingFanMaxPct": 50,
+  "firstLayerSpeedMmS": 35,
+  "bedSurfaceRecommendation": "Textured PEI Plate + Glue Stick (as a release agent to prevent PEI tearing)",
+  "slicerTweaks": [
+    "Set Maximum Volumetric Speed to 14 mm³/s in the filament profile to cap print speeds safely at 167 mm/s without under-extruding.",
+    "Enable 'Avoid Crossing Walls' (combing) and set Z-hop when retracting to 0.2 mm to stop nozzle travel scars and booger deposits on exterior perimeters.",
+    "Configure Part Cooling Fan thresholds to Min 20% / Max 50%, setting Keep Fan Always On with a 3-layer cooling delay to prevent poor layer adhesion.",
+    "Adjust Pressure Advance to approximately 0.045 s and configure Seam Gap to 10% to eliminate blobbing at perimeter start/stop junctions."
+  ],
+  "troubleshootingMatrix": [
+    {
+      "issue": "Severe Stringing and Whisker Artifacts",
+      "rootCause": "Overture PETG is hygroscopic and draws moisture, lowering melt tension; excessive printing temperature or inadequate retraction also compounds ooze.",
+      "exactFix": "Dry the filament in a dedicated dryer at 65°C for 6-8 hours before use, reduce printing temperature to 235-240°C, and ensure retraction distance is set to 0.8 mm at 40 mm/s."
+    },
+    {
+      "issue": "Build Plate Damage / PETG Tearing Off PEI Coating",
+      "rootCause": "PETG bonds aggressively to smooth or bare PEI sheets, resulting in surface delamination during part removal.",
+      "exactFix": "Apply a uniform layer of PVP glue stick or liquid release agent to the textured PEI sheet to serve as a sacrificial barrier, and allow the bed to cool to room temperature before part removal."
+    },
+    {
+      "issue": "Extruder Clogging and Heat Creep Mid-Print",
+      "rootCause": "Printing PETG with the K1 Max top glass lid closed causes chamber air temperature to rise above PETG glass transition temperature (approx. 70-80°C), softening filament in the heat break.",
+      "exactFix": "Remove or prop open the top glass lid and leave the front door slightly ajar to lower chamber ambient temperatures below 40°C."
+    }
+  ],
+  "faq": [
+    {
+      "question": "Should I print Overture PETG with the Creality K1 Max chamber fully enclosed?",
+      "answer": "No. PETG prefers moderate ambient temperatures; printing with the chamber completely enclosed causes heat creep in the direct drive cold side, leading to extruder jamming. Remove or vent the top glass lid."
+    },
+    {
+      "question": "What is the maximum reliable print speed for Overture PETG on the K1 Max?",
+      "answer": "At standard 0.2mm layer height and 0.42mm extrusion width, the safe limit is 167 mm/s, governed by Overture PETG's reliable hotend flow rate of 14 mm³/s."
+    },
+    {
+      "question": "Does the stock hardened steel nozzle on the K1 Max require temperature compensation for PETG?",
+      "answer": "Yes, hardened steel conducts heat less efficiently than brass. Increasing nozzle temperature to 240°C-245°C compensates for thermal lag during high-speed moves."
+    },
+    {
+      "question": "Why is glue stick required if the K1 Max comes with a textured PEI plate?",
+      "answer": "PETG chemically bonds with PEI surfaces, creating a risk of tearing the PEI coating off the spring steel sheet. Glue stick functions primarily as a release interface rather than an adhesion promoter."
+    }
+  ]
+}

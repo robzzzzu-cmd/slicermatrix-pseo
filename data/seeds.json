@@ -8133,7 +8133,7 @@
   },
   {
     "slug": "creality-k1-max-polymaker-fiberon-pa612-cf15-settings",
-    "status": "pending",
+    "status": "completed",
     "printer": {
       "name": "Creality K1 Max",
       "slug": "creality-k1-max",
@@ -8475,7 +8475,7 @@
   },
   {
     "slug": "creality-k1-max-overture-pla-professional-settings",
-    "status": "pending",
+    "status": "completed",
     "printer": {
       "name": "Creality K1 Max",
       "slug": "creality-k1-max",
@@ -8513,7 +8513,7 @@
   },
   {
     "slug": "creality-k1-max-overture-petg-settings",
-    "status": "pending",
+    "status": "completed",
     "printer": {
       "name": "Creality K1 Max",
       "slug": "creality-k1-max",
@@ -8551,7 +8551,7 @@
   },
   {
     "slug": "creality-k1-max-overture-rock-pla-settings",
-    "status": "pending",
+    "status": "completed",
     "printer": {
       "name": "Creality K1 Max",
       "slug": "creality-k1-max",
@@ -8627,7 +8627,7 @@
   },
   {
     "slug": "creality-k1-max-sunlu-high-speed-pla-settings",
-    "status": "pending",
+    "status": "completed",
     "printer": {
       "name": "Creality K1 Max",
       "slug": "creality-k1-max",
@@ -8665,7 +8665,7 @@
   },
   {
     "slug": "creality-k1-max-sunlu-asa-settings",
-    "status": "pending",
+    "status": "completed",
     "printer": {
       "name": "Creality K1 Max",
       "slug": "creality-k1-max",
@@ -8741,7 +8741,7 @@
   },
   {
     "slug": "creality-k1-max-prusament-petg-settings",
-    "status": "pending",
+    "status": "completed",
     "printer": {
       "name": "Creality K1 Max",
       "slug": "creality-k1-max",
@@ -8817,7 +8817,7 @@
   },
   {
     "slug": "creality-k1-max-hatchbox-petg-settings",
-    "status": "pending",
+    "status": "completed",
     "printer": {
       "name": "Creality K1 Max",
       "slug": "creality-k1-max",

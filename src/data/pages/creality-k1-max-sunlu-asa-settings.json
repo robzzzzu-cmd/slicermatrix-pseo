@@ -1,0 +1,88 @@
+{
+  "slug": "creality-k1-max-sunlu-asa-settings",
+  "status": "completed",
+  "printer": {
+    "name": "Creality K1 Max",
+    "slug": "creality-k1-max",
+    "vendor": "Creality",
+    "maxNozzleTempC": 300,
+    "maxBedTempC": 100,
+    "enclosed": true,
+    "extruderType": "Direct Drive",
+    "defaultNozzleMaterial": "Hardened Steel",
+    "maxVolumetricFlowBaseline": 28
+  },
+  "filament": {
+    "name": "Sunlu ASA",
+    "slug": "sunlu-asa",
+    "brand": "Sunlu",
+    "materialType": "ASA",
+    "minNozzleTempC": 245,
+    "maxNozzleTempC": 265,
+    "minBedTempC": 90,
+    "maxBedTempC": 105,
+    "volumetricFlowLimitMm3s": 17,
+    "isAbrasive": false,
+    "isHygroscopic": true,
+    "requiresEnclosure": true
+  },
+  "deterministicMath": {
+    "recommendedNozzleTempC": 255,
+    "recommendedBedTempC": 98,
+    "effectiveVolumetricFlowMm3s": 17,
+    "calculatedMaxPrintSpeedMmS": 202,
+    "requiresHardenedNozzleUpgrade": false,
+    "requiresFilamentDryer": true,
+    "enclosureWarning": false
+  },
+  "generatedAt": "2026-11-29T16:53:23.781Z",
+  "compatibilityVerdict": "Optimal Match",
+  "heroSummary": "The Creality K1 Max is exceptionally well-suited for Sunlu ASA out of the box, utilizing its fully enclosed build chamber and stock hardened steel nozzle to maintain thermal stability. With a calibrated volumetric flow cap of 17 mm³/s, the machine safely and cleanly achieves print speeds up to 202 mm/s without layer delamination.",
+  "retractionDistanceMm": 0.6,
+  "retractionSpeedMmS": 40,
+  "coolingFanMinPct": 10,
+  "coolingFanMaxPct": 25,
+  "firstLayerSpeedMmS": 30,
+  "bedSurfaceRecommendation": "Textured PEI Plate with a thin PVP glue stick layer acting as a thermal interface and release agent",
+  "slicerTweaks": [
+    "Cap the Max Volumetric Speed at 17 mm³/s in the filament settings to automatically throttle print speeds to 202 mm/s.",
+    "Set the bed temperature to 98°C for all layers, remaining within the K1 Max 100°C limit while maximizing passive chamber heating.",
+    "Completely disable the auxiliary side cooling fan and rear exhaust fan to eliminate drafts that trigger warping.",
+    "Configure a 5mm outer-only brim with 0.0mm brim-object separation for models with sharp corners or narrow bed contacts."
+  ],
+  "troubleshootingMatrix": [
+    {
+      "issue": "Corner lifting and bed detachment",
+      "rootCause": "Thermal shock from insufficient chamber heat or rapid bottom-layer cooling on the build surface.",
+      "exactFix": "Preheat the bed at 98°C for 15 minutes before printing to heat-soak the chamber, clean PEI with IPA, and apply a fresh layer of glue stick."
+    },
+    {
+      "issue": "Inter-layer cracking and delamination",
+      "rootCause": "Excessive part cooling or extrusion temperature below the polymer fusion threshold.",
+      "exactFix": "Increase nozzle temperature to 260°C, restrict part cooling fan between 0% and 15%, and verify the top glass lid is fully seated."
+    },
+    {
+      "issue": "Fine stringing and rough surface pimples",
+      "rootCause": "Atmospheric moisture absorption causing micro-steam bursts at the nozzle orifice.",
+      "exactFix": "Dry the filament spool in a forced-air dry box at 70°C for 6 to 8 hours and enable OrcaSlicer wipe on retract (0.4mm)."
+    }
+  ],
+  "faq": [
+    {
+      "question": "Does the Creality K1 Max require an active chamber heater for Sunlu ASA?",
+      "answer": "No, the fully sealed enclosure retains sufficient passive radiant heat from the 98°C bed to prevent thermal contraction and warping on medium-to-large prints."
+    },
+    {
+      "question": "Should I keep the top glass cover installed while printing ASA?",
+      "answer": "Yes, always keep the glass lid installed and the front door closed to retain heat and prevent air currents from splitting the layers."
+    },
+    {
+      "question": "Can I use the stock K1 Max side auxiliary fan with ASA?",
+      "answer": "No, the high-volume auxiliary side fan should be completely turned off in OrcaSlicer cooling settings, as direct directional air will cause immediate part warping."
+    },
+    {
+      "question": "Do I need to manage emissions when printing Sunlu ASA?",
+      "answer": "Yes, ASA releases styrene-related volatile organic compounds (VOCs); run the machine in a well-ventilated space or ensure the internal carbon filter is maintained."
+    }
+  ]
+}

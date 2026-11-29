@@ -1,0 +1,88 @@
+{
+  "slug": "creality-k1-max-overture-pla-professional-settings",
+  "status": "completed",
+  "printer": {
+    "name": "Creality K1 Max",
+    "slug": "creality-k1-max",
+    "vendor": "Creality",
+    "maxNozzleTempC": 300,
+    "maxBedTempC": 100,
+    "enclosed": true,
+    "extruderType": "Direct Drive",
+    "defaultNozzleMaterial": "Hardened Steel",
+    "maxVolumetricFlowBaseline": 28
+  },
+  "filament": {
+    "name": "Overture PLA Professional",
+    "slug": "overture-pla-professional",
+    "brand": "Overture",
+    "materialType": "PLA+",
+    "minNozzleTempC": 200,
+    "maxNozzleTempC": 220,
+    "minBedTempC": 50,
+    "maxBedTempC": 65,
+    "volumetricFlowLimitMm3s": 21,
+    "isAbrasive": false,
+    "isHygroscopic": false,
+    "requiresEnclosure": false
+  },
+  "deterministicMath": {
+    "recommendedNozzleTempC": 210,
+    "recommendedBedTempC": 58,
+    "effectiveVolumetricFlowMm3s": 21,
+    "calculatedMaxPrintSpeedMmS": 250,
+    "requiresHardenedNozzleUpgrade": false,
+    "requiresFilamentDryer": false,
+    "enclosureWarning": false
+  },
+  "generatedAt": "2026-11-29T16:03:59.905Z",
+  "compatibilityVerdict": "Optimal Match",
+  "heroSummary": "The Creality K1 Max is an optimal match for Overture PLA Professional, delivering exceptional print quality at speeds up to 250 mm/s supported by an effective volumetric flow rate of 21 mm³/s. For best results with this direct-drive enclosed system, remove or vent the top glass lid during printing to prevent heat creep in the high-flow hotend.",
+  "retractionDistanceMm": 0.5,
+  "retractionSpeedMmS": 35,
+  "coolingFanMinPct": 80,
+  "coolingFanMaxPct": 100,
+  "firstLayerSpeedMmS": 40,
+  "bedSurfaceRecommendation": "Textured PEI Plate clean with Isopropyl Alcohol (no adhesive required)",
+  "slicerTweaks": [
+    "Set Max Volumetric Speed to 21 mm³/s in the filament profile to cap extreme print moves safely without hotend starvation.",
+    "Enable Pressure Advance and calibrate between 0.024 and 0.032 s to eliminate corner bulging on high-acceleration moves.",
+    "Configure Retraction Distance to 0.5 mm at 35 mm/s with Z-hop set to 0.2 mm (Auto or Spiral) to prevent stringing without promoting heat creep.",
+    "Activate the side auxiliary cooling fan at 50-70% for layer print times under 15 seconds to ensure clean overhangs and bridges."
+  ],
+  "troubleshootingMatrix": [
+    {
+      "issue": "Extruder clicking and mid-print clogging (Heat Creep)",
+      "rootCause": "Trapped chamber heat softening PLA+ in the cold zone of the direct-drive extruder during long prints with the lid closed.",
+      "exactFix": "Remove the top glass lid or prop it open with a riser, and maintain chamber exhaust fan active to keep ambient internal temperatures below 35°C."
+    },
+    {
+      "issue": "Fine whisker stringing and oozing on travel moves",
+      "rootCause": "Slightly elevated nozzle temperature combined with direct-drive coasting inertia on Overture's modified PLA resin.",
+      "exactFix": "Drop printing nozzle temperature from 220°C to 205-210°C, enable wipe while retracting (2 mm distance), and increase travel speed to 500 mm/s."
+    },
+    {
+      "issue": "Rough outer walls and matte/gloss banding at varying speeds",
+      "rootCause": "Thermal variation caused by wide swings between acceleration limits and maximum flow transitions across layer geometries.",
+      "exactFix": "Standardize Outer Wall Speed to 150 mm/s and Inner Wall Speed to 200 mm/s in OrcaSlicer rather than running uncapped dynamic speeds."
+    }
+  ],
+  "faq": [
+    {
+      "question": "Should I keep the Creality K1 Max top glass cover closed when printing Overture PLA Pro?",
+      "answer": "No, remove or prop open the top lid and leave the front door slightly ajar; keeping the chamber closed risks heat creep clogs in the direct-drive extruder."
+    },
+    {
+      "question": "Do I need to dry Overture PLA Professional before printing on the K1 Max?",
+      "answer": "While PLA+ is not aggressively hygroscopic like nylon, drying at 45°C for 4 hours eliminates manufacturing moisture for pristine, pop-free 250 mm/s flow."
+    },
+    {
+      "question": "Can I use the stock hardened steel nozzle for PLA Professional without changing print temperatures?",
+      "answer": "Yes, but because hardened steel has lower thermal conductivity than brass, keep the target temperature at 210°C to maintain full volumetric throughput."
+    },
+    {
+      "question": "Why is OrcaSlicer slowing my print down below 250 mm/s?",
+      "answer": "OrcaSlicer enforces the 21 mm³/s maximum volumetric speed threshold or min layer cooling times, throttling movement speeds to prevent underextrusion."
+    }
+  ]
+}
