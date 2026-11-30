@@ -9083,7 +9083,7 @@
   },
   {
     "slug": "creality-k1-max-ninjatek-ninjaflex-85a-settings",
-    "status": "pending",
+    "status": "completed",
     "printer": {
       "name": "Creality K1 Max",
       "slug": "creality-k1-max",
@@ -9121,7 +9121,7 @@
   },
   {
     "slug": "creality-k1c-polymaker-polylite-petg-settings",
-    "status": "pending",
+    "status": "completed",
     "printer": {
       "name": "Creality K1C",
       "slug": "creality-k1c",

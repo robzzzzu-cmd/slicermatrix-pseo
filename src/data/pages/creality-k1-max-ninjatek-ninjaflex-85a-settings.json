@@ -1,0 +1,88 @@
+{
+  "slug": "creality-k1-max-ninjatek-ninjaflex-85a-settings",
+  "status": "completed",
+  "printer": {
+    "name": "Creality K1 Max",
+    "slug": "creality-k1-max",
+    "vendor": "Creality",
+    "maxNozzleTempC": 300,
+    "maxBedTempC": 100,
+    "enclosed": true,
+    "extruderType": "Direct Drive",
+    "defaultNozzleMaterial": "Hardened Steel",
+    "maxVolumetricFlowBaseline": 28
+  },
+  "filament": {
+    "name": "NinjaTek NinjaFlex 85A",
+    "slug": "ninjatek-ninjaflex-85a",
+    "brand": "NinjaTek",
+    "materialType": "TPU 85A",
+    "minNozzleTempC": 225,
+    "maxNozzleTempC": 240,
+    "minBedTempC": 40,
+    "maxBedTempC": 55,
+    "volumetricFlowLimitMm3s": 2.8,
+    "isAbrasive": false,
+    "isHygroscopic": true,
+    "requiresEnclosure": false
+  },
+  "deterministicMath": {
+    "recommendedNozzleTempC": 233,
+    "recommendedBedTempC": 48,
+    "effectiveVolumetricFlowMm3s": 2.8,
+    "calculatedMaxPrintSpeedMmS": 33,
+    "requiresHardenedNozzleUpgrade": false,
+    "requiresFilamentDryer": true,
+    "enclosureWarning": false
+  },
+  "generatedAt": "2026-11-30T19:08:55.861Z",
+  "compatibilityVerdict": "Optimal Match",
+  "heroSummary": "The Creality K1 Max handles NinjaTek NinjaFlex 85A directly out of the box thanks to its tight direct drive extruder, provided print speeds are capped at 33 mm/s (2.8 mm³/s volumetric flow limit). Ensure the top chamber lid is vented or removed to prevent heat creep, and bypass the stock reverse Bowden tube by feeding directly from a top spool mount.",
+  "retractionDistanceMm": 0.8,
+  "retractionSpeedMmS": 25,
+  "coolingFanMinPct": 30,
+  "coolingFanMaxPct": 60,
+  "firstLayerSpeedMmS": 20,
+  "bedSurfaceRecommendation": "Textured PEI Plate with PVA Glue Stick or blue painter's tape as a release agent",
+  "slicerTweaks": [
+    "Cap Maximum Volumetric Speed strictly to 2.8 mm³/s in the filament settings to prevent backpressure clogs and filament buckling.",
+    "Disable Pressure Advance or set it to 0.0 to prevent severe gear grinding and inconsistent extrusion on ultra-flexible 85A filament.",
+    "Set Retraction Distance to 0.8 mm and Retraction Speed to 25 mm/s to minimize the risk of filament looping around the dual drive gears.",
+    "Uncheck 'Wipe while retracting' and set 'Avoid crossing walls' to enabled with a max detour distance of 200 mm to curb oozing."
+  ],
+  "troubleshootingMatrix": [
+    {
+      "issue": "Filament wrapping around extruder gears (buckling)",
+      "rootCause": "Excessive backpressure inside the hotend caused by attempting to print faster than the 2.8 mm³/s volumetric ceiling, or excessive retraction speed.",
+      "exactFix": "Reduce print speeds globally to under 33 mm/s, lower retraction speed to 20-25 mm/s, and increase nozzle temperature to 235°C to lower melt viscosity."
+    },
+    {
+      "issue": "Stringing, oozing, and surface popping",
+      "rootCause": "Severe moisture absorption due to the highly hygroscopic nature of NinjaFlex TPU 85A.",
+      "exactFix": "Dry the spool at 65°C for 6 to 8 hours in an active filament dryer and feed it directly to the extruder from the dry box during printing."
+    },
+    {
+      "issue": "Bed surface tear-out during part removal",
+      "rootCause": "TPU creates an aggressive molecular bond directly to smooth or textured PEI when heated without an interface layer.",
+      "exactFix": "Apply a uniform layer of PVA glue stick or hairspray onto the PEI plate before heating to act as a sacrificial release interface."
+    }
+  ],
+  "faq": [
+    {
+      "question": "Can I feed NinjaFlex 85A through the stock Creality K1 Max filament sensor and Bowden tube?",
+      "answer": "No. The high friction through the long stock reverse Bowden tube causes 85A filament to stretch and jam; mount the spool directly above the toolhead with a short, direct PTFE tube route."
+    },
+    {
+      "question": "Should I keep the K1 Max chamber door and top lid closed when printing NinjaFlex?",
+      "answer": "No. NinjaFlex does not require a heated enclosure, and trapping heat in the chamber can cause premature softening above the heat break leading to extruder jams; keep the top lid removed."
+    },
+    {
+      "question": "Why is the safe print speed limited to 33 mm/s?",
+      "answer": "At a standard 0.4mm nozzle, 0.2mm layer height, and 0.42mm line width, 33 mm/s reaches the 2.8 mm³/s volumetric flow limit before backpressure forces the ultra-flexible 85A rubber to buckle in the drive gears."
+    },
+    {
+      "question": "Does NinjaTek NinjaFlex 85A require a hardened steel nozzle on the K1 Max?",
+      "answer": "No, NinjaFlex 85A is non-abrasive and can be printed through standard brass or the stock hardened steel nozzle without causing wear."
+    }
+  ]
+}

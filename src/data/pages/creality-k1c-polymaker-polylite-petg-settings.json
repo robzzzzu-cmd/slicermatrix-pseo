@@ -1,0 +1,88 @@
+{
+  "slug": "creality-k1c-polymaker-polylite-petg-settings",
+  "status": "completed",
+  "printer": {
+    "name": "Creality K1C",
+    "slug": "creality-k1c",
+    "vendor": "Creality",
+    "maxNozzleTempC": 300,
+    "maxBedTempC": 100,
+    "enclosed": true,
+    "extruderType": "Direct Drive",
+    "defaultNozzleMaterial": "Hardened Steel",
+    "maxVolumetricFlowBaseline": 26
+  },
+  "filament": {
+    "name": "Polymaker PolyLite PETG",
+    "slug": "polymaker-polylite-petg",
+    "brand": "Polymaker",
+    "materialType": "PETG",
+    "minNozzleTempC": 230,
+    "maxNozzleTempC": 250,
+    "minBedTempC": 70,
+    "maxBedTempC": 80,
+    "volumetricFlowLimitMm3s": 14,
+    "isAbrasive": false,
+    "isHygroscopic": true,
+    "requiresEnclosure": false
+  },
+  "deterministicMath": {
+    "recommendedNozzleTempC": 240,
+    "recommendedBedTempC": 75,
+    "effectiveVolumetricFlowMm3s": 14,
+    "calculatedMaxPrintSpeedMmS": 167,
+    "requiresHardenedNozzleUpgrade": false,
+    "requiresFilamentDryer": true,
+    "enclosureWarning": false
+  },
+  "generatedAt": "2026-11-30T19:15:21.377Z",
+  "compatibilityVerdict": "Optimal Match",
+  "heroSummary": "The Creality K1C handles Polymaker PolyLite PETG straight out of the box with exceptional reliability and layer adhesion. Utilizing the direct drive extruder and hardened nozzle, it safely reaches print speeds up to 167 mm/s capped at a 14 mm³/s volumetric flow limit with the chamber top opened or vented.",
+  "retractionDistanceMm": 0.8,
+  "retractionSpeedMmS": 40,
+  "coolingFanMinPct": 20,
+  "coolingFanMaxPct": 50,
+  "firstLayerSpeedMmS": 35,
+  "bedSurfaceRecommendation": "Textured PEI Plate with a thin layer of PVA glue stick or Magigoo as a release agent to prevent surface tear-out",
+  "slicerTweaks": [
+    "Cap the Maximum Volumetric Speed to 14 mm³/s in the Filament Profile to avoid under-extrusion at high print speeds.",
+    "Enable Wipe While Retracting with a distance of 1.5 mm and Retract on Layer Change to suppress PETG oozing and stringing.",
+    "Set the First Layer Flow Ratio to 0.96 and raise Z-offset slightly by 0.02 mm to avoid overly squishing and scarring the top of the first layer.",
+    "Lower the Aux Cooling Fan speed to 0% to prevent rapid non-uniform shrinkage and premature part warping."
+  ],
+  "troubleshootingMatrix": [
+    {
+      "issue": "Severe stringing and fine hair buildup on travel moves",
+      "rootCause": "PETG is hygroscopic and oozes easily when moisture boils inside the melt zone, combined with unoptimized retractions.",
+      "exactFix": "Dry the filament at 65°C for 6 hours, set retraction distance to 0.8 mm at 40 mm/s, and enable 'Avoid Crossing Walls' in OrcaSlicer."
+    },
+    {
+      "issue": "First layer tearing PEI coating upon part removal",
+      "rootCause": "PETG bonds aggressively to smooth or textured PEI surfaces due to chemical affinity.",
+      "exactFix": "Apply a uniform layer of PVP glue stick as an interface release agent and wait for the bed to fully cool to below 30°C before flexing the plate."
+    },
+    {
+      "issue": "Extruder clicking and heat creep jamming during long runs",
+      "rootCause": "Printing PETG with the K1C chamber completely sealed traps ambient heat above PETG's 75°C glass transition temperature, softening filament in the cold block.",
+      "exactFix": "Remove the top glass lid or prop the front door ajar to keep internal chamber temperature below 40°C during prints."
+    }
+  ],
+  "faq": [
+    {
+      "question": "Should I print Polymaker PolyLite PETG with the K1C lid on or off?",
+      "answer": "Print with the top glass lid propped open or completely removed. PETG has a lower glass transition temperature (around 75°C) than ABS/ASA; maintaining lower chamber temperatures prevents premature softening and heat creep clogs."
+    },
+    {
+      "question": "Why does my maximum print speed need to be limited to 167 mm/s on the K1C?",
+      "answer": "PolyLite PETG has a recommended maximum volumetric flow rate of roughly 14 mm³/s. Given a standard 0.4 mm nozzle line width of 0.42 mm and 0.2 mm layer height, 167 mm/s is the calculated threshold beyond which severe under-extrusion and weak layer bonding occur."
+    },
+    {
+      "question": "Is glue stick strictly necessary on the K1C textured PEI sheet?",
+      "answer": "Yes, but strictly as a sacrificial release agent rather than an adhesion promoter. PETG forms a molecular bond with PEI that can permanently rip chunks out of your build plate if printed bare."
+    },
+    {
+      "question": "Do I need to dry PolyLite PETG straight out of the vacuum-sealed packaging?",
+      "answer": "Yes, PETG absorbs ambient moisture quickly, often even during factory water-bath cooling before packaging. Drying at 65°C for 4 to 6 hours ensures clear, string-free extrusion and optimal mechanical strength."
+    }
+  ]
+}
