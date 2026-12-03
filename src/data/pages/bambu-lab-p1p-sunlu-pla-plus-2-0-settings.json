@@ -1,0 +1,88 @@
+{
+  "slug": "bambu-lab-p1p-sunlu-pla-plus-2-0-settings",
+  "status": "completed",
+  "printer": {
+    "name": "Bambu Lab P1P",
+    "slug": "bambu-lab-p1p",
+    "vendor": "Bambu Lab",
+    "maxNozzleTempC": 300,
+    "maxBedTempC": 100,
+    "enclosed": false,
+    "extruderType": "Direct Drive",
+    "defaultNozzleMaterial": "Stainless Steel",
+    "maxVolumetricFlowBaseline": 24
+  },
+  "filament": {
+    "name": "Sunlu PLA+ 2.0",
+    "slug": "sunlu-pla-plus-2-0",
+    "brand": "Sunlu",
+    "materialType": "PLA+",
+    "minNozzleTempC": 205,
+    "maxNozzleTempC": 230,
+    "minBedTempC": 55,
+    "maxBedTempC": 65,
+    "volumetricFlowLimitMm3s": 24,
+    "isAbrasive": false,
+    "isHygroscopic": false,
+    "requiresEnclosure": false
+  },
+  "deterministicMath": {
+    "recommendedNozzleTempC": 218,
+    "recommendedBedTempC": 60,
+    "effectiveVolumetricFlowMm3s": 24,
+    "calculatedMaxPrintSpeedMmS": 286,
+    "requiresHardenedNozzleUpgrade": false,
+    "requiresFilamentDryer": false,
+    "enclosureWarning": false
+  },
+  "generatedAt": "2026-12-03T06:42:22.435Z",
+  "compatibilityVerdict": "Optimal Match",
+  "heroSummary": "The Bambu Lab P1P achieves outstanding out-of-the-box performance with Sunlu PLA+ 2.0 using the stock stainless steel nozzle and open-frame design. Tuned to a maximum volumetric flow rate of 24 mm³/s, the system reliably reaches safe printing speeds of up to 286 mm/s without hardware modifications.",
+  "retractionDistanceMm": 0.8,
+  "retractionSpeedMmS": 35,
+  "coolingFanMinPct": 80,
+  "coolingFanMaxPct": 100,
+  "firstLayerSpeedMmS": 35,
+  "bedSurfaceRecommendation": "Textured PEI Plate (cleaned with warm water and dish soap, no adhesive needed)",
+  "slicerTweaks": [
+    "Set Maximum Volumetric Speed to 24 mm³/s in the Filament settings to prevent hotend starvation at high speeds.",
+    "Calibrate Pressure Advance (PA) using OrcaSlicer line method; typically settles between 0.022 and 0.026 on the P1P direct drive.",
+    "Configure Nozzle Temperature to 220°C for the first layer and 218°C for subsequent layers to ensure complete melt flow at high volumetric rates.",
+    "Enable 'Reduce infill retraction' and maintain part cooling fan speed at 100% past layer 3 for maximum bridging definition."
+  ],
+  "troubleshootingMatrix": [
+    {
+      "issue": "Dull surface finish or layer delamination during fast infill",
+      "rootCause": "Filament moving through hotend too quickly for complete thermal plasticization at high print speeds.",
+      "exactFix": "Increase nozzle temperature to 225°C or reduce max volumetric speed from 24 mm³/s down to 20 mm³/s in OrcaSlicer."
+    },
+    {
+      "issue": "Fine hair stringing across open travel moves",
+      "rootCause": "Slightly elevated nozzle temp combined with residual nozzle pressure during non-wipe rapid travels.",
+      "exactFix": "Enable 'Wipe while retracting' (set to 2mm) in extruder settings and lower nozzle temp to 215°C."
+    },
+    {
+      "issue": "First layer corner lifting on large footprint models",
+      "rootCause": "Finger oils contaminating the PEI sheet or insufficient initial layer bed temperature.",
+      "exactFix": "Wash PEI plate with dish soap and warm water, dry thoroughly, and raise bed temperature to 65°C for the first layer."
+    }
+  ],
+  "faq": [
+    {
+      "question": "Do I need an enclosure or hardened nozzle to print Sunlu PLA+ 2.0 on the P1P?",
+      "answer": "No. Sunlu PLA+ 2.0 is non-abrasive, making the stock stainless steel nozzle ideal. Additionally, PLA prints best in an open-frame environment like the P1P to prevent heat creep."
+    },
+    {
+      "question": "Can Sunlu PLA+ 2.0 actually reach 286 mm/s on the Bambu P1P?",
+      "answer": "Yes, provided the volumetric flow is configured to 24 mm³/s at 218°C-225°C with standard 0.4mm nozzle width (0.42mm) and 0.2mm layer height settings."
+    },
+    {
+      "question": "What bed adhesion sheet works best for this material on the P1P?",
+      "answer": "The Bambu Textured PEI plate provides optimal adhesion at 60°C and naturally releases parts once cooled down below 35°C without release agents."
+    },
+    {
+      "question": "How does Sunlu PLA+ 2.0 print settings differ from standard generic PLA?",
+      "answer": "PLA+ features impact modifiers that require slightly higher printing temperatures (218°C vs 205°C) and benefits from slightly higher volumetric flow caps due to optimized melt rheology."
+    }
+  ]
+}

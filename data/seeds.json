@@ -7069,7 +7069,7 @@
   },
   {
     "slug": "bambu-lab-p1p-sunlu-pla-plus-2-0-settings",
-    "status": "pending",
+    "status": "completed",
     "printer": {
       "name": "Bambu Lab P1P",
       "slug": "bambu-lab-p1p",
