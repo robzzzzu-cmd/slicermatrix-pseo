@@ -1,0 +1,88 @@
+{
+  "slug": "creality-k1c-sunlu-petg-settings",
+  "status": "completed",
+  "printer": {
+    "name": "Creality K1C",
+    "slug": "creality-k1c",
+    "vendor": "Creality",
+    "maxNozzleTempC": 300,
+    "maxBedTempC": 100,
+    "enclosed": true,
+    "extruderType": "Direct Drive",
+    "defaultNozzleMaterial": "Hardened Steel",
+    "maxVolumetricFlowBaseline": 26
+  },
+  "filament": {
+    "name": "Sunlu PETG",
+    "slug": "sunlu-petg",
+    "brand": "Sunlu",
+    "materialType": "PETG",
+    "minNozzleTempC": 230,
+    "maxNozzleTempC": 250,
+    "minBedTempC": 70,
+    "maxBedTempC": 85,
+    "volumetricFlowLimitMm3s": 15,
+    "isAbrasive": false,
+    "isHygroscopic": true,
+    "requiresEnclosure": false
+  },
+  "deterministicMath": {
+    "recommendedNozzleTempC": 240,
+    "recommendedBedTempC": 78,
+    "effectiveVolumetricFlowMm3s": 15,
+    "calculatedMaxPrintSpeedMmS": 179,
+    "requiresHardenedNozzleUpgrade": false,
+    "requiresFilamentDryer": true,
+    "enclosureWarning": false
+  },
+  "generatedAt": "2026-12-04T15:13:07.605Z",
+  "compatibilityVerdict": "Optimal Match",
+  "heroSummary": "The Creality K1C prints Sunlu PETG exceptionally well out of the box at up to 179 mm/s, constrained safely by a 15 mm³/s volumetric flow limit. While the stock hardened steel nozzle handles the material easily, printing with the top cover propped open is recommended to eliminate any risk of direct-drive heat creep.",
+  "retractionDistanceMm": 0.6,
+  "retractionSpeedMmS": 40,
+  "coolingFanMinPct": 20,
+  "coolingFanMaxPct": 50,
+  "firstLayerSpeedMmS": 35,
+  "bedSurfaceRecommendation": "Textured PEI Plate with a thin PVP glue stick layer applied as a release agent",
+  "slicerTweaks": [
+    "Cap Maximum Volumetric Speed to 15 mm³/s in the filament profile to prevent underextrusion during high-speed runs.",
+    "Set Pressure Advance to 0.038 s and enable a 0.2 mm Z-hop during retractions to stop nozzle accumulation and surface scars.",
+    "Adjust first layer line width to 0.5 mm and first layer height to 0.24 mm to lay down clean lines without over-squishing the melt.",
+    "Enable 'Avoid Crossing Walls' with a max detour factor of 1.5 to minimize stringing artifacts across visible outer surfaces."
+  ],
+  "troubleshootingMatrix": [
+    {
+      "issue": "Severe fine-hair stringing and whisker buildup",
+      "rootCause": "Sunlu PETG is highly hygroscopic and absorbs ambient moisture rapidly, causing steam pressure and oozing at 240°C.",
+      "exactFix": "Dry the filament in an active spool dryer at 65°C for 6 to 8 hours before printing, and increase wipe distance to 1.5 mm."
+    },
+    {
+      "issue": "Extruder clicking and mid-print heat creep clogging",
+      "rootCause": "Printing PETG with the K1C chamber completely closed raises internal air temps, softening the filament above the heat break.",
+      "exactFix": "Remove the top glass lid or prop it open with a riser, and ensure the side auxiliary cooling fan is turned off."
+    },
+    {
+      "issue": "Build surface tear-out or permanent fusion to the PEI sheet",
+      "rootCause": "PETG chemically cross-bonds with heated PEI coatings if squished directly into the textured grooves without an interface layer.",
+      "exactFix": "Apply a uniform wash of PVA/PVP glue stick or liquid release agent across the plate and raise Z-offset by +0.02 mm."
+    }
+  ],
+  "faq": [
+    {
+      "question": "Can I keep the Creality K1C fully enclosed when printing Sunlu PETG?",
+      "answer": "It is best to leave the top glass lid propped or removed. Fully enclosed chambers can exceed 40°C, causing low-glass-transition PETG to soften early inside the direct-drive extruder gears and cause clogs."
+    },
+    {
+      "question": "Why does the stock profile limit speed to 179 mm/s if the K1C can reach 600 mm/s?",
+      "answer": "The K1C hotend safely melts standard Sunlu PETG at a maximum volumetric flow rate of roughly 15 mm³/s. At a standard 0.42 mm line width and 0.2 mm layer height, 15 mm³/s equates to a physics-limited ceiling of 179 mm/s."
+    },
+    {
+      "question": "Do I need to run the auxiliary side fan on the K1C for PETG?",
+      "answer": "No, disable the side auxiliary fan entirely. Excessive forced-air cooling severely compromises interlayer adhesion in PETG, leading to brittle parts that easily split along layer lines."
+    },
+    {
+      "question": "Does Sunlu PETG require a hardened steel nozzle on the K1C?",
+      "answer": "No, standard Sunlu PETG is non-abrasive and does not mandate hardened tooling, but the K1C's factory-installed hardened steel nozzle runs it seamlessly with no modifications required."
+    }
+  ]
+}

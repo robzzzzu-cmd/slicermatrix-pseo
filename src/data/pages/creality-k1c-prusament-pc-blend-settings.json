@@ -1,0 +1,88 @@
+{
+  "slug": "creality-k1c-prusament-pc-blend-settings",
+  "status": "completed",
+  "printer": {
+    "name": "Creality K1C",
+    "slug": "creality-k1c",
+    "vendor": "Creality",
+    "maxNozzleTempC": 300,
+    "maxBedTempC": 100,
+    "enclosed": true,
+    "extruderType": "Direct Drive",
+    "defaultNozzleMaterial": "Hardened Steel",
+    "maxVolumetricFlowBaseline": 26
+  },
+  "filament": {
+    "name": "Prusament PC Blend",
+    "slug": "prusament-pc-blend",
+    "brand": "Prusament",
+    "materialType": "PC",
+    "minNozzleTempC": 265,
+    "maxNozzleTempC": 285,
+    "minBedTempC": 105,
+    "maxBedTempC": 115,
+    "volumetricFlowLimitMm3s": 12,
+    "isAbrasive": false,
+    "isHygroscopic": true,
+    "requiresEnclosure": true
+  },
+  "deterministicMath": {
+    "recommendedNozzleTempC": 275,
+    "recommendedBedTempC": 100,
+    "effectiveVolumetricFlowMm3s": 12,
+    "calculatedMaxPrintSpeedMmS": 143,
+    "requiresHardenedNozzleUpgrade": false,
+    "requiresFilamentDryer": true,
+    "enclosureWarning": false
+  },
+  "generatedAt": "2026-12-04T15:23:14.813Z",
+  "compatibilityVerdict": "Advanced Setup",
+  "heroSummary": "The Creality K1C reliably prints Prusament PC Blend at speeds up to 143 mm/s based on a safe volumetric flow limit of 12 mm³/s. Because polycarbonate demands intense thermal control and the K1C bed caps at 100°C, operating with the enclosed chamber preheated and using a dedicated release agent is essential.",
+  "retractionDistanceMm": 0.6,
+  "retractionSpeedMmS": 35,
+  "coolingFanMinPct": 0,
+  "coolingFanMaxPct": 15,
+  "firstLayerSpeedMmS": 25,
+  "bedSurfaceRecommendation": "Smooth or Textured PEI Plate with PVP Glue Stick (mandatory release agent)",
+  "slicerTweaks": [
+    "Set Maximum Volumetric Speed to 12 mm³/s in the filament profile to cap travel speed automatically at 143 mm/s during extrusion.",
+    "Configure Bed Temperature to 100°C for all layers to maximize bed heat transfer given the K1C's thermal ceiling.",
+    "Enable an Outer Brim with a width of 8 mm and zero brim-object gap to counteract high thermal shrinkage and edge lifting.",
+    "Set Part Cooling Fan to 0% for standard printing with a threshold trigger up to 15% only on overhangs and bridging zones below 25s layer time."
+  ],
+  "troubleshootingMatrix": [
+    {
+      "issue": "Severe Corner Warping and Bed Detachment",
+      "rootCause": "High thermal shrinkage coefficient of polycarbonate combined with the bed running at 100°C, which is near the lower boundary for PC.",
+      "exactFix": "Apply an even layer of PVP glue stick on the build plate, add an 8-10 mm mouse-ear brim, and preheat the enclosed chamber for 15 minutes before starting."
+    },
+    {
+      "issue": "Interlayer Delamination and Cracking",
+      "rootCause": "Excessive auxiliary or part cooling fan speeds chilling extruded layers below the glass transition temperature during printing.",
+      "exactFix": "Turn off the side auxiliary fan completely in OrcaSlicer and restrict the primary toolhead cooling fan to 0-15% maximum."
+    },
+    {
+      "issue": "Extruder Clicking and Underextrusion on Long Runs",
+      "rootCause": "Volumetric flow exceeding hotend melting capacity or chamber heat creep softening filament before the meltzone.",
+      "exactFix": "Limit maximum volumetric speed to 12 mm³/s in OrcaSlicer and keep the print speed ceiling at or below 143 mm/s."
+    }
+  ],
+  "faq": [
+    {
+      "question": "Does the Creality K1C reach sufficient bed temperatures for Prusament PC Blend?",
+      "answer": "Prusament recommends 105-115°C, but the K1C reaches a maximum of 100°C. By fully enclosing the printer, heat-soaking the bed for 15 minutes, and applying glue stick, you can achieve reliable adhesion."
+    },
+    {
+      "question": "Will Prusament PC Blend damage the stock PEI plate on the K1C?",
+      "answer": "Yes, raw polycarbonate can chemically fuse to clean PEI coatings and tear off the surface upon part removal. A PVP-based glue stick or specialized bed adhesive is mandatory as a sacrificial release agent."
+    },
+    {
+      "question": "Do I need to dry Prusament PC Blend before printing on the K1C?",
+      "answer": "Yes, PC Blend is strongly hygroscopic and must be dried in an active filament dryer at 80°C for at least 8 to 12 hours before printing to prevent popping, stringing, and weak layer bonding."
+    },
+    {
+      "question": "Should the top glass lid and front door remain closed on the K1C?",
+      "answer": "Keep both the top lid and front door strictly closed during the entire print to retain internal chamber heat and prevent drafts that cause severe layer cracking."
+    }
+  ]
+}

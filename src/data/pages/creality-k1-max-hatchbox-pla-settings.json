@@ -1,0 +1,88 @@
+{
+  "slug": "creality-k1-max-hatchbox-pla-settings",
+  "status": "completed",
+  "printer": {
+    "name": "Creality K1 Max",
+    "slug": "creality-k1-max",
+    "vendor": "Creality",
+    "maxNozzleTempC": 300,
+    "maxBedTempC": 100,
+    "enclosed": true,
+    "extruderType": "Direct Drive",
+    "defaultNozzleMaterial": "Hardened Steel",
+    "maxVolumetricFlowBaseline": 28
+  },
+  "filament": {
+    "name": "Hatchbox PLA",
+    "slug": "hatchbox-pla",
+    "brand": "Hatchbox",
+    "materialType": "PLA",
+    "minNozzleTempC": 195,
+    "maxNozzleTempC": 215,
+    "minBedTempC": 50,
+    "maxBedTempC": 60,
+    "volumetricFlowLimitMm3s": 19,
+    "isAbrasive": false,
+    "isHygroscopic": false,
+    "requiresEnclosure": false
+  },
+  "deterministicMath": {
+    "recommendedNozzleTempC": 205,
+    "recommendedBedTempC": 55,
+    "effectiveVolumetricFlowMm3s": 19,
+    "calculatedMaxPrintSpeedMmS": 226,
+    "requiresHardenedNozzleUpgrade": false,
+    "requiresFilamentDryer": false,
+    "enclosureWarning": false
+  },
+  "generatedAt": "2026-12-04T14:35:01.755Z",
+  "compatibilityVerdict": "Optimal Match",
+  "heroSummary": "The Creality K1 Max handles Hatchbox PLA effortlessly out of the box, reaching safe print speeds up to 226 mm/s backed by a 19 mm³/s volumetric flow limit. While the stock hardened nozzle handles this material with ease, keeping the glass top lid removed or vented is recommended to prevent PLA heat creep within the enclosed chamber.",
+  "retractionDistanceMm": 0.5,
+  "retractionSpeedMmS": 40,
+  "coolingFanMinPct": 80,
+  "coolingFanMaxPct": 100,
+  "firstLayerSpeedMmS": 40,
+  "bedSurfaceRecommendation": "Textured PEI Plate cleaned with isopropyl alcohol (no adhesive required)",
+  "slicerTweaks": [
+    "Set Maximum Volumetric Speed to 19 mm³/s under Filament Settings > Advanced to ensure speed caps automatically at 226 mm/s without underextrusion.",
+    "Enable Chamber Fan exhaust or remove the top glass lid during long prints to keep chamber ambient temperatures below 35°C and prevent cold-end clogging.",
+    "Set Pressure Advance to 0.038 s in the filament profile to eliminate corner bulging and seams at high accelerations.",
+    "Configure Part Cooling Fan threshold to keep the auxiliary side fan at 40-50% for high-speed overhangs without causing local warping."
+  ],
+  "troubleshootingMatrix": [
+    {
+      "issue": "Extruder grinding and mid-print heat creep clogging",
+      "rootCause": "Trapped chamber heat softening PLA in the direct drive cold zone before reaching the heater block.",
+      "exactFix": "Remove the top glass cover or prop it open with a riser, and set chamber exhaust fan to 100% in OrcaSlicer cooling parameters."
+    },
+    {
+      "issue": "Corner lifting and warping off the build plate",
+      "rootCause": "Build plate surface contamination or excessive draft from the high-velocity auxiliary side fan on lower layers.",
+      "exactFix": "Wash the PEI sheet with warm water and dish soap, and disable the auxiliary side fan for the first 5 layers."
+    },
+    {
+      "issue": "Stringing and rough outer surface seams",
+      "rootCause": "Slight over-retraction or sub-optimal wipe settings on high-speed travel moves.",
+      "exactFix": "Set retraction distance to 0.5 mm at 40 mm/s, enable 'Wipe while retracting' (2 mm), and set nozzle temp precisely to 205°C."
+    }
+  ],
+  "faq": [
+    {
+      "question": "Do I need to leave the Creality K1 Max door or top cover open for Hatchbox PLA?",
+      "answer": "Yes, leaving the top glass lid off or propped open is highly recommended for PLA to maintain an internal chamber temperature below 35°C and eliminate heat creep jams."
+    },
+    {
+      "question": "Can the stock hardened steel nozzle of the K1 Max properly melt Hatchbox PLA?",
+      "answer": "Yes, though hardened steel has lower thermal conductivity than brass, setting the nozzle to 205°C provides ample heat transfer for 19 mm³/s flow rates."
+    },
+    {
+      "question": "What is the limiting factor preventing speeds above 226 mm/s with this profile?",
+      "answer": "The 19 mm³/s maximum volumetric flow rate of Hatchbox PLA at 205°C caps safe print speed at 226 mm/s using a standard 0.4 mm nozzle and 0.2 mm layer height."
+    },
+    {
+      "question": "Does Hatchbox PLA require drying before running on the K1 Max?",
+      "answer": "Hatchbox PLA is generally non-hygroscopic and prints well straight out of the vacuum seal, though drying at 45°C for 4 hours can eliminate surface zits if exposed to high humidity."
+    }
+  ]
+}

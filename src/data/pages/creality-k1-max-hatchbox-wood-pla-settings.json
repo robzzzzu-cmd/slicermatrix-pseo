@@ -1,0 +1,88 @@
+{
+  "slug": "creality-k1-max-hatchbox-wood-pla-settings",
+  "status": "completed",
+  "printer": {
+    "name": "Creality K1 Max",
+    "slug": "creality-k1-max",
+    "vendor": "Creality",
+    "maxNozzleTempC": 300,
+    "maxBedTempC": 100,
+    "enclosed": true,
+    "extruderType": "Direct Drive",
+    "defaultNozzleMaterial": "Hardened Steel",
+    "maxVolumetricFlowBaseline": 28
+  },
+  "filament": {
+    "name": "Hatchbox Wood PLA",
+    "slug": "hatchbox-wood-pla",
+    "brand": "Hatchbox",
+    "materialType": "Wood PLA",
+    "minNozzleTempC": 195,
+    "maxNozzleTempC": 220,
+    "minBedTempC": 50,
+    "maxBedTempC": 60,
+    "volumetricFlowLimitMm3s": 11,
+    "isAbrasive": true,
+    "isHygroscopic": true,
+    "requiresEnclosure": false
+  },
+  "deterministicMath": {
+    "recommendedNozzleTempC": 208,
+    "recommendedBedTempC": 55,
+    "effectiveVolumetricFlowMm3s": 11,
+    "calculatedMaxPrintSpeedMmS": 131,
+    "requiresHardenedNozzleUpgrade": false,
+    "requiresFilamentDryer": true,
+    "enclosureWarning": false
+  },
+  "generatedAt": "2026-12-04T14:38:16.626Z",
+  "compatibilityVerdict": "Optimal Match",
+  "heroSummary": "The Creality K1 Max handles Hatchbox Wood PLA exceptionally well out of the box thanks to its factory hardened steel nozzle and direct drive extruder. Print speeds should be capped at 131 mm/s to remain within the safe 11 mm³/s volumetric flow limit and avoid clogs from the organic wood fibers.",
+  "retractionDistanceMm": 0.6,
+  "retractionSpeedMmS": 35,
+  "coolingFanMinPct": 80,
+  "coolingFanMaxPct": 100,
+  "firstLayerSpeedMmS": 35,
+  "bedSurfaceRecommendation": "Textured PEI Plate clean with IPA; no glue stick required at 55°C.",
+  "slicerTweaks": [
+    "Set Maximum Volumetric Speed to 11 mm³/s under the Filament > Flow ratio tab to prevent under-extrusion on rapid infill passes.",
+    "Enable 'Wipe while retracting' (2 mm wipe distance) and set Retraction Distance to 0.6 mm to reduce oozing without introducing fiber clogs.",
+    "Keep the top glass lid propped or removed during long prints to avoid chamber heat creep, which softens wood-filled PLA in the cold zone.",
+    "Set Outer Wall Speed to 80 mm/s and Inner Wall Speed to 120 mm/s to ensure consistent surface texture and realistic grain appearance."
+  ],
+  "troubleshootingMatrix": [
+    {
+      "issue": "Extruder clicking and partial nozzle clog mid-print",
+      "rootCause": "Wood particulate accumulation combined with chamber heat creep softening PLA before the meltzone.",
+      "exactFix": "Remove top glass lid, perform a cold pull at 90°C to clear particulate, and ensure printing temperature stays at 205-208°C."
+    },
+    {
+      "issue": "Stringing and hair-like fibers across travel gaps",
+      "rootCause": "Hygroscopic moisture absorption in wood fibers causing rapid steam expansion and drool.",
+      "exactFix": "Dry the spool at 45-50°C for at least 6 hours, and enable 'Avoid Crossing Wall' in OrcaSlicer Quality tab."
+    },
+    {
+      "issue": "Brittle inter-layer adhesion or delamination",
+      "rootCause": "Volumetric flow rate exceeded safe threshold of 11 mm³/s, starving the extrusion line of binder polymer.",
+      "exactFix": "Drop print speed below 131 mm/s, raise nozzle temp by 5°C (up to 215°C max), and reduce part cooling fan to 80%."
+    }
+  ],
+  "faq": [
+    {
+      "question": "Can I use the stock 0.4mm nozzle on the Creality K1 Max for Hatchbox Wood PLA?",
+      "answer": "Yes, the K1 Max comes stock with a hardened steel nozzle which resists the abrasive wood fibers, though a 0.6mm nozzle is recommended for long unattended runs to completely eliminate particle clogs."
+    },
+    {
+      "question": "Should I print Hatchbox Wood PLA with the K1 Max chamber doors and lid closed?",
+      "answer": "No, keep the top lid removed or propped open. Because wood PLA has a low glass transition temperature (~55°C), an enclosed chamber can cause heat creep inside the direct drive heatsink."
+    },
+    {
+      "question": "Why is the maximum speed limited to 131 mm/s on a high-speed printer like the K1 Max?",
+      "answer": "Wood fibers reduce the molten flowability of PLA, capping volumetric throughput to 11 mm³/s. Exceeding 131 mm/s at 0.2mm layer height and 0.42mm line width causes severe under-extrusion and jams."
+    },
+    {
+      "question": "Can I vary the extrusion temperature to simulate natural wood grain banding?",
+      "answer": "Yes, in OrcaSlicer you can add custom layer temperature changes between 195°C (lighter tone) and 215°C (darker tone) to mimic natural tree growth rings."
+    }
+  ]
+}

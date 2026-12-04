@@ -1,0 +1,88 @@
+{
+  "slug": "creality-k1c-esun-pla-plus-settings",
+  "status": "completed",
+  "printer": {
+    "name": "Creality K1C",
+    "slug": "creality-k1c",
+    "vendor": "Creality",
+    "maxNozzleTempC": 300,
+    "maxBedTempC": 100,
+    "enclosed": true,
+    "extruderType": "Direct Drive",
+    "defaultNozzleMaterial": "Hardened Steel",
+    "maxVolumetricFlowBaseline": 26
+  },
+  "filament": {
+    "name": "eSUN PLA+",
+    "slug": "esun-pla-plus",
+    "brand": "eSUN",
+    "materialType": "PLA+",
+    "minNozzleTempC": 205,
+    "maxNozzleTempC": 225,
+    "minBedTempC": 55,
+    "maxBedTempC": 65,
+    "volumetricFlowLimitMm3s": 22,
+    "isAbrasive": false,
+    "isHygroscopic": false,
+    "requiresEnclosure": false
+  },
+  "deterministicMath": {
+    "recommendedNozzleTempC": 215,
+    "recommendedBedTempC": 60,
+    "effectiveVolumetricFlowMm3s": 22,
+    "calculatedMaxPrintSpeedMmS": 262,
+    "requiresHardenedNozzleUpgrade": false,
+    "requiresFilamentDryer": false,
+    "enclosureWarning": false
+  },
+  "generatedAt": "2026-12-04T14:57:49.750Z",
+  "compatibilityVerdict": "Optimal Match",
+  "heroSummary": "The Creality K1C pairs exceptionally well with eSUN PLA+, reaching reliable print speeds up to 262 mm/s bounded by a 22 mm³/s volumetric flow limit. While the stock hardened steel nozzle handles the material effortlessly, keep the top glass lid propped or removed to prevent heat creep inside the enclosed chamber.",
+  "retractionDistanceMm": 0.6,
+  "retractionSpeedMmS": 40,
+  "coolingFanMinPct": 80,
+  "coolingFanMaxPct": 100,
+  "firstLayerSpeedMmS": 35,
+  "bedSurfaceRecommendation": "Textured PEI Plate (clean with warm water and dish soap, no adhesive required)",
+  "slicerTweaks": [
+    "Set Maximum Volumetric Speed to 22 mm³/s in the Filament Settings to ensure the extruder never outpaces melt capacity.",
+    "Enable Pressure Advance in OrcaSlicer with a starting value of 0.038 s for sharp corners at high acceleration.",
+    "Configure Auxiliary Part Cooling Fan to 60-80% for long high-speed wall runs, but turn it off for small overhang-sensitive parts to prevent warping.",
+    "Set the top glass lid condition: leave the top lid off or cracked open, and set Chamber Exhaust Fan to 80% to keep chamber ambient under 35°C."
+  ],
+  "troubleshootingMatrix": [
+    {
+      "issue": "Extruder clicking and mid-print under-extrusion (Heat Creep)",
+      "rootCause": "The fully enclosed K1C chamber traps heat during extended PLA+ prints, causing filament softening above the heatbreak.",
+      "exactFix": "Remove the top glass cover or install a vented lid riser, crack the front door, and ensure the hotend fan is running at 100%."
+    },
+    {
+      "issue": "First layer lifting or corner warping",
+      "rootCause": "Bed temperature set too low or poor adhesion due to finger oils on the PEI sheet.",
+      "exactFix": "Clean the textured PEI sheet with isopropyl alcohol or warm dish soap, raise the bed temperature to 60°C, and drop first layer speed to 35 mm/s."
+    },
+    {
+      "issue": "Fine stringing across travel moves",
+      "rootCause": "Nozzle temperature too high for standard travel speed, or insufficient retraction distance on rapid direct-drive movements.",
+      "exactFix": "Reduce nozzle temperature to 210°C, tune retraction to 0.6 mm at 40 mm/s, and enable 'Wipe while retracting' (2 mm) in OrcaSlicer."
+    }
+  ],
+  "faq": [
+    {
+      "question": "Do I need to leave the Creality K1C lid off when printing eSUN PLA+?",
+      "answer": "Yes, it is strongly advised to remove or vent the top glass lid when printing PLA+ on the K1C to maintain an internal chamber temperature below 35°C and eliminate heat creep jams."
+    },
+    {
+      "question": "Does the stock hardened steel nozzle affect eSUN PLA+ printing temperature?",
+      "answer": "Hardened steel conducts heat slightly slower than brass; running eSUN PLA+ at 215°C perfectly compensates for this while sustaining high-speed extrusion up to 262 mm/s."
+    },
+    {
+      "question": "Can eSUN PLA+ achieve the K1C's advertised 600 mm/s top speed?",
+      "answer": "No, standard layer heights (0.2 mm) and line widths (0.42 mm) cap safe real-world speeds at 262 mm/s due to the 22 mm³/s maximum flow rate limit of the melt zone."
+    },
+    {
+      "question": "Is glue stick required for printing eSUN PLA+ on the K1C PEI plate?",
+      "answer": "No, eSUN PLA+ adheres firmly to the stock textured PEI sheet at 60°C without adhesives and releases cleanly once the bed cools below 35°C."
+    }
+  ]
+}

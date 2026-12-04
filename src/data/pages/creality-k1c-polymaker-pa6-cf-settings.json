@@ -1,0 +1,88 @@
+{
+  "slug": "creality-k1c-polymaker-pa6-cf-settings",
+  "status": "completed",
+  "printer": {
+    "name": "Creality K1C",
+    "slug": "creality-k1c",
+    "vendor": "Creality",
+    "maxNozzleTempC": 300,
+    "maxBedTempC": 100,
+    "enclosed": true,
+    "extruderType": "Direct Drive",
+    "defaultNozzleMaterial": "Hardened Steel",
+    "maxVolumetricFlowBaseline": 26
+  },
+  "filament": {
+    "name": "Polymaker PA6-CF",
+    "slug": "polymaker-pa6-cf",
+    "brand": "Polymaker",
+    "materialType": "PA6-CF",
+    "minNozzleTempC": 280,
+    "maxNozzleTempC": 300,
+    "minBedTempC": 40,
+    "maxBedTempC": 50,
+    "volumetricFlowLimitMm3s": 11,
+    "isAbrasive": true,
+    "isHygroscopic": true,
+    "requiresEnclosure": true
+  },
+  "deterministicMath": {
+    "recommendedNozzleTempC": 290,
+    "recommendedBedTempC": 45,
+    "effectiveVolumetricFlowMm3s": 11,
+    "calculatedMaxPrintSpeedMmS": 131,
+    "requiresHardenedNozzleUpgrade": false,
+    "requiresFilamentDryer": true,
+    "enclosureWarning": false
+  },
+  "generatedAt": "2026-12-04T15:20:55.483Z",
+  "compatibilityVerdict": "Advanced Setup",
+  "heroSummary": "The Creality K1C is well-equipped to handle Polymaker PA6-CF straight out of the box thanks to its factory hardened steel nozzle and enclosed build chamber, achieving reliable prints up to 131 mm/s at an 11 mm³/s volumetric flow limit. Success relies on strict filament drying protocols and proper bed preparation to manage PA6 warping tendencies.",
+  "retractionDistanceMm": 0.6,
+  "retractionSpeedMmS": 35,
+  "coolingFanMinPct": 0,
+  "coolingFanMaxPct": 20,
+  "firstLayerSpeedMmS": 30,
+  "bedSurfaceRecommendation": "Textured PEI Plate with Magigoo PA or PVA glue stick barrier layer",
+  "slicerTweaks": [
+    "Set Max Volumetric Speed cap to 11 mm³/s in the filament profile to prevent extrusion underflow and stripping by the extruder drive gears.",
+    "Lower part cooling fan thresholds to 0% min and 20% max, with fan disabled for the first 3 layers to prevent premature thermal contraction and warping.",
+    "Enable a 5mm outer brim with a 0.1mm brim-object gap to anchor sharp corners while maintaining clean part removal.",
+    "Set the Pressure Advance value to 0.035 s in OrcaSlicer to prevent corner bulging and blobbing at high-viscosity PA extrusion starts/stops."
+  ],
+  "troubleshootingMatrix": [
+    {
+      "issue": "Severe stringing, surface foaming, and rough perimeter finish",
+      "rootCause": "Atmospheric moisture absorption; PA6-CF is exceptionally hygroscopic and rapidly boils water during extrusion at 290°C.",
+      "exactFix": "Dry the spool in an active filament dryer at 80°C for at least 8 to 12 hours before printing, and print directly from an active dry box."
+    },
+    {
+      "issue": "Corner lifting and bed detachment midway through print",
+      "rootCause": "Inadequate bed adhesive barrier combined with drafts or improper bed thermal gradient.",
+      "exactFix": "Apply a uniform coat of Magigoo PA or PVA glue stick on the build plate, keep bed at 45°C, and ensure the K1C top lid and door remain fully closed."
+    },
+    {
+      "issue": "Intermittent nozzle clogging and extruder grinding",
+      "rootCause": "Exceeding the melt capacity of the hotend due to carbon fiber particulate accumulation or cold-pulling at speeds beyond the 11 mm³/s flow limit.",
+      "exactFix": "Increase nozzle temperature to 295°C, verify print speed stays at or below 131 mm/s, and perform a nylon cold pull to clear carbon fiber debris."
+    }
+  ],
+  "faq": [
+    {
+      "question": "Can I use the stock Creality K1C Unicorn nozzle with Polymaker PA6-CF?",
+      "answer": "Yes. The Creality K1C comes stock with an integrated hardened steel-tipped Unicorn nozzle designed to resist the abrasive wear caused by carbon fibers."
+    },
+    {
+      "question": "Why is the recommended bed temperature set to only 45°C for Polymaker PA6-CF?",
+      "answer": "Polymaker formulated PA6-CF with specialized anti-warping technology that stabilizes at lower bed temperatures (40-50°C); higher bed temps can actually induce severe crystalline warping."
+    },
+    {
+      "question": "Should the K1C enclosure door and top lid stay closed during printing?",
+      "answer": "Yes. Keeping the enclosure fully closed stabilizes ambient chamber temperatures, mitigating draft-induced shrinkage and maximizing interlaminar tensile strength."
+    },
+    {
+      "question": "Is post-print annealing mandatory for Polymaker PA6-CF parts?",
+      "answer": "Annealing at 80-100°C for 8 to 16 hours is highly recommended if parts will operate under high loads or elevated temperatures, as it increases crystallinity, rigidity, and HDT."
+    }
+  ]
+}

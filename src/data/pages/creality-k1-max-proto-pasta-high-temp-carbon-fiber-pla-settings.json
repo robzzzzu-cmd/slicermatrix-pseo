@@ -1,0 +1,88 @@
+{
+  "slug": "creality-k1-max-proto-pasta-high-temp-carbon-fiber-pla-settings",
+  "status": "completed",
+  "printer": {
+    "name": "Creality K1 Max",
+    "slug": "creality-k1-max",
+    "vendor": "Creality",
+    "maxNozzleTempC": 300,
+    "maxBedTempC": 100,
+    "enclosed": true,
+    "extruderType": "Direct Drive",
+    "defaultNozzleMaterial": "Hardened Steel",
+    "maxVolumetricFlowBaseline": 28
+  },
+  "filament": {
+    "name": "Proto-pasta High Temp Carbon Fiber PLA",
+    "slug": "proto-pasta-high-temp-carbon-fiber-pla",
+    "brand": "Proto-pasta",
+    "materialType": "PLA-CF",
+    "minNozzleTempC": 210,
+    "maxNozzleTempC": 230,
+    "minBedTempC": 55,
+    "maxBedTempC": 65,
+    "volumetricFlowLimitMm3s": 13,
+    "isAbrasive": true,
+    "isHygroscopic": true,
+    "requiresEnclosure": false
+  },
+  "deterministicMath": {
+    "recommendedNozzleTempC": 220,
+    "recommendedBedTempC": 60,
+    "effectiveVolumetricFlowMm3s": 13,
+    "calculatedMaxPrintSpeedMmS": 155,
+    "requiresHardenedNozzleUpgrade": false,
+    "requiresFilamentDryer": true,
+    "enclosureWarning": false
+  },
+  "generatedAt": "2026-12-04T14:51:27.627Z",
+  "compatibilityVerdict": "Optimal Match",
+  "heroSummary": "The Creality K1 Max is an optimal match out of the box for Proto-pasta High Temp Carbon Fiber PLA thanks to its factory-installed hardened steel nozzle and direct-drive extruder. With a 13 mm³/s volumetric flow limit, the machine reliably achieves a calculated safe maximum print speed of 155 mm/s at standard 0.2mm layer heights with the chamber door or lid kept cracked.",
+  "retractionDistanceMm": 0.6,
+  "retractionSpeedMmS": 35,
+  "coolingFanMinPct": 40,
+  "coolingFanMaxPct": 80,
+  "firstLayerSpeedMmS": 35,
+  "bedSurfaceRecommendation": "Textured PEI Plate clean with IPA, no additional adhesive required (glue stick optional as a protective interface)",
+  "slicerTweaks": [
+    "Set Maximum Volumetric Speed to 13 mm³/s in the filament settings to automatically cap inner and outer wall speeds below the 155 mm/s limit.",
+    "Adjust retraction distance to 0.6 mm at 35 mm/s to prevent fiber jamming while mitigating stringing on the direct drive toolhead.",
+    "Set Pressure Advance to 0.038 s (calibrated for carbon fiber filled PLA) to sharpen corners and prevent bulge artifacts.",
+    "Configure Part Cooling Fan between 40% and 80%, keeping the auxiliary side fan capped at 30% to prevent localized warping."
+  ],
+  "troubleshootingMatrix": [
+    {
+      "issue": "Intermittent extrusion or nozzle clog during long prints",
+      "rootCause": "Heat creep caused by fully enclosing a PLA-based composite combined with high chamber ambient temperatures.",
+      "exactFix": "Remove the top glass lid or prop open the front door during printing to keep the chamber below 35°C."
+    },
+    {
+      "issue": "Rough, matte surface with micro-gaps on perimeters",
+      "rootCause": "Volumetric flow rate set beyond the 13 mm³/s threshold, resulting in extruder skipping against fiber backpressure.",
+      "exactFix": "Lower outer wall print speed to 120 mm/s and ensure Max Volumetric Speed in OrcaSlicer is strictly clamped to 13 mm³/s."
+    },
+    {
+      "issue": "First layer peeling or corner lifting on large parts",
+      "rootCause": "Contaminated PEI surface or draft cooling the part too quickly on the first layer.",
+      "exactFix": "Wash the PEI plate thoroughly with warm water and dish soap, set initial bed temperature to 65°C, and keep part fan off for the first 3 layers."
+    }
+  ],
+  "faq": [
+    {
+      "question": "Does the Creality K1 Max need a nozzle swap to run Proto-pasta HT-CF PLA?",
+      "answer": "No, the Creality K1 Max comes standard with a hardened steel-tipped nozzle that safely handles abrasive carbon fiber fillers without premature bore wear."
+    },
+    {
+      "question": "Should I print this material with the K1 Max chamber closed?",
+      "answer": "No, Proto-pasta HT-CF PLA maintains a PLA base; keep the top lid off or cracked open to prevent heat creep and extruder gear jams."
+    },
+    {
+      "question": "Do I need to dry Proto-pasta Carbon Fiber PLA before running it?",
+      "answer": "Yes, carbon fibers increase moisture absorption; dry the spool at 45°C to 50°C for 4 to 6 hours prior to printing for optimal surface finish and mechanical strength."
+    },
+    {
+      "question": "Can I anneal this filament after printing on the K1 Max?",
+      "answer": "Yes, Proto-pasta High Temp PLA can be heat treated in an oven at 95°C to 110°C to dramatically improve heat deflection temperatures, though small dimensional shrinkage along axes should be scaled in OrcaSlicer beforehand."
+    }
+  ]
+}

@@ -1,0 +1,88 @@
+{
+  "slug": "creality-k1c-polymaker-polyterra-pla-settings",
+  "status": "completed",
+  "printer": {
+    "name": "Creality K1C",
+    "slug": "creality-k1c",
+    "vendor": "Creality",
+    "maxNozzleTempC": 300,
+    "maxBedTempC": 100,
+    "enclosed": true,
+    "extruderType": "Direct Drive",
+    "defaultNozzleMaterial": "Hardened Steel",
+    "maxVolumetricFlowBaseline": 26
+  },
+  "filament": {
+    "name": "Polymaker PolyTerra PLA",
+    "slug": "polymaker-polyterra-pla",
+    "brand": "Polymaker",
+    "materialType": "PLA",
+    "minNozzleTempC": 195,
+    "maxNozzleTempC": 225,
+    "minBedTempC": 50,
+    "maxBedTempC": 60,
+    "volumetricFlowLimitMm3s": 21,
+    "isAbrasive": false,
+    "isHygroscopic": false,
+    "requiresEnclosure": false
+  },
+  "deterministicMath": {
+    "recommendedNozzleTempC": 210,
+    "recommendedBedTempC": 55,
+    "effectiveVolumetricFlowMm3s": 21,
+    "calculatedMaxPrintSpeedMmS": 250,
+    "requiresHardenedNozzleUpgrade": false,
+    "requiresFilamentDryer": false,
+    "enclosureWarning": false
+  },
+  "generatedAt": "2026-12-04T14:54:54.969Z",
+  "compatibilityVerdict": "Optimal Match",
+  "heroSummary": "The Creality K1C handles Polymaker PolyTerra PLA effortlessly out of the box, reaching high-speed throughput up to 250 mm/s capped at a 21 mm³/s volumetric flow limit. Thanks to the stock direct drive extruder and hardened nozzle setup, printing is reliable, though venting the top cover is advised during extended prints to avoid heat creep.",
+  "retractionDistanceMm": 0.5,
+  "retractionSpeedMmS": 35,
+  "coolingFanMinPct": 80,
+  "coolingFanMaxPct": 100,
+  "firstLayerSpeedMmS": 35,
+  "bedSurfaceRecommendation": "Textured PEI Plate (clean with dish soap and warm water; glue stick optional but not required)",
+  "slicerTweaks": [
+    "Cap 'Max volumetric speed' at 21 mm³/s in Filament Settings to prevent matte-finish starvation at 250 mm/s.",
+    "Equalize Outer Wall Speed (150 mm/s) and Inner Wall Speed (200 mm/s) to prevent uneven matte-to-gloss surface transitions.",
+    "Set Auxiliary Part Cooling Fan to 60% and Main Part Cooling to 100% to maximize bridging performance without warping sharp corners.",
+    "Tune Pressure Advance to ~0.038 s in OrcaSlicer calibration to eliminate corner bulging on high-acceleration toolpaths."
+  ],
+  "troubleshootingMatrix": [
+    {
+      "issue": "Extruder clicking and heat creep clog",
+      "rootCause": "Heat buildup in the sealed chamber softens low-Tg PLA in the direct drive cold zone prior to entering the melt zone.",
+      "exactFix": "Remove the top glass lid or prop open the front door during printing to keep chamber ambient temperature below 35°C."
+    },
+    {
+      "issue": "Glossy surface banding across different features",
+      "rootCause": "PolyTerra PLA changes from matte to semi-gloss when printed at slower speeds or higher thermal residence times.",
+      "exactFix": "Lock outer wall speeds to a consistent value (120-150 mm/s) and reduce nozzle temperature by 5°C to 205°C."
+    },
+    {
+      "issue": "Poor layer adhesion on fast functional prints",
+      "rootCause": "Flow velocity near 21 mm³/s exceeds the thermal transfer capacity of 210°C on a hardened steel nozzle.",
+      "exactFix": "Increase print temperature to 215-220°C or drop max volumetric speed limit to 17 mm³/s in OrcaSlicer filament settings."
+    }
+  ],
+  "faq": [
+    {
+      "question": "Should I print PolyTerra PLA with the Creality K1C door and lid fully closed?",
+      "answer": "No. PLA has a low glass transition temperature (~55-60°C). Keeping the K1C enclosure completely sealed can cause heat creep inside the direct drive extruder, leading to jams. Remove the top lid or leave the door ajar."
+    },
+    {
+      "question": "Does PolyTerra PLA cause nozzle wear on the K1C stock hardened nozzle?",
+      "answer": "No. PolyTerra PLA contains organic and mineral fillers rather than abrasive carbon or glass fibers, but the K1C standard hardened steel nozzle provides more than enough wear resistance for lifetime use with this material."
+    },
+    {
+      "question": "What flow ratio (extrusion multiplier) should I calibrate for PolyTerra in OrcaSlicer?",
+      "answer": "PolyTerra PLA typically exhibits mild swelling compared to standard glossy PLA. A flow ratio between 0.96 and 0.98 in OrcaSlicer typically produces the cleanest top surface and most accurate dimensional tolerances."
+    },
+    {
+      "question": "How do I ensure a consistent matte finish across the entire model?",
+      "answer": "Maintain a uniform printing speed for outer walls and avoid drastic temperature spikes. Setting outer wall speed consistently between 100 mm/s and 150 mm/s at 205-210°C keeps surface reflectivity completely uniform."
+    }
+  ]
+}

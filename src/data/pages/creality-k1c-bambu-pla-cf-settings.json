@@ -1,0 +1,88 @@
+{
+  "slug": "creality-k1c-bambu-pla-cf-settings",
+  "status": "completed",
+  "printer": {
+    "name": "Creality K1C",
+    "slug": "creality-k1c",
+    "vendor": "Creality",
+    "maxNozzleTempC": 300,
+    "maxBedTempC": 100,
+    "enclosed": true,
+    "extruderType": "Direct Drive",
+    "defaultNozzleMaterial": "Hardened Steel",
+    "maxVolumetricFlowBaseline": 26
+  },
+  "filament": {
+    "name": "Bambu PLA-CF",
+    "slug": "bambu-pla-cf",
+    "brand": "Bambu Lab",
+    "materialType": "PLA-CF",
+    "minNozzleTempC": 210,
+    "maxNozzleTempC": 240,
+    "minBedTempC": 45,
+    "maxBedTempC": 65,
+    "volumetricFlowLimitMm3s": 16,
+    "isAbrasive": true,
+    "isHygroscopic": true,
+    "requiresEnclosure": false
+  },
+  "deterministicMath": {
+    "recommendedNozzleTempC": 225,
+    "recommendedBedTempC": 55,
+    "effectiveVolumetricFlowMm3s": 16,
+    "calculatedMaxPrintSpeedMmS": 190,
+    "requiresHardenedNozzleUpgrade": false,
+    "requiresFilamentDryer": true,
+    "enclosureWarning": false
+  },
+  "generatedAt": "2026-12-04T15:07:36.126Z",
+  "compatibilityVerdict": "Optimal Match",
+  "heroSummary": "The Creality K1C handles Bambu PLA-CF seamlessly out of the box thanks to its factory-installed hardened steel nozzle and direct-drive extruder. Running at a calculated safe ceiling of 190 mm/s at 16 mm³/s volumetric flow, it produces rigid, matte, carbon-reinforced parts with exceptional dimensional stability.",
+  "retractionDistanceMm": 0.6,
+  "retractionSpeedMmS": 35,
+  "coolingFanMinPct": 60,
+  "coolingFanMaxPct": 100,
+  "firstLayerSpeedMmS": 35,
+  "bedSurfaceRecommendation": "Textured PEI Plate cleaned with isopropyl alcohol or warm soapy water; no adhesive required.",
+  "slicerTweaks": [
+    "Cap Maximum Volumetric Speed at 16 mm³/s in the filament profile to prevent under-extrusion at high linear speeds.",
+    "Set outer wall speed to 120 mm/s and inner walls to 180 mm/s to optimize surface finish and carbon fiber alignment.",
+    "Keep the top lid slightly vented or the front door cracked open during long prints to prevent chamber heat creep and filament softening.",
+    "Set nozzle temperature to 225°C and build plate temperature to 55°C, ensuring flawless first-layer squish."
+  ],
+  "troubleshootingMatrix": [
+    {
+      "issue": "Extruder clicking and under-extrusion after several layers",
+      "rootCause": "Heat creep caused by printing low-glass-transition PLA inside a fully sealed chamber, causing premature softening before the meltzone.",
+      "exactFix": "Remove or prop open the top acrylic lid to maintain chamber temperatures below 35°C during printing."
+    },
+    {
+      "issue": "Nozzle clogging or intermittent extrusion mid-print",
+      "rootCause": "Micro-clumps of carbon fibers accumulating at low print temperatures or excessive retraction count.",
+      "exactFix": "Increase nozzle temperature to 230°C, reduce retraction distance to 0.5-0.6 mm, and disable extra prime amount."
+    },
+    {
+      "issue": "Poor layer adhesion and brittle vertical walls",
+      "rootCause": "Excessive part cooling or printing above the filament volumetric flow capability leading to incomplete bonding.",
+      "exactFix": "Lower cooling fan speed to 60-70% for standard layers and ensure volumetric flow limit does not exceed 16 mm³/s."
+    }
+  ],
+  "faq": [
+    {
+      "question": "Can the stock Creality K1C print Bambu PLA-CF without hardware upgrades?",
+      "answer": "Yes, the Creality K1C comes stock with an integrated hardened steel-tipped Unicorn nozzle and hardened extruder gears specifically designed for abrasive composites."
+    },
+    {
+      "question": "Should I print Bambu PLA-CF with the K1C door closed or open?",
+      "answer": "It is strongly recommended to vent the top cover or leave the door slightly ajar to prevent heat creep, as PLA has a low glass transition temperature of roughly 55-60°C."
+    },
+    {
+      "question": "Does Bambu PLA-CF require drying before printing on the K1C?",
+      "answer": "Yes, carbon fibers accelerate moisture absorption. Dry the spool at 50°C-55°C for 6 to 8 hours prior to printing to prevent stringing and rough surface finish."
+    },
+    {
+      "question": "Can I use a 0.2mm nozzle for finer detail with Bambu PLA-CF?",
+      "answer": "No, 0.2mm nozzles will rapidly clog due to suspended carbon fiber strands. Always use a 0.4mm or larger hardened nozzle."
+    }
+  ]
+}

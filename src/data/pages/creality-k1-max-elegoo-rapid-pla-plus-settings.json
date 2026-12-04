@@ -1,0 +1,88 @@
+{
+  "slug": "creality-k1-max-elegoo-rapid-pla-plus-settings",
+  "status": "completed",
+  "printer": {
+    "name": "Creality K1 Max",
+    "slug": "creality-k1-max",
+    "vendor": "Creality",
+    "maxNozzleTempC": 300,
+    "maxBedTempC": 100,
+    "enclosed": true,
+    "extruderType": "Direct Drive",
+    "defaultNozzleMaterial": "Hardened Steel",
+    "maxVolumetricFlowBaseline": 28
+  },
+  "filament": {
+    "name": "Elegoo Rapid PLA+",
+    "slug": "elegoo-rapid-pla-plus",
+    "brand": "Elegoo",
+    "materialType": "HS-PLA+",
+    "minNozzleTempC": 210,
+    "maxNozzleTempC": 230,
+    "minBedTempC": 55,
+    "maxBedTempC": 65,
+    "volumetricFlowLimitMm3s": 25,
+    "isAbrasive": false,
+    "isHygroscopic": false,
+    "requiresEnclosure": false
+  },
+  "deterministicMath": {
+    "recommendedNozzleTempC": 220,
+    "recommendedBedTempC": 60,
+    "effectiveVolumetricFlowMm3s": 25,
+    "calculatedMaxPrintSpeedMmS": 298,
+    "requiresHardenedNozzleUpgrade": false,
+    "requiresFilamentDryer": false,
+    "enclosureWarning": false
+  },
+  "generatedAt": "2026-12-04T14:42:22.823Z",
+  "compatibilityVerdict": "Optimal Match",
+  "heroSummary": "The Creality K1 Max is an optimal match for Elegoo Rapid PLA+, effortlessly reaching speeds up to 298 mm/s backed by a 25 mm³/s max volumetric flow rate. Keep the glass top cover removed or propped open during printing to avoid heat creep within the enclosed chamber.",
+  "retractionDistanceMm": 0.5,
+  "retractionSpeedMmS": 40,
+  "coolingFanMinPct": 80,
+  "coolingFanMaxPct": 100,
+  "firstLayerSpeedMmS": 35,
+  "bedSurfaceRecommendation": "Textured PEI Plate (clean with Isopropyl Alcohol, no adhesive required)",
+  "slicerTweaks": [
+    "Set Maximum Volumetric Speed to 25 mm³/s under the Filament > Basic Information tab to safely clamp linear print speeds to 298 mm/s without underextrusion.",
+    "Enable Pressure Advance with an initial calibrated value of 0.024 s to eliminate corner bulging and ensure sharp seams at high acceleration.",
+    "Set Auxiliary Part Cooling Fan to 70% for layer times under 10 seconds to maintain high-speed overhang integrity without inducing bed-adhesion peeling.",
+    "Configure First Layer Flow Ratio to 1.02 and First Layer Width to 0.5 mm to ensure flawless squish on the textured PEI surface."
+  ],
+  "troubleshootingMatrix": [
+    {
+      "issue": "Extruder clicking and mid-print clogging (Heat Creep)",
+      "rootCause": "Trapped chamber heat in the enclosed K1 Max softens low-Tg PLA+ before the thermal break, causing filament swelling inside the cold side.",
+      "exactFix": "Remove the top glass lid or prop the chamber door ajar during PLA+ prints, and ensure the hotend heatsink fan runs at 100%."
+    },
+    {
+      "issue": "Stringing and whisker formation across open travels",
+      "rootCause": "Elevated printing temperature (220°C) coupled with high-flow additives creates low melt viscosity that weeps during unretracted moves.",
+      "exactFix": "Set retraction distance to 0.5 mm at 40 mm/s, enable 'Wipe while retracting' (2 mm), and set travel speed to 500 mm/s."
+    },
+    {
+      "issue": "Matte, rough surface finish and weak layer bonding on infill",
+      "rootCause": "Toolhead velocity exceeding the 25 mm³/s flow capability of the hotend, leading to localized starvation and reduced melt temperature.",
+      "exactFix": "Hard-cap outer wall speed to 200 mm/s, verify hotend temperature is at 220°C, and ensure volumetric speed limit is strictly set to 25 mm³/s."
+    }
+  ],
+  "faq": [
+    {
+      "question": "Should I print Elegoo Rapid PLA+ with the Creality K1 Max lid closed?",
+      "answer": "No, remove the top glass lid or keep the door cracked. Printing PLA in a closed K1 Max chamber raises ambient temps above 35°C, causing heat creep clogs in the direct drive extruder."
+    },
+    {
+      "question": "Does the stock hardened steel nozzle on the K1 Max require higher temperatures for this filament?",
+      "answer": "Yes, hardened steel has lower thermal conductivity than brass, so printing at the upper target of 220°C ensures complete melting at high flow rates up to 25 mm³/s."
+    },
+    {
+      "question": "What is the recommended Pressure Advance value for Elegoo Rapid PLA+ on OrcaSlicer?",
+      "answer": "Start with a Pressure Advance value of 0.024. Perform the OrcaSlicer PA Line or Tower calibration pattern to fine-tune between 0.020 and 0.028."
+    },
+    {
+      "question": "Can I hit 600 mm/s with this filament on the Creality K1 Max?",
+      "answer": "While the motion system supports 600 mm/s, standard 0.4mm nozzle geometry with a 0.2mm layer height caps safe continuous extrusion at 298 mm/s due to the 25 mm³/s volumetric melt limit."
+    }
+  ]
+}

@@ -1,0 +1,88 @@
+{
+  "slug": "creality-k1-max-elegoo-rapid-petg-settings",
+  "status": "completed",
+  "printer": {
+    "name": "Creality K1 Max",
+    "slug": "creality-k1-max",
+    "vendor": "Creality",
+    "maxNozzleTempC": 300,
+    "maxBedTempC": 100,
+    "enclosed": true,
+    "extruderType": "Direct Drive",
+    "defaultNozzleMaterial": "Hardened Steel",
+    "maxVolumetricFlowBaseline": 28
+  },
+  "filament": {
+    "name": "Elegoo Rapid PETG",
+    "slug": "elegoo-rapid-petg",
+    "brand": "Elegoo",
+    "materialType": "PETG",
+    "minNozzleTempC": 230,
+    "maxNozzleTempC": 255,
+    "minBedTempC": 70,
+    "maxBedTempC": 85,
+    "volumetricFlowLimitMm3s": 20,
+    "isAbrasive": false,
+    "isHygroscopic": true,
+    "requiresEnclosure": false
+  },
+  "deterministicMath": {
+    "recommendedNozzleTempC": 243,
+    "recommendedBedTempC": 78,
+    "effectiveVolumetricFlowMm3s": 20,
+    "calculatedMaxPrintSpeedMmS": 238,
+    "requiresHardenedNozzleUpgrade": false,
+    "requiresFilamentDryer": true,
+    "enclosureWarning": false
+  },
+  "generatedAt": "2026-12-04T14:45:23.212Z",
+  "compatibilityVerdict": "Optimal Match",
+  "heroSummary": "The Creality K1 Max is an optimal match for Elegoo Rapid PETG out of the box, comfortably supporting sustained high-speed printing up to 238 mm/s capped at a 20 mm³/s volumetric flow rate. The stock direct-drive extruder and high-temperature hotend handle this material effortlessly, though venting or removing the top lid is recommended to avoid heat creep during long runs.",
+  "retractionDistanceMm": 0.6,
+  "retractionSpeedMmS": 35,
+  "coolingFanMinPct": 30,
+  "coolingFanMaxPct": 60,
+  "firstLayerSpeedMmS": 40,
+  "bedSurfaceRecommendation": "Textured PEI Plate with PVP Glue Stick release agent",
+  "slicerTweaks": [
+    "Set Max Volumetric Speed to 20 mm³/s in the Elegoo Rapid PETG filament profile to prevent extrusion bottlenecks at high feedrates.",
+    "Enable Pressure Advance in OrcaSlicer with a calibrated value of approximately 0.038 s to eliminate corner bulging on the direct-drive extruder.",
+    "Set Exhaust Fan / Chamber Fan speed to 50% or prop open the top lid to prevent chamber temperatures exceeding 40°C and causing heat creep.",
+    "Adjust Z-hop type to 'Spiral' or 'Normal' at 0.2 mm with Wipe on Retract enabled to reduce stringing and nozzle buildup during rapid travel moves."
+  ],
+  "troubleshootingMatrix": [
+    {
+      "issue": "Severe stringing and fine hair-like wisps between travel paths",
+      "rootCause": "PETG is hygroscopic and retains moisture, causing micro-boiling in the melt zone, exacerbated by inadequate retraction wipe.",
+      "exactFix": "Dry the filament spool at 65°C for 6 hours in a dedicated filament dryer, set retraction distance to 0.6 mm, and enable 'Wipe While Retracting' with a 1.5 mm distance."
+    },
+    {
+      "issue": "PEI build plate coating tearing off upon print removal",
+      "rootCause": "PETG forms an aggressive chemical bond directly with smooth or textured PEI surfaces when printed at 78°C without an interface layer.",
+      "exactFix": "Apply a uniform thin layer of glue stick or liquid adhesive prior to heating, and wait until the bed cools completely below 35°C before removing parts."
+    },
+    {
+      "issue": "Extruder clicking and under-extrusion during sustained high-speed infill",
+      "rootCause": "Hotend heat creep caused by an enclosed chamber trapping heat, softening the low-Tg PETG in the drive gears before reaching the melt zone.",
+      "exactFix": "Remove or prop open the K1 Max glass top cover, ensure the side auxiliary fan is kept below 30%, and cap Max Volumetric Speed strictly at 20 mm³/s."
+    }
+  ],
+  "faq": [
+    {
+      "question": "Should I print Elegoo Rapid PETG with the K1 Max chamber door closed?",
+      "answer": "It is best to leave the door cracked or remove the glass lid. PETG has a relatively low glass transition temperature (~75°C), and a fully closed chamber can cause heat creep inside the direct-drive extruder during long prints."
+    },
+    {
+      "question": "Can I hit Creality K1 Max's advertised 600 mm/s speed with Elegoo Rapid PETG?",
+      "answer": "No; based on Elegoo Rapid PETG's safe volumetric limit of 20 mm³/s at standard 0.2mm layer height and 0.42mm line width, the physical speed ceiling is 238 mm/s without risking severe under-extrusion."
+    },
+    {
+      "question": "Do I need to calibrate Pressure Advance specifically for Rapid PETG?",
+      "answer": "Yes. Rapid PETG flows faster than standard PETG due to lower melt viscosity, requiring a lower Pressure Advance value (typically between 0.032 and 0.042) to maintain sharp corners and consistent seam appearance."
+    },
+    {
+      "question": "Is glue stick necessary on the K1 Max textured PEI plate for PETG?",
+      "answer": "Yes, but strictly as a release agent rather than an adhesive. PETG fuses tenaciously to PEI, and the glue barrier prevents part adhesion from peeling the PEI coating off the flexible steel sheet."
+    }
+  ]
+}

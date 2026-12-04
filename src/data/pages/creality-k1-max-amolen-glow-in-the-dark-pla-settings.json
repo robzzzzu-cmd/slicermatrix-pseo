@@ -1,0 +1,88 @@
+{
+  "slug": "creality-k1-max-amolen-glow-in-the-dark-pla-settings",
+  "status": "completed",
+  "printer": {
+    "name": "Creality K1 Max",
+    "slug": "creality-k1-max",
+    "vendor": "Creality",
+    "maxNozzleTempC": 300,
+    "maxBedTempC": 100,
+    "enclosed": true,
+    "extruderType": "Direct Drive",
+    "defaultNozzleMaterial": "Hardened Steel",
+    "maxVolumetricFlowBaseline": 28
+  },
+  "filament": {
+    "name": "Amolen Glow in the Dark PLA",
+    "slug": "amolen-glow-in-the-dark-pla",
+    "brand": "Amolen",
+    "materialType": "Glow PLA",
+    "minNozzleTempC": 205,
+    "maxNozzleTempC": 225,
+    "minBedTempC": 55,
+    "maxBedTempC": 65,
+    "volumetricFlowLimitMm3s": 14,
+    "isAbrasive": true,
+    "isHygroscopic": true,
+    "requiresEnclosure": false
+  },
+  "deterministicMath": {
+    "recommendedNozzleTempC": 215,
+    "recommendedBedTempC": 60,
+    "effectiveVolumetricFlowMm3s": 14,
+    "calculatedMaxPrintSpeedMmS": 167,
+    "requiresHardenedNozzleUpgrade": false,
+    "requiresFilamentDryer": true,
+    "enclosureWarning": false
+  },
+  "generatedAt": "2026-12-04T14:50:44.597Z",
+  "compatibilityVerdict": "Optimal Match",
+  "heroSummary": "The Creality K1 Max is an optimal out-of-the-box match for Amolen Glow in the Dark PLA thanks to its factory-installed hardened steel nozzle handling the abrasive phosphorescent additives. Capable of achieving a safe maximum print speed of 167 mm/s capped at 14 mm³/s volumetric flow, printing should be conducted with the top lid vented to prevent heat creep.",
+  "retractionDistanceMm": 0.5,
+  "retractionSpeedMmS": 35,
+  "coolingFanMinPct": 80,
+  "coolingFanMaxPct": 100,
+  "firstLayerSpeedMmS": 35,
+  "bedSurfaceRecommendation": "Textured PEI Plate cleaned with isopropyl alcohol; no adhesive required at 60°C.",
+  "slicerTweaks": [
+    "Set Maximum Volumetric Speed to 14 mm³/s in the filament profile to prevent extrusion grinding on phosphorescent particle clusters.",
+    "Enable 'Wipe while retracting' with a 1.5 mm distance to prevent stringing caused by strontium aluminate particle drag.",
+    "Set Door/Chamber fan logic or remove the top glass lid during printing to maintain chamber temperature below 35°C and eliminate heat creep.",
+    "Adjust outer wall speed to 100 mm/s and inner walls to 167 mm/s to ensure consistent surface luminescence and optimal layer bond strength."
+  ],
+  "troubleshootingMatrix": [
+    {
+      "issue": "Severe stringing and micro-blobs across open travels",
+      "rootCause": "Glow PLA is hygroscopic and absorbed atmospheric moisture, vaporizing at 215°C and creating internal nozzle pressure.",
+      "exactFix": "Dry the filament spool in a dedicated filament dryer at 45°C to 50°C for 6 to 8 hours before printing."
+    },
+    {
+      "issue": "Extruder clicking and sudden under-extrusion mid-print",
+      "rootCause": "Heat creep in the enclosed K1 Max toolhead softening the PLA filament before the meltzone due to prolonged printing with the lid closed.",
+      "exactFix": "Remove the top glass lid, prop open the front door, and reduce retraction distance from 0.8 mm to 0.5 mm."
+    },
+    {
+      "issue": "Brittle layer adhesion and rough outer wall texture",
+      "rootCause": "Printing exceeding the 14 mm³/s volumetric flow limit, leading to inadequate thermal transfer into the heavily filled polymer.",
+      "exactFix": "Increase nozzle temperature to 220°C and verify the outer wall speed does not exceed 120 mm/s."
+    }
+  ],
+  "faq": [
+    {
+      "question": "Can I print Amolen Glow in the Dark PLA with the stock K1 Max nozzle?",
+      "answer": "Yes, the Creality K1 Max comes equipped with a hardened steel-tipped nozzle from the factory, which fully resists the abrasive strontium aluminate particles in Glow PLA."
+    },
+    {
+      "question": "Should I keep the K1 Max chamber closed when printing this filament?",
+      "answer": "No, you should remove the top glass lid or keep the door cracked, as PLA has a low glass transition temperature and enclosed chamber heat can lead to extruder jamming."
+    },
+    {
+      "question": "Why is the top print speed capped at 167 mm/s instead of the K1 Max's 600 mm/s rating?",
+      "answer": "Amolen Glow PLA contains high concentrations of mineral additives that limit its effective volumetric melt rate to 14 mm³/s, corresponding to 167 mm/s at a 0.2mm layer height and 0.42mm line width."
+    },
+    {
+      "question": "Does glow-in-the-dark filament wear down the extruder gears on the K1 Max?",
+      "answer": "The K1 Max features dual hardened steel drive gears, which handle Amolen Glow PLA without rapid degradation, though occasional cleaning with a brass brush is recommended to remove loose abrasive dust."
+    }
+  ]
+}

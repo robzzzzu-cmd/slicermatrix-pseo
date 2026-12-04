@@ -1,0 +1,88 @@
+{
+  "slug": "creality-k1c-polymaker-polylite-abs-settings",
+  "status": "completed",
+  "printer": {
+    "name": "Creality K1C",
+    "slug": "creality-k1c",
+    "vendor": "Creality",
+    "maxNozzleTempC": 300,
+    "maxBedTempC": 100,
+    "enclosed": true,
+    "extruderType": "Direct Drive",
+    "defaultNozzleMaterial": "Hardened Steel",
+    "maxVolumetricFlowBaseline": 26
+  },
+  "filament": {
+    "name": "Polymaker PolyLite ABS",
+    "slug": "polymaker-polylite-abs",
+    "brand": "Polymaker",
+    "materialType": "ABS",
+    "minNozzleTempC": 245,
+    "maxNozzleTempC": 265,
+    "minBedTempC": 90,
+    "maxBedTempC": 105,
+    "volumetricFlowLimitMm3s": 18,
+    "isAbrasive": false,
+    "isHygroscopic": true,
+    "requiresEnclosure": true
+  },
+  "deterministicMath": {
+    "recommendedNozzleTempC": 255,
+    "recommendedBedTempC": 98,
+    "effectiveVolumetricFlowMm3s": 18,
+    "calculatedMaxPrintSpeedMmS": 214,
+    "requiresHardenedNozzleUpgrade": false,
+    "requiresFilamentDryer": true,
+    "enclosureWarning": false
+  },
+  "generatedAt": "2026-12-04T15:29:01.585Z",
+  "compatibilityVerdict": "Optimal Match",
+  "heroSummary": "The Creality K1C handles Polymaker PolyLite ABS natively out of the box thanks to its enclosed build chamber, achieving reliable print speeds up to 214 mm/s at an 18 mm³/s volumetric flow limit. Its direct drive extruder and standard hardened steel nozzle easily maintain the required 255°C melt zone without requiring any hardware modifications.",
+  "retractionDistanceMm": 0.6,
+  "retractionSpeedMmS": 40,
+  "coolingFanMinPct": 0,
+  "coolingFanMaxPct": 20,
+  "firstLayerSpeedMmS": 30,
+  "bedSurfaceRecommendation": "Smooth or Textured PEI Plate with PVP Glue Stick (acts as both adhesion aid and release agent)",
+  "slicerTweaks": [
+    "Set Max Volumetric Speed to 18 mm³/s under the filament profile to cap continuous extrusion speeds at 214 mm/s for standard 0.4mm line widths.",
+    "Disable the auxiliary side fan completely and set part cooling fan threshold between 0% (regular layers) and 20% max (short layer times under 15s) to eliminate warping.",
+    "Add a 5mm to 8mm brim with a 0.1mm brim-object gap to stabilize sharp corners and preserve bed adhesion inside the heated chamber.",
+    "Increase chamber heat soak time by adding a start G-code pause or manual 10-minute bed pre-heat at 98°C before initiating the print."
+  ],
+  "troubleshootingMatrix": [
+    {
+      "issue": "Corner Lifting and Bed Detachment",
+      "rootCause": "Insufficient ambient chamber temperature combined with uneven thermal contraction of the bottom ABS layers.",
+      "exactFix": "Preheat the bed to 98°C with the door and top lid fully closed for 15 minutes before printing; apply a thin layer of glue stick to the PEI sheet."
+    },
+    {
+      "issue": "Interlayer Separation and Delamination",
+      "rootCause": "Excessive part cooling or excessive auxiliary fan air inducing thermal shock between successive layers.",
+      "exactFix": "Turn off the K1C auxiliary side fan completely in OrcaSlicer cooling settings and cap the main toolhead cooling fan at 20% max."
+    },
+    {
+      "issue": "Stringing and Surface Blobs",
+      "rootCause": "Moisture absorption in hygroscopic ABS polymer causing steam expansion and ooze during travel moves.",
+      "exactFix": "Dry the filament spool in an active dryer at 70°C for 6 to 8 hours and verify direct drive retraction is set between 0.5mm and 0.8mm."
+    }
+  ],
+  "faq": [
+    {
+      "question": "Does printing ABS on the Creality K1C require keeping the door and top lid closed?",
+      "answer": "Yes, always keep the door and top glass lid firmly closed while printing ABS to retain heat, stabilize chamber temperatures, and prevent draft-induced warping."
+    },
+    {
+      "question": "Can the Creality K1C reach the necessary bed temperature for Polymaker PolyLite ABS?",
+      "answer": "Yes, the K1C bed reaches up to 100°C, which safely supports the targeted 98°C bed temperature needed for PolyLite ABS adhesion."
+    },
+    {
+      "question": "Why should the K1C auxiliary cooling fan be turned off for this material?",
+      "answer": "The side auxiliary fan creates an aggressive directional cold draft across the build plate, which causes severe cracking, layer separation, and warping in ABS prints."
+    },
+    {
+      "question": "Is it mandatory to dry PolyLite ABS before printing?",
+      "answer": "Yes, ABS is hygroscopic and readily absorbs atmospheric moisture, which leads to surface defects, micro-voids, and poor layer bonding if not dried at 70°C prior to use."
+    }
+  ]
+}

@@ -1,0 +1,88 @@
+{
+  "slug": "creality-k1c-bambu-asa-cf-settings",
+  "status": "completed",
+  "printer": {
+    "name": "Creality K1C",
+    "slug": "creality-k1c",
+    "vendor": "Creality",
+    "maxNozzleTempC": 300,
+    "maxBedTempC": 100,
+    "enclosed": true,
+    "extruderType": "Direct Drive",
+    "defaultNozzleMaterial": "Hardened Steel",
+    "maxVolumetricFlowBaseline": 26
+  },
+  "filament": {
+    "name": "Bambu ASA-CF",
+    "slug": "bambu-asa-cf",
+    "brand": "Bambu Lab",
+    "materialType": "ASA-CF",
+    "minNozzleTempC": 255,
+    "maxNozzleTempC": 280,
+    "minBedTempC": 90,
+    "maxBedTempC": 105,
+    "volumetricFlowLimitMm3s": 15,
+    "isAbrasive": true,
+    "isHygroscopic": true,
+    "requiresEnclosure": true
+  },
+  "deterministicMath": {
+    "recommendedNozzleTempC": 268,
+    "recommendedBedTempC": 98,
+    "effectiveVolumetricFlowMm3s": 15,
+    "calculatedMaxPrintSpeedMmS": 179,
+    "requiresHardenedNozzleUpgrade": false,
+    "requiresFilamentDryer": true,
+    "enclosureWarning": false
+  },
+  "generatedAt": "2026-12-04T15:42:34.554Z",
+  "compatibilityVerdict": "Optimal Match",
+  "heroSummary": "The Creality K1C handles Bambu ASA-CF out of the box thanks to its integrated enclosure and stock hardened steel nozzle. It reliably achieves print speeds up to 179 mm/s capped by a safe volumetric flow limit of 15 mm³/s.",
+  "retractionDistanceMm": 0.5,
+  "retractionSpeedMmS": 35,
+  "coolingFanMinPct": 0,
+  "coolingFanMaxPct": 20,
+  "firstLayerSpeedMmS": 30,
+  "bedSurfaceRecommendation": "Textured PEI Plate + PVP Glue Stick or Liquid Adhesive (as a release agent)",
+  "slicerTweaks": [
+    "Set Max Volumetric Speed to 15 mm³/s in the filament settings to eliminate under-extrusion at higher print speeds.",
+    "Disable the side auxiliary part cooling fan and limit the main part fan to a range of 0% to 20% to prevent delamination.",
+    "Set the nozzle temperature to 268°C and bed temperature to 98°C, preheating the enclosed chamber for at least 15 minutes prior to printing.",
+    "Enable a 5mm outer brim with a 0.1mm brim-object gap to counteract thermal contraction on sharp corners."
+  ],
+  "troubleshootingMatrix": [
+    {
+      "issue": "Corner lifting and bed warping",
+      "rootCause": "Excessive thermal contraction due to low chamber temperature or draft exposure.",
+      "exactFix": "Keep the top lid and front door closed, preheat bed to 98°C for 20 minutes before starting, and apply PVP glue stick on the textured PEI plate."
+    },
+    {
+      "issue": "Interlayer splitting / weak layer adhesion",
+      "rootCause": "Overcooling from the part fan or auxiliary cooling fan preventing polymer bond formation.",
+      "exactFix": "Turn off the auxiliary fan completely in OrcaSlicer and clamp the main cooling fan between 0% and 15% with a minimum layer time of 15 seconds."
+    },
+    {
+      "issue": "Extruder clicking and surface under-extrusion",
+      "rootCause": "Exceeding the melt capacity of carbon-fiber filled ASA or partial clog from fiber aggregation.",
+      "exactFix": "Ensure print speed stays at or below 179 mm/s for a 0.2mm layer height, verify volumetric speed does not exceed 15 mm³/s, and clean nozzle with cold pulls."
+    }
+  ],
+  "faq": [
+    {
+      "question": "Can the Creality K1C print Bambu ASA-CF without damaging the nozzle?",
+      "answer": "Yes. The Creality K1C comes equipped with an integrated 'Unicorn' hardened steel-tipped nozzle, which resists the abrasive wear of carbon fibers without requiring an upgrade."
+    },
+    {
+      "question": "Does Bambu ASA-CF require filament drying before printing on the K1C?",
+      "answer": "Yes, ASA is moderately hygroscopic and the carbon fibers promote moisture absorption. Dry the spool in a filament dryer at 70°C for at least 6–8 hours prior to printing to prevent oozing and porosity."
+    },
+    {
+      "question": "Why should I use glue stick on the textured PEI plate when ASA normally struggles to stick?",
+      "answer": "ASA can chemically fuse with PEI coatings at temperatures approaching 100°C. Glue stick acts as a necessary sacrificial release agent that prevents tearing the PEI sheet during part removal."
+    },
+    {
+      "question": "Should the K1C's top glass cover be on or off during printing?",
+      "answer": "The top glass cover and front door must remain completely closed to trap convective heat, stabilizing the chamber at 40°C–50°C to eliminate warping and layer separation."
+    }
+  ]
+}
