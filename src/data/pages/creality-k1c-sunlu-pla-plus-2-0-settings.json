@@ -1,0 +1,88 @@
+{
+  "slug": "creality-k1c-sunlu-pla-plus-2-0-settings",
+  "status": "completed",
+  "printer": {
+    "name": "Creality K1C",
+    "slug": "creality-k1c",
+    "vendor": "Creality",
+    "maxNozzleTempC": 300,
+    "maxBedTempC": 100,
+    "enclosed": true,
+    "extruderType": "Direct Drive",
+    "defaultNozzleMaterial": "Hardened Steel",
+    "maxVolumetricFlowBaseline": 26
+  },
+  "filament": {
+    "name": "Sunlu PLA+ 2.0",
+    "slug": "sunlu-pla-plus-2-0",
+    "brand": "Sunlu",
+    "materialType": "PLA+",
+    "minNozzleTempC": 205,
+    "maxNozzleTempC": 230,
+    "minBedTempC": 55,
+    "maxBedTempC": 65,
+    "volumetricFlowLimitMm3s": 24,
+    "isAbrasive": false,
+    "isHygroscopic": false,
+    "requiresEnclosure": false
+  },
+  "deterministicMath": {
+    "recommendedNozzleTempC": 218,
+    "recommendedBedTempC": 60,
+    "effectiveVolumetricFlowMm3s": 24,
+    "calculatedMaxPrintSpeedMmS": 286,
+    "requiresHardenedNozzleUpgrade": false,
+    "requiresFilamentDryer": false,
+    "enclosureWarning": false
+  },
+  "generatedAt": "2026-12-05T15:48:18.926Z",
+  "compatibilityVerdict": "Optimal Match",
+  "heroSummary": "The Creality K1C handles Sunlu PLA+ 2.0 flawlessly out of the box, achieving sustained printing speeds up to 286 mm/s backed by a 24 mm³/s volumetric flow limit. Thanks to the integrated direct-drive extruder and factory-installed hardened nozzle, no hardware modifications are required aside from propping the top lid to avoid heat creep during prolonged runs.",
+  "retractionDistanceMm": 0.6,
+  "retractionSpeedMmS": 35,
+  "coolingFanMinPct": 80,
+  "coolingFanMaxPct": 100,
+  "firstLayerSpeedMmS": 40,
+  "bedSurfaceRecommendation": "Textured PEI Plate cleaned with dish soap and warm water (no adhesive required)",
+  "slicerTweaks": [
+    "Set Maximum Volumetric Speed to 24 mm³/s under Filament Settings > Flow Ratio to auto-cap linear speeds safely at 286 mm/s.",
+    "Set Pressure Advance to 0.026 with smooth time at 0.04s for the K1C direct-drive toolhead to eliminate corner bulging.",
+    "Enable auxiliary part cooling fan at 70% speed to sustain overhang fidelity during 200+ mm/s layer intervals.",
+    "Configure Retraction Wipe Distance to 1.0 mm and activate Retract on Layer Change to minimize stringing artifacts."
+  ],
+  "troubleshootingMatrix": [
+    {
+      "issue": "Extruder skipping and toolhead clogging mid-print",
+      "rootCause": "Chamber heat buildup exceeding 35°C softens PLA+ prematurely inside the heatbreak, causing thermal creep.",
+      "exactFix": "Remove the top glass lid or wedge the front door ajar, and set the chamber exhaust fan to 100% in OrcaSlicer."
+    },
+    {
+      "issue": "Fine hair stringing across travel moves",
+      "rootCause": "Nozzle target temp too high for print speed or insufficient retraction on travel moves.",
+      "exactFix": "Lower nozzle temp to 215°C, set retraction distance to 0.6 mm at 35 mm/s, and enable OrcaSlicer wipe while retracting."
+    },
+    {
+      "issue": "First layer edge peeling or corner warping",
+      "rootCause": "Oily residue on textured PEI or inadequate bed temperature.",
+      "exactFix": "Scrub the PEI sheet with warm water and isopropyl-free degreasing dish soap, and set initial and subsequent layer bed temperatures to 60°C."
+    }
+  ],
+  "faq": [
+    {
+      "question": "Should I keep the K1C door closed and lid on for Sunlu PLA+ 2.0?",
+      "answer": "No, PLA+ has a glass transition temperature around 55-60°C, meaning enclosed ambient heat can induce heat creep jams; keep the top lid off or cracked open."
+    },
+    {
+      "question": "Why does the stock K1C hardened steel nozzle need 218°C instead of standard 205°C?",
+      "answer": "Hardened steel has lower thermal conductivity than brass, requiring an extra 5-10°C thermal offset to properly melt high-speed volumetric output."
+    },
+    {
+      "question": "What starting Pressure Advance value is recommended for this filament in OrcaSlicer?",
+      "answer": "A starting Pressure Advance value of 0.026 provides sharp corners on the K1C direct drive system, though fine-tuning between 0.022 and 0.030 via the calibration tab is recommended."
+    },
+    {
+      "question": "Can I exceed 286 mm/s on infill moves?",
+      "answer": "Exceeding 286 mm/s at 0.2mm layer height and 0.42mm line width surpasses the safe 24 mm³/s limit, resulting in severe underextrusion unless layer height or line width is reduced."
+    }
+  ]
+}

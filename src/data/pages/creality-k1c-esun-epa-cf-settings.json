@@ -1,0 +1,88 @@
+{
+  "slug": "creality-k1c-esun-epa-cf-settings",
+  "status": "completed",
+  "printer": {
+    "name": "Creality K1C",
+    "slug": "creality-k1c",
+    "vendor": "Creality",
+    "maxNozzleTempC": 300,
+    "maxBedTempC": 100,
+    "enclosed": true,
+    "extruderType": "Direct Drive",
+    "defaultNozzleMaterial": "Hardened Steel",
+    "maxVolumetricFlowBaseline": 26
+  },
+  "filament": {
+    "name": "eSUN ePA-CF",
+    "slug": "esun-epa-cf",
+    "brand": "eSUN",
+    "materialType": "PA-CF",
+    "minNozzleTempC": 265,
+    "maxNozzleTempC": 285,
+    "minBedTempC": 75,
+    "maxBedTempC": 90,
+    "volumetricFlowLimitMm3s": 11,
+    "isAbrasive": true,
+    "isHygroscopic": true,
+    "requiresEnclosure": true
+  },
+  "deterministicMath": {
+    "recommendedNozzleTempC": 275,
+    "recommendedBedTempC": 83,
+    "effectiveVolumetricFlowMm3s": 11,
+    "calculatedMaxPrintSpeedMmS": 131,
+    "requiresHardenedNozzleUpgrade": false,
+    "requiresFilamentDryer": true,
+    "enclosureWarning": false
+  },
+  "generatedAt": "2026-12-05T15:38:35.550Z",
+  "compatibilityVerdict": "Advanced Setup",
+  "heroSummary": "The Creality K1C handles abrasive eSUN ePA-CF straight out of the box thanks to its integrated hardened steel Unicorn nozzle and sealed passive enclosure. Printing throughput is capped at a safe max speed of 131 mm/s governed by an 11 mm³/s maximum volumetric flow rate to avoid under-extrusion.",
+  "retractionDistanceMm": 0.6,
+  "retractionSpeedMmS": 35,
+  "coolingFanMinPct": 0,
+  "coolingFanMaxPct": 20,
+  "firstLayerSpeedMmS": 30,
+  "bedSurfaceRecommendation": "Textured PEI Plate with Magigoo PA or PVP Glue Stick release agent",
+  "slicerTweaks": [
+    "Set Filament Max Volumetric Speed strictly to 11 mm³/s in OrcaSlicer to prevent high-speed under-extrusion and layer separation.",
+    "Disable the auxiliary chamber side fan entirely and set part cooling fan between 0% and 20% to maximize inter-layer bonding strength.",
+    "Tune Pressure Advance to approximately 0.040s and enable 0.6mm retraction with 35 mm/s retract speed to eliminate stringing without inducing heat creep.",
+    "Add an 8mm outer brim with a 0.1mm brim-object gap to counteract internal nylon crystallization shrinkage on sharp geometry."
+  ],
+  "troubleshootingMatrix": [
+    {
+      "issue": "Interlayer cracking and delamination",
+      "rootCause": "Excessive part cooling or chamber draft causing thermal stress and rapid nylon crystallization.",
+      "exactFix": "Turn off the K1C auxiliary side fan, set part cooling fan to 0-15%, keep top lid and front door closed, and preheat bed to 85°C for 15 minutes before printing."
+    },
+    {
+      "issue": "Fuzzy texture, oozing, and severe stringing",
+      "rootCause": "Moisture absorption in hygroscopic nylon creating micro-steam explosions in the melt zone.",
+      "exactFix": "Bake the spool in an active filament dryer at 80°C for 8 to 12 hours and feed filament directly from a heated dry box via PTFE tubing."
+    },
+    {
+      "issue": "First layer warping or corner lifting",
+      "rootCause": "High thermal shrinkage coefficient of polyamide breaking adhesion to the PEI sheet.",
+      "exactFix": "Clean bed with hot soapy water, apply a fresh thin layer of PVP glue stick, increase bed temperature to 85°C, and lower initial layer speed to 25-30 mm/s."
+    }
+  ],
+  "faq": [
+    {
+      "question": "Does the Creality K1C need a nozzle upgrade to print eSUN ePA-CF?",
+      "answer": "No. The K1C comes factory-equipped with a bimetallic Unicorn nozzle featuring a hardened steel tip, making it fully capable of handling abrasive carbon-fiber filled filaments."
+    },
+    {
+      "question": "Should the top glass lid and front door remain closed during printing?",
+      "answer": "Yes. Nylon requires high ambient thermal stability to prevent rapid contraction; keep the enclosure fully sealed and keep the internal auxiliary fan turned off."
+    },
+    {
+      "question": "Why is the printing speed restricted to 131 mm/s?",
+      "answer": "At a 0.2mm layer height and 0.42mm line width, 131 mm/s reaches the 11 mm³/s maximum volumetric melt threshold of ePA-CF, preventing severe cold-extrusion and gear slipping."
+    },
+    {
+      "question": "Can eSUN ePA-CF be printed directly out of the vacuum-sealed packaging?",
+      "answer": "No. Even factory-sealed spools contain residual ambient moisture; ePA-CF must be dried at 80°C for at least 8 hours prior to printing to prevent voids and brittle parts."
+    }
+  ]
+}

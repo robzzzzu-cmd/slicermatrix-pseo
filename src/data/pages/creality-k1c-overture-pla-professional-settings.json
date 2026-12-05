@@ -1,0 +1,88 @@
+{
+  "slug": "creality-k1c-overture-pla-professional-settings",
+  "status": "completed",
+  "printer": {
+    "name": "Creality K1C",
+    "slug": "creality-k1c",
+    "vendor": "Creality",
+    "maxNozzleTempC": 300,
+    "maxBedTempC": 100,
+    "enclosed": true,
+    "extruderType": "Direct Drive",
+    "defaultNozzleMaterial": "Hardened Steel",
+    "maxVolumetricFlowBaseline": 26
+  },
+  "filament": {
+    "name": "Overture PLA Professional",
+    "slug": "overture-pla-professional",
+    "brand": "Overture",
+    "materialType": "PLA+",
+    "minNozzleTempC": 200,
+    "maxNozzleTempC": 220,
+    "minBedTempC": 50,
+    "maxBedTempC": 65,
+    "volumetricFlowLimitMm3s": 21,
+    "isAbrasive": false,
+    "isHygroscopic": false,
+    "requiresEnclosure": false
+  },
+  "deterministicMath": {
+    "recommendedNozzleTempC": 210,
+    "recommendedBedTempC": 58,
+    "effectiveVolumetricFlowMm3s": 21,
+    "calculatedMaxPrintSpeedMmS": 250,
+    "requiresHardenedNozzleUpgrade": false,
+    "requiresFilamentDryer": false,
+    "enclosureWarning": false
+  },
+  "generatedAt": "2026-12-05T15:40:51.155Z",
+  "compatibilityVerdict": "Optimal Match",
+  "heroSummary": "The Creality K1C handles Overture PLA Professional out of the box with exceptional reliability, pushing up to 250 mm/s based on an effective 21 mm³/s volumetric flow limit. While the stock hardened steel nozzle handles this filament easily, keep the top lid vented or door unlatched to prevent heat creep in the fully enclosed chamber.",
+  "retractionDistanceMm": 0.5,
+  "retractionSpeedMmS": 40,
+  "coolingFanMinPct": 90,
+  "coolingFanMaxPct": 100,
+  "firstLayerSpeedMmS": 35,
+  "bedSurfaceRecommendation": "Textured PEI Plate (clean with Isopropyl Alcohol, no adhesive required)",
+  "slicerTweaks": [
+    "Cap the Max Volumetric Speed at 21 mm³/s in the Filament Profile to prevent high-speed underextrusion.",
+    "Set the Pressure Advance to 0.022 s in OrcaSlicer to sharpen corners at the 250 mm/s target print speed.",
+    "Configure Part Cooling Fan threshold to 100% and enable the Auxiliary Cooling Fan at 50-70% for steep overhangs.",
+    "Set Hotend Temperature to 215°C for high-speed infill/walls to offset the slightly lower thermal conductivity of the stock hardened steel nozzle."
+  ],
+  "troubleshootingMatrix": [
+    {
+      "issue": "Extruder clicking and mid-print clogging (Heat Creep)",
+      "rootCause": "Printing PLA in a fully sealed enclosure causes the chamber temperature to exceed 35°C, softening the filament prematurely before the melt zone.",
+      "exactFix": "Remove the top glass lid or prop the front door open, and keep the chamber exhaust fan running at 80%."
+    },
+    {
+      "issue": "Corner lifting and warping on large flat prints",
+      "rootCause": "Bed temperature set too low or residual finger oils contaminating the textured PEI surface.",
+      "exactFix": "Scrub the build plate with warm water and Dawn dish soap, then set bed temperature to 58°C with the first layer at 62°C."
+    },
+    {
+      "issue": "Brittle layer adhesion at speeds above 200 mm/s",
+      "rootCause": "The hardened steel nozzle conducts heat slower than brass, leading to incomplete polymer melting at high volumetric flow rates.",
+      "exactFix": "Increase nozzle temperature by 5°C to 215°C and verify the volumetric flow limit does not exceed 21 mm³/s."
+    }
+  ],
+  "faq": [
+    {
+      "question": "Can I keep the Creality K1C door and top lid closed when printing Overture PLA Pro?",
+      "answer": "No, keeping the enclosure sealed traps heat, which softens PLA before it reaches the hotend and causes extruder gear jams. Always vent the top lid or leave the door slightly ajar."
+    },
+    {
+      "question": "Does the stock hardened steel nozzle on the K1C require temperature adjustments for PLA+?",
+      "answer": "Yes, hardened steel transfers heat slower than standard brass, so setting nozzle temperature to 215°C (5°C above standard target) ensures optimal layer welding at high speeds."
+    },
+    {
+      "question": "Do I need glue stick on the K1C textured PEI sheet for this filament?",
+      "answer": "No adhesive is needed; Overture PLA Professional adheres aggressively to clean textured PEI at 58°C and releases automatically once cooled below 35°C."
+    },
+    {
+      "question": "What is the maximum practical print speed for Overture PLA Pro on the K1C?",
+      "answer": "Given the hotend's reliable 21 mm³/s volumetric flow limit at standard 0.2mm layer height and 0.42mm line width, the safe maximum speed is 250 mm/s."
+    }
+  ]
+}

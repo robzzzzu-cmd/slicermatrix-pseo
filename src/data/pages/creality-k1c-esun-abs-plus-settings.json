@@ -1,0 +1,88 @@
+{
+  "slug": "creality-k1c-esun-abs-plus-settings",
+  "status": "completed",
+  "printer": {
+    "name": "Creality K1C",
+    "slug": "creality-k1c",
+    "vendor": "Creality",
+    "maxNozzleTempC": 300,
+    "maxBedTempC": 100,
+    "enclosed": true,
+    "extruderType": "Direct Drive",
+    "defaultNozzleMaterial": "Hardened Steel",
+    "maxVolumetricFlowBaseline": 26
+  },
+  "filament": {
+    "name": "eSUN ABS+",
+    "slug": "esun-abs-plus",
+    "brand": "eSUN",
+    "materialType": "ABS+",
+    "minNozzleTempC": 240,
+    "maxNozzleTempC": 260,
+    "minBedTempC": 90,
+    "maxBedTempC": 105,
+    "volumetricFlowLimitMm3s": 18,
+    "isAbrasive": false,
+    "isHygroscopic": true,
+    "requiresEnclosure": true
+  },
+  "deterministicMath": {
+    "recommendedNozzleTempC": 250,
+    "recommendedBedTempC": 98,
+    "effectiveVolumetricFlowMm3s": 18,
+    "calculatedMaxPrintSpeedMmS": 214,
+    "requiresHardenedNozzleUpgrade": false,
+    "requiresFilamentDryer": true,
+    "enclosureWarning": false
+  },
+  "generatedAt": "2026-12-05T15:37:07.171Z",
+  "compatibilityVerdict": "Optimal Match",
+  "heroSummary": "The Creality K1C handles eSUN ABS+ effortlessly out of the box thanks to its fully enclosed build chamber, achieving reliable print speeds up to 214 mm/s at an 18 mm³/s volumetric flow limit. Its hardened steel nozzle and 100°C heated bed easily maintain the thermal conditions needed to mitigate ABS warping without hardware modifications.",
+  "retractionDistanceMm": 0.6,
+  "retractionSpeedMmS": 40,
+  "coolingFanMinPct": 10,
+  "coolingFanMaxPct": 25,
+  "firstLayerSpeedMmS": 30,
+  "bedSurfaceRecommendation": "Textured PEI Plate with a thin layer of PVA glue stick or specialized ABS bed adhesive",
+  "slicerTweaks": [
+    "Set Max Volumetric Speed to 18 mm³/s under Filament Settings to prevent under-extrusion at high print speeds.",
+    "Disable the auxiliary side cooling fan completely and limit the main part cooling fan between 10% and 25% to prevent interlayer splitting.",
+    "Set the bed temperature to 98°C for all layers and implement a 10-minute chamber pre-heat soak before starting the print.",
+    "Enable a 5mm outer brim with a 0.1mm brim-object gap in OrcaSlicer to reinforce corner adhesion on large footprints."
+  ],
+  "troubleshootingMatrix": [
+    {
+      "issue": "Corner Lifting and Bed Detachment",
+      "rootCause": "Thermal contraction due to draft exposure or insufficient initial chamber soaking at high bed temperatures.",
+      "exactFix": "Preheat the bed to 98°C with the door closed for 10-15 minutes prior to printing, clean the textured PEI sheet with dish soap, and apply a thin layer of glue stick."
+    },
+    {
+      "issue": "Layer Separation / Delamination",
+      "rootCause": "Excessive part cooling or printing below the optimal glass transition bonding window.",
+      "exactFix": "Increase nozzle temperature to 255°C, turn off the side auxiliary fan entirely in OrcaSlicer, and cap part cooling fan speed to 20% max."
+    },
+    {
+      "issue": "Stringing and Surface Blobs",
+      "rootCause": "Moisture absorption in the hygroscopic ABS+ filament or insufficient direct drive retraction.",
+      "exactFix": "Dry the filament spool in a dedicated dryer at 65°C for 6 hours, and set retraction distance to 0.6mm with a 40 mm/s retraction speed."
+    }
+  ],
+  "faq": [
+    {
+      "question": "Can the Creality K1C reach the necessary bed temperature for eSUN ABS+?",
+      "answer": "Yes, the K1C reaches up to 100°C. Setting the bed to 98°C provides optimal thermal bonding for eSUN ABS+, which has a lower shrinkage profile than standard ABS."
+    },
+    {
+      "question": "Do I need to leave the top lid on or off when printing ABS+ on the K1C?",
+      "answer": "Keep the top lid on and the front glass door closed at all times to maintain a warm internal chamber and prevent layer splitting and warping."
+    },
+    {
+      "question": "Does eSUN ABS+ cause nozzle wear on the stock K1C hotend?",
+      "answer": "No, eSUN ABS+ is an unmodified polymer alloy that is non-abrasive, though the K1C comes standard with a wear-resistant hardened steel 'Unicorn' nozzle anyway."
+    },
+    {
+      "question": "Why is my K1C side auxiliary fan causing print failures with ABS+?",
+      "answer": "High-velocity directional air cools ABS+ too rapidly, inducing internal stresses that cause immediate cracking. Disable the auxiliary fan completely in your filament cooling profile."
+    }
+  ]
+}

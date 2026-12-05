@@ -1,0 +1,88 @@
+{
+  "slug": "creality-k1c-polymaker-fiberon-pa612-cf15-settings",
+  "status": "completed",
+  "printer": {
+    "name": "Creality K1C",
+    "slug": "creality-k1c",
+    "vendor": "Creality",
+    "maxNozzleTempC": 300,
+    "maxBedTempC": 100,
+    "enclosed": true,
+    "extruderType": "Direct Drive",
+    "defaultNozzleMaterial": "Hardened Steel",
+    "maxVolumetricFlowBaseline": 26
+  },
+  "filament": {
+    "name": "Polymaker Fiberon PA612-CF15",
+    "slug": "polymaker-fiberon-pa612-cf15",
+    "brand": "Polymaker",
+    "materialType": "PA612-CF",
+    "minNozzleTempC": 275,
+    "maxNozzleTempC": 295,
+    "minBedTempC": 45,
+    "maxBedTempC": 55,
+    "volumetricFlowLimitMm3s": 12,
+    "isAbrasive": true,
+    "isHygroscopic": true,
+    "requiresEnclosure": true
+  },
+  "deterministicMath": {
+    "recommendedNozzleTempC": 285,
+    "recommendedBedTempC": 50,
+    "effectiveVolumetricFlowMm3s": 12,
+    "calculatedMaxPrintSpeedMmS": 143,
+    "requiresHardenedNozzleUpgrade": false,
+    "requiresFilamentDryer": true,
+    "enclosureWarning": false
+  },
+  "generatedAt": "2026-12-05T15:30:56.644Z",
+  "compatibilityVerdict": "Advanced Setup",
+  "heroSummary": "The Creality K1C handles Polymaker Fiberon PA612-CF15 directly out of the box thanks to its factory hardened steel nozzle and fully enclosed chamber, achieving reliable print speeds up to 143 mm/s capped by a 12 mm³/s volumetric flow limit. As an engineering polyamide, thorough pre-drying and careful chamber heat management are essential to prevent moisture popping and maintain structural integrity.",
+  "retractionDistanceMm": 0.6,
+  "retractionSpeedMmS": 35,
+  "coolingFanMinPct": 0,
+  "coolingFanMaxPct": 20,
+  "firstLayerSpeedMmS": 30,
+  "bedSurfaceRecommendation": "Textured PEI Plate + PVP glue stick or specialized nylon adhesive (e.g., Magigoo PA)",
+  "slicerTweaks": [
+    "Set Maximum Volumetric Speed to 12 mm³/s in the filament profile to cap continuous throughput safely below extruder skipping limits.",
+    "Configure part cooling fan to 0% for standard layers and set a maximum threshold of 20% only when layer time falls below 8 seconds.",
+    "Enable Wipe While Retracting with a 1.0 mm wipe distance to prevent carbon-fiber whisker stringing across travel moves.",
+    "Set First Layer Nozzle Temperature to 290°C and subsequent layers to 285°C, with Bed Temperature locked at 50°C throughout."
+  ],
+  "troubleshootingMatrix": [
+    {
+      "issue": "Rough outer surface texture with popping noises during extrusion",
+      "rootCause": "Severe moisture absorption in the PA612 polymer matrix boiling into steam at 285°C.",
+      "exactFix": "Dry the spool in a dedicated blast-drying oven at 80°C for at least 8 to 12 hours before printing, and feed directly from an active dry box."
+    },
+    {
+      "issue": "Severe bed warping or PEI coating pull-off on sharp corners",
+      "rootCause": "Polyamide thermal contraction pulling directly against bare PEI without a sacrificial release interface.",
+      "exactFix": "Apply an even layer of PVP glue stick or Magigoo PA on the textured PEI plate, keep the K1C door closed, and maintain bed temperature strictly at 50°C."
+    },
+    {
+      "issue": "Intermittent nozzle clogging or partial under-extrusion during infill",
+      "rootCause": "Exceeding the melt capacity of 12 mm³/s or debris accumulation from chopped carbon fiber strands in a standard 0.4mm orifice.",
+      "exactFix": "Ensure Max Volumetric Speed is clamped to 12 mm³/s in OrcaSlicer, increase nozzle temperature to 290°C, or transition to a 0.6mm hardened steel nozzle."
+    }
+  ],
+  "faq": [
+    {
+      "question": "Can the Creality K1C print Fiberon PA612-CF15 with its stock nozzle?",
+      "answer": "Yes, the K1C comes factory-equipped with a hardened steel-tipped unicorn nozzle that easily resists the abrasive wear of 15% chopped carbon fibers."
+    },
+    {
+      "question": "Should the top lid and front door of the K1C remain closed during printing?",
+      "answer": "Yes, keep the chamber fully enclosed to stabilize ambient temperatures and eliminate drafts, though active chamber heating is not necessary since PA612 exhibits exceptionally low warpage."
+    },
+    {
+      "question": "Why is the recommended bed temperature set to only 50°C for a nylon material?",
+      "answer": "Polymaker formulated Fiberon PA612-CF15 with high dimensional stability; exceeding 55°C on the bed can soften the base layer excessively and induce premature edge detachment."
+    },
+    {
+      "question": "What max print speed can I configure for standard 0.2mm layer heights?",
+      "answer": "With a 0.4mm nozzle and 0.42mm line width, the maximum print speed is 143 mm/s, which aligns perfectly with the 12 mm³/s volumetric flow threshold."
+    }
+  ]
+}

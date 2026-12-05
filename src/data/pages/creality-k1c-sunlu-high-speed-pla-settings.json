@@ -1,0 +1,88 @@
+{
+  "slug": "creality-k1c-sunlu-high-speed-pla-settings",
+  "status": "completed",
+  "printer": {
+    "name": "Creality K1C",
+    "slug": "creality-k1c",
+    "vendor": "Creality",
+    "maxNozzleTempC": 300,
+    "maxBedTempC": 100,
+    "enclosed": true,
+    "extruderType": "Direct Drive",
+    "defaultNozzleMaterial": "Hardened Steel",
+    "maxVolumetricFlowBaseline": 26
+  },
+  "filament": {
+    "name": "Sunlu High Speed PLA",
+    "slug": "sunlu-high-speed-pla",
+    "brand": "Sunlu",
+    "materialType": "HS-PLA",
+    "minNozzleTempC": 210,
+    "maxNozzleTempC": 235,
+    "minBedTempC": 55,
+    "maxBedTempC": 65,
+    "volumetricFlowLimitMm3s": 26,
+    "isAbrasive": false,
+    "isHygroscopic": false,
+    "requiresEnclosure": false
+  },
+  "deterministicMath": {
+    "recommendedNozzleTempC": 223,
+    "recommendedBedTempC": 60,
+    "effectiveVolumetricFlowMm3s": 26,
+    "calculatedMaxPrintSpeedMmS": 310,
+    "requiresHardenedNozzleUpgrade": false,
+    "requiresFilamentDryer": false,
+    "enclosureWarning": false
+  },
+  "generatedAt": "2026-12-05T15:50:11.056Z",
+  "compatibilityVerdict": "Optimal Match",
+  "heroSummary": "The Creality K1C handles Sunlu High Speed PLA straight out of the box with exceptional throughput, easily reaching safe sustained print speeds of 310 mm/s at a 26 mm³/s maximum volumetric flow rate. The stock direct drive extruder and hardened steel Unicorn nozzle provide ideal thermal stability, though the top glass cover or front door should be cracked open to avoid heat creep during prolonged runs.",
+  "retractionDistanceMm": 0.5,
+  "retractionSpeedMmS": 40,
+  "coolingFanMinPct": 80,
+  "coolingFanMaxPct": 100,
+  "firstLayerSpeedMmS": 35,
+  "bedSurfaceRecommendation": "Textured PEI Plate (clean with Isopropyl Alcohol or warm soapy water, no adhesive required)",
+  "slicerTweaks": [
+    "Set Maximum Volumetric Speed to 26 mm³/s under Filament Settings > Basic Information to prevent under-extrusion at high feed rates.",
+    "Set Pressure Advance to 0.024 s in OrcaSlicer to sharpen corners and eliminate bulges at high acceleration transitions.",
+    "Configure Part Cooling Fan auxiliary side fan to 70% and main print head fan to 100% to freeze high-speed bridges rapidly.",
+    "Keep Top Lid vented or door ajar and verify Chamber Temperature stays below 35°C to avoid cold-end heat creep clogs."
+  ],
+  "troubleshootingMatrix": [
+    {
+      "issue": "Extruder clicking and under-extrusion mid-print",
+      "rootCause": "Heat creep caused by running high bed temperatures inside a fully sealed chamber, softening the PLA before the heatbreak.",
+      "exactFix": "Remove the top glass lid or prop the front door open, and ensure the heat sink cooling fan is operating at 100%."
+    },
+    {
+      "issue": "Corner bulging and uneven seam lines at high speed",
+      "rootCause": "Mismatched Pressure Advance value failing to compensate for high nozzle pressure during deceleration.",
+      "exactFix": "Run the OrcaSlicer PA Line/Pattern calibration pattern and dial Pressure Advance to between 0.022 and 0.026 s."
+    },
+    {
+      "issue": "First layer poor adhesion or edge lifting",
+      "rootCause": "Surface fingerprint oils or excessive first layer print speed disrupting high-speed PLA adhesion.",
+      "exactFix": "Wash the textured PEI sheet with dish soap and warm water, level bed at 60°C, and cap first layer speed to 35 mm/s."
+    }
+  ],
+  "faq": [
+    {
+      "question": "Do I need to leave the Creality K1C door or lid open when printing Sunlu HS-PLA?",
+      "answer": "Yes, leaving the top glass lid off or propped open is strongly advised because PLA has a low glass transition temperature (~60°C) and the enclosed K1C chamber can quickly induce heat creep and extruder jams."
+    },
+    {
+      "question": "Can the stock K1C hardened steel nozzle reach the required flow rate for Sunlu HS-PLA?",
+      "answer": "Yes, the K1C's integrated Unicorn bi-metal nozzle with hardened tip melts Sunlu HS-PLA reliably up to 26 mm³/s when printed at the target temperature of 223°C."
+    },
+    {
+      "question": "What is the true maximum print speed achievable with this configuration?",
+      "answer": "At standard 0.2mm layer height and 0.42mm line width, the 26 mm³/s volumetric flow limit safely yields a sustained linear speed of 310 mm/s."
+    },
+    {
+      "question": "Is Sunlu High Speed PLA abrasive to the extruder or nozzle?",
+      "answer": "No, standard Sunlu HS-PLA contains no abrasive fibers or particles; the stock hardened steel nozzle will see zero premature wear."
+    }
+  ]
+}

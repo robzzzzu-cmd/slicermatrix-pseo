@@ -1,0 +1,88 @@
+{
+  "slug": "creality-k1c-overture-rock-pla-settings",
+  "status": "completed",
+  "printer": {
+    "name": "Creality K1C",
+    "slug": "creality-k1c",
+    "vendor": "Creality",
+    "maxNozzleTempC": 300,
+    "maxBedTempC": 100,
+    "enclosed": true,
+    "extruderType": "Direct Drive",
+    "defaultNozzleMaterial": "Hardened Steel",
+    "maxVolumetricFlowBaseline": 26
+  },
+  "filament": {
+    "name": "Overture Rock PLA",
+    "slug": "overture-rock-pla",
+    "brand": "Overture",
+    "materialType": "Matte PLA",
+    "minNozzleTempC": 195,
+    "maxNozzleTempC": 220,
+    "minBedTempC": 50,
+    "maxBedTempC": 60,
+    "volumetricFlowLimitMm3s": 16,
+    "isAbrasive": true,
+    "isHygroscopic": false,
+    "requiresEnclosure": false
+  },
+  "deterministicMath": {
+    "recommendedNozzleTempC": 208,
+    "recommendedBedTempC": 55,
+    "effectiveVolumetricFlowMm3s": 16,
+    "calculatedMaxPrintSpeedMmS": 190,
+    "requiresHardenedNozzleUpgrade": false,
+    "requiresFilamentDryer": false,
+    "enclosureWarning": false
+  },
+  "generatedAt": "2026-12-05T15:46:31.794Z",
+  "compatibilityVerdict": "Optimal Match",
+  "heroSummary": "The Creality K1C handles Overture Rock PLA seamlessly out of the box thanks to its factory-installed hardened steel nozzle and direct-drive extruder. With a volumetric flow limit of 16 mm³/s, it reliably achieves safe print speeds up to 190 mm/s at standard layer heights without risking nozzle abrasion.",
+  "retractionDistanceMm": 0.6,
+  "retractionSpeedMmS": 35,
+  "coolingFanMinPct": 80,
+  "coolingFanMaxPct": 100,
+  "firstLayerSpeedMmS": 35,
+  "bedSurfaceRecommendation": "Textured PEI Plate (clean with Isopropyl Alcohol or warm soapy water, no adhesive required)",
+  "slicerTweaks": [
+    "Cap the Max Volumetric Speed at 16 mm³/s in the filament profile to prevent under-extrusion at high line speeds.",
+    "Set outer wall speed to 120 mm/s and inner walls to 180-190 mm/s to ensure consistent matte surface sheen across varying layer times.",
+    "Enable Pressure Advance calibration with an initial direct-drive starting value of 0.038 s to sharpen corners without blobbing.",
+    "Keep the top enclosure cover cracked open or slightly vented during prolonged PLA jobs to eliminate the risk of heat creep."
+  ],
+  "troubleshootingMatrix": [
+    {
+      "issue": "Intermittent clogging or extrusion skipping during long prints",
+      "rootCause": "Chamber heat buildup inside the enclosed K1C causing PLA to soften in the cold zone (heat creep).",
+      "exactFix": "Remove the top glass lid or prop it open with a riser, and ensure the side auxiliary cooling fan is running properly."
+    },
+    {
+      "issue": "Variable surface finish with glossy and matte patches",
+      "rootCause": "Inconsistent print speeds or variable layer cooling times causing polymer crystallization variations.",
+      "exactFix": "Clamp maximum volumetric flow to 16 mm³/s and homogenize wall print speeds within a narrow 100-140 mm/s band."
+    },
+    {
+      "issue": "Weak layer adhesion along Z-seams or high-speed segments",
+      "rootCause": "Mineral/rock fillers reduce interlayer polymer bonding when printed at excessively high flow rates or cold temps.",
+      "exactFix": "Increase nozzle temperature by 5°C (to 213°C) and reduce outer wall acceleration to 3000 mm/s²."
+    }
+  ],
+  "faq": [
+    {
+      "question": "Can I use the stock 0.4mm nozzle on the Creality K1C with Overture Rock PLA?",
+      "answer": "Yes. The Creality K1C comes standard with a wear-resistant hardened steel-tipped Unicorn nozzle, which safely resists the mineral particle abrasion in Rock PLA."
+    },
+    {
+      "question": "Should I print Overture Rock PLA with the K1C door closed?",
+      "answer": "It is strongly recommended to crack the front door or vent the top glass lid, as PLA softens easily if ambient chamber temperatures exceed 35°C."
+    },
+    {
+      "question": "Why does my print speed cap out at 190 mm/s when the K1C can do 600 mm/s?",
+      "answer": "Overture Rock PLA has a maximum effective flow rate of 16 mm³/s; exceeding 190 mm/s on a 0.4mm nozzle at 0.2mm layer height exceeds the melt rate and causes severe under-extrusion."
+    },
+    {
+      "question": "Does Overture Rock PLA require active filament drying before printing?",
+      "answer": "Rock PLA is not notably hygroscopic compared to nylon or PETG, but drying at 45°C for 4 hours can reduce fine stringing and improve surface consistency if left open in high humidity."
+    }
+  ]
+}

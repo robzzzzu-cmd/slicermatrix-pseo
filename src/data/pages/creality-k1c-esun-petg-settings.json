@@ -1,0 +1,88 @@
+{
+  "slug": "creality-k1c-esun-petg-settings",
+  "status": "completed",
+  "printer": {
+    "name": "Creality K1C",
+    "slug": "creality-k1c",
+    "vendor": "Creality",
+    "maxNozzleTempC": 300,
+    "maxBedTempC": 100,
+    "enclosed": true,
+    "extruderType": "Direct Drive",
+    "defaultNozzleMaterial": "Hardened Steel",
+    "maxVolumetricFlowBaseline": 26
+  },
+  "filament": {
+    "name": "eSUN PETG",
+    "slug": "esun-petg",
+    "brand": "eSUN",
+    "materialType": "PETG",
+    "minNozzleTempC": 230,
+    "maxNozzleTempC": 250,
+    "minBedTempC": 70,
+    "maxBedTempC": 85,
+    "volumetricFlowLimitMm3s": 14,
+    "isAbrasive": false,
+    "isHygroscopic": true,
+    "requiresEnclosure": false
+  },
+  "deterministicMath": {
+    "recommendedNozzleTempC": 240,
+    "recommendedBedTempC": 78,
+    "effectiveVolumetricFlowMm3s": 14,
+    "calculatedMaxPrintSpeedMmS": 167,
+    "requiresHardenedNozzleUpgrade": false,
+    "requiresFilamentDryer": true,
+    "enclosureWarning": false
+  },
+  "generatedAt": "2026-12-05T15:35:57.756Z",
+  "compatibilityVerdict": "Optimal Match",
+  "heroSummary": "The Creality K1C handles eSUN PETG exceptionally well, reaching safe printing speeds up to 167 mm/s constrained by a 14 mm³/s maximum volumetric flow ceiling. The stock hardened steel nozzle and direct-drive extruder provide reliable feeding, though propping the top lid open is advised to avoid heat creep in the enclosure.",
+  "retractionDistanceMm": 0.6,
+  "retractionSpeedMmS": 35,
+  "coolingFanMinPct": 20,
+  "coolingFanMaxPct": 50,
+  "firstLayerSpeedMmS": 30,
+  "bedSurfaceRecommendation": "Textured PEI Plate with a PVP glue stick barrier/release agent",
+  "slicerTweaks": [
+    "Cap 'Max volumetric speed' at 14 mm³/s in the filament profile to prevent extrusion bottlenecking during high-speed moves.",
+    "Tune Pressure Advance in OrcaSlicer to approximately 0.036 s to eliminate bulging corners without causing under-extrusion.",
+    "Disable the K1C auxiliary chamber side fan entirely to prevent uneven shrinkage and weak layer bonding.",
+    "Enable 'Wipe while retracting' set to 2 mm with travel speed increased to 350 mm/s to minimize PETG wisps and oozing."
+  ],
+  "troubleshootingMatrix": [
+    {
+      "issue": "Excessive cobweb stringing and nozzle buildup",
+      "rootCause": "PETG is hygroscopic and tends to ooze when saturated with atmospheric moisture or printed too hot.",
+      "exactFix": "Dehydrate filament at 65°C for 6 hours and reduce nozzle temperature by 5°C (to 235°C) in OrcaSlicer."
+    },
+    {
+      "issue": "PEI sheet damage upon print removal",
+      "rootCause": "PETG creates an overly aggressive chemical bond directly onto PEI surfaces at 75-80°C bed temperatures.",
+      "exactFix": "Apply an even layer of washable glue stick to serve as a sacrificial release agent before initiating the print."
+    },
+    {
+      "issue": "Delamination between layers along the Z-axis",
+      "rootCause": "Overcooling from the print head or side auxiliary fan cooling the extruded bead before molecular fusion.",
+      "exactFix": "Limit part cooling fan max speed to 50%, turn off the auxiliary fan, and raise nozzle temperature to 245°C."
+    }
+  ],
+  "faq": [
+    {
+      "question": "Should the Creality K1C door and lid be closed when printing eSUN PETG?",
+      "answer": "Keep the front door shut to avoid drafts, but remove or prop open the top glass lid to keep internal chamber temperatures below 40°C, preventing heat creep."
+    },
+    {
+      "question": "Why cap the print speed at 167 mm/s if the K1C can reach 600 mm/s?",
+      "answer": "At a standard 0.4mm nozzle with 0.2mm layer height and 0.42mm line width, 167 mm/s corresponds to the physical 14 mm³/s volumetric melt limit of standard PETG."
+    },
+    {
+      "question": "Can I use the textured PEI plate without glue stick?",
+      "answer": "It is not recommended; PETG can permanently fuse to bare PEI and rip the coating off the spring steel sheet during part removal."
+    },
+    {
+      "question": "Does eSUN PETG require drying fresh out of the vacuum bag?",
+      "answer": "Yes, factory packaging frequently contains residual moisture that causes immediate stringing and internal voids; pre-drying at 65°C ensures optimal results."
+    }
+  ]
+}

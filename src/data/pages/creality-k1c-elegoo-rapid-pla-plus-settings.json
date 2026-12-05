@@ -1,0 +1,88 @@
+{
+  "slug": "creality-k1c-elegoo-rapid-pla-plus-settings",
+  "status": "completed",
+  "printer": {
+    "name": "Creality K1C",
+    "slug": "creality-k1c",
+    "vendor": "Creality",
+    "maxNozzleTempC": 300,
+    "maxBedTempC": 100,
+    "enclosed": true,
+    "extruderType": "Direct Drive",
+    "defaultNozzleMaterial": "Hardened Steel",
+    "maxVolumetricFlowBaseline": 26
+  },
+  "filament": {
+    "name": "Elegoo Rapid PLA+",
+    "slug": "elegoo-rapid-pla-plus",
+    "brand": "Elegoo",
+    "materialType": "HS-PLA+",
+    "minNozzleTempC": 210,
+    "maxNozzleTempC": 230,
+    "minBedTempC": 55,
+    "maxBedTempC": 65,
+    "volumetricFlowLimitMm3s": 25,
+    "isAbrasive": false,
+    "isHygroscopic": false,
+    "requiresEnclosure": false
+  },
+  "deterministicMath": {
+    "recommendedNozzleTempC": 220,
+    "recommendedBedTempC": 60,
+    "effectiveVolumetricFlowMm3s": 25,
+    "calculatedMaxPrintSpeedMmS": 298,
+    "requiresHardenedNozzleUpgrade": false,
+    "requiresFilamentDryer": false,
+    "enclosureWarning": false
+  },
+  "generatedAt": "2026-12-05T16:01:36.122Z",
+  "compatibilityVerdict": "Optimal Match",
+  "heroSummary": "The Creality K1C handles Elegoo Rapid PLA+ natively with exceptional reliability, pushing up to 298 mm/s based on a calculated 25 mm³/s volumetric flow limit. While the stock hardened steel nozzle handles the thermal requirements effortlessly, keep the top lid or front door ajar during long prints to prevent chamber heat creep.",
+  "retractionDistanceMm": 0.5,
+  "retractionSpeedMmS": 40,
+  "coolingFanMinPct": 80,
+  "coolingFanMaxPct": 100,
+  "firstLayerSpeedMmS": 40,
+  "bedSurfaceRecommendation": "Textured PEI Plate (clean with Isopropyl Alcohol or warm soapy water, no glue required)",
+  "slicerTweaks": [
+    "Set Max Volumetric Speed to 25 mm³/s under Filament Settings > Basic Information to automatically cap movement speed at the safe 298 mm/s threshold.",
+    "Enable Auxiliary Part Cooling Fan at 60-80% to ensure overhangs and fine details solidify instantly at high travel speeds.",
+    "Set Pressure Advance to approximately 0.022-0.026 s for crisp corners and minimal bulging during rapid acceleration.",
+    "Configure Part Cooling Fan activation to trigger after layer 3, ramping from 80% to 100% to maximize bed adhesion on initial layers."
+  ],
+  "troubleshootingMatrix": [
+    {
+      "issue": "Extruder clicking and mid-print under-extrusion (Heat Creep)",
+      "rootCause": "Enclosed chamber air temperature rising above 35°C, causing early softening of the high-speed PLA+ filament inside the cold end.",
+      "exactFix": "Remove the top glass lid or prop the front door slightly open during printing, and verify the cold end heatsink fan is running at 100%."
+    },
+    {
+      "issue": "Corner bulging and rough seams at high acceleration",
+      "rootCause": "Uncalibrated Pressure Advance and high nozzle pressure drop due to the hardened steel nozzle's thermal lag.",
+      "exactFix": "Run OrcaSlicer's built-in Pressure Advance Line calibration and increase nozzle temperature by 5°C (to 225°C) to compensate for the hardened steel thermal gradient."
+    },
+    {
+      "issue": "Curling and drooping on sharp overhangs",
+      "rootCause": "Insufficient directional cooling at speeds exceeding 200 mm/s.",
+      "exactFix": "Increase the side auxiliary cooling fan speed to 70% and reduce overhang speed to 50 mm/s for overhangs steeper than 50 degrees in OrcaSlicer."
+    }
+  ],
+  "faq": [
+    {
+      "question": "Do I need to keep the K1C door open when printing Elegoo Rapid PLA+?",
+      "answer": "Yes, it is strongly recommended to tilt the top glass lid or crack the front door open. Rapid PLA+ softens at relatively low glass transition temperatures (~55-60°C), and an enclosed K1C chamber can quickly induce heat creep and extruder clogging."
+    },
+    {
+      "question": "Does the stock hardened steel nozzle on the K1C require temperature adjustments for PLA+?",
+      "answer": "Hardened steel conducts heat slightly slower than brass. Setting the hotend to 220°C–225°C maintains sufficient thermal transfer at 25 mm³/s flow rates without degradation."
+    },
+    {
+      "question": "Can I reach Creality's advertised 600 mm/s with this filament on the K1C?",
+      "answer": "At standard 0.2mm layer height and 0.42mm line width, the maximum volumetric flow rate of 25 mm³/s caps effective print speed at approximately 298 mm/s. Reaching 600 mm/s safely requires reducing layer height to 0.1mm or narrowing line width."
+    },
+    {
+      "question": "What is the recommended Z-hop configuration in OrcaSlicer for this setup?",
+      "answer": "Use Normal Z-hop with a height of 0.2mm and enable 'Only lift Z on top surfaces' or 'Spiral Z-hop' to prevent nozzle collisions with curled overhangs at high travel speeds."
+    }
+  ]
+}

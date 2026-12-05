@@ -1,0 +1,88 @@
+{
+  "slug": "creality-k1c-bambu-paht-cf-settings",
+  "status": "completed",
+  "printer": {
+    "name": "Creality K1C",
+    "slug": "creality-k1c",
+    "vendor": "Creality",
+    "maxNozzleTempC": 300,
+    "maxBedTempC": 100,
+    "enclosed": true,
+    "extruderType": "Direct Drive",
+    "defaultNozzleMaterial": "Hardened Steel",
+    "maxVolumetricFlowBaseline": 26
+  },
+  "filament": {
+    "name": "Bambu PAHT-CF",
+    "slug": "bambu-paht-cf",
+    "brand": "Bambu Lab",
+    "materialType": "PAHT-CF",
+    "minNozzleTempC": 275,
+    "maxNozzleTempC": 295,
+    "minBedTempC": 90,
+    "maxBedTempC": 105,
+    "volumetricFlowLimitMm3s": 11,
+    "isAbrasive": true,
+    "isHygroscopic": true,
+    "requiresEnclosure": true
+  },
+  "deterministicMath": {
+    "recommendedNozzleTempC": 285,
+    "recommendedBedTempC": 98,
+    "effectiveVolumetricFlowMm3s": 11,
+    "calculatedMaxPrintSpeedMmS": 131,
+    "requiresHardenedNozzleUpgrade": false,
+    "requiresFilamentDryer": true,
+    "enclosureWarning": false
+  },
+  "generatedAt": "2026-12-05T15:34:56.305Z",
+  "compatibilityVerdict": "Advanced Setup",
+  "heroSummary": "The Creality K1C handles Bambu PAHT-CF out of the box thanks to its factory-installed hardened steel nozzle and enclosed chamber, topping out at a safe print speed of 131 mm/s at 11 mm³/s volumetric flow. Because PAHT-CF is extremely hygroscopic and sensitive to chamber drafts, maintaining dry filament and an actively heat-soaked enclosed environment is essential for structural integrity.",
+  "retractionDistanceMm": 0.6,
+  "retractionSpeedMmS": 35,
+  "coolingFanMinPct": 0,
+  "coolingFanMaxPct": 20,
+  "firstLayerSpeedMmS": 30,
+  "bedSurfaceRecommendation": "Textured PEI Plate with PVP glue stick or specialized PA bed adhesive as a release agent",
+  "slicerTweaks": [
+    "Set Max Volumetric Speed cap to 11 mm³/s in the Filament Settings to automatically throttle continuous print speeds to 131 mm/s.",
+    "Configure Extrusion / Flow Ratio to 0.98 and Pressure Advance to 0.038 s to prevent fiber-clumping and bulged corners.",
+    "Set Part Cooling Fan to 0% threshold for the first 5 layers, maintaining a maximum cooling limit of 20% only for overhangs under 25s layer time.",
+    "Enable a 5mm outer brim with 0.1mm brim-object gap and set First Layer Bed Temperature to 98°C with chamber preheating."
+  ],
+  "troubleshootingMatrix": [
+    {
+      "issue": "Interlayer delamination and weak mechanical strength in Z-axis",
+      "rootCause": "Excessive part cooling or printing in a cold enclosure causing severe thermal contraction between deposited tracks.",
+      "exactFix": "Keep the K1C top cover and front door completely closed, disable part cooling (0-10% max), and preheat the bed to 98°C for 20 minutes before starting."
+    },
+    {
+      "issue": "Severe stringing, rough surface texture, and extruder bubbling",
+      "rootCause": "Moisture absorption in the nylon matrix boiling out inside the 285°C melt zone.",
+      "exactFix": "Dry the filament spool in a blast dryer at 80°C for at least 8 to 12 hours before printing, and feed directly from a sealed dry box."
+    },
+    {
+      "issue": "Corner warping and lifting from the bed edges",
+      "rootCause": "Inadequate bed temperature combined with lack of adhesive release/bonding interface on the PEI sheet.",
+      "exactFix": "Apply a thin, uniform layer of glue stick to the textured PEI plate, increase bed temp to 98°C, and print with a 5-8mm brim."
+    }
+  ],
+  "faq": [
+    {
+      "question": "Does the Creality K1C need a nozzle upgrade for Bambu PAHT-CF?",
+      "answer": "No, the Creality K1C comes equipped with an integrated hardened steel-tipped unicorn nozzle that natively resists the abrasive wear of carbon fiber blends."
+    },
+    {
+      "question": "Can I print Bambu PAHT-CF with the K1C top lid removed?",
+      "answer": "No, PAHT-CF requires an enclosed chamber to trap ambient heat and avoid rapid cooling, which causes warping and layer split failures."
+    },
+    {
+      "question": "What max volumetric flow rate should I use in OrcaSlicer for this filament?",
+      "answer": "Cap the Maximum Volumetric Speed at 11 mm³/s in OrcaSlicer, which translates to a safe upper limit of 131 mm/s with standard 0.4mm nozzle geometry."
+    },
+    {
+      "question": "Why is glue stick necessary if the K1C uses a textured PEI plate?",
+      "answer": "High-temperature polyamides can chemically fuse with PEI coatings, causing plate tear-out upon part removal; the glue stick acts as an essential release barrier."
+    }
+  ]
+}

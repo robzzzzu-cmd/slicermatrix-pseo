@@ -1,0 +1,88 @@
+{
+  "slug": "creality-k1c-prusament-petg-settings",
+  "status": "completed",
+  "printer": {
+    "name": "Creality K1C",
+    "slug": "creality-k1c",
+    "vendor": "Creality",
+    "maxNozzleTempC": 300,
+    "maxBedTempC": 100,
+    "enclosed": true,
+    "extruderType": "Direct Drive",
+    "defaultNozzleMaterial": "Hardened Steel",
+    "maxVolumetricFlowBaseline": 26
+  },
+  "filament": {
+    "name": "Prusament PETG",
+    "slug": "prusament-petg",
+    "brand": "Prusament",
+    "materialType": "PETG",
+    "minNozzleTempC": 240,
+    "maxNozzleTempC": 255,
+    "minBedTempC": 75,
+    "maxBedTempC": 90,
+    "volumetricFlowLimitMm3s": 15,
+    "isAbrasive": false,
+    "isHygroscopic": true,
+    "requiresEnclosure": false
+  },
+  "deterministicMath": {
+    "recommendedNozzleTempC": 248,
+    "recommendedBedTempC": 83,
+    "effectiveVolumetricFlowMm3s": 15,
+    "calculatedMaxPrintSpeedMmS": 179,
+    "requiresHardenedNozzleUpgrade": false,
+    "requiresFilamentDryer": true,
+    "enclosureWarning": false
+  },
+  "generatedAt": "2026-12-05T15:53:38.404Z",
+  "compatibilityVerdict": "Optimal Match",
+  "heroSummary": "The Creality K1C handles Prusament PETG exceptionally well right out of the box, reaching safe print speeds up to 179 mm/s backed by a 15 mm³/s max volumetric flow rate. With its direct-drive extruder, hardened steel nozzle, and enclosed architecture, printing PETG is seamless—though venting the lid during long prints helps prevent heat creep.",
+  "retractionDistanceMm": 0.6,
+  "retractionSpeedMmS": 40,
+  "coolingFanMinPct": 20,
+  "coolingFanMaxPct": 50,
+  "firstLayerSpeedMmS": 35,
+  "bedSurfaceRecommendation": "Textured PEI Plate with PVP glue stick or liquid adhesive as a necessary release agent to prevent PEI tearing",
+  "slicerTweaks": [
+    "Set Max Volumetric Speed to 15 mm³/s under the Prusament PETG filament profile in OrcaSlicer to ensure extrusion rates never exceed melt zone capabilities.",
+    "Enable Wipe While Retracting (set to 2 mm) and apply a Z-hop of 0.2 mm (Auto or Spiral) to prevent nozzle buildup and whisker dragging.",
+    "Set Pressure Advance to 0.038 s (tuned for direct-drive K1C Unicorn nozzle assembly) to eliminate corner bulging at high travel accelerations.",
+    "Configure part cooling threshold to keep auxiliary chamber side-fan off, setting primary cooling fan to 20% minimum and 50% maximum to retain interlayer adhesion."
+  ],
+  "troubleshootingMatrix": [
+    {
+      "issue": "Severe stringing and fine hairy webbing between travel paths",
+      "rootCause": "PETG is hygroscopic and oozes readily under sustained nozzle heat; excess moisture lowers melt viscosity.",
+      "exactFix": "Dry filament at 65°C for 6 hours; in OrcaSlicer, enable 'Avoid crossing perimeters', increase travel speed to 350 mm/s, and tune retraction to 0.6 mm at 40 mm/s."
+    },
+    {
+      "issue": "Rough first layer with nozzle tearing or plowing through extruded lines",
+      "rootCause": "PETG requires slight clearance to lay down without excessive nozzle squish, causing material to stick to the hardened nozzle tip.",
+      "exactFix": "Raise Z-offset by +0.02 mm to +0.04 mm in OrcaSlicer babystepping and reduce first-layer line width from 0.5 mm to 0.42 mm."
+    },
+    {
+      "issue": "Bed surface tear-out or permanent fusion to the PEI sheet",
+      "rootCause": "PETG chemically fuses to bare PEI when deposited at bed temperatures near 80°C without a separation barrier.",
+      "exactFix": "Always apply a thin layer of PVA/PVP glue stick or dedicated bed release agent to the textured PEI sheet before heating."
+    }
+  ],
+  "faq": [
+    {
+      "question": "Should I print Prusament PETG with the Creality K1C door closed or open?",
+      "answer": "Keep the top glass lid propped open or removed and the front door unlatched for small-to-medium parts to prevent chamber temperatures exceeding 40°C, which can cause direct-drive heat creep."
+    },
+    {
+      "question": "Does the hardened steel Unicorn nozzle on the K1C require higher printing temperatures for PETG?",
+      "answer": "Yes, hardened steel has lower thermal conductivity than brass; targeting 248°C ensures complete melting at speeds up to 179 mm/s without under-extrusion."
+    },
+    {
+      "question": "Why is the auxiliary side cooling fan disabled for Prusament PETG?",
+      "answer": "PETG requires low to moderate cooling to maintain layer bonding; the aggressive auxiliary blower causes localized thermal shock, leading to brittle parts and layer delamination."
+    },
+    {
+      "question": "What is the primary volumetric limit when pushing Prusament PETG on the K1C?",
+      "answer": "The melt capacity restricts safe sustained flow to 15 mm³/s, which caps max printing speeds at 179 mm/s with a standard 0.4 mm nozzle and 0.2 mm layer height."
+    }
+  ]
+}

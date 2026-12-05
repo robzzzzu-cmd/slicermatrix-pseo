@@ -1,0 +1,88 @@
+{
+  "slug": "creality-k1c-bambu-petg-cf-settings",
+  "status": "completed",
+  "printer": {
+    "name": "Creality K1C",
+    "slug": "creality-k1c",
+    "vendor": "Creality",
+    "maxNozzleTempC": 300,
+    "maxBedTempC": 100,
+    "enclosed": true,
+    "extruderType": "Direct Drive",
+    "defaultNozzleMaterial": "Hardened Steel",
+    "maxVolumetricFlowBaseline": 26
+  },
+  "filament": {
+    "name": "Bambu PETG-CF",
+    "slug": "bambu-petg-cf",
+    "brand": "Bambu Lab",
+    "materialType": "PETG-CF",
+    "minNozzleTempC": 240,
+    "maxNozzleTempC": 270,
+    "minBedTempC": 65,
+    "maxBedTempC": 80,
+    "volumetricFlowLimitMm3s": 15,
+    "isAbrasive": true,
+    "isHygroscopic": true,
+    "requiresEnclosure": false
+  },
+  "deterministicMath": {
+    "recommendedNozzleTempC": 255,
+    "recommendedBedTempC": 73,
+    "effectiveVolumetricFlowMm3s": 15,
+    "calculatedMaxPrintSpeedMmS": 179,
+    "requiresHardenedNozzleUpgrade": false,
+    "requiresFilamentDryer": true,
+    "enclosureWarning": false
+  },
+  "generatedAt": "2026-12-05T15:33:31.461Z",
+  "compatibilityVerdict": "Optimal Match",
+  "heroSummary": "The Creality K1C handles Bambu PETG-CF effortlessly out of the box thanks to its integrated hardened steel nozzle and direct-drive extruder, reaching safe print speeds up to 179 mm/s based on a 15 mm³/s volumetric flow limit. Keeping the top glass vented during long prints is recommended to prevent heat creep, while the factory abrasive-resistant path eliminates the need for hardware upgrades.",
+  "retractionDistanceMm": 0.8,
+  "retractionSpeedMmS": 40,
+  "coolingFanMinPct": 20,
+  "coolingFanMaxPct": 50,
+  "firstLayerSpeedMmS": 30,
+  "bedSurfaceRecommendation": "Textured PEI Plate with glue stick or specialized release agent",
+  "slicerTweaks": [
+    "Cap 'Max volumetric speed' at 15 mm³/s in the filament profile to cap travel speed automatically at 179 mm/s and avoid cold extrusion grinding.",
+    "Tune Pressure Advance to approximately 0.038 to sharpen corners and suppress ooze caused by chopped carbon fiber inclusion.",
+    "Enable 'Wipe while retracting' (2 mm distance) and 'Retract on layer change' to eliminate nozzle whisker buildup inherent to PETG matrices.",
+    "Set chamber fan / exhaust or leave the top lid unseated to maintain internal chamber temperatures below 40°C to avoid premature filament softening in the heartbreak."
+  ],
+  "troubleshootingMatrix": [
+    {
+      "issue": "Extruder clicking and underextrusion mid-print",
+      "rootCause": "Heat creep softens the PETG filament in the cold block before reaching the melt zone, exacerbated by an enclosed chamber.",
+      "exactFix": "Crack the front door open or remove the top glass lid, verify hotend heatsink fan operation, and lower nozzle temp to 250°C."
+    },
+    {
+      "issue": "Rough fuzzy perimeter walls and excessive fuzzy stringing",
+      "rootCause": "Hygroscopic moisture absorption in the PETG base polymer turning into micro-steam bubbles during extrusion.",
+      "exactFix": "Dry the filament spool in an active blast dryer at 65°C for at least 8 hours prior to printing directly from a drybox."
+    },
+    {
+      "issue": "PEI coating tearing off upon print removal",
+      "rootCause": "PETG chemically welds to pure PEI when printed hot without an interface barrier.",
+      "exactFix": "Apply an even thin layer of PVP glue stick or liquid release agent to the textured PEI sheet before printing."
+    }
+  ],
+  "faq": [
+    {
+      "question": "Can the stock Creality K1C nozzle handle Bambu PETG-CF without wearing out?",
+      "answer": "Yes. The K1C comes standard with a factory hardened-steel tipped 'Unicorn' quick-swap nozzle designed specifically to resist abrasive filaments like carbon fiber and glass fiber composites."
+    },
+    {
+      "question": "Should I print Bambu PETG-CF with the K1C chamber completely sealed?",
+      "answer": "No. PETG has a relatively low glass transition temperature (~75°C to 80°C). Trapping all heat inside the compact K1C chamber can lead to heat creep and extruder jams; prop the lid or open the front door slightly."
+    },
+    {
+      "question": "Do I need to dry Bambu PETG-CF straight out of the vacuum foil bag?",
+      "answer": "Yes. Factory-sealed carbon fiber filaments frequently carry residual ambient moisture from water-cooling production lines. Dehydrate the spool at 65°C for 6 to 8 hours for optimal layer cohesion and zero surface popping."
+    },
+    {
+      "question": "Why is the safe speed capped at 179 mm/s when the K1C can theoretically hit 600 mm/s?",
+      "answer": "The speed limit is constrained by Bambu PETG-CF's maximum melt rate of 15 mm³/s through a 0.4mm nozzle at standard layer dimensions (0.2mm height by 0.42mm width). Exceeding 179 mm/s causes skipping extruder gears and severe layer delamination."
+    }
+  ]
+}

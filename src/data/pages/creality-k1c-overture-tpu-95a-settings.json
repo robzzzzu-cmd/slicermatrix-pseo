@@ -1,0 +1,88 @@
+{
+  "slug": "creality-k1c-overture-tpu-95a-settings",
+  "status": "completed",
+  "printer": {
+    "name": "Creality K1C",
+    "slug": "creality-k1c",
+    "vendor": "Creality",
+    "maxNozzleTempC": 300,
+    "maxBedTempC": 100,
+    "enclosed": true,
+    "extruderType": "Direct Drive",
+    "defaultNozzleMaterial": "Hardened Steel",
+    "maxVolumetricFlowBaseline": 26
+  },
+  "filament": {
+    "name": "Overture TPU 95A",
+    "slug": "overture-tpu-95a",
+    "brand": "Overture",
+    "materialType": "TPU",
+    "minNozzleTempC": 215,
+    "maxNozzleTempC": 235,
+    "minBedTempC": 40,
+    "maxBedTempC": 60,
+    "volumetricFlowLimitMm3s": 4.5,
+    "isAbrasive": false,
+    "isHygroscopic": true,
+    "requiresEnclosure": false
+  },
+  "deterministicMath": {
+    "recommendedNozzleTempC": 225,
+    "recommendedBedTempC": 50,
+    "effectiveVolumetricFlowMm3s": 4.5,
+    "calculatedMaxPrintSpeedMmS": 54,
+    "requiresHardenedNozzleUpgrade": false,
+    "requiresFilamentDryer": true,
+    "enclosureWarning": false
+  },
+  "generatedAt": "2026-12-05T15:24:16.688Z",
+  "compatibilityVerdict": "Optimal Match",
+  "heroSummary": "The Creality K1C handles Overture TPU 95A out of the box with its direct-drive extruder, operating reliably at a safe maximum print speed of 54 mm/s governed by a 4.5 mm³/s volumetric flow limit. While the stock hardened steel nozzle is more than sufficient, printing should be done with the top lid removed or vented to prevent chamber heat accumulation and filament softening.",
+  "retractionDistanceMm": 0.8,
+  "retractionSpeedMmS": 30,
+  "coolingFanMinPct": 40,
+  "coolingFanMaxPct": 80,
+  "firstLayerSpeedMmS": 25,
+  "bedSurfaceRecommendation": "Textured PEI Plate with glue stick or hairspray as a release agent",
+  "slicerTweaks": [
+    "Cap the Max Volumetric Speed at 4.5 mm³/s under the Filament > Advanced tab to automatically constrain speeds below 54 mm/s.",
+    "Set Retraction Length to 0.8 mm and Retraction Speed to 30 mm/s, ensuring 'Wipe while retracting' is enabled at 2 mm to minimize stringing.",
+    "Disable Pressure Advance or set it to a thoroughly calibrated low value (typically 0.04-0.08 s) to avoid extruder grinding on flexible filament.",
+    "Enable 'Avoid crossing perimeters' (Travel settings) to route non-print travel moves within part walls, minimizing visible external stringing."
+  ],
+  "troubleshootingMatrix": [
+    {
+      "issue": "Filament wrapping around extruder gears or buckling above the heatbreak",
+      "rootCause": "Excessive feed rate exceeding melt capacity or chamber heat buildup softening the TPU before the melt zone.",
+      "exactFix": "Keep the K1C top lid removed during printing, verify Max Volumetric Flow is strictly capped at 4.5 mm³/s, and ensure the extruder tension latch is set properly."
+    },
+    {
+      "issue": "Excessive fine stringing and surface bubbling across travel paths",
+      "rootCause": "Moisture absorption by the hygroscopic TPU filament boiling into steam inside the nozzle.",
+      "exactFix": "Dry the spool at 55°C for 6 to 8 hours in an active filament dryer and feed it directly from a sealed drybox into the K1C."
+    },
+    {
+      "issue": "Part permanently fusing to the build plate, tearing PEI coating upon removal",
+      "rootCause": "Chemical affinity between polyurethane (TPU) and PEI leading to excessive adhesion at standard bed temperatures.",
+      "exactFix": "Apply a uniform layer of PVP glue stick onto the textured PEI plate prior to printing to serve as an interface release barrier."
+    }
+  ],
+  "faq": [
+    {
+      "question": "Should I print Overture TPU 95A with the Creality K1C door and top lid closed?",
+      "answer": "No, remove the top glass lid and leave the front door cracked open. TPU softens at low temperatures, and trapped chamber heat will cause heat creep and drive gear jamming."
+    },
+    {
+      "question": "Can I feed Overture TPU 95A through the stock reverse Bowden tube on the K1C?",
+      "answer": "While 95A is stiff enough to pass through, tight bends in the stock tube can add excessive friction. It is strongly recommended to mount the spool on a top bracket or drybox directly above the toolhead to minimize path resistance."
+    },
+    {
+      "question": "Does printing TPU with the K1C stock hardened steel nozzle require temperature adjustments?",
+      "answer": "Hardened steel has slightly lower thermal conductivity than brass, so keeping the nozzle temperature at the target 225°C ensures steady plasticization at the prescribed 4.5 mm³/s flow."
+    },
+    {
+      "question": "Why is my print speed limited to 54 mm/s on a high-speed printer like the K1C?",
+      "answer": "Flexible filaments have high melt elasticity and buckle under backpressure; restricting speed to 54 mm/s enforces the safe 4.5 mm³/s volumetric flow limit to prevent toolhead clogs."
+    }
+  ]
+}

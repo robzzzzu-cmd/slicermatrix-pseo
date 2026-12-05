@@ -1,0 +1,88 @@
+{
+  "slug": "creality-k1c-siraya-tech-abs-gf-settings",
+  "status": "completed",
+  "printer": {
+    "name": "Creality K1C",
+    "slug": "creality-k1c",
+    "vendor": "Creality",
+    "maxNozzleTempC": 300,
+    "maxBedTempC": 100,
+    "enclosed": true,
+    "extruderType": "Direct Drive",
+    "defaultNozzleMaterial": "Hardened Steel",
+    "maxVolumetricFlowBaseline": 26
+  },
+  "filament": {
+    "name": "Siraya Tech ABS-GF",
+    "slug": "siraya-tech-abs-gf",
+    "brand": "Siraya Tech",
+    "materialType": "ABS-GF",
+    "minNozzleTempC": 250,
+    "maxNozzleTempC": 270,
+    "minBedTempC": 95,
+    "maxBedTempC": 110,
+    "volumetricFlowLimitMm3s": 15,
+    "isAbrasive": true,
+    "isHygroscopic": true,
+    "requiresEnclosure": true
+  },
+  "deterministicMath": {
+    "recommendedNozzleTempC": 260,
+    "recommendedBedTempC": 100,
+    "effectiveVolumetricFlowMm3s": 15,
+    "calculatedMaxPrintSpeedMmS": 179,
+    "requiresHardenedNozzleUpgrade": false,
+    "requiresFilamentDryer": true,
+    "enclosureWarning": false
+  },
+  "generatedAt": "2026-12-05T15:28:26.083Z",
+  "compatibilityVerdict": "Advanced Setup",
+  "heroSummary": "The Creality K1C handles Siraya Tech ABS-GF effectively out of the box with its factory hardened steel nozzle and enclosed chamber, achieving safe speeds up to 179 mm/s capped at a 15 mm³/s volumetric flow limit. Careful thermal management is essential to prevent chamber-induced heat creep while maintaining the 100°C bed temperature needed to suppress warping.",
+  "retractionDistanceMm": 0.6,
+  "retractionSpeedMmS": 35,
+  "coolingFanMinPct": 0,
+  "coolingFanMaxPct": 20,
+  "firstLayerSpeedMmS": 30,
+  "bedSurfaceRecommendation": "Textured PEI Plate + PVP Glue Stick or Magigoo release agent",
+  "slicerTweaks": [
+    "Cap Maximum Volumetric Speed to 15 mm³/s in the filament profile to prevent underextrusion at high speeds.",
+    "Set Bed Temperature to 100°C for all layers and disable the auxiliary side cooling fan completely.",
+    "Enable a 5mm outer brim with a 0.1mm brim-object gap to anchor sharp corners without warping.",
+    "Set Retraction Distance to 0.6 mm with a Retraction Speed of 35 mm/s and enable 1.5 mm wipe distance to reduce glass fiber ooze."
+  ],
+  "troubleshootingMatrix": [
+    {
+      "issue": "Corner lifting and warping off build plate",
+      "rootCause": "High thermal contraction coefficient of ABS exacerbated by drafts or printing with the bed below 100°C.",
+      "exactFix": "Ensure the K1C lid and front door remain fully closed, preheat the chamber with the bed at 100°C for 15 minutes before starting, and apply a uniform layer of PVP glue stick."
+    },
+    {
+      "issue": "Extruder clicking and mid-print clogging (Heat Creep)",
+      "rootCause": "Excessive chamber ambient temperature combined with low flow and frequent retractions softening ABS-GF inside the heat break.",
+      "exactFix": "Keep print speeds near the safe ceiling (120-179 mm/s) to maintain forward thermal mass, limit retraction to 0.6mm, and confirm hotend cooling fan is operating at 100%."
+    },
+    {
+      "issue": "Rough surface finish and severe nozzle stringing",
+      "rootCause": "Glass-fiber loaded ABS absorbing atmospheric moisture, resulting in steam vaporization during extrusion.",
+      "exactFix": "Dry the filament spool in a dedicated filament dryer at 70°C to 80°C for at least 6 to 8 hours prior to printing, and print directly from a sealed dry box."
+    }
+  ],
+  "faq": [
+    {
+      "question": "Can the Creality K1C print Siraya Tech ABS-GF without hardware modifications?",
+      "answer": "Yes, the K1C comes stock with an enclosed chamber and a hardened steel tipped 'Unicorn' nozzle, fully meeting the abrasion and thermal requirements of ABS-GF."
+    },
+    {
+      "question": "Do I need to leave the top cover open or closed when printing ABS-GF?",
+      "answer": "Keep the top cover and front door completely closed to maintain a hot internal chamber (45°C-55°C), which prevents internal layer splitting and shrinkage warping."
+    },
+    {
+      "question": "Why is the bed temperature limited to 100°C for this filament?",
+      "answer": "The K1C bed is rated up to 100°C; running at this maximum matches the lower threshold of Siraya Tech ABS-GF, requiring an enclosure preheat and brim for solid adhesion."
+    },
+    {
+      "question": "Does Siraya Tech ABS-GF wear down the stock 0.4mm nozzle?",
+      "answer": "No, the factory nozzle on the K1C integrates hardened steel which withstands the abrasive glass fibers, unlike standard brass nozzles that would erode rapidly."
+    }
+  ]
+}

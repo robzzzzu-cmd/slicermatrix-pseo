@@ -1,0 +1,88 @@
+{
+  "slug": "creality-k1c-bambu-petg-hf-settings",
+  "status": "completed",
+  "printer": {
+    "name": "Creality K1C",
+    "slug": "creality-k1c",
+    "vendor": "Creality",
+    "maxNozzleTempC": 300,
+    "maxBedTempC": 100,
+    "enclosed": true,
+    "extruderType": "Direct Drive",
+    "defaultNozzleMaterial": "Hardened Steel",
+    "maxVolumetricFlowBaseline": 26
+  },
+  "filament": {
+    "name": "Bambu PETG HF",
+    "slug": "bambu-petg-hf",
+    "brand": "Bambu Lab",
+    "materialType": "PETG",
+    "minNozzleTempC": 230,
+    "maxNozzleTempC": 260,
+    "minBedTempC": 65,
+    "maxBedTempC": 75,
+    "volumetricFlowLimitMm3s": 21,
+    "isAbrasive": false,
+    "isHygroscopic": true,
+    "requiresEnclosure": false
+  },
+  "deterministicMath": {
+    "recommendedNozzleTempC": 245,
+    "recommendedBedTempC": 70,
+    "effectiveVolumetricFlowMm3s": 21,
+    "calculatedMaxPrintSpeedMmS": 250,
+    "requiresHardenedNozzleUpgrade": false,
+    "requiresFilamentDryer": true,
+    "enclosureWarning": false
+  },
+  "generatedAt": "2026-12-05T15:32:04.674Z",
+  "compatibilityVerdict": "Optimal Match",
+  "heroSummary": "The Creality K1C handles Bambu PETG HF exceptionally well out of the box, reaching safe print speeds up to 250 mm/s guided by a 21 mm³/s volumetric flow ceiling. Its factory direct-drive extruder and hardened steel nozzle eliminate hardware bottlenecks, though propping the top cover is recommended to prevent chamber heat creep.",
+  "retractionDistanceMm": 0.6,
+  "retractionSpeedMmS": 35,
+  "coolingFanMinPct": 30,
+  "coolingFanMaxPct": 60,
+  "firstLayerSpeedMmS": 40,
+  "bedSurfaceRecommendation": "Textured PEI Plate with glue stick or release agent to prevent surface damage",
+  "slicerTweaks": [
+    "Cap Maximum Volumetric Speed to 21 mm³/s in OrcaSlicer filament settings to prevent under-extrusion at high speeds.",
+    "Tune Pressure Advance to approximately 0.038 s to maintain sharp corners and prevent bulging at 250 mm/s.",
+    "Set Retraction Distance to 0.6 mm at 35 mm/s with 1.5 mm wipe distance to eliminate stringing.",
+    "Configure the side auxiliary cooling fan to 30% and keep part fan between 30% and 60% for optimal layer bonding."
+  ],
+  "troubleshootingMatrix": [
+    {
+      "issue": "Fine stringing and cobwebbing across travel moves",
+      "rootCause": "Filament moisture saturation or unoptimized retraction wipe parameters",
+      "exactFix": "Dry filament spool at 65°C for 6 to 8 hours and enable Wipe While Retracting set to 2 mm in OrcaSlicer."
+    },
+    {
+      "issue": "Build plate tearing or irreversible adhesion",
+      "rootCause": "PETG forms an aggressive chemical bond directly onto PEI surfaces at 70°C bed temperature",
+      "exactFix": "Apply an even layer of PVP glue stick onto the Textured PEI sheet as a protective sacrificial release barrier."
+    },
+    {
+      "issue": "Extruder clicking and heat creep jamming during extended prints",
+      "rootCause": "Enclosed chamber ambient temperature exceeding the glass transition threshold of PETG",
+      "exactFix": "Remove or prop open the K1C top glass lid to lower internal ambient chamber temperatures below 40°C."
+    }
+  ],
+  "faq": [
+    {
+      "question": "Should I keep the Creality K1C enclosure completely closed when printing Bambu PETG HF?",
+      "answer": "No, crack open the front door or remove the top glass lid to avoid heat creep and filament softening in the direct-drive gears."
+    },
+    {
+      "question": "How long and at what temperature should Bambu PETG HF be dried?",
+      "answer": "Dry the spool in a filament dryer at 65°C for 6 to 8 hours before printing, as this high-flow formula absorbs atmospheric moisture rapidly."
+    },
+    {
+      "question": "Why is glue stick required on a Textured PEI sheet for this material?",
+      "answer": "For PETG, glue stick serves as a release agent rather than an adhesion booster, preventing the polymer from fusing and damaging the PEI coating."
+    },
+    {
+      "question": "Can the stock 0.4mm hardened nozzle achieve the 21 mm³/s max flow rate?",
+      "answer": "Yes, at the recommended 245°C nozzle temperature, the K1C hotend cleanly melts Bambu PETG HF up to 21 mm³/s without skipping."
+    }
+  ]
+}

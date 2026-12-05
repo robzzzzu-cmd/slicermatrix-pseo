@@ -1,0 +1,88 @@
+{
+  "slug": "creality-k1c-sainsmart-glow-tpu-settings",
+  "status": "completed",
+  "printer": {
+    "name": "Creality K1C",
+    "slug": "creality-k1c",
+    "vendor": "Creality",
+    "maxNozzleTempC": 300,
+    "maxBedTempC": 100,
+    "enclosed": true,
+    "extruderType": "Direct Drive",
+    "defaultNozzleMaterial": "Hardened Steel",
+    "maxVolumetricFlowBaseline": 26
+  },
+  "filament": {
+    "name": "Sainsmart Glow TPU",
+    "slug": "sainsmart-glow-tpu",
+    "brand": "SainSmart",
+    "materialType": "Glow TPU",
+    "minNozzleTempC": 215,
+    "maxNozzleTempC": 230,
+    "minBedTempC": 45,
+    "maxBedTempC": 60,
+    "volumetricFlowLimitMm3s": 4,
+    "isAbrasive": true,
+    "isHygroscopic": true,
+    "requiresEnclosure": false
+  },
+  "deterministicMath": {
+    "recommendedNozzleTempC": 223,
+    "recommendedBedTempC": 53,
+    "effectiveVolumetricFlowMm3s": 4,
+    "calculatedMaxPrintSpeedMmS": 48,
+    "requiresHardenedNozzleUpgrade": false,
+    "requiresFilamentDryer": true,
+    "enclosureWarning": false
+  },
+  "generatedAt": "2026-12-05T15:27:30.808Z",
+  "compatibilityVerdict": "Optimal Match",
+  "heroSummary": "The Creality K1C handles Sainsmart Glow TPU out of the box thanks to its integrated hardened steel nozzle resisting the abrasive phosphorescent additives. Due to the high viscosity and flexibility of TPU, printing is capped at an effective max volumetric flow of 4 mm³/s, corresponding to a safe print speed of 48 mm/s.",
+  "retractionDistanceMm": 0.8,
+  "retractionSpeedMmS": 30,
+  "coolingFanMinPct": 40,
+  "coolingFanMaxPct": 80,
+  "firstLayerSpeedMmS": 25,
+  "bedSurfaceRecommendation": "Textured PEI Plate + Glue Stick release agent",
+  "slicerTweaks": [
+    "Cap Maximum Volumetric Speed to 4.0 mm³/s in the Filament Settings tab to prevent extruder clogging and gear slipping.",
+    "Enable 'Avoid Crossing Walls' and set 'Wipe Distance' to 1.5 mm to minimize stringing across external travel moves.",
+    "Set nozzle temperature to 223°C and print with the top lid propped or removed to prevent chamber heat creep causing TPU jamming.",
+    "Disable or reduce Pressure Advance to 0.04s or calibrate specifically for TPU, as standard rigid filament values will cause severe under-extrusion."
+  ],
+  "troubleshootingMatrix": [
+    {
+      "issue": "Extruder grinding or filament wrapping around direct drive drive gears",
+      "rootCause": "Volumetric flow threshold exceeded or backpressure caused by attempting to print too fast or too cold.",
+      "exactFix": "Strictly clamp Max Volumetric Speed to 4 mm³/s in OrcaSlicer and verify printing speeds do not exceed 48 mm/s."
+    },
+    {
+      "issue": "Excessive fine stringing, oozing, and surface blobs",
+      "rootCause": "Glow TPU is highly hygroscopic and absorbs ambient moisture rapidly, causing steam expansion inside the melt zone.",
+      "exactFix": "Dry the filament spool in a dedicated dryer at 50°C-55°C for 6 to 8 hours before printing, and print directly from a drybox."
+    },
+    {
+      "issue": "Build plate damage upon part removal / extreme over-adhesion",
+      "rootCause": "TPU creates an aggressive molecular bond directly with bare PEI coatings.",
+      "exactFix": "Apply a uniform layer of PVP glue stick or liquid release agent across the PEI plate to act as an intentional separation interface."
+    }
+  ],
+  "faq": [
+    {
+      "question": "Can the Creality K1C stock nozzle handle the abrasive glow additives in Sainsmart TPU?",
+      "answer": "Yes, the K1C comes stock with an integrated hardened steel-tipped nozzle specifically designed to endure abrasive additives like phosphorescent glow powders without bore erosion."
+    },
+    {
+      "question": "Should I keep the K1C door and top lid closed when printing Sainsmart Glow TPU?",
+      "answer": "No, it is recommended to keep the top lid removed or propped open. Retaining excessive chamber heat can soften TPU prematurely in the cold block, leading to heat creep jams."
+    },
+    {
+      "question": "Can I feed Sainsmart Glow TPU through the Creality K1C Bowden tube / reverse Bowden setup?",
+      "answer": "Yes, but ensure the PTFE tube pathway has minimal sharp bends to avoid friction drag. If drag causes under-extrusion, mount the spool directly above the toolhead or use an external top-fed spool holder."
+    },
+    {
+      "question": "Why is the print speed capped at 48 mm/s on a high-speed printer like the K1C?",
+      "answer": "Flexible filaments buckle under high extrusion backpressure. Restricting flow to 4 mm³/s (48 mm/s at 0.2mm layer height and 0.42mm width) prevents the filament from binding inside the extruder gears."
+    }
+  ]
+}

@@ -1,0 +1,88 @@
+{
+  "slug": "creality-k1c-polymaker-polylite-asa-settings",
+  "status": "completed",
+  "printer": {
+    "name": "Creality K1C",
+    "slug": "creality-k1c",
+    "vendor": "Creality",
+    "maxNozzleTempC": 300,
+    "maxBedTempC": 100,
+    "enclosed": true,
+    "extruderType": "Direct Drive",
+    "defaultNozzleMaterial": "Hardened Steel",
+    "maxVolumetricFlowBaseline": 26
+  },
+  "filament": {
+    "name": "Polymaker PolyLite ASA",
+    "slug": "polymaker-polylite-asa",
+    "brand": "Polymaker",
+    "materialType": "ASA",
+    "minNozzleTempC": 240,
+    "maxNozzleTempC": 260,
+    "minBedTempC": 90,
+    "maxBedTempC": 105,
+    "volumetricFlowLimitMm3s": 17,
+    "isAbrasive": false,
+    "isHygroscopic": true,
+    "requiresEnclosure": true
+  },
+  "deterministicMath": {
+    "recommendedNozzleTempC": 250,
+    "recommendedBedTempC": 98,
+    "effectiveVolumetricFlowMm3s": 17,
+    "calculatedMaxPrintSpeedMmS": 202,
+    "requiresHardenedNozzleUpgrade": false,
+    "requiresFilamentDryer": true,
+    "enclosureWarning": false
+  },
+  "generatedAt": "2026-12-05T15:30:28.466Z",
+  "compatibilityVerdict": "Optimal Match",
+  "heroSummary": "The Creality K1C is an optimal match for Polymaker PolyLite ASA, effortlessly reaching print speeds up to 202 mm/s bounded by its 17 mm³/s volumetric flow limit. Thanks to its factory-enclosed CoreXY chamber and pre-installed hardened steel nozzle, high-temperature warping is naturally minimized right out of the box.",
+  "retractionDistanceMm": 0.6,
+  "retractionSpeedMmS": 35,
+  "coolingFanMinPct": 0,
+  "coolingFanMaxPct": 20,
+  "firstLayerSpeedMmS": 30,
+  "bedSurfaceRecommendation": "Textured PEI Plate with PVP Glue Stick (acts as both adhesion promoter and release agent)",
+  "slicerTweaks": [
+    "Set Max Volumetric Speed to 17 mm³/s in Filament Settings to enforce the calculated 202 mm/s ceiling and prevent underextrusion.",
+    "Disable the auxiliary side cooling fan and set the internal exhaust fan to 0% to retain heat within the chamber during printing.",
+    "Configure First Layer Bed Temperature to 98°C and implement a 10-minute bed soak before printing to stabilize internal chamber ambient temperatures above 40°C.",
+    "Enable an Outer Brim Only with a 5mm to 8mm width and 0.1mm brim-object gap to anchor sharp corners against shrinkage."
+  ],
+  "troubleshootingMatrix": [
+    {
+      "issue": "Corner lifting and print warping",
+      "rootCause": "Steep thermal gradient causing localized contraction of ASA, exacerbated by low chamber temperature or drafts.",
+      "exactFix": "Set bed temp to 98°C, close the top lid and front door completely, disable auxiliary fan, and add an 8mm brim."
+    },
+    {
+      "issue": "Layer separation and weak Z-axis strength",
+      "rootCause": "Excessive part cooling fan speed or hotend temperature below the optimal 250°C bond threshold.",
+      "exactFix": "Raise nozzle temperature to 255°C, cap the part cooling fan at a maximum of 15-20%, and ensure the chamber is fully enclosed."
+    },
+    {
+      "issue": "Fine stringing and rough surface texture",
+      "rootCause": "Moisture absorption in hygroscopic ASA or insufficient retraction tuning on the direct drive extruder.",
+      "exactFix": "Dry filament at 70°C for 6-8 hours, set retraction distance to 0.6mm at 35 mm/s, and tune OrcaSlicer Pressure Advance."
+    }
+  ],
+  "faq": [
+    {
+      "question": "Do I need to leave the top lid on the Creality K1C when printing PolyLite ASA?",
+      "answer": "Yes, the top glass lid and front door must remain fully closed during the entire print to build up passive chamber heat (40-50°C) and prevent thermal shrinkage."
+    },
+    {
+      "question": "Is the stock hardened nozzle on the K1C necessary for PolyLite ASA?",
+      "answer": "While standard PolyLite ASA is non-abrasive and does not strictly require hardened steel, the stock K1C hardened nozzle handles high printing temperatures (250°C+) with zero degradation."
+    },
+    {
+      "question": "Can the K1C bed safely reach the 98°C target for ASA?",
+      "answer": "Yes, the K1C heated bed is rated up to 100°C, so running continuously at 98°C is within hardware specifications; just allow 10 minutes for heat to soak through the plate."
+    },
+    {
+      "question": "Does printing PolyLite ASA produce harmful VOCs or odors on the K1C?",
+      "answer": "Yes, ASA emits styrene fumes during extrusion; ensure the K1C internal carbon filter is active, avoid opening the chamber during printing, and operate in a well-ventilated room."
+    }
+  ]
+}

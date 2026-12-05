@@ -1,0 +1,88 @@
+{
+  "slug": "creality-k1c-eryone-silk-pla-settings",
+  "status": "completed",
+  "printer": {
+    "name": "Creality K1C",
+    "slug": "creality-k1c",
+    "vendor": "Creality",
+    "maxNozzleTempC": 300,
+    "maxBedTempC": 100,
+    "enclosed": true,
+    "extruderType": "Direct Drive",
+    "defaultNozzleMaterial": "Hardened Steel",
+    "maxVolumetricFlowBaseline": 26
+  },
+  "filament": {
+    "name": "Eryone Silk PLA",
+    "slug": "eryone-silk-pla",
+    "brand": "Eryone",
+    "materialType": "Silk PLA",
+    "minNozzleTempC": 205,
+    "maxNozzleTempC": 225,
+    "minBedTempC": 55,
+    "maxBedTempC": 65,
+    "volumetricFlowLimitMm3s": 12,
+    "isAbrasive": false,
+    "isHygroscopic": false,
+    "requiresEnclosure": false
+  },
+  "deterministicMath": {
+    "recommendedNozzleTempC": 215,
+    "recommendedBedTempC": 60,
+    "effectiveVolumetricFlowMm3s": 12,
+    "calculatedMaxPrintSpeedMmS": 143,
+    "requiresHardenedNozzleUpgrade": false,
+    "requiresFilamentDryer": false,
+    "enclosureWarning": false
+  },
+  "generatedAt": "2026-12-05T15:26:34.525Z",
+  "compatibilityVerdict": "Optimal Match",
+  "heroSummary": "The Creality K1C handles Eryone Silk PLA exceptionally well out of the box with its direct drive extruder and stock hardened nozzle. Due to the melt characteristics of silk elastomers, maximum volumetric flow should be capped at 12 mm³/s, yielding a safe top printing speed of 143 mm/s while keeping the top cover vented to prevent heat creep.",
+  "retractionDistanceMm": 0.6,
+  "retractionSpeedMmS": 35,
+  "coolingFanMinPct": 80,
+  "coolingFanMaxPct": 100,
+  "firstLayerSpeedMmS": 35,
+  "bedSurfaceRecommendation": "Textured PEI Plate cleaned with isopropyl alcohol; no glue required.",
+  "slicerTweaks": [
+    "Set Max Volumetric Speed to 12 mm³/s in the filament settings to avoid under-extrusion and matte banding.",
+    "Limit outer wall speed to 60-80 mm/s and inner walls to 143 mm/s to preserve a high-gloss, consistent surface sheen.",
+    "Set nozzle temperature to 215°C with a 5°C boost for the first layer (220°C) to compensate for the lower thermal conductivity of the stock hardened steel nozzle.",
+    "Enable 'Wipe while retracting' with a distance of 1.0mm to mitigate the natural oozing tendencies of elastomer-rich silk PLA."
+  ],
+  "troubleshootingMatrix": [
+    {
+      "issue": "Dull or uneven finish with matte patches",
+      "rootCause": "Inconsistent print speeds or localized temperature drops causing uneven crystallization of the silk gloss additives.",
+      "exactFix": "Standardize outer wall speed to a uniform 60 mm/s and maintain a steady nozzle temperature of 215°C across all perimeter layers."
+    },
+    {
+      "issue": "Extruder clicking and heat creep clogging in chamber",
+      "rootCause": "Chamber ambient temperature rising above 35°C during prolonged prints inside the enclosed K1C, softening the low-glass-transition PLA prematurely.",
+      "exactFix": "Remove the top glass lid and crack open the front door during printing, ensuring the chamber exhaust fan runs if needed."
+    },
+    {
+      "issue": "Brittle layer-to-layer adhesion (interlayer delamination)",
+      "rootCause": "Excessive part cooling or printing below the optimal activation temperature for silk elastomer bonding.",
+      "exactFix": "Increase nozzle temperature to 220°C and decrease maximum part cooling fan from 100% to 80% to allow better molecular fusion."
+    }
+  ],
+  "faq": [
+    {
+      "question": "Do I need to leave the Creality K1C enclosure open when printing Eryone Silk PLA?",
+      "answer": "Yes, it is strongly recommended to remove the top glass cover or prop it open. Silk PLA has a low glass transition temperature (~55°C) and an enclosed chamber can easily cause heat creep and hotend clogs."
+    },
+    {
+      "question": "Why can't I print Eryone Silk PLA at the K1C's advertised 600 mm/s speed?",
+      "answer": "Silk additives limit the filament's melt rate to around 12 mm³/s; exceeding this volumetric limit results in severe under-extrusion, nozzle jamming, and loss of the characteristic glossy finish, making 143 mm/s the safe ceiling for standard line geometry."
+    },
+    {
+      "question": "Does the stock hardened steel nozzle on the K1C negatively affect Eryone Silk PLA?",
+      "answer": "Hardened steel has lower thermal conductivity than brass, so you must run hotend temperatures about 5°C higher (target 215°C-220°C) to ensure full melting and maximum silk sheen."
+    },
+    {
+      "question": "What is the best way to get a uniform mirror-like gloss with this combination?",
+      "answer": "Keep outer wall speeds strictly constant (60-80 mm/s), ensure flow calibration is dialed in to avoid overlapping lines, and maintain a consistent nozzle temperature of 215°C to 220°C."
+    }
+  ]
+}

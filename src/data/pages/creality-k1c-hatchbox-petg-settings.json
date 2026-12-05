@@ -1,0 +1,88 @@
+{
+  "slug": "creality-k1c-hatchbox-petg-settings",
+  "status": "completed",
+  "printer": {
+    "name": "Creality K1C",
+    "slug": "creality-k1c",
+    "vendor": "Creality",
+    "maxNozzleTempC": 300,
+    "maxBedTempC": 100,
+    "enclosed": true,
+    "extruderType": "Direct Drive",
+    "defaultNozzleMaterial": "Hardened Steel",
+    "maxVolumetricFlowBaseline": 26
+  },
+  "filament": {
+    "name": "Hatchbox PETG",
+    "slug": "hatchbox-petg",
+    "brand": "Hatchbox",
+    "materialType": "PETG",
+    "minNozzleTempC": 230,
+    "maxNozzleTempC": 245,
+    "minBedTempC": 70,
+    "maxBedTempC": 85,
+    "volumetricFlowLimitMm3s": 14,
+    "isAbrasive": false,
+    "isHygroscopic": true,
+    "requiresEnclosure": false
+  },
+  "deterministicMath": {
+    "recommendedNozzleTempC": 238,
+    "recommendedBedTempC": 78,
+    "effectiveVolumetricFlowMm3s": 14,
+    "calculatedMaxPrintSpeedMmS": 167,
+    "requiresHardenedNozzleUpgrade": false,
+    "requiresFilamentDryer": true,
+    "enclosureWarning": false
+  },
+  "generatedAt": "2026-12-05T15:57:03.795Z",
+  "compatibilityVerdict": "Optimal Match",
+  "heroSummary": "The Creality K1C natively prints Hatchbox PETG with excellent reliability using its stock direct drive extruder and hardened steel nozzle up to 167 mm/s capped at a 14 mm³/s volumetric flow rate. Keep the top lid vented or door ajar during long runs to prevent internal chamber temperatures from triggering heat creep in the heat break.",
+  "retractionDistanceMm": 0.8,
+  "retractionSpeedMmS": 40,
+  "coolingFanMinPct": 20,
+  "coolingFanMaxPct": 50,
+  "firstLayerSpeedMmS": 35,
+  "bedSurfaceRecommendation": "Textured PEI Plate with PVP glue stick or thin layer of release agent",
+  "slicerTweaks": [
+    "Set Maximum Volumetric Speed to 14 mm³/s in the filament settings to automatically cap inner and outer wall speeds to safe extrusion thresholds.",
+    "Enable 'Wipe while Retracting' with a 2 mm wipe distance to minimize fine PETG stringing and nozzle buildup during rapid travel moves.",
+    "Set the First Layer Bed Temperature to 78°C and First Layer Nozzle Temperature to 240°C, dropping to 238°C for subsequent layers to ensure layer bonding without excessive oozing.",
+    "Cap the auxiliary chamber side fan at 0% and set part cooling fan to 20% minimum and 50% maximum to prevent layer delamination."
+  ],
+  "troubleshootingMatrix": [
+    {
+      "issue": "Severe stringing and fine hair-like cobwebs across travels",
+      "rootCause": "PETG is highly hygroscopic and absorbs ambient moisture, combined with slightly excessive nozzle temperature or lack of travel wipe.",
+      "exactFix": "Dry the spool at 65°C for 6 hours in a filament dryer, lower nozzle temperature to 235°C, and enable 'Avoid Crossing Walls' with 0.8 mm retraction at 40 mm/s in OrcaSlicer."
+    },
+    {
+      "issue": "Permanent fusion to bed surface or PEI coating teardown",
+      "rootCause": "PETG has an aggressive chemical affinity for smooth or textured PEI when printed directly without a barrier.",
+      "exactFix": "Apply a uniform layer of PVP glue stick or specialized bed release agent to act as a sacrificial release interface, and let the bed cool below 35°C before removing prints."
+    },
+    {
+      "issue": "Extruder clicking and under-extrusion mid-print (Heat Creep)",
+      "rootCause": "Heat buildup inside the sealed K1C enclosure softens PETG above its glass transition temperature inside the cold zone before the melt block.",
+      "exactFix": "Remove the top glass lid or prop the front glass door open by at least 2 inches to keep the chamber ambient temperature under 40°C."
+    }
+  ],
+  "faq": [
+    {
+      "question": "Can I print Hatchbox PETG with the Creality K1C enclosure completely closed?",
+      "answer": "It is not recommended; PETG has a relatively low glass transition temperature (~75°C-80°C) and can soften inside the extruder if internal chamber temperatures exceed 40°C, causing heat creep jams. Vent the top glass cover or open the front door."
+    },
+    {
+      "question": "Why does Hatchbox PETG stick too well to the stock K1C build plate?",
+      "answer": "PETG chemically bonds to PEI coatings under heat and pressure, which can tear the PEI coating upon removal. Always use a PVA/PVP glue stick or dedicated release spray as a separation layer."
+    },
+    {
+      "question": "What is the optimal pressure advance setting for Hatchbox PETG on the K1C?",
+      "answer": "On the K1C direct drive system, Hatchbox PETG typically stabilizes at a Pressure Advance (PA) value between 0.035 and 0.048 s. Run the OrcaSlicer PA tower or line calibration pattern to pinpoint the exact value."
+    },
+    {
+      "question": "Does the stock hardened steel nozzle on the K1C affect PETG print temperatures?",
+      "answer": "Hardened steel has lower thermal conductivity than brass, meaning you may need to print Hatchbox PETG approximately 3°C to 5°C hotter (e.g., 238°C to 242°C) than on standard brass nozzles to achieve full layer fusion at high speeds."
+    }
+  ]
+}

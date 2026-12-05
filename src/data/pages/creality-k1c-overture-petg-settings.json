@@ -1,0 +1,88 @@
+{
+  "slug": "creality-k1c-overture-petg-settings",
+  "status": "completed",
+  "printer": {
+    "name": "Creality K1C",
+    "slug": "creality-k1c",
+    "vendor": "Creality",
+    "maxNozzleTempC": 300,
+    "maxBedTempC": 100,
+    "enclosed": true,
+    "extruderType": "Direct Drive",
+    "defaultNozzleMaterial": "Hardened Steel",
+    "maxVolumetricFlowBaseline": 26
+  },
+  "filament": {
+    "name": "Overture PETG",
+    "slug": "overture-petg",
+    "brand": "Overture",
+    "materialType": "PETG",
+    "minNozzleTempC": 230,
+    "maxNozzleTempC": 250,
+    "minBedTempC": 75,
+    "maxBedTempC": 85,
+    "volumetricFlowLimitMm3s": 14,
+    "isAbrasive": false,
+    "isHygroscopic": true,
+    "requiresEnclosure": false
+  },
+  "deterministicMath": {
+    "recommendedNozzleTempC": 240,
+    "recommendedBedTempC": 80,
+    "effectiveVolumetricFlowMm3s": 14,
+    "calculatedMaxPrintSpeedMmS": 167,
+    "requiresHardenedNozzleUpgrade": false,
+    "requiresFilamentDryer": true,
+    "enclosureWarning": false
+  },
+  "generatedAt": "2026-12-05T15:43:03.247Z",
+  "compatibilityVerdict": "Optimal Match",
+  "heroSummary": "The Creality K1C is an optimal out-of-the-box match for Overture PETG, reliably reaching speeds up to 167 mm/s constrained by a 14 mm³/s volumetric flow limit. Its stock direct-drive extruder and hardened steel nozzle handle PETG with zero hardware upgrades required.",
+  "retractionDistanceMm": 0.6,
+  "retractionSpeedMmS": 35,
+  "coolingFanMinPct": 30,
+  "coolingFanMaxPct": 60,
+  "firstLayerSpeedMmS": 30,
+  "bedSurfaceRecommendation": "Textured PEI Plate with glue stick or hairspray as a release agent",
+  "slicerTweaks": [
+    "Cap Maximum Volumetric Speed at 14 mm³/s in Filament Settings to prevent extruder skipping past 167 mm/s.",
+    "Set Pressure Advance to 0.042 in OrcaSlicer and run PA calibration to prevent corner bulging on high-acceleration moves.",
+    "Enable 'Avoid Crossing Perimeters' and set Spiral Z-Hop to 0.2 mm to stop the nozzle from dragging through sticky PETG build-ups.",
+    "Configure the chamber exhaust fan to 60-80% or keep the top glass propped open to maintain internal chamber temps below 40°C and prevent heat creep."
+  ],
+  "troubleshootingMatrix": [
+    {
+      "issue": "Fine stringing and hairy whisps across travel paths",
+      "rootCause": "Overture PETG is hygroscopic and draws moisture rapidly, or travel moves lack retraction tuning.",
+      "exactFix": "Dry filament in a dryer at 65°C for 6 hours; set retraction distance to 0.6 mm, retraction speed to 35 mm/s, and nozzle temp to 240°C."
+    },
+    {
+      "issue": "Build plate surface tear-out or chunk removal",
+      "rootCause": "PETG creates a strong chemical bond with PEI, leading to violent over-adhesion upon cooling.",
+      "exactFix": "Apply a thin, uniform layer of PVP glue stick onto the textured PEI bed to serve as a sacrificial release interface."
+    },
+    {
+      "issue": "Partial nozzle clogs and extruder clicking mid-print",
+      "rootCause": "Heat creep in the enclosed K1C hotend toolhead when chamber temperature rises above PETG glass transition (around 80°C hotend throat).",
+      "exactFix": "Vent the top chamber glass lid or remove it during long prints, and ensure the toolhead heatbreak cooling fan runs at 100%."
+    }
+  ],
+  "faq": [
+    {
+      "question": "Should I print Overture PETG with the Creality K1C door and lid closed?",
+      "answer": "It is recommended to prop open the top lid or leave the front door unlatched during long prints to prevent chamber temperatures from exceeding 40°C, which causes heat creep in the direct drive cold zone."
+    },
+    {
+      "question": "Does the Creality K1C stock hardened steel nozzle affect PETG print temperatures?",
+      "answer": "Hardened steel conducts heat slightly slower than brass; keep the printing temperature at a solid 240°C (the mid-high end of Overture's range) to ensure full layer adhesion at speed."
+    },
+    {
+      "question": "Why are my Overture PETG parts coming out brittle?",
+      "answer": "Excessive part cooling or printing too cold severely impairs PETG layer bonding. Ensure part cooling stays between 30% and 50% and print at 240°C with 14 mm³/s flow."
+    },
+    {
+      "question": "Do I need a brim when printing Overture PETG on the K1C?",
+      "answer": "A brim is generally unnecessary on a heated textured PEI plate set to 80°C, but sharp-cornered or tall narrow models benefit from a 5mm outer brim."
+    }
+  ]
+}
