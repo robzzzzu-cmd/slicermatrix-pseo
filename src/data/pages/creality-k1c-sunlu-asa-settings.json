@@ -1,0 +1,88 @@
+{
+  "slug": "creality-k1c-sunlu-asa-settings",
+  "status": "completed",
+  "printer": {
+    "name": "Creality K1C",
+    "slug": "creality-k1c",
+    "vendor": "Creality",
+    "maxNozzleTempC": 300,
+    "maxBedTempC": 100,
+    "enclosed": true,
+    "extruderType": "Direct Drive",
+    "defaultNozzleMaterial": "Hardened Steel",
+    "maxVolumetricFlowBaseline": 26
+  },
+  "filament": {
+    "name": "Sunlu ASA",
+    "slug": "sunlu-asa",
+    "brand": "Sunlu",
+    "materialType": "ASA",
+    "minNozzleTempC": 245,
+    "maxNozzleTempC": 265,
+    "minBedTempC": 90,
+    "maxBedTempC": 105,
+    "volumetricFlowLimitMm3s": 17,
+    "isAbrasive": false,
+    "isHygroscopic": true,
+    "requiresEnclosure": true
+  },
+  "deterministicMath": {
+    "recommendedNozzleTempC": 255,
+    "recommendedBedTempC": 98,
+    "effectiveVolumetricFlowMm3s": 17,
+    "calculatedMaxPrintSpeedMmS": 202,
+    "requiresHardenedNozzleUpgrade": false,
+    "requiresFilamentDryer": true,
+    "enclosureWarning": false
+  },
+  "generatedAt": "2026-12-06T15:29:13.822Z",
+  "compatibilityVerdict": "Optimal Match",
+  "heroSummary": "The Creality K1C handles Sunlu ASA natively out of the box thanks to its stock enclosed chamber and hardened steel hotend assembly. Operating safely within an effective volumetric flow rate of 17 mm³/s, it reliably achieves print speeds up to 202 mm/s without requiring hardware modifications.",
+  "retractionDistanceMm": 0.6,
+  "retractionSpeedMmS": 35,
+  "coolingFanMinPct": 0,
+  "coolingFanMaxPct": 20,
+  "firstLayerSpeedMmS": 30,
+  "bedSurfaceRecommendation": "Textured PEI Plate with a thin PVP glue stick layer or Magigoo as a release agent",
+  "slicerTweaks": [
+    "Set the 'Max volumetric speed' in Filament Settings to 17 mm³/s to guarantee reliable extrusion up to 202 mm/s.",
+    "Set Bed Temperature to 98°C for all layers to maintain maximum internal ambient chamber temperature within the machine's 100°C limit.",
+    "Set Part Cooling Fan between 0% and 20% and disable the side auxiliary fan entirely to eliminate differential thermal contraction.",
+    "Enable a 5 mm to 8 mm outer brim with a 0.1 mm brim-object gap to counteract high corner lift forces on sharp technical parts."
+  ],
+  "troubleshootingMatrix": [
+    {
+      "issue": "Corner lifting and bed detachment",
+      "rootCause": "Chamber not thermally soaked or bed temperature dropping below glass transition",
+      "exactFix": "Preheat the bed at 98°C with the enclosure closed for 15 minutes before printing, apply PVP glue stick to the textured PEI sheet, and add a wide brim."
+    },
+    {
+      "issue": "Interlayer cracking and delamination",
+      "rootCause": "Excessive part cooling or chamber airflow causing weak inter-layer polymer diffusion",
+      "exactFix": "Ensure top lid and door are sealed shut, turn off the auxiliary side fan completely, and limit the primary toolhead cooling fan to 20% max on short layers."
+    },
+    {
+      "issue": "Stringing, oozing, and surface micro-voids",
+      "rootCause": "Filament hygroscopy leading to vapor expansion at 255°C nozzle temperatures",
+      "exactFix": "Dry the Sunlu ASA spool in a dedicated filament dryer at 70°C for 4 to 6 hours before printing, and tune retraction to 0.6 mm at 35 mm/s."
+    }
+  ],
+  "faq": [
+    {
+      "question": "Does printing Sunlu ASA on the Creality K1C require ventilation?",
+      "answer": "Yes, ASA emits styrene volatile organic compounds (VOCs) and ultra-fine particles when extruded at 255°C; ensure the K1C's internal carbon filter is active and run the machine in a well-ventilated space."
+    },
+    {
+      "question": "Can the K1C hit the necessary bed temperature for ASA reliably?",
+      "answer": "Yes, the recommended 98°C bed temperature is within the K1C's 100°C maximum limit, providing enough radiant heat to warm the chamber up to roughly 40-50°C."
+    },
+    {
+      "question": "Should the top cover and front door remain closed during printing?",
+      "answer": "Yes, ASA requires a heated, draft-free chamber to prevent warping and layer splitting, so keep the top glass cover on and the front door closed at all times."
+    },
+    {
+      "question": "Do I need to replace the stock K1C nozzle to print Sunlu ASA?",
+      "answer": "No, the K1C comes equipped with a stock hardened steel bi-metal 'Unicorn' nozzle rated for up to 300°C, which handles 255°C ASA extrusion without issues."
+    }
+  ]
+}

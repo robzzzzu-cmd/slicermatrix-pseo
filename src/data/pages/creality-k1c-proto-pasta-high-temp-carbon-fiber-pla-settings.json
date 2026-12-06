@@ -1,0 +1,88 @@
+{
+  "slug": "creality-k1c-proto-pasta-high-temp-carbon-fiber-pla-settings",
+  "status": "completed",
+  "printer": {
+    "name": "Creality K1C",
+    "slug": "creality-k1c",
+    "vendor": "Creality",
+    "maxNozzleTempC": 300,
+    "maxBedTempC": 100,
+    "enclosed": true,
+    "extruderType": "Direct Drive",
+    "defaultNozzleMaterial": "Hardened Steel",
+    "maxVolumetricFlowBaseline": 26
+  },
+  "filament": {
+    "name": "Proto-pasta High Temp Carbon Fiber PLA",
+    "slug": "proto-pasta-high-temp-carbon-fiber-pla",
+    "brand": "Proto-pasta",
+    "materialType": "PLA-CF",
+    "minNozzleTempC": 210,
+    "maxNozzleTempC": 230,
+    "minBedTempC": 55,
+    "maxBedTempC": 65,
+    "volumetricFlowLimitMm3s": 13,
+    "isAbrasive": true,
+    "isHygroscopic": true,
+    "requiresEnclosure": false
+  },
+  "deterministicMath": {
+    "recommendedNozzleTempC": 220,
+    "recommendedBedTempC": 60,
+    "effectiveVolumetricFlowMm3s": 13,
+    "calculatedMaxPrintSpeedMmS": 155,
+    "requiresHardenedNozzleUpgrade": false,
+    "requiresFilamentDryer": true,
+    "enclosureWarning": false
+  },
+  "generatedAt": "2026-12-06T15:45:41.670Z",
+  "compatibilityVerdict": "Optimal Match",
+  "heroSummary": "The Creality K1C handles Proto-pasta High Temp Carbon Fiber PLA exceptionally well out of the box thanks to its integrated hardened steel nozzle and direct-drive extruder. By capping maximum volumetric speed to 13 mm³/s, the machine safely achieves up to 155 mm/s print speeds without risks of under-extrusion or nozzle erosion.",
+  "retractionDistanceMm": 0.6,
+  "retractionSpeedMmS": 40,
+  "coolingFanMinPct": 40,
+  "coolingFanMaxPct": 80,
+  "firstLayerSpeedMmS": 35,
+  "bedSurfaceRecommendation": "Textured PEI Plate with light PVA glue stick as a barrier and release agent",
+  "slicerTweaks": [
+    "Cap 'Max volumetric speed' at 13 mm³/s in the filament settings to eliminate high-speed under-extrusion on long perimeters.",
+    "Set outer wall speed to 100 mm/s and inner walls to 155 mm/s to optimize matte surface finish and structural fiber orientation.",
+    "Keep chamber door or top lid cracked open if ambient room temperature exceeds 25°C to avoid heat creep and premature PLA softening inside the extruder.",
+    "Enable 'Wipe while retracting' set to 2 mm to minimize carbon fiber whisker stringing across open travels."
+  ],
+  "troubleshootingMatrix": [
+    {
+      "issue": "Intermittent extrusion or extruder gear clicking mid-print",
+      "rootCause": "Heat creep caused by running a fully sealed chamber with low glass transition PLA, causing filament softening prior to the meltzone.",
+      "exactFix": "Crack open the top glass cover or front door of the K1C during printing and verify hotend heatsink fan is running at 100%."
+    },
+    {
+      "issue": "Poor layer adhesion and weak part strength along the Z-axis",
+      "rootCause": "Excessive part cooling or printing below the optimal viscosity window for fiber bonding.",
+      "exactFix": "Increase nozzle temperature to 225°C-230°C and reduce maximum part cooling fan speed to 60%."
+    },
+    {
+      "issue": "Rough, fuzzy surface finish and oozing strings across travel paths",
+      "rootCause": "Moisture absorption by the PLA base polymer combined with carbon fiber capillarity.",
+      "exactFix": "Dry filament spool in a dedicated dryer at 50°C-55°C for 4 to 6 hours before printing."
+    }
+  ],
+  "faq": [
+    {
+      "question": "Does the stock Creality K1C nozzle wear down with Proto-pasta CF-PLA?",
+      "answer": "No. The Creality K1C features a factory-installed 'unicorn' hardened steel tipped nozzle specifically rated for continuous abrasive composite filament printing."
+    },
+    {
+      "question": "Can I print Proto-pasta High Temp CF-PLA with the K1C chamber completely closed?",
+      "answer": "It is not recommended. CF-PLA maintains a standard PLA glass transition point around 55°C-60°C before annealing; closing the lid can induce heat creep and feeder jams."
+    },
+    {
+      "question": "How do I achieve the 'High Temp' thermal resistance of this filament?",
+      "answer": "You must anneal the finished print in an oven at 95°C-110°C for roughly 30-60 minutes to transform the amorphous PLA matrix into a heat-resistant semi-crystalline structure."
+    },
+    {
+      "question": "Is a 0.4mm nozzle safe for this carbon fiber filled filament?",
+      "answer": "Yes, Proto-pasta uses finely milled carbon fibers compatible with 0.4mm nozzles, though you should avoid dropping layer heights below 0.12mm to minimize clogging risks."
+    }
+  ]
+}

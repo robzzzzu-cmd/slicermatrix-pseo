@@ -1,0 +1,88 @@
+{
+  "slug": "creality-ender-3-v3-se-polymaker-pa6-cf-settings",
+  "status": "completed",
+  "printer": {
+    "name": "Creality Ender 3 V3 SE",
+    "slug": "creality-ender-3-v3-se",
+    "vendor": "Creality",
+    "maxNozzleTempC": 260,
+    "maxBedTempC": 100,
+    "enclosed": false,
+    "extruderType": "Direct Drive",
+    "defaultNozzleMaterial": "Brass",
+    "maxVolumetricFlowBaseline": 15
+  },
+  "filament": {
+    "name": "Polymaker PA6-CF",
+    "slug": "polymaker-pa6-cf",
+    "brand": "Polymaker",
+    "materialType": "PA6-CF",
+    "minNozzleTempC": 280,
+    "maxNozzleTempC": 300,
+    "minBedTempC": 40,
+    "maxBedTempC": 50,
+    "volumetricFlowLimitMm3s": 11,
+    "isAbrasive": true,
+    "isHygroscopic": true,
+    "requiresEnclosure": true
+  },
+  "deterministicMath": {
+    "recommendedNozzleTempC": 260,
+    "recommendedBedTempC": 45,
+    "effectiveVolumetricFlowMm3s": 11,
+    "calculatedMaxPrintSpeedMmS": 131,
+    "requiresHardenedNozzleUpgrade": true,
+    "requiresFilamentDryer": true,
+    "enclosureWarning": true
+  },
+  "generatedAt": "2026-12-06T16:17:58.163Z",
+  "compatibilityVerdict": "Requires Upgrade",
+  "heroSummary": "The Creality Ender 3 V3 SE requires a hardened steel nozzle upgrade and an enclosure to safely process Polymaker PA6-CF, which is operating at the printer's thermal limit of 260°C. With the stock hotend flow capped at 11 mm³/s, the calculated safe maximum print speed is 131 mm/s at standard layer geometry.",
+  "retractionDistanceMm": 0.8,
+  "retractionSpeedMmS": 40,
+  "coolingFanMinPct": 0,
+  "coolingFanMaxPct": 15,
+  "firstLayerSpeedMmS": 25,
+  "bedSurfaceRecommendation": "Textured PEI Plate with PVP glue stick or Magigoo PA",
+  "slicerTweaks": [
+    "Cap Maximum Volumetric Speed at 11 mm³/s under Filament Settings > Advanced to prevent under-extrusion at 260°C.",
+    "Set Part Cooling Fan Min/Max thresholds to 0% - 15% to maintain critical layer adhesion and prevent delamination.",
+    "Enable a 5mm outer brim with 0mm brim-object gap to combat aggressive nylon corner lifting on the open frame.",
+    "Set Retraction Distance to 0.8 mm at 40 mm/s with 1.0 mm Wipe on Loop enabled to reduce PA6-CF stringing."
+  ],
+  "troubleshootingMatrix": [
+    {
+      "issue": "Extruder clicking and under-extrusion mid-print",
+      "rootCause": "Printing at the printer's 260°C limit leaves low thermal headroom, causing high backpressure in the meltzone at elevated flow rates.",
+      "exactFix": "Reduce outer/inner wall speeds to maintain volumetric flow below 9 mm³/s, and ensure the nozzle is upgraded to hardened steel."
+    },
+    {
+      "issue": "Severe warping and bed detachment at sharp corners",
+      "rootCause": "PA6-CF undergoes high thermal shrinkage exacerbated by ambient drafts on the open-frame Ender 3 V3 SE.",
+      "exactFix": "Add an external enclosure, apply a dedicated PA adhesive bed slurry, and increase bed temperature to 50°C with 0% cooling fan."
+    },
+    {
+      "issue": "Excessive oozing, surface roughness, and brittle layer bonds",
+      "rootCause": "Extreme moisture absorption in the PA6 nylon polymer occurring prior to or during the print.",
+      "exactFix": "Dry the filament spool in an active dryer at 80°C for at least 8-12 hours and print directly from a sealed dry box."
+    }
+  ],
+  "faq": [
+    {
+      "question": "Can I print Polymaker PA6-CF using the stock brass nozzle on the Ender 3 V3 SE?",
+      "answer": "No, carbon fiber particles will rapidly erode the stock brass orifice within a few hundred grams of printing, ruining tolerances and extrusion consistency. You must install a hardened steel or bi-metal nozzle."
+    },
+    {
+      "question": "Polymaker recommends 280°C - 300°C, but the Ender 3 V3 SE only hits 260°C. Will it still work?",
+      "answer": "Yes, but you are at the absolute bottom of the material's processing window, resulting in reduced inter-layer strength and requiring print speeds capped at 131 mm/s or lower."
+    },
+    {
+      "question": "Is an enclosure strictly necessary for small PA6-CF prints?",
+      "answer": "While tiny parts may print without an enclosure, PA6 is highly susceptible to draft-induced warping; a basic draft shield or enclosure is strongly recommended for structural integrity."
+    },
+    {
+      "question": "Why is part cooling fan speed set almost entirely to zero?",
+      "answer": "Polymaker PA6-CF relies on residual heat for strong polymer chain entanglement; excessive cooling fan drastically degrades layer bonding and causes catastrophic splitting."
+    }
+  ]
+}

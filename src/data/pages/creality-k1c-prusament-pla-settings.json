@@ -1,0 +1,88 @@
+{
+  "slug": "creality-k1c-prusament-pla-settings",
+  "status": "completed",
+  "printer": {
+    "name": "Creality K1C",
+    "slug": "creality-k1c",
+    "vendor": "Creality",
+    "maxNozzleTempC": 300,
+    "maxBedTempC": 100,
+    "enclosed": true,
+    "extruderType": "Direct Drive",
+    "defaultNozzleMaterial": "Hardened Steel",
+    "maxVolumetricFlowBaseline": 26
+  },
+  "filament": {
+    "name": "Prusament PLA",
+    "slug": "prusament-pla",
+    "brand": "Prusament",
+    "materialType": "PLA",
+    "minNozzleTempC": 205,
+    "maxNozzleTempC": 220,
+    "minBedTempC": 55,
+    "maxBedTempC": 60,
+    "volumetricFlowLimitMm3s": 20,
+    "isAbrasive": false,
+    "isHygroscopic": false,
+    "requiresEnclosure": false
+  },
+  "deterministicMath": {
+    "recommendedNozzleTempC": 213,
+    "recommendedBedTempC": 58,
+    "effectiveVolumetricFlowMm3s": 20,
+    "calculatedMaxPrintSpeedMmS": 238,
+    "requiresHardenedNozzleUpgrade": false,
+    "requiresFilamentDryer": false,
+    "enclosureWarning": false
+  },
+  "generatedAt": "2026-12-06T15:32:37.507Z",
+  "compatibilityVerdict": "Optimal Match",
+  "heroSummary": "The Creality K1C handles Prusament PLA right out of the box with exceptional surface finish, achieving safe speeds up to 238 mm/s bound by a 20 mm³/s volumetric flow limit. Thanks to the stock direct drive and hardened steel nozzle, high-speed extrusions run reliably provided the enclosure door or lid is vented to prevent heat creep.",
+  "retractionDistanceMm": 0.6,
+  "retractionSpeedMmS": 35,
+  "coolingFanMinPct": 80,
+  "coolingFanMaxPct": 100,
+  "firstLayerSpeedMmS": 35,
+  "bedSurfaceRecommendation": "Smooth or Textured PEI Plate cleaned thoroughly with warm water and dish soap",
+  "slicerTweaks": [
+    "Set Maximum Volumetric Speed to 20 mm³/s under the Filament > Flow ratio settings to enforce the safe mechanical speed cap of 238 mm/s.",
+    "Set Retraction Length to 0.6 mm and Retraction Speed to 35 mm/s to prevent stringing without introducing clogs in the all-metal heat break.",
+    "Enable the auxiliary side fan at 60% for rapid cross-chamber cooling on short layer times above 150 mm/s.",
+    "Configure Pressure Advance to approximately 0.024 in the filament overrides to prevent corner bulging at high acceleration."
+  ],
+  "troubleshootingMatrix": [
+    {
+      "issue": "Extruder heat creep and mid-print jamming",
+      "rootCause": "The K1C fully enclosed chamber traps excess heat, softening PLA inside the drive gears before it reaches the melt zone.",
+      "exactFix": "Remove the top glass lid or prop the front door slightly open whenever printing standard PLA."
+    },
+    {
+      "issue": "Fine stringing across travel moves",
+      "rootCause": "High nozzle temperature coupled with slightly excessive retraction distance pulling molten PLA past the thermal break.",
+      "exactFix": "Lower the printing nozzle temperature from 213°C to 208°C and keep retraction at 0.6 mm with 35 mm/s speed."
+    },
+    {
+      "issue": "Corner lifting on large prints",
+      "rootCause": "Drafts from the auxiliary cooling fan cooling the lower layers unevenly or residue on the PEI surface.",
+      "exactFix": "Clean the build plate with dish soap, ensure bed temperature is set to 58°C, and keep the side auxiliary fan off for the first 5 layers."
+    }
+  ],
+  "faq": [
+    {
+      "question": "Should I print Prusament PLA with the K1C enclosure completely closed?",
+      "answer": "No, standard PLA has a low glass transition temperature (~60°C); printing in a closed enclosure will cause heat creep and extruder clogs. Always vent or remove the top glass lid."
+    },
+    {
+      "question": "Does the stock hardened steel nozzle require higher printing temperatures for PLA?",
+      "answer": "Hardened steel conducts heat slightly slower than brass. The recommended 213°C target compensates for this thermal lag while sustaining high extrusion flow rates."
+    },
+    {
+      "question": "What Pressure Advance value is recommended for Prusament PLA in OrcaSlicer?",
+      "answer": "A calibrated Pressure Advance value between 0.022 and 0.026 ensures sharp corners and minimal seam visibility on the K1C direct drive system."
+    },
+    {
+      "question": "Can I increase print speeds past 238 mm/s?",
+      "answer": "Speeds above 238 mm/s at 0.2mm layer height exceed the 20 mm³/s volumetric threshold of standard PLA, leading to underextrusion unless layer height or line width is reduced."
+    }
+  ]
+}

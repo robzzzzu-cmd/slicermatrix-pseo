@@ -1,0 +1,88 @@
+{
+  "slug": "creality-ender-3-v3-se-bambu-pla-cf-settings",
+  "status": "completed",
+  "printer": {
+    "name": "Creality Ender 3 V3 SE",
+    "slug": "creality-ender-3-v3-se",
+    "vendor": "Creality",
+    "maxNozzleTempC": 260,
+    "maxBedTempC": 100,
+    "enclosed": false,
+    "extruderType": "Direct Drive",
+    "defaultNozzleMaterial": "Brass",
+    "maxVolumetricFlowBaseline": 15
+  },
+  "filament": {
+    "name": "Bambu PLA-CF",
+    "slug": "bambu-pla-cf",
+    "brand": "Bambu Lab",
+    "materialType": "PLA-CF",
+    "minNozzleTempC": 210,
+    "maxNozzleTempC": 240,
+    "minBedTempC": 45,
+    "maxBedTempC": 65,
+    "volumetricFlowLimitMm3s": 16,
+    "isAbrasive": true,
+    "isHygroscopic": true,
+    "requiresEnclosure": false
+  },
+  "deterministicMath": {
+    "recommendedNozzleTempC": 225,
+    "recommendedBedTempC": 55,
+    "effectiveVolumetricFlowMm3s": 15,
+    "calculatedMaxPrintSpeedMmS": 179,
+    "requiresHardenedNozzleUpgrade": true,
+    "requiresFilamentDryer": true,
+    "enclosureWarning": false
+  },
+  "generatedAt": "2026-12-06T16:07:17.755Z",
+  "compatibilityVerdict": "Requires Upgrade",
+  "heroSummary": "The Creality Ender 3 V3 SE can comfortably print Bambu PLA-CF at safe speeds up to 179 mm/s backed by a 15 mm³/s volumetric flow limit. However, you must upgrade the stock brass nozzle to hardened steel or bi-metal before printing to prevent rapid abrasive bore wear.",
+  "retractionDistanceMm": 0.8,
+  "retractionSpeedMmS": 40,
+  "coolingFanMinPct": 60,
+  "coolingFanMaxPct": 100,
+  "firstLayerSpeedMmS": 35,
+  "bedSurfaceRecommendation": "Textured PEI Plate cleaned with 99% IPA (no glue stick required)",
+  "slicerTweaks": [
+    "Set Max Volumetric Speed to 15 mm³/s in the Bambu PLA-CF filament profile to avoid hotend under-extrusion at high feed rates.",
+    "Increase default printing temperature to 230°C to offset the lower thermal conductivity of an upgraded hardened steel nozzle.",
+    "Set outer wall speed to 100 mm/s and inner walls/infill to 175 mm/s to balance structural strength with the matte carbon finish.",
+    "Enable Wipe While Retracting with a 1.0 mm wipe distance to prevent carbon fiber residue blobbing at seam locations."
+  ],
+  "troubleshootingMatrix": [
+    {
+      "issue": "Severe extrusion inconsistency and loss of dimensional accuracy after 100-200g of printing",
+      "rootCause": "The abrasive milled carbon fibers have eroded and enlarged the stock brass nozzle aperture.",
+      "exactFix": "Replace the stock brass nozzle with a hardened steel or wear-resistant plated copper/hardened insert nozzle."
+    },
+    {
+      "issue": "Intermittent nozzle clogging during fine detail segments or low layer height prints",
+      "rootCause": "Suspended carbon fibers clumping across low-diameter flow paths or excessive retractions.",
+      "exactFix": "Maintain minimum 0.16mm layer height, cap retraction distance at 0.8mm, or switch to a 0.6mm hardened nozzle."
+    },
+    {
+      "issue": "Rough, brittle surface finish with excessive stringing across travel moves",
+      "rootCause": "Filament has absorbed ambient atmospheric moisture, inducing hydrolytic degradation during melt.",
+      "exactFix": "Dry the Bambu PLA-CF spool in a dedicated filament dryer at 55°C for 6 to 8 hours before printing."
+    }
+  ],
+  "faq": [
+    {
+      "question": "Can I print Bambu PLA-CF with the stock brass nozzle on my Ender 3 V3 SE?",
+      "answer": "No, the carbon fibers will wear out the stock brass orifice within hours, destroying extrusion accuracy and bed leveling calibration."
+    },
+    {
+      "question": "Why is the safe speed capped at 179 mm/s for this filament?",
+      "answer": "This speed matches the standard 0.4mm nozzle flow rate of 15 mm³/s at a 0.2mm layer height and 0.42mm line width without skipping extruder steps."
+    },
+    {
+      "question": "Does printing PLA-CF on the Ender 3 V3 SE require an enclosure?",
+      "answer": "No, PLA-CF uses a PLA base resin that does not warp heavily, allowing optimal layer cooling and performance on an open-frame printer."
+    },
+    {
+      "question": "Should I adjust pressure advance in OrcaSlicer for PLA-CF compared to standard PLA?",
+      "answer": "Yes, carbon-filled filaments exhibit higher shear viscosity; recalibrate OrcaSlicer Pressure Advance (typically 0.035-0.045s for the Sprite direct drive)."
+    }
+  ]
+}

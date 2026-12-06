@@ -1,0 +1,88 @@
+{
+  "slug": "creality-ender-3-v3-se-elegoo-rapid-pla-plus-settings",
+  "status": "completed",
+  "printer": {
+    "name": "Creality Ender 3 V3 SE",
+    "slug": "creality-ender-3-v3-se",
+    "vendor": "Creality",
+    "maxNozzleTempC": 260,
+    "maxBedTempC": 100,
+    "enclosed": false,
+    "extruderType": "Direct Drive",
+    "defaultNozzleMaterial": "Brass",
+    "maxVolumetricFlowBaseline": 15
+  },
+  "filament": {
+    "name": "Elegoo Rapid PLA+",
+    "slug": "elegoo-rapid-pla-plus",
+    "brand": "Elegoo",
+    "materialType": "HS-PLA+",
+    "minNozzleTempC": 210,
+    "maxNozzleTempC": 230,
+    "minBedTempC": 55,
+    "maxBedTempC": 65,
+    "volumetricFlowLimitMm3s": 25,
+    "isAbrasive": false,
+    "isHygroscopic": false,
+    "requiresEnclosure": false
+  },
+  "deterministicMath": {
+    "recommendedNozzleTempC": 220,
+    "recommendedBedTempC": 60,
+    "effectiveVolumetricFlowMm3s": 15,
+    "calculatedMaxPrintSpeedMmS": 179,
+    "requiresHardenedNozzleUpgrade": false,
+    "requiresFilamentDryer": false,
+    "enclosureWarning": false
+  },
+  "generatedAt": "2026-12-06T16:46:10.525Z",
+  "compatibilityVerdict": "Optimal Match",
+  "heroSummary": "The Creality Ender 3 V3 SE handles Elegoo Rapid PLA+ seamlessly out of the box with its direct-drive extruder and stock brass nozzle. Operating within a 15 mm³/s volumetric flow limit, it delivers crisp, reliable prints at safe speeds up to 179 mm/s without needing an enclosure.",
+  "retractionDistanceMm": 0.8,
+  "retractionSpeedMmS": 40,
+  "coolingFanMinPct": 80,
+  "coolingFanMaxPct": 100,
+  "firstLayerSpeedMmS": 30,
+  "bedSurfaceRecommendation": "Stock PC Spring Steel or Textured PEI plate cleaned with Isopropyl Alcohol (no glue required)",
+  "slicerTweaks": [
+    "Cap Max Volumetric Speed to 15 mm³/s in the OrcaSlicer filament settings to clamp peak speeds safely at 179 mm/s.",
+    "Set printing temperature to 220°C for standard layers and bed temperature to 60°C to guarantee optimal flow without stringing.",
+    "Calibrate Pressure Advance in OrcaSlicer to approximately 0.040 to ensure clean corners and reduce seam blobs.",
+    "Activate 'Wipe while retracting' with a 1.0 mm wipe distance to eliminate wisps during rapid non-print travel moves."
+  ],
+  "troubleshootingMatrix": [
+    {
+      "issue": "Fine stringing and cobwebbing across travel paths",
+      "rootCause": "Nozzle temperature too high for travel speed or insufficient wipe settings on high-flow PLA",
+      "exactFix": "Reduce hotend temperature to 215°C, verify retraction is 0.8 mm at 40 mm/s, and enable retract wipe."
+    },
+    {
+      "issue": "Under-extrusion or clicking extruder gears during high-speed infill",
+      "rootCause": "Volumetric flow exceeding the hotend melting capacity beyond 15 mm³/s",
+      "exactFix": "Ensure Max Volumetric Flow is strictly capped at 15 mm³/s in OrcaSlicer and set hotend temp to 220°C."
+    },
+    {
+      "issue": "First layer edge warping on large flat models",
+      "rootCause": "Drafts across open bed or residual finger oils on the build sheet",
+      "exactFix": "Wash build plate with warm water and dish soap, set initial bed temperature to 62°C, and add a 5mm outer brim."
+    }
+  ],
+  "faq": [
+    {
+      "question": "Does Elegoo Rapid PLA+ require an enclosure on the Ender 3 V3 SE?",
+      "answer": "No, Elegoo Rapid PLA+ does not require an enclosure and performs best in an open-frame printer where ambient cooling prevents heat creep."
+    },
+    {
+      "question": "Can the stock brass nozzle handle Elegoo Rapid PLA+ without wearing down?",
+      "answer": "Yes, Rapid PLA+ is non-abrasive and completely safe to run continuously with the stock brass nozzle."
+    },
+    {
+      "question": "Why limit printing to 179 mm/s when the Ender 3 V3 SE advertises 250 mm/s?",
+      "answer": "The stock hotend sustains a maximum volumetric flow of 15 mm³/s, which mathematically caps standard 0.2mm layer line speeds at 179 mm/s to prevent under-extrusion."
+    },
+    {
+      "question": "Do I need to dry Elegoo Rapid PLA+ before printing?",
+      "answer": "Standard PLA+ is minimally hygroscopic, so it rarely needs drying out of the bag unless exposed to high humidity for extended periods."
+    }
+  ]
+}

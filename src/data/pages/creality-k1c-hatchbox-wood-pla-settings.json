@@ -1,0 +1,88 @@
+{
+  "slug": "creality-k1c-hatchbox-wood-pla-settings",
+  "status": "completed",
+  "printer": {
+    "name": "Creality K1C",
+    "slug": "creality-k1c",
+    "vendor": "Creality",
+    "maxNozzleTempC": 300,
+    "maxBedTempC": 100,
+    "enclosed": true,
+    "extruderType": "Direct Drive",
+    "defaultNozzleMaterial": "Hardened Steel",
+    "maxVolumetricFlowBaseline": 26
+  },
+  "filament": {
+    "name": "Hatchbox Wood PLA",
+    "slug": "hatchbox-wood-pla",
+    "brand": "Hatchbox",
+    "materialType": "Wood PLA",
+    "minNozzleTempC": 195,
+    "maxNozzleTempC": 220,
+    "minBedTempC": 50,
+    "maxBedTempC": 60,
+    "volumetricFlowLimitMm3s": 11,
+    "isAbrasive": true,
+    "isHygroscopic": true,
+    "requiresEnclosure": false
+  },
+  "deterministicMath": {
+    "recommendedNozzleTempC": 208,
+    "recommendedBedTempC": 55,
+    "effectiveVolumetricFlowMm3s": 11,
+    "calculatedMaxPrintSpeedMmS": 131,
+    "requiresHardenedNozzleUpgrade": false,
+    "requiresFilamentDryer": true,
+    "enclosureWarning": false
+  },
+  "generatedAt": "2026-12-06T15:37:14.556Z",
+  "compatibilityVerdict": "Optimal Match",
+  "heroSummary": "The Creality K1C handles Hatchbox Wood PLA out of the box with its factory hardened steel nozzle, achieving reliable print speeds up to 131 mm/s backed by an 11 mm³/s volumetric flow limit. Because this is a PLA composite inside an enclosed machine, keeping the top glass cover removed or propped open is required to eliminate heat creep and clogging.",
+  "retractionDistanceMm": 0.6,
+  "retractionSpeedMmS": 35,
+  "coolingFanMinPct": 80,
+  "coolingFanMaxPct": 100,
+  "firstLayerSpeedMmS": 30,
+  "bedSurfaceRecommendation": "Textured PEI Plate clean with Isopropyl Alcohol (no glue required)",
+  "slicerTweaks": [
+    "Cap Max Volumetric Speed at 11 mm³/s in the Filament Profile to avoid partial starvation and nozzle clogging from wood particle accumulation.",
+    "Set Retraction Distance to 0.6 mm and enable 'Wipe While Retracting' (2 mm distance) to cleanly shear the wood fiber melt without creating surface blobs.",
+    "Leave the K1C top lid removed and chamber exhaust fan active to keep ambient internal temperatures below 35°C, preventing PLA heat creep.",
+    "Adjust Outer Wall Speed to 80 mm/s and Inner Wall Speed to 120 mm/s to balance layer adhesion, surface finish, and matte wood grain aesthetics."
+  ],
+  "troubleshootingMatrix": [
+    {
+      "issue": "Extruder grinding filament and sudden mid-print stoppage (Nozzle Clog)",
+      "rootCause": "Wood particulate clumping inside the hotend or heat creep swelling the PLA filament inside the enclosed chamber.",
+      "exactFix": "Perform a cold pull at 90°C to clear particulate, leave the printer top glass lid off, and increase nozzle temperature to 212°C if printing above 100 mm/s."
+    },
+    {
+      "issue": "Excessive stringing and fuzzy cobwebbing across travel moves",
+      "rootCause": "Wood fibers absorb ambient atmospheric moisture rapidly, causing vapor expansion and dripping in the melt zone.",
+      "exactFix": "Dry the filament spool at 50°C for 6 to 8 hours in a blast dryer, and raise retraction speed to 40 mm/s in OrcaSlicer."
+    },
+    {
+      "issue": "Brittle inter-layer bonding or delamination under stress",
+      "rootCause": "Printing too cold or excessive auxiliary fan cooling freezing the polymer before natural chain entanglement occurs.",
+      "exactFix": "Increase nozzle printing temperature to 215°C and reduce the auxiliary side fan to 30% or disable it completely."
+    }
+  ],
+  "faq": [
+    {
+      "question": "Can I print Hatchbox Wood PLA using the stock 0.4mm nozzle on the Creality K1C?",
+      "answer": "Yes, the K1C comes equipped with an integrated hardened steel tip 'Unicorn' nozzle that resists abrasion and prints 0.4mm wood fibers reliably, provided volumetric flow is kept under 11 mm³/s."
+    },
+    {
+      "question": "Should the Creality K1C enclosure door and top lid stay closed when printing Wood PLA?",
+      "answer": "No. The top lid should be removed or vented during printing to prevent internal chamber heat buildup, which causes PLA filament softening and drive-gear jamming."
+    },
+    {
+      "question": "How do I achieve a realistic wood grain texture using OrcaSlicer?",
+      "answer": "Enable 'Fuzzy Skin' under Quality settings with a Fuzzy Skin Point Distance of 0.8 mm and Fuzzy Skin Thickness of 0.15 mm to simulate raw cut timber grain."
+    },
+    {
+      "question": "Does Hatchbox Wood PLA require filament drying before use?",
+      "answer": "Yes, wood fibers are naturally hydrophilic and absorb humidity quickly; wet wood filament strings heavily and foams, so drying at 45-50°C for at least 6 hours is strongly recommended."
+    }
+  ]
+}

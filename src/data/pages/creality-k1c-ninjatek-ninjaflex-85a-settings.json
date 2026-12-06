@@ -1,0 +1,88 @@
+{
+  "slug": "creality-k1c-ninjatek-ninjaflex-85a-settings",
+  "status": "completed",
+  "printer": {
+    "name": "Creality K1C",
+    "slug": "creality-k1c",
+    "vendor": "Creality",
+    "maxNozzleTempC": 300,
+    "maxBedTempC": 100,
+    "enclosed": true,
+    "extruderType": "Direct Drive",
+    "defaultNozzleMaterial": "Hardened Steel",
+    "maxVolumetricFlowBaseline": 26
+  },
+  "filament": {
+    "name": "NinjaTek NinjaFlex 85A",
+    "slug": "ninjatek-ninjaflex-85a",
+    "brand": "NinjaTek",
+    "materialType": "TPU 85A",
+    "minNozzleTempC": 225,
+    "maxNozzleTempC": 240,
+    "minBedTempC": 40,
+    "maxBedTempC": 55,
+    "volumetricFlowLimitMm3s": 2.8,
+    "isAbrasive": false,
+    "isHygroscopic": true,
+    "requiresEnclosure": false
+  },
+  "deterministicMath": {
+    "recommendedNozzleTempC": 233,
+    "recommendedBedTempC": 48,
+    "effectiveVolumetricFlowMm3s": 2.8,
+    "calculatedMaxPrintSpeedMmS": 33,
+    "requiresHardenedNozzleUpgrade": false,
+    "requiresFilamentDryer": true,
+    "enclosureWarning": false
+  },
+  "generatedAt": "2026-12-06T15:53:19.836Z",
+  "compatibilityVerdict": "Optimal Match",
+  "heroSummary": "The Creality K1C handles NinjaTek NinjaFlex 85A reliably using its direct-drive extruder, reaching a calculated safe print speed of 33 mm/s capped at a 2.8 mm³/s volumetric flow limit. While the stock hardened steel nozzle handles the material easily, printing with the chamber door cracked or lid off prevents heat creep jams in the enclosed volume.",
+  "retractionDistanceMm": 0.6,
+  "retractionSpeedMmS": 30,
+  "coolingFanMinPct": 40,
+  "coolingFanMaxPct": 80,
+  "firstLayerSpeedMmS": 25,
+  "bedSurfaceRecommendation": "Textured PEI Plate + Glue Stick release agent",
+  "slicerTweaks": [
+    "Cap Maximum Volumetric Speed strictly at 2.8 mm³/s under Filament Settings to prevent filament buckling above the heatbreak.",
+    "Set printing speeds across all feature types (outer wall, inner wall, sparse infill) to a ceiling of 33 mm/s and reduce print acceleration to 1500 mm/s².",
+    "Disable retraction Z-hop and set retraction distance to 0.6 mm at 30 mm/s to prevent TPU from stretching and wrapping inside the drive gears.",
+    "Set Avoid Crossing Wall (Combing) to 'All' in Quality settings to keep nozzle travel moves within printed perimeters, significantly reducing external oozing and wisps."
+  ],
+  "troubleshootingMatrix": [
+    {
+      "issue": "Filament jamming or wrapping around extruder dual gears",
+      "rootCause": "Backpressure caused by exceeding 2.8 mm³/s volumetric flow or excessive extruder tension compressing the soft 85A filament.",
+      "exactFix": "Lower volumetric speed cap to 2.8 mm³/s, loosen extruder gear tension if modified, and keep chamber temperature low by leaving the top glass lid removed."
+    },
+    {
+      "issue": "Build plate tearing or surface gouging upon part removal",
+      "rootCause": "Direct thermal fusion between polyurethane (TPU) and the PEI coating due to high chemical affinity.",
+      "exactFix": "Always apply an even layer of PVA glue stick or specialized release spray before printing at 48°C to serve as a sacrificial separating barrier."
+    },
+    {
+      "issue": "Excessive stringing and branching between islands",
+      "rootCause": "High moisture content in hygroscopic TPU expanding as steam, paired with high nozzle viscosity at elevated temperatures.",
+      "exactFix": "Dry the spool in a filament dryer at 65°C for 6 to 8 hours prior to printing and maintain a print temperature close to 233°C."
+    }
+  ],
+  "faq": [
+    {
+      "question": "Do I need to bypass the Creality K1C reverse Bowden tube for NinjaFlex 85A?",
+      "answer": "Yes, it is strongly advised to mount the spool directly above the toolhead or use a low-friction top-mount bearing roller to eliminate drag from the long stock PTFE tube."
+    },
+    {
+      "question": "Should the K1C chamber be kept closed when printing NinjaFlex 85A?",
+      "answer": "No, NinjaFlex 85A prints best with the top glass lid removed or the door cracked to maintain ambient airflow and avoid heat-creep-induced feed failures."
+    },
+    {
+      "question": "Why is the glue stick mandatory if TPU adheres well to PEI?",
+      "answer": "Glue stick acts as a release agent rather than an adhesive; without it, 85A TPU can bond permanently to PEI and tear the coating off when peeled."
+    },
+    {
+      "question": "How do I tune Pressure Advance for flexible filament on the K1C?",
+      "answer": "Run OrcaSlicer's dynamic line method starting from 0.04 to 0.12 s; soft 85A typically settles around 0.06 to 0.08 s depending on print speed."
+    }
+  ]
+}

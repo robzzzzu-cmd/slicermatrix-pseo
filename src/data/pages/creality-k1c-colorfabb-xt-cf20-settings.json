@@ -1,0 +1,88 @@
+{
+  "slug": "creality-k1c-colorfabb-xt-cf20-settings",
+  "status": "completed",
+  "printer": {
+    "name": "Creality K1C",
+    "slug": "creality-k1c",
+    "vendor": "Creality",
+    "maxNozzleTempC": 300,
+    "maxBedTempC": 100,
+    "enclosed": true,
+    "extruderType": "Direct Drive",
+    "defaultNozzleMaterial": "Hardened Steel",
+    "maxVolumetricFlowBaseline": 26
+  },
+  "filament": {
+    "name": "ColorFabb XT-CF20",
+    "slug": "colorfabb-xt-cf20",
+    "brand": "ColorFabb",
+    "materialType": "PETG-CF",
+    "minNozzleTempC": 245,
+    "maxNozzleTempC": 265,
+    "minBedTempC": 70,
+    "maxBedTempC": 80,
+    "volumetricFlowLimitMm3s": 12,
+    "isAbrasive": true,
+    "isHygroscopic": true,
+    "requiresEnclosure": false
+  },
+  "deterministicMath": {
+    "recommendedNozzleTempC": 255,
+    "recommendedBedTempC": 75,
+    "effectiveVolumetricFlowMm3s": 12,
+    "calculatedMaxPrintSpeedMmS": 143,
+    "requiresHardenedNozzleUpgrade": false,
+    "requiresFilamentDryer": true,
+    "enclosureWarning": false
+  },
+  "generatedAt": "2026-12-06T15:49:44.119Z",
+  "compatibilityVerdict": "Optimal Match",
+  "heroSummary": "The Creality K1C handles ColorFabb XT-CF20 out of the box thanks to its integrated hardened steel nozzle and direct-drive extruder. Production throughput reliably peaks at 143 mm/s constrained by the material's 12 mm³/s max volumetric flow rate.",
+  "retractionDistanceMm": 0.6,
+  "retractionSpeedMmS": 35,
+  "coolingFanMinPct": 20,
+  "coolingFanMaxPct": 45,
+  "firstLayerSpeedMmS": 30,
+  "bedSurfaceRecommendation": "Textured PEI Plate + PVA Glue Stick / Magigoo as a release agent",
+  "slicerTweaks": [
+    "Cap Maximum Volumetric Speed at 12 mm³/s in the Filament Settings tab to prevent under-extrusion at high linear speeds.",
+    "Set Retraction Distance to 0.6 mm and uncheck 'Wipe while retracting' to prevent carbon fiber micro-clogs in the nozzle throat.",
+    "Configure Part Cooling Fan between 20% and 45%, leaving the auxiliary side fan completely disabled to preserve layer adhesion.",
+    "Lower outer wall acceleration to 3000 mm/s² and set outer wall speed to 80 mm/s for a clean, matte carbon finish."
+  ],
+  "troubleshootingMatrix": [
+    {
+      "issue": "Intermittent extrusion or severe nozzle clogging during mid-print infill",
+      "rootCause": "Volumetric limit exceeded beyond 12 mm³/s or aggregated carbon fibers lodging in the 0.4mm nozzle tip.",
+      "exactFix": "Enforce a 12 mm³/s volumetric speed cap in OrcaSlicer and raise nozzle temperature to 260°C to lower melt viscosity."
+    },
+    {
+      "issue": "First layer tearing or permanently bonding to the PEI sheet",
+      "rootCause": "ColorFabb XT (copolyester) creates excessive chemical bonding to PEI when printed without an interface barrier.",
+      "exactFix": "Apply a thin layer of PVA glue stick or Magigoo across the textured PEI plate before heating to act as a release agent."
+    },
+    {
+      "issue": "Extreme brittleness between layers along the Z-axis",
+      "rootCause": "Excessive cooling fan speed cooling the melt pool too quickly before polymer chains can cross-link.",
+      "exactFix": "Reduce part cooling fan to a fixed 20-30%, shut off the K1C auxiliary fan, and print with the top lid on."
+    }
+  ],
+  "faq": [
+    {
+      "question": "Can I print ColorFabb XT-CF20 with the stock Creality K1C nozzle?",
+      "answer": "Yes, the K1C comes pre-installed with a factory-hardened steel tip nozzle that easily resists the abrasiveness of 20% carbon fiber."
+    },
+    {
+      "question": "Should I keep the K1C door and top lid closed or open during printing?",
+      "answer": "Keep the door and lid closed to maintain stable ambient temperatures around 35-45°C, which minimizes warping and maximizes layer bonding."
+    },
+    {
+      "question": "Do I need to dry ColorFabb XT-CF20 before running a print job?",
+      "answer": "Yes, dry the filament at 70°C for 6 to 8 hours prior to use, as moisture causes severe stringing, foaming, and degraded mechanical properties."
+    },
+    {
+      "question": "Why is my maximum printing speed limited to 143 mm/s on a 600 mm/s capable printer?",
+      "answer": "The K1C's motion system is capable of higher speeds, but the 12 mm³/s melt rate limit of the filled copolyester restricts linear speed to 143 mm/s at 0.2mm layer height and 0.42mm line width."
+    }
+  ]
+}

@@ -1,0 +1,88 @@
+{
+  "slug": "creality-ender-3-v3-se-overture-tpu-95a-settings",
+  "status": "completed",
+  "printer": {
+    "name": "Creality Ender 3 V3 SE",
+    "slug": "creality-ender-3-v3-se",
+    "vendor": "Creality",
+    "maxNozzleTempC": 260,
+    "maxBedTempC": 100,
+    "enclosed": false,
+    "extruderType": "Direct Drive",
+    "defaultNozzleMaterial": "Brass",
+    "maxVolumetricFlowBaseline": 15
+  },
+  "filament": {
+    "name": "Overture TPU 95A",
+    "slug": "overture-tpu-95a",
+    "brand": "Overture",
+    "materialType": "TPU",
+    "minNozzleTempC": 215,
+    "maxNozzleTempC": 235,
+    "minBedTempC": 40,
+    "maxBedTempC": 60,
+    "volumetricFlowLimitMm3s": 4.5,
+    "isAbrasive": false,
+    "isHygroscopic": true,
+    "requiresEnclosure": false
+  },
+  "deterministicMath": {
+    "recommendedNozzleTempC": 225,
+    "recommendedBedTempC": 50,
+    "effectiveVolumetricFlowMm3s": 4.5,
+    "calculatedMaxPrintSpeedMmS": 54,
+    "requiresHardenedNozzleUpgrade": false,
+    "requiresFilamentDryer": true,
+    "enclosureWarning": false
+  },
+  "generatedAt": "2026-12-06T16:08:29.712Z",
+  "compatibilityVerdict": "Optimal Match",
+  "heroSummary": "The Creality Ender 3 V3 SE handles Overture TPU 95A out of the box using its direct drive Sprite extruder without needing an enclosure or hardened nozzle upgrade. Capping your volumetric flow at 4.5 mm³/s ensures reliable feeding at a safe maximum print speed of 54 mm/s.",
+  "retractionDistanceMm": 0.8,
+  "retractionSpeedMmS": 30,
+  "coolingFanMinPct": 40,
+  "coolingFanMaxPct": 80,
+  "firstLayerSpeedMmS": 25,
+  "bedSurfaceRecommendation": "Textured PEI Plate + Glue Stick release agent",
+  "slicerTweaks": [
+    "Cap Max Volumetric Speed at 4.5 mm³/s in the Filament settings to prevent extruder backpressure and filament buckling.",
+    "Set Retraction Distance to 0.8 mm and Retraction Speed to 30 mm/s while disabling Wipe on Retract to prevent nozzle clogging.",
+    "Enable Avoid Crossing Walls under Travel settings to force travel moves inside the infill and minimize visible stringing.",
+    "Calibrate Pressure Advance to approximately 0.045 s using OrcaSlicer's built-in PA line test to eradicate corner bulges."
+  ],
+  "troubleshootingMatrix": [
+    {
+      "issue": "Extruder clicking and filament wrapping around drive gears",
+      "rootCause": "High volumetric flow demand or aggressive retraction buckling the flexible filament path.",
+      "exactFix": "Ensure max volumetric speed is limited to 4.5 mm³/s, reduce print speed to 54 mm/s, and keep retraction distance at or below 0.8 mm."
+    },
+    {
+      "issue": "Persistent hairy stringing and nozzle popping",
+      "rootCause": "High moisture absorption in hygroscopic TPU expanding as steam in the melt zone.",
+      "exactFix": "Dry the filament spool in a filament dryer at 50°C to 55°C for at least 6 to 8 hours prior to printing."
+    },
+    {
+      "issue": "Part permanently bonded to PEI bed or ripping sheet coating",
+      "rootCause": "Direct chemical affinity between molten TPU and PEI creating excessive adhesion.",
+      "exactFix": "Apply an even layer of PVA glue stick or hairspray across the bed surface to serve as a sacrificial release agent."
+    }
+  ],
+  "faq": [
+    {
+      "question": "Do I need an enclosure to print Overture TPU 95A on the Ender 3 V3 SE?",
+      "answer": "No, TPU 95A has low thermal shrinkage and prints cleanly in open-air environments without an enclosure."
+    },
+    {
+      "question": "Can the stock brass nozzle on the Ender 3 V3 SE handle Overture TPU?",
+      "answer": "Yes, Overture TPU 95A is completely non-abrasive, making the stock brass nozzle fully sufficient without wear concerns."
+    },
+    {
+      "question": "Why is TPU sticking too aggressively to the textured PEI sheet?",
+      "answer": "TPU forms a molecular bond with PEI; you must apply a thin layer of glue stick as a release interface to prevent bed damage."
+    },
+    {
+      "question": "How should the extruder tension be set on the Ender 3 V3 SE for flexible filament?",
+      "answer": "Keep the Sprite extruder tension light to moderate; over-tightening crushes and flattens the flexible filament, leading to feed jams."
+    }
+  ]
+}

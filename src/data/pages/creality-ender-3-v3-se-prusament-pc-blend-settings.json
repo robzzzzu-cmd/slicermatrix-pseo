@@ -1,0 +1,88 @@
+{
+  "slug": "creality-ender-3-v3-se-prusament-pc-blend-settings",
+  "status": "completed",
+  "printer": {
+    "name": "Creality Ender 3 V3 SE",
+    "slug": "creality-ender-3-v3-se",
+    "vendor": "Creality",
+    "maxNozzleTempC": 260,
+    "maxBedTempC": 100,
+    "enclosed": false,
+    "extruderType": "Direct Drive",
+    "defaultNozzleMaterial": "Brass",
+    "maxVolumetricFlowBaseline": 15
+  },
+  "filament": {
+    "name": "Prusament PC Blend",
+    "slug": "prusament-pc-blend",
+    "brand": "Prusament",
+    "materialType": "PC",
+    "minNozzleTempC": 265,
+    "maxNozzleTempC": 285,
+    "minBedTempC": 105,
+    "maxBedTempC": 115,
+    "volumetricFlowLimitMm3s": 12,
+    "isAbrasive": false,
+    "isHygroscopic": true,
+    "requiresEnclosure": true
+  },
+  "deterministicMath": {
+    "recommendedNozzleTempC": 260,
+    "recommendedBedTempC": 100,
+    "effectiveVolumetricFlowMm3s": 12,
+    "calculatedMaxPrintSpeedMmS": 143,
+    "requiresHardenedNozzleUpgrade": false,
+    "requiresFilamentDryer": true,
+    "enclosureWarning": true
+  },
+  "generatedAt": "2026-12-06T16:19:31.485Z",
+  "compatibilityVerdict": "Advanced Setup",
+  "heroSummary": "Printing Prusament PC Blend on the open-frame Ender 3 V3 SE requires an external enclosure and pushes the printer to its absolute hardware maximums of 260°C nozzle and 100°C bed temperatures. When properly tuned within these thermal ceilings, the Sprite direct drive safely achieves a maximum print speed of 143 mm/s at a 12 mm³/s volumetric flow rate.",
+  "retractionDistanceMm": 0.8,
+  "retractionSpeedMmS": 35,
+  "coolingFanMinPct": 0,
+  "coolingFanMaxPct": 20,
+  "firstLayerSpeedMmS": 25,
+  "bedSurfaceRecommendation": "Textured PEI Plate coated with PVP glue stick or Magigoo PC as a mandatory release agent",
+  "slicerTweaks": [
+    "Cap the Max Volumetric Speed at 12 mm³/s in OrcaSlicer filament settings to restrict linear moves to a safe 143 mm/s.",
+    "Lock printing temperature to 260°C and bed to 100°C, disabling part cooling entirely for standard layers to preserve layer adhesion at this lower temperature margin.",
+    "Enable a 10 mm outer brim with a 0.0 mm brim-object gap to physically anchor corners against severe thermal contraction.",
+    "Enable Draft Shield in the Others tab if printing without a heated enclosure to retain radiated bed warmth around the part."
+  ],
+  "troubleshootingMatrix": [
+    {
+      "issue": "Severe bed warping and corner release",
+      "rootCause": "The Ender 3 V3 SE bed tops out at 100°C (under PC Blend's 105-115°C baseline), and ambient convective drafts cause steep thermal contraction.",
+      "exactFix": "Apply a fresh PVA/PVP glue layer, use a 10 mm brim with 0 mm gap, and house the printer inside a draft enclosure to elevate ambient temperature."
+    },
+    {
+      "issue": "Interlayer delamination / splitting",
+      "rootCause": "Operating at the 260°C hotend maximum provides marginal melt energy, causing weak polymer chain entanglement if cooled rapidly.",
+      "exactFix": "Set part cooling fan to 0% for standard features (maximum 20% on overhangs over 70 degrees) and reduce inner wall speed to 50 mm/s for higher heat transfer."
+    },
+    {
+      "issue": "Extruder clicking and under-extrusion",
+      "rootCause": "High melt viscosity at 260°C creating backpressure that exceeds the Sprite extruder's torque at high volume flow rates.",
+      "exactFix": "Ensure maximum volumetric speed is capped at 12 mm³/s in the filament profile and dry the spool at 80°C for 8 hours prior to printing."
+    }
+  ],
+  "faq": [
+    {
+      "question": "Can the Ender 3 V3 SE reliably print Prusament PC Blend when its hotend is capped at 260°C?",
+      "answer": "Yes, but with tight thermal margins; Prusament PC Blend contains copolymer modifications enabling flow down to 260°C, provided print speeds are kept under 12 mm³/s and the cooling fan is disabled."
+    },
+    {
+      "question": "Is an enclosure strictly necessary for printing PC Blend on this printer?",
+      "answer": "Yes; while small test clips may print open-air, any part exceeding 40 mm in height or width will split or pull off the build plate without an enclosure maintaining 35°C to 50°C ambient air."
+    },
+    {
+      "question": "Will PC Blend damage the stock PEI build sheet?",
+      "answer": "Yes, polycarbonate forms a molecular bond with clean PEI and can rip the coating off; a release agent such as PVP glue stick or Magigoo PC is required before every print."
+    },
+    {
+      "question": "Do I need to upgrade to a hardened steel nozzle for Prusament PC Blend?",
+      "answer": "No, standard Prusament PC Blend is an unfilled polycarbonate and is non-abrasive, making the stock brass nozzle safe from premature wear."
+    }
+  ]
+}

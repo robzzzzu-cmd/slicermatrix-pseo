@@ -10185,7 +10185,7 @@
   },
   {
     "slug": "creality-k1c-sunlu-asa-settings",
-    "status": "pending",
+    "status": "completed",
     "printer": {
       "name": "Creality K1C",
       "slug": "creality-k1c",
@@ -10223,7 +10223,7 @@
   },
   {
     "slug": "creality-k1c-prusament-pla-settings",
-    "status": "pending",
+    "status": "completed",
     "printer": {
       "name": "Creality K1C",
       "slug": "creality-k1c",
@@ -10299,7 +10299,7 @@
   },
   {
     "slug": "creality-k1c-hatchbox-pla-settings",
-    "status": "pending",
+    "status": "completed",
     "printer": {
       "name": "Creality K1C",
       "slug": "creality-k1c",
@@ -10375,7 +10375,7 @@
   },
   {
     "slug": "creality-k1c-hatchbox-wood-pla-settings",
-    "status": "pending",
+    "status": "completed",
     "printer": {
       "name": "Creality K1C",
       "slug": "creality-k1c",
@@ -10489,7 +10489,7 @@
   },
   {
     "slug": "creality-k1c-amolen-glow-in-the-dark-pla-settings",
-    "status": "pending",
+    "status": "completed",
     "printer": {
       "name": "Creality K1C",
       "slug": "creality-k1c",
@@ -10527,7 +10527,7 @@
   },
   {
     "slug": "creality-k1c-proto-pasta-high-temp-carbon-fiber-pla-settings",
-    "status": "pending",
+    "status": "completed",
     "printer": {
       "name": "Creality K1C",
       "slug": "creality-k1c",
@@ -10565,7 +10565,7 @@
   },
   {
     "slug": "creality-k1c-colorfabb-xt-cf20-settings",
-    "status": "pending",
+    "status": "completed",
     "printer": {
       "name": "Creality K1C",
       "slug": "creality-k1c",
@@ -10603,7 +10603,7 @@
   },
   {
     "slug": "creality-k1c-ninjatek-ninjaflex-85a-settings",
-    "status": "pending",
+    "status": "completed",
     "printer": {
       "name": "Creality K1C",
       "slug": "creality-k1c",
@@ -10641,7 +10641,7 @@
   },
   {
     "slug": "creality-ender-3-v3-se-polymaker-polylite-petg-settings",
-    "status": "pending",
+    "status": "completed",
     "printer": {
       "name": "Creality Ender 3 V3 SE",
       "slug": "creality-ender-3-v3-se",
@@ -10679,7 +10679,7 @@
   },
   {
     "slug": "creality-ender-3-v3-se-polymaker-polyterra-pla-settings",
-    "status": "pending",
+    "status": "completed",
     "printer": {
       "name": "Creality Ender 3 V3 SE",
       "slug": "creality-ender-3-v3-se",
@@ -10717,7 +10717,7 @@
   },
   {
     "slug": "creality-ender-3-v3-se-esun-pla-plus-settings",
-    "status": "pending",
+    "status": "completed",
     "printer": {
       "name": "Creality Ender 3 V3 SE",
       "slug": "creality-ender-3-v3-se",
@@ -10755,7 +10755,7 @@
   },
   {
     "slug": "creality-ender-3-v3-se-bambu-pla-cf-settings",
-    "status": "pending",
+    "status": "completed",
     "printer": {
       "name": "Creality Ender 3 V3 SE",
       "slug": "creality-ender-3-v3-se",
@@ -10793,7 +10793,7 @@
   },
   {
     "slug": "creality-ender-3-v3-se-overture-tpu-95a-settings",
-    "status": "pending",
+    "status": "completed",
     "printer": {
       "name": "Creality Ender 3 V3 SE",
       "slug": "creality-ender-3-v3-se",
@@ -10831,7 +10831,7 @@
   },
   {
     "slug": "creality-ender-3-v3-se-sunlu-petg-settings",
-    "status": "pending",
+    "status": "completed",
     "printer": {
       "name": "Creality Ender 3 V3 SE",
       "slug": "creality-ender-3-v3-se",
@@ -10869,7 +10869,7 @@
   },
   {
     "slug": "creality-ender-3-v3-se-eryone-silk-pla-settings",
-    "status": "pending",
+    "status": "completed",
     "printer": {
       "name": "Creality Ender 3 V3 SE",
       "slug": "creality-ender-3-v3-se",
@@ -10907,7 +10907,7 @@
   },
   {
     "slug": "creality-ender-3-v3-se-polymaker-pa6-cf-settings",
-    "status": "pending",
+    "status": "completed",
     "printer": {
       "name": "Creality Ender 3 V3 SE",
       "slug": "creality-ender-3-v3-se",
@@ -10945,7 +10945,7 @@
   },
   {
     "slug": "creality-ender-3-v3-se-prusament-pc-blend-settings",
-    "status": "pending",
+    "status": "completed",
     "printer": {
       "name": "Creality Ender 3 V3 SE",
       "slug": "creality-ender-3-v3-se",
@@ -10983,7 +10983,7 @@
   },
   {
     "slug": "creality-ender-3-v3-se-sainsmart-glow-tpu-settings",
-    "status": "pending",
+    "status": "completed",
     "printer": {
       "name": "Creality Ender 3 V3 SE",
       "slug": "creality-ender-3-v3-se",
@@ -11287,7 +11287,7 @@
   },
   {
     "slug": "creality-ender-3-v3-se-bambu-paht-cf-settings",
-    "status": "pending",
+    "status": "completed",
     "printer": {
       "name": "Creality Ender 3 V3 SE",
       "slug": "creality-ender-3-v3-se",
@@ -11933,7 +11933,7 @@
   },
   {
     "slug": "creality-ender-3-v3-se-elegoo-rapid-pla-plus-settings",
-    "status": "pending",
+    "status": "completed",
     "printer": {
       "name": "Creality Ender 3 V3 SE",
       "slug": "creality-ender-3-v3-se",

@@ -1,0 +1,88 @@
+{
+  "slug": "creality-ender-3-v3-se-eryone-silk-pla-settings",
+  "status": "completed",
+  "printer": {
+    "name": "Creality Ender 3 V3 SE",
+    "slug": "creality-ender-3-v3-se",
+    "vendor": "Creality",
+    "maxNozzleTempC": 260,
+    "maxBedTempC": 100,
+    "enclosed": false,
+    "extruderType": "Direct Drive",
+    "defaultNozzleMaterial": "Brass",
+    "maxVolumetricFlowBaseline": 15
+  },
+  "filament": {
+    "name": "Eryone Silk PLA",
+    "slug": "eryone-silk-pla",
+    "brand": "Eryone",
+    "materialType": "Silk PLA",
+    "minNozzleTempC": 205,
+    "maxNozzleTempC": 225,
+    "minBedTempC": 55,
+    "maxBedTempC": 65,
+    "volumetricFlowLimitMm3s": 12,
+    "isAbrasive": false,
+    "isHygroscopic": false,
+    "requiresEnclosure": false
+  },
+  "deterministicMath": {
+    "recommendedNozzleTempC": 215,
+    "recommendedBedTempC": 60,
+    "effectiveVolumetricFlowMm3s": 12,
+    "calculatedMaxPrintSpeedMmS": 143,
+    "requiresHardenedNozzleUpgrade": false,
+    "requiresFilamentDryer": false,
+    "enclosureWarning": false
+  },
+  "generatedAt": "2026-12-06T16:16:47.713Z",
+  "compatibilityVerdict": "Optimal Match",
+  "heroSummary": "The Creality Ender 3 V3 SE handles Eryone Silk PLA out of the box with exceptional surface finish using its stock brass nozzle and direct drive extruder. Operating within the filament's 12 mm³/s volumetric limit, you can reliably achieve speeds up to 143 mm/s without requiring an enclosure or hardware upgrades.",
+  "retractionDistanceMm": 0.8,
+  "retractionSpeedMmS": 40,
+  "coolingFanMinPct": 80,
+  "coolingFanMaxPct": 100,
+  "firstLayerSpeedMmS": 30,
+  "bedSurfaceRecommendation": "Stock PC Spring Steel Sheet or Textured PEI Sheet clean with Isopropyl Alcohol (no adhesive required)",
+  "slicerTweaks": [
+    "Set Max Volumetric Speed cap to 12 mm³/s in Filament Settings to prevent under-extrusion and matte banding at higher print speeds.",
+    "Set Outer Wall Speed to a uniform 50-60 mm/s to ensure consistent thermal history and an even, high-gloss silk sheen across the model.",
+    "Configure Retraction Length to 0.8 mm at 40 mm/s with 0.4 mm Z-hop when retracted to minimize fine stringing caused by silk elastomer additives.",
+    "Adjust Nozzle Temperature to 215°C for printing and 220°C for the first layer to improve layer bond strength and bed adhesion."
+  ],
+  "troubleshootingMatrix": [
+    {
+      "issue": "Dull or inconsistent glossy finish with matte patches",
+      "rootCause": "Fluctuating print speeds cause uneven melt temperatures, where faster sections cool quickly into a matte texture.",
+      "exactFix": "Lock Outer Wall Speed to a steady 50 mm/s and increase nozzle temperature to 215°C-220°C for uniform gloss."
+    },
+    {
+      "issue": "Brittle layer lines and weak inter-layer delamination",
+      "rootCause": "Silk PLA additives reduce inter-layer cohesion when printed too cold or with excessive part cooling.",
+      "exactFix": "Raise printing temperature to 220°C and reduce part cooling fan speed to a maximum of 80% for structural walls."
+    },
+    {
+      "issue": "Excessive fine wispy stringing on travel moves",
+      "rootCause": "Polymer blend expands slightly in the melt zone, causing post-retraction oozing at direct-drive pressures.",
+      "exactFix": "Enable Avoid Crossing Walls in OrcaSlicer, set Retraction Distance to 0.8 mm, and increase travel speed to 250 mm/s."
+    }
+  ],
+  "faq": [
+    {
+      "question": "Does printing Eryone Silk PLA on the Ender 3 V3 SE require a hardened steel nozzle?",
+      "answer": "No, Eryone Silk PLA is non-abrasive and utilizes cosmetic elastomer modifiers, making the stock brass nozzle entirely safe and ideal for heat transfer."
+    },
+    {
+      "question": "Why does Silk PLA split easily along layer lines compared to standard PLA?",
+      "answer": "The additives providing the silk luster reduce inter-chain polymer bonding; combat this by printing hotter (215°C-220°C) and lowering outer cooling."
+    },
+    {
+      "question": "Can I print Eryone Silk PLA at the Ender 3 V3 SE maximum advertised speed of 250 mm/s?",
+      "answer": "No, the hotend flow limit for Silk PLA is roughly 12 mm³/s, capping your reliable speed around 143 mm/s at 0.2mm layer height to prevent under-extrusion."
+    },
+    {
+      "question": "Do I need to enclose the Ender 3 V3 SE to prevent warping with Silk PLA?",
+      "answer": "No, Eryone Silk PLA exhibits minimal thermal shrinkage and prints cleanly in an open-frame environment with a bed temperature of 60°C."
+    }
+  ]
+}

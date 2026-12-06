@@ -1,0 +1,88 @@
+{
+  "slug": "creality-ender-3-v3-se-bambu-paht-cf-settings",
+  "status": "completed",
+  "printer": {
+    "name": "Creality Ender 3 V3 SE",
+    "slug": "creality-ender-3-v3-se",
+    "vendor": "Creality",
+    "maxNozzleTempC": 260,
+    "maxBedTempC": 100,
+    "enclosed": false,
+    "extruderType": "Direct Drive",
+    "defaultNozzleMaterial": "Brass",
+    "maxVolumetricFlowBaseline": 15
+  },
+  "filament": {
+    "name": "Bambu PAHT-CF",
+    "slug": "bambu-paht-cf",
+    "brand": "Bambu Lab",
+    "materialType": "PAHT-CF",
+    "minNozzleTempC": 275,
+    "maxNozzleTempC": 295,
+    "minBedTempC": 90,
+    "maxBedTempC": 105,
+    "volumetricFlowLimitMm3s": 11,
+    "isAbrasive": true,
+    "isHygroscopic": true,
+    "requiresEnclosure": true
+  },
+  "deterministicMath": {
+    "recommendedNozzleTempC": 260,
+    "recommendedBedTempC": 98,
+    "effectiveVolumetricFlowMm3s": 11,
+    "calculatedMaxPrintSpeedMmS": 131,
+    "requiresHardenedNozzleUpgrade": true,
+    "requiresFilamentDryer": true,
+    "enclosureWarning": true
+  },
+  "generatedAt": "2026-12-06T16:32:27.071Z",
+  "compatibilityVerdict": "Requires Upgrade",
+  "heroSummary": "The Creality Ender 3 V3 SE requires a hardened steel nozzle upgrade and an external enclosure to reliably print abrasive Bambu PAHT-CF at its safe limit of 131 mm/s (11 mm³/s flow). Due to the printer's 260°C hotend cap sitting below the filament's nominal 275°C-295°C range, layer adhesion will be compromised without strictly capping speeds and eliminating drafts.",
+  "retractionDistanceMm": 0.8,
+  "retractionSpeedMmS": 35,
+  "coolingFanMinPct": 0,
+  "coolingFanMaxPct": 15,
+  "firstLayerSpeedMmS": 25,
+  "bedSurfaceRecommendation": "Textured PEI Plate with PVP glue stick or Magigoo PA release agent",
+  "slicerTweaks": [
+    "Set Maximum Volumetric Speed to 11 mm³/s in the filament settings to prevent extruder skipping at the 260°C temperature limit.",
+    "Lower or disable part cooling: set Minimum Fan Speed to 0% and Maximum Fan Speed to 15% with a minimum layer time threshold of 15 seconds.",
+    "Set Nozzle Temperature to 260°C and Bed Temperature to 98°C for all layers to maximize layer adhesion within hardware limits.",
+    "Enable a 5mm outer-and-inner brim with 0mm brim-object gap to counteract high warping forces on the open bed."
+  ],
+  "troubleshootingMatrix": [
+    {
+      "issue": "Severe layer separation and poor inter-layer bonding",
+      "rootCause": "Extruding at the printer's 260°C cap while the material expects 275-295°C, exacerbated by ambient drafts on an open frame.",
+      "exactFix": "Place the printer inside a draft enclosure, disable the part cooling fan entirely, and reduce inner/outer wall print speed to 45 mm/s."
+    },
+    {
+      "issue": "Extruder clicking, under-extrusion, and rapid bore erosion",
+      "rootCause": "Abrasive carbon fibers quickly wear the stock brass nozzle and increase backpressure at borderline melt temperatures.",
+      "exactFix": "Install a hardened steel or bimetallic nozzle and increase extrusion multiplier (flow ratio) from 0.98 to 1.02 after calibration."
+    },
+    {
+      "issue": "Rough surface finish with crackling and severe stringing",
+      "rootCause": "High hygroscopic moisture absorption boiling in the melt zone during extrusion.",
+      "exactFix": "Dry the filament in a dedicated blast-dryer at 80°C for at least 8 to 12 hours before printing, and feed directly from a dry box."
+    }
+  ],
+  "faq": [
+    {
+      "question": "Can I safely print Bambu PAHT-CF on the Ender 3 V3 SE with the stock brass nozzle?",
+      "answer": "No. The chopped carbon fibers in PAHT-CF will erode a brass nozzle orifice within a few hundred grams of printing, ruining tolerances and extrusion consistency. You must upgrade to a hardened steel nozzle."
+    },
+    {
+      "question": "Can I print this filament without an enclosure?",
+      "answer": "Small non-structural parts can technically print without an enclosure, but medium-to-large prints will warp off the bed or delaminate due to high thermal contraction and ambient drafts."
+    },
+    {
+      "question": "Is the 260°C nozzle limit of the Ender 3 V3 SE sufficient for PAHT-CF?",
+      "answer": "It is borderline. Bambu PAHT-CF recommends 275°C to 295°C. At 260°C, the melt pool is more viscous, meaning you must restrict volumetric speed to 11 mm³/s and accept somewhat reduced z-strength."
+    },
+    {
+      "question": "Why is glue stick required on a textured PEI plate for PAHT-CF?",
+      "answer": "Polyamide (nylon) creates an aggressive molecular bond to PEI coatings when hot, which can tear the PEI sheet off during part removal; glue stick serves as a critical sacrificial release agent."
+    }
+  ]
+}

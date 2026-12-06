@@ -1,0 +1,88 @@
+{
+  "slug": "creality-k1c-hatchbox-pla-settings",
+  "status": "completed",
+  "printer": {
+    "name": "Creality K1C",
+    "slug": "creality-k1c",
+    "vendor": "Creality",
+    "maxNozzleTempC": 300,
+    "maxBedTempC": 100,
+    "enclosed": true,
+    "extruderType": "Direct Drive",
+    "defaultNozzleMaterial": "Hardened Steel",
+    "maxVolumetricFlowBaseline": 26
+  },
+  "filament": {
+    "name": "Hatchbox PLA",
+    "slug": "hatchbox-pla",
+    "brand": "Hatchbox",
+    "materialType": "PLA",
+    "minNozzleTempC": 195,
+    "maxNozzleTempC": 215,
+    "minBedTempC": 50,
+    "maxBedTempC": 60,
+    "volumetricFlowLimitMm3s": 19,
+    "isAbrasive": false,
+    "isHygroscopic": false,
+    "requiresEnclosure": false
+  },
+  "deterministicMath": {
+    "recommendedNozzleTempC": 205,
+    "recommendedBedTempC": 55,
+    "effectiveVolumetricFlowMm3s": 19,
+    "calculatedMaxPrintSpeedMmS": 226,
+    "requiresHardenedNozzleUpgrade": false,
+    "requiresFilamentDryer": false,
+    "enclosureWarning": false
+  },
+  "generatedAt": "2026-12-06T15:34:56.322Z",
+  "compatibilityVerdict": "Optimal Match",
+  "heroSummary": "The Creality K1C handles Hatchbox PLA exceptionally well straight out of the box, reaching safe sustained print speeds up to 226 mm/s based on a 19 mm³/s volumetric flow limit. While the stock hardened steel nozzle handles the material easily, printing with the top lid vented or removed is recommended to prevent heat creep in the enclosed chamber.",
+  "retractionDistanceMm": 0.6,
+  "retractionSpeedMmS": 40,
+  "coolingFanMinPct": 80,
+  "coolingFanMaxPct": 100,
+  "firstLayerSpeedMmS": 35,
+  "bedSurfaceRecommendation": "Textured PEI Plate (clean with Isopropyl Alcohol, no adhesive required)",
+  "slicerTweaks": [
+    "Set Maximum Volumetric Speed to 19 mm³/s in the Filament Settings to cap extrusion limits automatically across varying line dimensions.",
+    "Adjust target nozzle temperature to 210°C (slightly above the standard 205°C target) to compensate for the thermal conductivity lag of the stock hardened steel nozzle at higher print speeds.",
+    "Enable Auxiliary Part Cooling Fan at 60-80% for high-speed overhangs and bridge perimeters, ensuring rapid solidification at feeds over 200 mm/s.",
+    "Configure Pressure Advance to 0.038 s (tested baseline for K1C direct drive with Hatchbox PLA) to avoid bulging corners on aggressive acceleration profiles."
+  ],
+  "troubleshootingMatrix": [
+    {
+      "issue": "Extruder clicking and under-extrusion 20-30 minutes into print",
+      "rootCause": "Chamber heat creep softening PLA inside the extruder gears due to printing fully enclosed.",
+      "exactFix": "Remove the top glass lid and crack open the front door during printing to keep the chamber temperature below 35°C."
+    },
+    {
+      "issue": "Stringing and light whisps across travel movements",
+      "rootCause": "Hardened steel nozzle retaining surface heat or retraction distance set too low for high-temp high-speed travel.",
+      "exactFix": "Enable wipe while retracting (2.0mm wipe distance) and set retraction distance to 0.6mm at 40 mm/s in Extruder settings."
+    },
+    {
+      "issue": "Corner lifting or localized bottom layer warping",
+      "rootCause": "Auxiliary chamber fan blowing too early or insufficient bed contact temperature.",
+      "exactFix": "Turn off auxiliary fan for the first 3 layers and raise initial layer bed temperature to 60°C before dropping to 55°C."
+    }
+  ],
+  "faq": [
+    {
+      "question": "Should I print Hatchbox PLA with the K1C lid on or off?",
+      "answer": "Keep the top glass lid removed or propped open. PLA has a low glass transition temperature (~55°C-60°C), and retaining heat inside the sealed K1C chamber will cause heat creep and clogging in the extruder."
+    },
+    {
+      "question": "Does the stock hardened steel nozzle require temperature adjustments for Hatchbox PLA?",
+      "answer": "Yes, hardened steel transfers heat slower than brass. Running Hatchbox PLA at 210°C rather than 200°C-205°C maintains adequate melt flow at high volumetric feed rates."
+    },
+    {
+      "question": "Can I print Hatchbox PLA at the K1C maximum speed of 600 mm/s?",
+      "answer": "No, standard Hatchbox PLA is limited to a volumetric flow rate of around 19 mm³/s, which restricts reliable, full-strength printing to roughly 226 mm/s at standard 0.2mm layer heights."
+    },
+    {
+      "question": "Do I need glue stick on the K1C textured PEI sheet for Hatchbox PLA?",
+      "answer": "No glue is required. Hatchbox PLA bonds firmly to clean textured PEI at 55°C-60°C and releases easily by itself once the bed cools below 35°C."
+    }
+  ]
+}

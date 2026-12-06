@@ -1,0 +1,88 @@
+{
+  "slug": "creality-ender-3-v3-se-sainsmart-glow-tpu-settings",
+  "status": "completed",
+  "printer": {
+    "name": "Creality Ender 3 V3 SE",
+    "slug": "creality-ender-3-v3-se",
+    "vendor": "Creality",
+    "maxNozzleTempC": 260,
+    "maxBedTempC": 100,
+    "enclosed": false,
+    "extruderType": "Direct Drive",
+    "defaultNozzleMaterial": "Brass",
+    "maxVolumetricFlowBaseline": 15
+  },
+  "filament": {
+    "name": "Sainsmart Glow TPU",
+    "slug": "sainsmart-glow-tpu",
+    "brand": "SainSmart",
+    "materialType": "Glow TPU",
+    "minNozzleTempC": 215,
+    "maxNozzleTempC": 230,
+    "minBedTempC": 45,
+    "maxBedTempC": 60,
+    "volumetricFlowLimitMm3s": 4,
+    "isAbrasive": true,
+    "isHygroscopic": true,
+    "requiresEnclosure": false
+  },
+  "deterministicMath": {
+    "recommendedNozzleTempC": 223,
+    "recommendedBedTempC": 53,
+    "effectiveVolumetricFlowMm3s": 4,
+    "calculatedMaxPrintSpeedMmS": 48,
+    "requiresHardenedNozzleUpgrade": true,
+    "requiresFilamentDryer": true,
+    "enclosureWarning": false
+  },
+  "generatedAt": "2026-12-06T16:23:40.574Z",
+  "compatibilityVerdict": "Requires Upgrade",
+  "heroSummary": "While the Ender 3 V3 SE direct drive extruder effortlessly feeds flexible filament at a calibrated speed of 48 mm/s (4 mm³/s max volumetric flow), Sainsmart Glow TPU contains highly abrasive strontium aluminate particles. Printing this material requires upgrading the stock brass nozzle to a hardened steel nozzle to prevent rapid bore erosion and extrusion failure.",
+  "retractionDistanceMm": 0.8,
+  "retractionSpeedMmS": 30,
+  "coolingFanMinPct": 40,
+  "coolingFanMaxPct": 70,
+  "firstLayerSpeedMmS": 25,
+  "bedSurfaceRecommendation": "Textured PEI Plate + PVP Glue Stick release barrier",
+  "slicerTweaks": [
+    "Cap Filament Max Volumetric Speed at 4.0 mm³/s to automatically throttle all print moves below 48 mm/s.",
+    "Set Retraction Distance to 0.8 mm at 30 mm/s and uncheck Wipe while Retracting to prevent filament buckling in the heatbreak.",
+    "Target Nozzle Temperature at 223°C and Bed Temperature at 53°C with part cooling off for the first 2 layers.",
+    "Enable Avoid Crossing Walls and set Z-hop to 0 mm to eliminate TPU surface stringing and nozzle oozing."
+  ],
+  "troubleshootingMatrix": [
+    {
+      "issue": "Severe nozzle bore enlargement and inconsistent extrusion lines",
+      "rootCause": "Abrasive glow-in-the-dark phosphor crystals quickly eroding the stock soft brass nozzle orifice.",
+      "exactFix": "Install a hardened steel or wear-resistant bi-metal nozzle before running this material."
+    },
+    {
+      "issue": "Filament buckling or looping around the extruder drive gears",
+      "rootCause": "Extruder attempting to feed faster than the hotend melt rate or excessive idler clamp tension.",
+      "exactFix": "Ensure print speed stays at or below 48 mm/s (4 mm³/s flow) and slightly back off the extruder tension screw."
+    },
+    {
+      "issue": "Printed part permanently fusing to the PEI sheet, damaging the coating",
+      "rootCause": "Aggressive chemical bonding between molten polyurethane and heated PEI surfaces.",
+      "exactFix": "Apply a thin, uniform coat of washable glue stick or liquid release agent before heating the bed."
+    }
+  ],
+  "faq": [
+    {
+      "question": "Why does the Ender 3 V3 SE need a nozzle upgrade for Sainsmart Glow TPU?",
+      "answer": "Glow TPU contains hard strontium aluminate additives that act as an abrasive, enlarging a standard brass nozzle bore within hours of printing."
+    },
+    {
+      "question": "Does Sainsmart Glow TPU need active drying before printing?",
+      "answer": "Yes, TPU is highly hygroscopic; moisture causes foaming, popping, and severe stringing. Dry in a dedicated filament dryer at 50°C to 55°C for 6 to 8 hours."
+    },
+    {
+      "question": "Can I use standard linear advance or pressure advance settings?",
+      "answer": "No, standard rigid filament pressure advance values cause severe underextrusion; recalibrate pressure advance specifically for this flexible filament or disable it."
+    },
+    {
+      "question": "How can I increase the glow brightness of finished prints?",
+      "answer": "Increase wall count to 3 or 4 perimeters and boost infill density to at least 25% to maximize the volume of phosphorescent particles in the part."
+    }
+  ]
+}

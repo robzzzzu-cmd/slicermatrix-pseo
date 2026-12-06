@@ -1,0 +1,88 @@
+{
+  "slug": "creality-ender-3-v3-se-polymaker-polylite-petg-settings",
+  "status": "completed",
+  "printer": {
+    "name": "Creality Ender 3 V3 SE",
+    "slug": "creality-ender-3-v3-se",
+    "vendor": "Creality",
+    "maxNozzleTempC": 260,
+    "maxBedTempC": 100,
+    "enclosed": false,
+    "extruderType": "Direct Drive",
+    "defaultNozzleMaterial": "Brass",
+    "maxVolumetricFlowBaseline": 15
+  },
+  "filament": {
+    "name": "Polymaker PolyLite PETG",
+    "slug": "polymaker-polylite-petg",
+    "brand": "Polymaker",
+    "materialType": "PETG",
+    "minNozzleTempC": 230,
+    "maxNozzleTempC": 250,
+    "minBedTempC": 70,
+    "maxBedTempC": 80,
+    "volumetricFlowLimitMm3s": 14,
+    "isAbrasive": false,
+    "isHygroscopic": true,
+    "requiresEnclosure": false
+  },
+  "deterministicMath": {
+    "recommendedNozzleTempC": 240,
+    "recommendedBedTempC": 75,
+    "effectiveVolumetricFlowMm3s": 14,
+    "calculatedMaxPrintSpeedMmS": 167,
+    "requiresHardenedNozzleUpgrade": false,
+    "requiresFilamentDryer": true,
+    "enclosureWarning": false
+  },
+  "generatedAt": "2026-12-06T15:56:55.056Z",
+  "compatibilityVerdict": "Optimal Match",
+  "heroSummary": "The Creality Ender 3 V3 SE handles Polymaker PolyLite PETG exceptionally well straight out of the box using its stock brass nozzle and open-frame architecture. You can reliably achieve print speeds up to 167 mm/s constrained by the hotend's 14 mm³/s volumetric flow limit.",
+  "retractionDistanceMm": 0.8,
+  "retractionSpeedMmS": 40,
+  "coolingFanMinPct": 20,
+  "coolingFanMaxPct": 50,
+  "firstLayerSpeedMmS": 30,
+  "bedSurfaceRecommendation": "Textured PEI Plate with a thin layer of glue stick as a release agent",
+  "slicerTweaks": [
+    "Cap Maximum Volumetric Speed to 14 mm³/s in the filament settings to eliminate under-extrusion at top travel speeds.",
+    "Enable Wipe While Retracting with a 1.0 mm distance and set retraction to 0.8 mm to manage PETG oozing.",
+    "Set the First Layer Bed Temperature to 75°C and disable part cooling fans for the initial 3 layers to guarantee adhesion.",
+    "Activate 'Avoid Crossing Walls' and set a 0.2 mm Z-hop during retraction to prevent the nozzle from collecting molten PETG blobs."
+  ],
+  "troubleshootingMatrix": [
+    {
+      "issue": "Stringing and fine cobwebbing across travel moves",
+      "rootCause": "PETG absorbs ambient moisture quickly, which flashes to steam and causes pressure oozing, exacerbated by unoptimized retraction.",
+      "exactFix": "Dry the filament spool at 65°C for 6 hours, set retraction to 0.8 mm at 40 mm/s, and reduce nozzle temperature from 240°C to 235°C."
+    },
+    {
+      "issue": "Over-adhesion ripping PEI coating upon part removal",
+      "rootCause": "PETG chemically fuses to bare PEI surfaces when printed at high bed temperatures without an interface barrier.",
+      "exactFix": "Apply a uniform layer of PVP glue stick or hairspray before printing to act strictly as a sacrificial release agent, and let the bed cool below 30°C before removal."
+    },
+    {
+      "issue": "Weak layer bonding and perimeter splitting",
+      "rootCause": "Excessive part cooling fan speeds chilling the extruded PETG bead before polymer chains can cross-link.",
+      "exactFix": "Lower maximum fan speed threshold to 40% and ensure the nozzle temperature is maintained at 240°C or higher for infill moves."
+    }
+  ],
+  "faq": [
+    {
+      "question": "Do I need to install an enclosure to print PolyLite PETG on the Ender 3 V3 SE?",
+      "answer": "No, PolyLite PETG has low thermal contraction compared to ABS or ASA, printing reliably in normal room environments on an open-frame printer without draft shields."
+    },
+    {
+      "question": "Is the stock brass nozzle safe for Polymaker PolyLite PETG?",
+      "answer": "Yes, standard PolyLite PETG is non-abrasive, making the stock brass nozzle completely safe from wear, unlike carbon-fiber or glow-in-the-dark variants."
+    },
+    {
+      "question": "Why is a glue stick recommended if PETG adheres strongly to PEI?",
+      "answer": "Glue stick acts as a release barrier rather than an adhesive; bare PEI bonds so aggressively to hot PETG that lifting the part can tear off the coating."
+    },
+    {
+      "question": "How fast can I push print speeds on the Ender 3 V3 SE with this filament?",
+      "answer": "With a standard 0.4 mm nozzle and 0.2 mm layer height, the safe mechanical and thermal throughput limit is 167 mm/s to remain within the 14 mm³/s flow boundary."
+    }
+  ]
+}

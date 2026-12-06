@@ -1,0 +1,88 @@
+{
+  "slug": "creality-k1c-amolen-glow-in-the-dark-pla-settings",
+  "status": "completed",
+  "printer": {
+    "name": "Creality K1C",
+    "slug": "creality-k1c",
+    "vendor": "Creality",
+    "maxNozzleTempC": 300,
+    "maxBedTempC": 100,
+    "enclosed": true,
+    "extruderType": "Direct Drive",
+    "defaultNozzleMaterial": "Hardened Steel",
+    "maxVolumetricFlowBaseline": 26
+  },
+  "filament": {
+    "name": "Amolen Glow in the Dark PLA",
+    "slug": "amolen-glow-in-the-dark-pla",
+    "brand": "Amolen",
+    "materialType": "Glow PLA",
+    "minNozzleTempC": 205,
+    "maxNozzleTempC": 225,
+    "minBedTempC": 55,
+    "maxBedTempC": 65,
+    "volumetricFlowLimitMm3s": 14,
+    "isAbrasive": true,
+    "isHygroscopic": true,
+    "requiresEnclosure": false
+  },
+  "deterministicMath": {
+    "recommendedNozzleTempC": 215,
+    "recommendedBedTempC": 60,
+    "effectiveVolumetricFlowMm3s": 14,
+    "calculatedMaxPrintSpeedMmS": 167,
+    "requiresHardenedNozzleUpgrade": false,
+    "requiresFilamentDryer": true,
+    "enclosureWarning": false
+  },
+  "generatedAt": "2026-12-06T15:42:13.930Z",
+  "compatibilityVerdict": "Optimal Match",
+  "heroSummary": "The Creality K1C handles Amolen Glow in the Dark PLA natively out of the box thanks to its factory-installed hardened steel nozzle and direct-drive extruder. Due to the abrasive phosphorescent particulates limiting volumetric flow to 14 mm³/s, the safe maximum printing speed is capped at 167 mm/s.",
+  "retractionDistanceMm": 0.8,
+  "retractionSpeedMmS": 40,
+  "coolingFanMinPct": 80,
+  "coolingFanMaxPct": 100,
+  "firstLayerSpeedMmS": 35,
+  "bedSurfaceRecommendation": "Textured PEI Plate cleaned with isopropyl alcohol; no glue required.",
+  "slicerTweaks": [
+    "Set Maximum Volumetric Speed to 14 mm³/s in the filament profile to cap inner and outer wall speeds under the 167 mm/s threshold.",
+    "Increase printing temperature to 220°C (from standard PLA 205-210°C) to compensate for the lower thermal conductivity of the stock hardened steel nozzle.",
+    "Disable chamber fan exhaust ramp-up or leave the top glass lid propped open slightly to prevent chamber temperatures exceeding 35°C and causing heat creep in the PLA.",
+    "Set outer wall flow ratio to 1.02 and calibrate pressure advance (typically between 0.032s and 0.040s) to eliminate micro-gaps caused by insoluble glow powder particles."
+  ],
+  "troubleshootingMatrix": [
+    {
+      "issue": "Intermittent under-extrusion or clicking extruder gears during high-speed infill",
+      "rootCause": "Exceeding the melt capacity of particulate-filled PLA through a hardened steel nozzle, which transfers heat slower than brass.",
+      "exactFix": "Enforce the 14 mm³/s volumetric speed limit in OrcaSlicer and raise nozzle temperature to 220°C."
+    },
+    {
+      "issue": "Heat creep and mid-print clogging in the cold zone",
+      "rootCause": "The fully enclosed chamber traps heat from the 60°C bed, softening PLA before it reaches the melt zone.",
+      "exactFix": "Remove or vent the top glass lid of the K1C during printing and verify the side part-cooling auxiliary fan is active."
+    },
+    {
+      "issue": "Brittle prints with poor layer adhesion and rough surface finish",
+      "rootCause": "Amolen Glow in the Dark PLA is hygroscopic, and moisture causes steam micro-explosions in the melt zone.",
+      "exactFix": "Dry the filament spool in a dedicated filament dryer at 45°C-50°C for 6 to 8 hours before printing."
+    }
+  ],
+  "faq": [
+    {
+      "question": "Can the stock Creality K1C print Amolen Glow in the Dark PLA without damaging the nozzle?",
+      "answer": "Yes. The Creality K1C comes equipped with an integrated unicorn-style hardened steel-tipped nozzle that fully resists the abrasive strontium aluminate particles in glow filament."
+    },
+    {
+      "question": "Should I keep the door and top lid closed when printing this filament on the K1C?",
+      "answer": "Keep the front door closed but vent or remove the top glass lid to prevent internal chamber temperatures from rising above 35°C, which can cause PLA heat creep and clogging."
+    },
+    {
+      "question": "Why is the print speed limited to 167 mm/s instead of the K1C's advertised 600 mm/s?",
+      "answer": "Glow PLA contains heavy inorganic phosphorescent powders that drastically reduce melt fluidity, capping volumetric flow to 14 mm³/s and corresponding linear speeds to 167 mm/s at standard layer geometry."
+    },
+    {
+      "question": "Does glow-in-the-dark filament wear out the extruder gears or PTFE tube?",
+      "answer": "The K1C features hardened steel dual-drive extruder gears that resist wear; however, keep reverse Bowden tube bends gentle, as continuous high-volume printing can wear internal PTFE surfaces over time."
+    }
+  ]
+}

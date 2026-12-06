@@ -1,0 +1,88 @@
+{
+  "slug": "creality-ender-3-v3-se-esun-pla-plus-settings",
+  "status": "completed",
+  "printer": {
+    "name": "Creality Ender 3 V3 SE",
+    "slug": "creality-ender-3-v3-se",
+    "vendor": "Creality",
+    "maxNozzleTempC": 260,
+    "maxBedTempC": 100,
+    "enclosed": false,
+    "extruderType": "Direct Drive",
+    "defaultNozzleMaterial": "Brass",
+    "maxVolumetricFlowBaseline": 15
+  },
+  "filament": {
+    "name": "eSUN PLA+",
+    "slug": "esun-pla-plus",
+    "brand": "eSUN",
+    "materialType": "PLA+",
+    "minNozzleTempC": 205,
+    "maxNozzleTempC": 225,
+    "minBedTempC": 55,
+    "maxBedTempC": 65,
+    "volumetricFlowLimitMm3s": 22,
+    "isAbrasive": false,
+    "isHygroscopic": false,
+    "requiresEnclosure": false
+  },
+  "deterministicMath": {
+    "recommendedNozzleTempC": 215,
+    "recommendedBedTempC": 60,
+    "effectiveVolumetricFlowMm3s": 15,
+    "calculatedMaxPrintSpeedMmS": 179,
+    "requiresHardenedNozzleUpgrade": false,
+    "requiresFilamentDryer": false,
+    "enclosureWarning": false
+  },
+  "generatedAt": "2026-12-06T16:02:42.992Z",
+  "compatibilityVerdict": "Optimal Match",
+  "heroSummary": "The Creality Ender 3 V3 SE handles eSUN PLA+ straight out of the box with zero hardware upgrades needed on its stock brass nozzle and open-frame build. With an effective volumetric flow limit of 15 mm³/s, the system reliably achieves a safe maximum print speed of 179 mm/s at standard 0.2mm layer heights.",
+  "retractionDistanceMm": 0.8,
+  "retractionSpeedMmS": 40,
+  "coolingFanMinPct": 100,
+  "coolingFanMaxPct": 100,
+  "firstLayerSpeedMmS": 35,
+  "bedSurfaceRecommendation": "Stock PC Spring Steel Sheet (or Textured PEI) clean with 99% Isopropyl Alcohol; no adhesive required.",
+  "slicerTweaks": [
+    "Set Max Volumetric Speed to 15 mm³/s under Filament Settings to clamp print moves safely at 179 mm/s and avoid cold extrusion stalls.",
+    "Configure Pressure Advance to 0.042 s (calibrated for the Sprite direct drive extruder) to eliminate corner bulging and seam blobbing.",
+    "Set target Nozzle Temperature to 215°C for standard layers (220°C first layer) and Bed Temperature to 60°C to maximize inter-layer bonding.",
+    "Keep Part Cooling Fan at 0% for the first layer, ramping to 100% by layer 3 to prevent thermal warping while sustaining sharp overhang definition."
+  ],
+  "troubleshootingMatrix": [
+    {
+      "issue": "Fine hair-like stringing across travels",
+      "rootCause": "Direct drive retraction distance too short or printing temperature slightly high for unretracted travel moves.",
+      "exactFix": "Increase retraction distance from 0.8mm to 1.0mm, enable 'Wipe while retracting' (2mm wipe distance), and lower printing temperature to 210°C."
+    },
+    {
+      "issue": "First layer peeling or corner lifting",
+      "rootCause": "Fingerprint oil contamination on the PC bed surface or insufficient initial bed heat.",
+      "exactFix": "Scrub the build sheet with dish soap and warm water followed by IPA, verify auto-Z offset calibration, and raise bed temp to 65°C for layer one."
+    },
+    {
+      "issue": "Under-extrusion or clicking extruder on rapid infill moves",
+      "rootCause": "Infill speeds exceeding the 15 mm³/s volumetric melting capacity of the stock hotend.",
+      "exactFix": "Cap Infill and Inner Wall speeds at 170 mm/s in OrcaSlicer and verify Max Volumetric Flow is strictly capped at 15 mm³/s."
+    }
+  ],
+  "faq": [
+    {
+      "question": "Can I print eSUN PLA+ at 250 mm/s on the Ender 3 V3 SE?",
+      "answer": "No; while the printer's motion system allows higher acceleration, the stock hotend is limited to ~15 mm³/s volumetric flow, capping standard 0.2mm extrusion speeds safely at 179 mm/s."
+    },
+    {
+      "question": "Do I need an enclosure to print eSUN PLA+?",
+      "answer": "No, eSUN PLA+ exhibits low thermal shrinkage and prints reliably in open-air environments without ambient temperature control."
+    },
+    {
+      "question": "Does eSUN PLA+ require a hardened steel nozzle on the Ender 3 V3 SE?",
+      "answer": "No, eSUN PLA+ contains non-abrasive impact modifiers and pigments that run safely through the stock brass nozzle without premature wear."
+    },
+    {
+      "question": "What is the primary difference in slicer setup between standard PLA and eSUN PLA+?",
+      "answer": "eSUN PLA+ requires roughly 5-10°C higher nozzle temperature (215°C vs 205°C) to achieve proper melt viscosity, impact resistance, and maximum layer adhesion."
+    }
+  ]
+}
