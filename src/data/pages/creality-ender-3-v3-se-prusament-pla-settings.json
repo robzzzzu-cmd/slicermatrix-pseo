@@ -1,0 +1,88 @@
+{
+  "slug": "creality-ender-3-v3-se-prusament-pla-settings",
+  "status": "completed",
+  "printer": {
+    "name": "Creality Ender 3 V3 SE",
+    "slug": "creality-ender-3-v3-se",
+    "vendor": "Creality",
+    "maxNozzleTempC": 260,
+    "maxBedTempC": 100,
+    "enclosed": false,
+    "extruderType": "Direct Drive",
+    "defaultNozzleMaterial": "Brass",
+    "maxVolumetricFlowBaseline": 15
+  },
+  "filament": {
+    "name": "Prusament PLA",
+    "slug": "prusament-pla",
+    "brand": "Prusament",
+    "materialType": "PLA",
+    "minNozzleTempC": 205,
+    "maxNozzleTempC": 220,
+    "minBedTempC": 55,
+    "maxBedTempC": 60,
+    "volumetricFlowLimitMm3s": 20,
+    "isAbrasive": false,
+    "isHygroscopic": false,
+    "requiresEnclosure": false
+  },
+  "deterministicMath": {
+    "recommendedNozzleTempC": 213,
+    "recommendedBedTempC": 58,
+    "effectiveVolumetricFlowMm3s": 15,
+    "calculatedMaxPrintSpeedMmS": 179,
+    "requiresHardenedNozzleUpgrade": false,
+    "requiresFilamentDryer": false,
+    "enclosureWarning": false
+  },
+  "generatedAt": "2026-12-07T19:57:28.245Z",
+  "compatibilityVerdict": "Optimal Match",
+  "heroSummary": "The Creality Ender 3 V3 SE handles Prusament PLA effortlessly out of the box using its stock 'Sprite' direct drive extruder and brass nozzle without needing an enclosure. Based on Prusament PLA's 15 mm³/s volumetric flow limit, you can safely print at speeds up to 179 mm/s at a standard 0.2mm layer height.",
+  "retractionDistanceMm": 0.8,
+  "retractionSpeedMmS": 40,
+  "coolingFanMinPct": 100,
+  "coolingFanMaxPct": 100,
+  "firstLayerSpeedMmS": 35,
+  "bedSurfaceRecommendation": "Stock Textured PC Spring Steel Sheet (Clean with Isopropyl Alcohol or Warm Water and Dish Soap)",
+  "slicerTweaks": [
+    "Set Max Volumetric Speed to 15 mm³/s under Filament Settings > Flow Ratio / Limits to automatically cap your print speed at 179 mm/s for standard 0.2mm layers.",
+    "Configure Retraction Length to 0.8 mm and Retraction Speed to 40 mm/s to match the 'Sprite' direct drive extruder dynamics and eliminate stringing.",
+    "Set Nozzle Temperature to 215°C for the initial layer and 213°C for subsequent layers, with the heated bed maintained at 58°C.",
+    "Enable Pressure Advance in OrcaSlicer and set to 0.038 s to sharpen corners and prevent bulges during high-speed directional changes."
+  ],
+  "troubleshootingMatrix": [
+    {
+      "issue": "Stringing and Whispering on Travel Moves",
+      "rootCause": "Slightly excessive nozzle temperature or insufficient retraction distance on the short direct drive path.",
+      "exactFix": "Reduce nozzle temperature from 213°C to 208°C and ensure OrcaSlicer wipe on retraction is set to 1 mm with retraction distance at 0.8 mm."
+    },
+    {
+      "issue": "Corner Warping or Peeling from Bed",
+      "rootCause": "Fingerprint oil contamination on the PC bed plate or bed temperature running too low.",
+      "exactFix": "Wash the removable build plate with dish soap and warm water, then set the bed temperature firmly to 60°C for the first 3 layers."
+    },
+    {
+      "issue": "Extruder Clicking and Underextrusion at High Speeds",
+      "rootCause": "Attempting to exceed the 15 mm³/s volumetric flow ceiling of Prusament PLA in the stock hotend.",
+      "exactFix": "Hard cap the Max Volumetric Speed to 15 mm³/s in OrcaSlicer to ensure movement speeds automatically stay within the hotend melt rate."
+    }
+  ],
+  "faq": [
+    {
+      "question": "Can I print Prusament PLA on the Ender 3 V3 SE without upgrading to an all-metal hotend?",
+      "answer": "Yes, Prusament PLA prints at 213°C, which is well within the 260°C operating limit of the stock Ender 3 V3 SE hotend assembly."
+    },
+    {
+      "question": "Does Prusament PLA need a hardened steel nozzle on the Ender 3 V3 SE?",
+      "answer": "No, standard Prusament PLA is completely non-abrasive, making the stock brass nozzle ideal for thermal conductivity and flow."
+    },
+    {
+      "question": "Why is the safe print speed calculated at 179 mm/s instead of the printer's advertised 250 mm/s?",
+      "answer": "While the printer motion system can reach 250 mm/s, the stock hotend's reliable melt capacity with Prusament PLA is 15 mm³/s, capping standard 0.2mm layer prints to 179 mm/s."
+    },
+    {
+      "question": "Should I use glue stick on the stock Ender 3 V3 SE PC plate for Prusament PLA?",
+      "answer": "No, glue stick is unnecessary. Prusament PLA adheres firmly to a clean PC sheet at 58°C and releases easily once cooled to room temperature."
+    }
+  ]
+}

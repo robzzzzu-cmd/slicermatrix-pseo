@@ -1,0 +1,88 @@
+{
+  "slug": "creality-ender-3-v3-se-polymaker-polylite-abs-settings",
+  "status": "completed",
+  "printer": {
+    "name": "Creality Ender 3 V3 SE",
+    "slug": "creality-ender-3-v3-se",
+    "vendor": "Creality",
+    "maxNozzleTempC": 260,
+    "maxBedTempC": 100,
+    "enclosed": false,
+    "extruderType": "Direct Drive",
+    "defaultNozzleMaterial": "Brass",
+    "maxVolumetricFlowBaseline": 15
+  },
+  "filament": {
+    "name": "Polymaker PolyLite ABS",
+    "slug": "polymaker-polylite-abs",
+    "brand": "Polymaker",
+    "materialType": "ABS",
+    "minNozzleTempC": 245,
+    "maxNozzleTempC": 265,
+    "minBedTempC": 90,
+    "maxBedTempC": 105,
+    "volumetricFlowLimitMm3s": 18,
+    "isAbrasive": false,
+    "isHygroscopic": true,
+    "requiresEnclosure": true
+  },
+  "deterministicMath": {
+    "recommendedNozzleTempC": 255,
+    "recommendedBedTempC": 98,
+    "effectiveVolumetricFlowMm3s": 15,
+    "calculatedMaxPrintSpeedMmS": 179,
+    "requiresHardenedNozzleUpgrade": false,
+    "requiresFilamentDryer": true,
+    "enclosureWarning": true
+  },
+  "generatedAt": "2026-12-07T18:55:37.471Z",
+  "compatibilityVerdict": "Advanced Setup",
+  "heroSummary": "The Creality Ender 3 V3 SE can extrude Polymaker PolyLite ABS at speeds up to 179 mm/s backed by a 15 mm³/s flow limit, but printing it reliably requires a dedicated enclosure due to the open-frame design. While the stock Sprite direct drive and brass nozzle handle the 255°C printing temperature, high ambient heat retention is mandatory to prevent severe warping and layer separation.",
+  "retractionDistanceMm": 0.8,
+  "retractionSpeedMmS": 40,
+  "coolingFanMinPct": 0,
+  "coolingFanMaxPct": 15,
+  "firstLayerSpeedMmS": 25,
+  "bedSurfaceRecommendation": "Smooth or Textured PEI Plate with PVP Glue Stick or ABS slurry as an adhesive and release interface",
+  "slicerTweaks": [
+    "Set Bed Temperature to 98°C for all layers and Nozzle Temperature to 255°C, ensuring the printer does not exceed its 260°C hotend safety ceiling.",
+    "Enable a 10 mm Outer Brim with 0 mm brim-object gap to mechanically anchor sharp corners and counteract thermal contraction.",
+    "Cap Part Cooling Fan to 0% for standard layers and allow a maximum of 15% only for overhangs under 25% threshold or bridges.",
+    "Enforce Maximum Volumetric Speed at 15 mm³/s in the filament profile to cap print velocity around the calculated 179 mm/s limit."
+  ],
+  "troubleshootingMatrix": [
+    {
+      "issue": "Severe bed warping and corner lifting",
+      "rootCause": "Excessive thermal gradient between the 98°C heated bed and cold, drafty ambient room air causing rapid anisotropic contraction.",
+      "exactFix": "Place an enclosure over the Ender 3 V3 SE to trap ambient heat, apply a fresh layer of glue stick to the bed, and add a 10 mm brim."
+    },
+    {
+      "issue": "Inter-layer delamination or cracking mid-print",
+      "rootCause": "Overcooling from part fan or ambient drafts preventing polymer chain diffusion across layer boundaries at 255°C.",
+      "exactFix": "Turn off part cooling fan completely (0%) for standard geometry and ensure ambient enclosure temperature reaches at least 40°C."
+    },
+    {
+      "issue": "Extruder clicking and under-extrusion at high speeds",
+      "rootCause": "Exceeding the melt capacity of the stock hotend near the 15 mm³/s volumetric boundary or partial heat creep.",
+      "exactFix": "Reduce print speed to 120-140 mm/s, ensure nozzle temperature is locked at 255°C, and inspect the hotend heatsink fan for full operation."
+    }
+  ],
+  "faq": [
+    {
+      "question": "Can I print Polymaker PolyLite ABS on the Ender 3 V3 SE without an enclosure?",
+      "answer": "Only for tiny footprints under 30 mm; anything larger will warp, lift off the bed, or split across layer lines due to rapid ambient cooling on an open frame."
+    },
+    {
+      "question": "Will the stock PTFE-lined or heatbreak components degrade at 255°C?",
+      "answer": "The Ender 3 V3 SE hotend utilizes a metal heatbreak rated up to 260°C, so printing PolyLite ABS at 255°C operates within rated specifications, though operating near the maximum limit accelerates wear on hotend seals."
+    },
+    {
+      "question": "Do I need a hardened steel nozzle for Polymaker PolyLite ABS?",
+      "answer": "No, standard PolyLite ABS is non-abrasive, so the stock 0.4mm brass nozzle will not experience premature abrasive wear."
+    },
+    {
+      "question": "How should I dry and store Polymaker PolyLite ABS filament?",
+      "answer": "Dry the spool in a filament dryer at 65°C to 70°C for at least 6 hours before printing, and store it with desiccant in an airtight container to prevent moisture voids and stringing."
+    }
+  ]
+}

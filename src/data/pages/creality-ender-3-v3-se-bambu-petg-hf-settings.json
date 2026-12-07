@@ -1,0 +1,88 @@
+{
+  "slug": "creality-ender-3-v3-se-bambu-petg-hf-settings",
+  "status": "completed",
+  "printer": {
+    "name": "Creality Ender 3 V3 SE",
+    "slug": "creality-ender-3-v3-se",
+    "vendor": "Creality",
+    "maxNozzleTempC": 260,
+    "maxBedTempC": 100,
+    "enclosed": false,
+    "extruderType": "Direct Drive",
+    "defaultNozzleMaterial": "Brass",
+    "maxVolumetricFlowBaseline": 15
+  },
+  "filament": {
+    "name": "Bambu PETG HF",
+    "slug": "bambu-petg-hf",
+    "brand": "Bambu Lab",
+    "materialType": "PETG",
+    "minNozzleTempC": 230,
+    "maxNozzleTempC": 260,
+    "minBedTempC": 65,
+    "maxBedTempC": 75,
+    "volumetricFlowLimitMm3s": 21,
+    "isAbrasive": false,
+    "isHygroscopic": true,
+    "requiresEnclosure": false
+  },
+  "deterministicMath": {
+    "recommendedNozzleTempC": 245,
+    "recommendedBedTempC": 70,
+    "effectiveVolumetricFlowMm3s": 15,
+    "calculatedMaxPrintSpeedMmS": 179,
+    "requiresHardenedNozzleUpgrade": false,
+    "requiresFilamentDryer": true,
+    "enclosureWarning": false
+  },
+  "generatedAt": "2026-12-07T19:16:20.425Z",
+  "compatibilityVerdict": "Optimal Match",
+  "heroSummary": "The Creality Ender 3 V3 SE handles Bambu PETG HF exceptionally well straight out of the box using its stock brass nozzle and direct-drive extruder, reaching a safe max speed of 179 mm/s capped at 15 mm³/s volumetric flow. Because PETG HF does not require a heated enclosure or hardened nozzle, this open-frame setup reliably produces strong, high-flow prints provided the filament is dried thoroughly.",
+  "retractionDistanceMm": 0.8,
+  "retractionSpeedMmS": 40,
+  "coolingFanMinPct": 20,
+  "coolingFanMaxPct": 50,
+  "firstLayerSpeedMmS": 30,
+  "bedSurfaceRecommendation": "Textured PEI Plate with PVP glue stick or liquid release agent",
+  "slicerTweaks": [
+    "Set Maximum Volumetric Speed to 15 mm³/s under Filament Settings to prevent under-extrusion at high print speeds.",
+    "Enable 'Wipe while retracting' with a 2 mm wipe distance and set 'Z hop when retracting' to 0.2 mm (Normal) to minimize stringing and nozzle buildup.",
+    "Configure Part Cooling Fan threshold: Keep fan disabled for the first 3 layers, then set regular fan speed to 20% and maximum fan speed to 50% for overhangs to preserve layer adhesion.",
+    "Set First Layer Flow Ratio to 0.98 and slightly increase Z-offset by +0.02 mm to prevent PETG HF from aggressively sticking to the nozzle tip."
+  ],
+  "troubleshootingMatrix": [
+    {
+      "issue": "Fine hair stringing and oozing across travel paths",
+      "rootCause": "Bambu PETG HF is hygroscopic and prone to oozing at 245°C when exposed to ambient moisture, exacerbated by improper retraction.",
+      "exactFix": "Dry the spool at 65°C for 6 hours; in OrcaSlicer, verify retraction distance is 0.8 mm at 40 mm/s and enable 'Avoid Crossing Wall' with a 3 mm threshold."
+    },
+    {
+      "issue": "PETG tear-out or permanent fusion to the build surface",
+      "rootCause": "PETG exhibits high chemical affinity to clean PEI sheets, tearing the coating off during removal when no sacrificial barrier is applied.",
+      "exactFix": "Apply a uniform layer of PVP glue stick as a release agent before printing and wait until the bed cools below 35°C before removing parts."
+    },
+    {
+      "issue": "Under-extrusion or clicking extruder during continuous infill",
+      "rootCause": "Print speed exceeding the hotend melt capacity beyond the 15 mm³/s flow limit of the stock Sprite extruder at 245°C.",
+      "exactFix": "Hard-cap the max volumetric speed to 15 mm³/s in OrcaSlicer and limit sparse infill speed to 175 mm/s."
+    }
+  ],
+  "faq": [
+    {
+      "question": "Can the stock brass nozzle on the Ender 3 V3 SE handle Bambu PETG HF?",
+      "answer": "Yes, Bambu PETG HF contains non-abrasive high-flow additives rather than abrasive fibers, making the stock brass nozzle completely suitable for long-term printing."
+    },
+    {
+      "question": "Do I need an enclosure to print Bambu PETG HF on the Ender 3 V3 SE?",
+      "answer": "No, PETG does not warp significantly like ABS or ASA, so printing in an open-frame environment on the Ender 3 V3 SE is fully supported."
+    },
+    {
+      "question": "Why is Bambu PETG HF stringing more than standard PLA?",
+      "answer": "PETG has higher melt elasticity and absorbs moisture rapidly; dry the spool at 65°C for 6 to 8 hours and fine-tune retraction to 0.8 mm at 40 mm/s in OrcaSlicer."
+    },
+    {
+      "question": "What print temperature yields the best layer strength without burning the filament?",
+      "answer": "A nozzle temperature of 245°C paired with a 70°C bed temperature offers the ideal compromise between layer bonding and minimal oozing on the Ender 3 V3 SE."
+    }
+  ]
+}

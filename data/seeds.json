@@ -11097,7 +11097,7 @@
   },
   {
     "slug": "creality-ender-3-v3-se-polymaker-polylite-abs-settings",
-    "status": "pending",
+    "status": "completed",
     "printer": {
       "name": "Creality Ender 3 V3 SE",
       "slug": "creality-ender-3-v3-se",
@@ -11211,7 +11211,7 @@
   },
   {
     "slug": "creality-ender-3-v3-se-bambu-petg-hf-settings",
-    "status": "pending",
+    "status": "completed",
     "printer": {
       "name": "Creality Ender 3 V3 SE",
       "slug": "creality-ender-3-v3-se",
@@ -11325,7 +11325,7 @@
   },
   {
     "slug": "creality-ender-3-v3-se-bambu-asa-cf-settings",
-    "status": "pending",
+    "status": "completed",
     "printer": {
       "name": "Creality Ender 3 V3 SE",
       "slug": "creality-ender-3-v3-se",
@@ -11363,7 +11363,7 @@
   },
   {
     "slug": "creality-ender-3-v3-se-esun-petg-settings",
-    "status": "pending",
+    "status": "completed",
     "printer": {
       "name": "Creality Ender 3 V3 SE",
       "slug": "creality-ender-3-v3-se",
@@ -11401,7 +11401,7 @@
   },
   {
     "slug": "creality-ender-3-v3-se-esun-abs-plus-settings",
-    "status": "pending",
+    "status": "completed",
     "printer": {
       "name": "Creality Ender 3 V3 SE",
       "slug": "creality-ender-3-v3-se",
@@ -11439,7 +11439,7 @@
   },
   {
     "slug": "creality-ender-3-v3-se-esun-epa-cf-settings",
-    "status": "pending",
+    "status": "completed",
     "printer": {
       "name": "Creality Ender 3 V3 SE",
       "slug": "creality-ender-3-v3-se",
@@ -11477,7 +11477,7 @@
   },
   {
     "slug": "creality-ender-3-v3-se-esun-etpu-95a-settings",
-    "status": "pending",
+    "status": "completed",
     "printer": {
       "name": "Creality Ender 3 V3 SE",
       "slug": "creality-ender-3-v3-se",
@@ -11515,7 +11515,7 @@
   },
   {
     "slug": "creality-ender-3-v3-se-overture-pla-professional-settings",
-    "status": "pending",
+    "status": "completed",
     "printer": {
       "name": "Creality Ender 3 V3 SE",
       "slug": "creality-ender-3-v3-se",
@@ -11743,7 +11743,7 @@
   },
   {
     "slug": "creality-ender-3-v3-se-prusament-pla-settings",
-    "status": "pending",
+    "status": "completed",
     "printer": {
       "name": "Creality Ender 3 V3 SE",
       "slug": "creality-ender-3-v3-se",
@@ -12009,7 +12009,7 @@
   },
   {
     "slug": "creality-ender-3-v3-se-amolen-glow-in-the-dark-pla-settings",
-    "status": "pending",
+    "status": "completed",
     "printer": {
       "name": "Creality Ender 3 V3 SE",
       "slug": "creality-ender-3-v3-se",
@@ -12085,7 +12085,7 @@
   },
   {
     "slug": "creality-ender-3-v3-se-colorfabb-xt-cf20-settings",
-    "status": "pending",
+    "status": "completed",
     "printer": {
       "name": "Creality Ender 3 V3 SE",
       "slug": "creality-ender-3-v3-se",

@@ -1,0 +1,88 @@
+{
+  "slug": "creality-ender-3-v3-se-esun-petg-settings",
+  "status": "completed",
+  "printer": {
+    "name": "Creality Ender 3 V3 SE",
+    "slug": "creality-ender-3-v3-se",
+    "vendor": "Creality",
+    "maxNozzleTempC": 260,
+    "maxBedTempC": 100,
+    "enclosed": false,
+    "extruderType": "Direct Drive",
+    "defaultNozzleMaterial": "Brass",
+    "maxVolumetricFlowBaseline": 15
+  },
+  "filament": {
+    "name": "eSUN PETG",
+    "slug": "esun-petg",
+    "brand": "eSUN",
+    "materialType": "PETG",
+    "minNozzleTempC": 230,
+    "maxNozzleTempC": 250,
+    "minBedTempC": 70,
+    "maxBedTempC": 85,
+    "volumetricFlowLimitMm3s": 14,
+    "isAbrasive": false,
+    "isHygroscopic": true,
+    "requiresEnclosure": false
+  },
+  "deterministicMath": {
+    "recommendedNozzleTempC": 240,
+    "recommendedBedTempC": 78,
+    "effectiveVolumetricFlowMm3s": 14,
+    "calculatedMaxPrintSpeedMmS": 167,
+    "requiresHardenedNozzleUpgrade": false,
+    "requiresFilamentDryer": true,
+    "enclosureWarning": false
+  },
+  "generatedAt": "2026-12-07T19:20:45.373Z",
+  "compatibilityVerdict": "Optimal Match",
+  "heroSummary": "The Creality Ender 3 V3 SE handles eSUN PETG exceptionally well out of the box with its Sprite direct drive extruder, reaching safe print speeds up to 167 mm/s based on a 14 mm³/s volumetric flow limit. No hardened nozzle or enclosure upgrades are necessary, though using a release agent on the build surface is critical to prevent bed damage.",
+  "retractionDistanceMm": 0.8,
+  "retractionSpeedMmS": 40,
+  "coolingFanMinPct": 20,
+  "coolingFanMaxPct": 50,
+  "firstLayerSpeedMmS": 30,
+  "bedSurfaceRecommendation": "Textured PEI or PC Spring Steel Plate with a thin layer of PVA Glue Stick as a release agent",
+  "slicerTweaks": [
+    "Set Maximum Volumetric Speed to 14 mm³/s in the filament settings to automatically cap linear print speeds at a safe 167 mm/s without risking underextrusion.",
+    "Enable 'Wipe while retracting' (2 mm distance) and set Seam Position to 'Aligned' or 'Back' to control PETG ooze and prevent surface blobs.",
+    "Increase Z-hop height to 0.4 mm with 'Spiral' or 'Slope' Z-hop enabled to stop the nozzle from knocking against previously deposited, curling PETG perimeters.",
+    "Limit Part Cooling Fan speed to 20% minimum and 50% maximum, keeping the fan completely disabled for the first 3 layers to guarantee high layer-to-layer adhesion."
+  ],
+  "troubleshootingMatrix": [
+    {
+      "issue": "Severe stringing and fine cobwebbing across travel paths",
+      "rootCause": "PETG is hygroscopic and absorbed ambient moisture, combined with excessive nozzle temperature or insufficient direct drive retraction.",
+      "exactFix": "Dry the filament in a dedicated dryer at 65°C for 6 to 8 hours, calibrate direct drive retraction to 0.8 mm at 40 mm/s, and drop nozzle temperature to 235°C."
+    },
+    {
+      "issue": "First layer tearing off the build plate coating upon removal",
+      "rootCause": "PETG creates an overly aggressive chemical bond with smooth PEI or the stock Ender 3 V3 SE PC bed surface.",
+      "exactFix": "Apply an even layer of washable PVA glue stick or hairspray across the build surface prior to printing to serve as a sacrificial release barrier."
+    },
+    {
+      "issue": "Brittle parts and weak layer bonding that split along Z-axis",
+      "rootCause": "Part cooling fan running too high (over 50%) or printing too fast for the hotend's thermal transfer capacity.",
+      "exactFix": "Reduce cooling fan speed to 20-30%, set hotend temperature to 240-245°C, and ensure outer wall speed does not exceed 120 mm/s."
+    }
+  ],
+  "faq": [
+    {
+      "question": "Can the stock Ender 3 V3 SE hotend reach the temperatures required for eSUN PETG?",
+      "answer": "Yes, eSUN PETG prints ideally at 240°C on the nozzle and 75-80°C on the bed, which fall comfortably within the Ender 3 V3 SE limits of 260°C and 100°C respectively."
+    },
+    {
+      "question": "Do I need to upgrade to a hardened steel nozzle to print eSUN PETG?",
+      "answer": "No, standard eSUN PETG is non-abrasive, so the stock brass nozzle provides optimal thermal conductivity without premature wear."
+    },
+    {
+      "question": "Why does PETG require lower fan speeds compared to PLA?",
+      "answer": "PETG requires ambient heat to ensure molecular cross-linking between layers; excessive cooling fan speeds quench the plastic too rapidly, leading to poor inter-layer adhesion and brittle prints."
+    },
+    {
+      "question": "Is an enclosure needed when printing eSUN PETG on this open-frame printer?",
+      "answer": "No enclosure is required for standard PETG. It exhibits minimal thermal shrinkage compared to ABS or nylon, making it ideal for the open-frame Ender 3 V3 SE as long as room drafts are avoided."
+    }
+  ]
+}

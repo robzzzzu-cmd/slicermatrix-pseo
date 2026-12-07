@@ -1,0 +1,88 @@
+{
+  "slug": "creality-ender-3-v3-se-esun-epa-cf-settings",
+  "status": "completed",
+  "printer": {
+    "name": "Creality Ender 3 V3 SE",
+    "slug": "creality-ender-3-v3-se",
+    "vendor": "Creality",
+    "maxNozzleTempC": 260,
+    "maxBedTempC": 100,
+    "enclosed": false,
+    "extruderType": "Direct Drive",
+    "defaultNozzleMaterial": "Brass",
+    "maxVolumetricFlowBaseline": 15
+  },
+  "filament": {
+    "name": "eSUN ePA-CF",
+    "slug": "esun-epa-cf",
+    "brand": "eSUN",
+    "materialType": "PA-CF",
+    "minNozzleTempC": 265,
+    "maxNozzleTempC": 285,
+    "minBedTempC": 75,
+    "maxBedTempC": 90,
+    "volumetricFlowLimitMm3s": 11,
+    "isAbrasive": true,
+    "isHygroscopic": true,
+    "requiresEnclosure": true
+  },
+  "deterministicMath": {
+    "recommendedNozzleTempC": 260,
+    "recommendedBedTempC": 83,
+    "effectiveVolumetricFlowMm3s": 11,
+    "calculatedMaxPrintSpeedMmS": 131,
+    "requiresHardenedNozzleUpgrade": true,
+    "requiresFilamentDryer": true,
+    "enclosureWarning": true
+  },
+  "generatedAt": "2026-12-07T19:33:45.884Z",
+  "compatibilityVerdict": "Requires Upgrade",
+  "heroSummary": "The Creality Ender 3 V3 SE requires a hardened steel nozzle upgrade and an enclosure to safely process abrasive eSUN ePA-CF at its operating threshold of 260°C. When properly configured, it caps at a reliable maximum print speed of 131 mm/s based on the stock hotend's 11 mm³/s volumetric flow limit.",
+  "retractionDistanceMm": 0.8,
+  "retractionSpeedMmS": 35,
+  "coolingFanMinPct": 0,
+  "coolingFanMaxPct": 15,
+  "firstLayerSpeedMmS": 25,
+  "bedSurfaceRecommendation": "Textured PEI Plate coated with PVP glue stick or Magigoo PA",
+  "slicerTweaks": [
+    "Cap Maximum Volumetric Speed at 11 mm³/s in the filament profile to prevent extruder skipping at the hardware hotend limit.",
+    "Disable part cooling fan for the first 5 layers and keep regular fan speed capped at 15% maximum to avoid severe nylon layer delamination.",
+    "Set Hotend Temperature to 260°C for all layers (hardware maximum) and Bed Temperature to 85°C to preserve layer bonding despite low melt temps.",
+    "Add an Outer Brim width of at least 8-10 mm with 0 mm brim-object gap to combat aggressive edge curling without an actively heated chamber."
+  ],
+  "troubleshootingMatrix": [
+    {
+      "issue": "Extruder clicking, under-extrusion, or bore erosion after a few hours",
+      "rootCause": "Carbon fiber abrasive wear on the stock brass nozzle widening the aperture and damaging hotend geometry.",
+      "exactFix": "Install a hardened steel or bi-metal high-durability nozzle compatible with the Spider/V3 SE hotend assembly."
+    },
+    {
+      "issue": "Severe warping, bed detachment, and corner lifting",
+      "rootCause": "Open-frame draft exposure causing rapid anisotropic thermal contraction of the semi-crystalline polyamide base.",
+      "exactFix": "Place the printer in a draft-free enclosure, preheat the bed to 85°C for 15 minutes, and apply PVP glue stick or Magigoo PA."
+    },
+    {
+      "issue": "Rough surface finish, excessive stringing, and internal bubbling",
+      "rootCause": "Severe moisture absorption by the highly hygroscopic nylon matrix vaporizing during extrusion.",
+      "exactFix": "Bake the spool at 75-80°C for at least 8-12 hours in a dedicated filament dryer and print directly from a sealed dry box."
+    }
+  ],
+  "faq": [
+    {
+      "question": "Can I print eSUN ePA-CF on the Ender 3 V3 SE using the stock brass nozzle?",
+      "answer": "No. Carbon fibers are extremely abrasive and will erode a stock brass nozzle within a few hundred grams of printing, drastically altering extrusion width and causing severe under-extrusion."
+    },
+    {
+      "question": "Why is the target temperature 260°C when eSUN recommends 265°C-285°C?",
+      "answer": "The Ender 3 V3 SE firmware limits the maximum nozzle temperature to 260°C. Printing at 260°C works, but you must reduce speed to under 131 mm/s and minimize part cooling to achieve adequate layer adhesion."
+    },
+    {
+      "question": "Is an enclosure strictly necessary for printing ePA-CF on this printer?",
+      "answer": "Yes. Nylon is prone to high thermal shrinkage; ambient room drafts on an open-frame printer will cause severe warping, corner lifting, and structural layer separation."
+    },
+    {
+      "question": "Can I dry eSUN ePA-CF on the Ender 3 V3 SE heated bed?",
+      "answer": "It is not recommended. PA-CF requires sustained 75-80°C drying for 8-12 hours, which an open bed cannot evenly distribute without risking heat creep and uneven spool melting; use an active filament dryer."
+    }
+  ]
+}

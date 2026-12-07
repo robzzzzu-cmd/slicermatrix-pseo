@@ -1,0 +1,88 @@
+{
+  "slug": "creality-ender-3-v3-se-esun-etpu-95a-settings",
+  "status": "completed",
+  "printer": {
+    "name": "Creality Ender 3 V3 SE",
+    "slug": "creality-ender-3-v3-se",
+    "vendor": "Creality",
+    "maxNozzleTempC": 260,
+    "maxBedTempC": 100,
+    "enclosed": false,
+    "extruderType": "Direct Drive",
+    "defaultNozzleMaterial": "Brass",
+    "maxVolumetricFlowBaseline": 15
+  },
+  "filament": {
+    "name": "eSUN eTPU-95A",
+    "slug": "esun-etpu-95a",
+    "brand": "eSUN",
+    "materialType": "TPU",
+    "minNozzleTempC": 210,
+    "maxNozzleTempC": 230,
+    "minBedTempC": 45,
+    "maxBedTempC": 60,
+    "volumetricFlowLimitMm3s": 4.5,
+    "isAbrasive": false,
+    "isHygroscopic": true,
+    "requiresEnclosure": false
+  },
+  "deterministicMath": {
+    "recommendedNozzleTempC": 220,
+    "recommendedBedTempC": 53,
+    "effectiveVolumetricFlowMm3s": 4.5,
+    "calculatedMaxPrintSpeedMmS": 54,
+    "requiresHardenedNozzleUpgrade": false,
+    "requiresFilamentDryer": true,
+    "enclosureWarning": false
+  },
+  "generatedAt": "2026-12-07T19:40:29.318Z",
+  "compatibilityVerdict": "Optimal Match",
+  "heroSummary": "The Creality Ender 3 V3 SE handles eSUN eTPU-95A directly out of the box thanks to its integrated 'Sprite' direct drive extruder, requiring no nozzle upgrade or heated enclosure. Operating within the safe maximum volumetric flow rate of 4.5 mm³/s limits linear printing speeds to a reliable 54 mm/s at standard layer geometry.",
+  "retractionDistanceMm": 0.8,
+  "retractionSpeedMmS": 30,
+  "coolingFanMinPct": 40,
+  "coolingFanMaxPct": 80,
+  "firstLayerSpeedMmS": 25,
+  "bedSurfaceRecommendation": "Textured PC/PEI Spring Steel Sheet with Glue Stick or Talcum/PVA barrier to prevent permanent bed bonding",
+  "slicerTweaks": [
+    "Cap Max Volumetric Speed at 4.5 mm³/s in OrcaSlicer Filament Settings to prevent extruder gear jamming and buckling.",
+    "Enable 'Avoid Crossing Walls' (Combing) to minimize travel moves outside the printed perimeter and reduce stringing.",
+    "Disable or limit Pressure Advance (PA) to 0.02s or lower, as flexible filament absorbs pressure dynamic corrections and causes inconsistent extrusion.",
+    "Set Retraction Distance to 0.8 mm with 30 mm/s Retract and 20 mm/s Deretract speed to stop TPU from wrapping around the drive gears."
+  ],
+  "troubleshootingMatrix": [
+    {
+      "issue": "Filament buckling and escaping extruder gears",
+      "rootCause": "Excessive backpressure inside the hotend caused by printing too fast or high volumetric flow demand exceeding 4.5 mm³/s.",
+      "exactFix": "Enforce a maximum print speed of 50 mm/s, lower max volumetric flow to 4.0 mm³/s, and raise nozzle temperature to 225°C."
+    },
+    {
+      "issue": "Severe stringing and fine hair webbing across gaps",
+      "rootCause": "Moisture absorption in hygroscopic eTPU-95A or excessive printing temperature reducing melt viscosity.",
+      "exactFix": "Dry the filament spool at 60°C for at least 6 hours and reduce nozzle temperature from 230°C down to 215°C-220°C."
+    },
+    {
+      "issue": "First layer tearing or permanently welding to build surface",
+      "rootCause": "Chemical affinity between polyurethane (TPU) and PEI/PC bed coating causing hyper-adhesion upon cooling.",
+      "exactFix": "Apply a uniform layer of PVA glue stick as a sacrificial release interface and increase Z-offset by +0.02 mm to prevent deep squish."
+    }
+  ],
+  "faq": [
+    {
+      "question": "Can the stock Creality Ender 3 V3 SE extruder feed flexible eTPU-95A reliably?",
+      "answer": "Yes, the integrated dual-gear 'Sprite' direct drive extruder provides a constrained filament path suitable for Shore 95A flexible filaments without modifications."
+    },
+    {
+      "question": "Why is the print speed limited to 54 mm/s for this material?",
+      "answer": "eSUN eTPU-95A has high melt viscosity that caps safe volumetric flow at approximately 4.5 mm³/s; exceeding 54 mm/s at standard 0.2mm layer heights creates excessive backpressure and causes filament grinding."
+    },
+    {
+      "question": "Do I need a hardened steel nozzle to print eSUN eTPU-95A?",
+      "answer": "No, eSUN eTPU-95A is non-abrasive, so the stock 0.4mm brass nozzle installed on the Ender 3 V3 SE is fully compatible and provides excellent thermal conductivity."
+    },
+    {
+      "question": "Is an enclosure required when printing TPU on the Ender 3 V3 SE?",
+      "answer": "No, TPU does not suffer from high thermal contraction or warping like ABS/nylon, making it ideally suited for the open-frame design of the Ender 3 V3 SE."
+    }
+  ]
+}

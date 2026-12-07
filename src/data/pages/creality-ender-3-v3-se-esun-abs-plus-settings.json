@@ -1,0 +1,88 @@
+{
+  "slug": "creality-ender-3-v3-se-esun-abs-plus-settings",
+  "status": "completed",
+  "printer": {
+    "name": "Creality Ender 3 V3 SE",
+    "slug": "creality-ender-3-v3-se",
+    "vendor": "Creality",
+    "maxNozzleTempC": 260,
+    "maxBedTempC": 100,
+    "enclosed": false,
+    "extruderType": "Direct Drive",
+    "defaultNozzleMaterial": "Brass",
+    "maxVolumetricFlowBaseline": 15
+  },
+  "filament": {
+    "name": "eSUN ABS+",
+    "slug": "esun-abs-plus",
+    "brand": "eSUN",
+    "materialType": "ABS+",
+    "minNozzleTempC": 240,
+    "maxNozzleTempC": 260,
+    "minBedTempC": 90,
+    "maxBedTempC": 105,
+    "volumetricFlowLimitMm3s": 18,
+    "isAbrasive": false,
+    "isHygroscopic": true,
+    "requiresEnclosure": true
+  },
+  "deterministicMath": {
+    "recommendedNozzleTempC": 250,
+    "recommendedBedTempC": 98,
+    "effectiveVolumetricFlowMm3s": 15,
+    "calculatedMaxPrintSpeedMmS": 179,
+    "requiresHardenedNozzleUpgrade": false,
+    "requiresFilamentDryer": true,
+    "enclosureWarning": true
+  },
+  "generatedAt": "2026-12-07T19:26:02.987Z",
+  "compatibilityVerdict": "Advanced Setup",
+  "heroSummary": "The Creality Ender 3 V3 SE can extrude eSUN ABS+ at up to 179 mm/s based on its 15 mm³/s volumetric flow limit, but printing it reliably requires a dedicated enclosure to prevent severe warping and layer cracking. While the stock brass nozzle and 260°C hotend can reach the necessary 250°C target, the open-frame design poses thermal challenges for ambient-sensitive ABS+.",
+  "retractionDistanceMm": 0.8,
+  "retractionSpeedMmS": 40,
+  "coolingFanMinPct": 0,
+  "coolingFanMaxPct": 15,
+  "firstLayerSpeedMmS": 25,
+  "bedSurfaceRecommendation": "Textured PEI Plate with PVP glue stick or ABS slurry as an adhesion and thermal barrier release agent",
+  "slicerTweaks": [
+    "Set the maximum volumetric speed limit in the filament profile to 15 mm³/s to prevent underextrusion at high feedrates.",
+    "Disable the part cooling fan completely for the first 4 layers, setting normal fan speed to 0% and peak cooling to a maximum of 15% only for short layer times under 10 seconds.",
+    "Add an outer brim with a width of at least 8 to 10 mm and zero brim-object gap to anchor corners against bed lifting.",
+    "Set the bed temperature to 98°C, which operates near the 100°C hardware ceiling of the Ender 3 V3 SE, ensuring sufficient thermal energy reaches the build zone."
+  ],
+  "troubleshootingMatrix": [
+    {
+      "issue": "Corner lifting and print warping off the build plate",
+      "rootCause": "Thermal contraction caused by cool room drafts on the open-frame chassis and inadequate bed adhesion at the part edges.",
+      "exactFix": "Place an enclosure or cardboard thermal shield over the printer, raise bed temp to 98°C, apply PVP glue stick to the PEI bed, and increase brim width to 10 mm."
+    },
+    {
+      "issue": "Inter-layer delamination or horizontal splitting",
+      "rootCause": "Excessive part cooling airflow or ambient draft causing poor polymer cross-linking between consecutive ABS+ layers.",
+      "exactFix": "Turn off part cooling completely (0% across all standard layers) and increase the printing nozzle temperature from 245°C to 255°C."
+    },
+    {
+      "issue": "Extruder clicking and under-extrusion during fast infill",
+      "rootCause": "Flow demand exceeding the 15 mm³/s volumetric melt capacity of the stock hotend at speeds near 179 mm/s.",
+      "exactFix": "Cap the Maximum Volumetric Speed to 14.5 mm³/s in OrcaSlicer and ensure nozzle printing temperature is set to a true 250°C to lower melt viscosity."
+    }
+  ],
+  "faq": [
+    {
+      "question": "Can I print eSUN ABS+ on the Ender 3 V3 SE without an enclosure?",
+      "answer": "Only for small parts with minimal footprints; anything taller than a few centimeters or wider than 50 mm will warp, lift off the bed, or split across layers due to ambient air drafts on this open-frame printer."
+    },
+    {
+      "question": "Will running the Ender 3 V3 SE bed at 98°C cause power supply or heating issues?",
+      "answer": "The bed will take longer to reach 98°C and operates close to its 100°C limit, but it is safe; using an enclosure drastically reduces thermal loss and relieves stress on the bed heater."
+    },
+    {
+      "question": "Do I need to dry eSUN ABS+ before printing?",
+      "answer": "Yes, ABS+ is hygroscopic and absorbs ambient moisture, which causes steam bubbles, oozing, and brittleness; dry it in a filament dryer at 65°C to 70°C for 4 to 6 hours before printing."
+    },
+    {
+      "question": "Can the stock PTFE-lined or all-metal throat handle the required 250°C print temperature?",
+      "answer": "The Ender 3 V3 SE features a heatbreak rated to 260°C, making 250°C safe to run, though maintaining prolonged printing near 260°C warrants regular inspection of the hotend assembly for thermal degradation."
+    }
+  ]
+}

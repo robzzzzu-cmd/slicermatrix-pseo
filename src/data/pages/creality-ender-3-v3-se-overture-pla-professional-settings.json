@@ -1,0 +1,88 @@
+{
+  "slug": "creality-ender-3-v3-se-overture-pla-professional-settings",
+  "status": "completed",
+  "printer": {
+    "name": "Creality Ender 3 V3 SE",
+    "slug": "creality-ender-3-v3-se",
+    "vendor": "Creality",
+    "maxNozzleTempC": 260,
+    "maxBedTempC": 100,
+    "enclosed": false,
+    "extruderType": "Direct Drive",
+    "defaultNozzleMaterial": "Brass",
+    "maxVolumetricFlowBaseline": 15
+  },
+  "filament": {
+    "name": "Overture PLA Professional",
+    "slug": "overture-pla-professional",
+    "brand": "Overture",
+    "materialType": "PLA+",
+    "minNozzleTempC": 200,
+    "maxNozzleTempC": 220,
+    "minBedTempC": 50,
+    "maxBedTempC": 65,
+    "volumetricFlowLimitMm3s": 21,
+    "isAbrasive": false,
+    "isHygroscopic": false,
+    "requiresEnclosure": false
+  },
+  "deterministicMath": {
+    "recommendedNozzleTempC": 210,
+    "recommendedBedTempC": 58,
+    "effectiveVolumetricFlowMm3s": 15,
+    "calculatedMaxPrintSpeedMmS": 179,
+    "requiresHardenedNozzleUpgrade": false,
+    "requiresFilamentDryer": false,
+    "enclosureWarning": false
+  },
+  "generatedAt": "2026-12-07T19:50:15.314Z",
+  "compatibilityVerdict": "Optimal Match",
+  "heroSummary": "The Creality Ender 3 V3 SE handles Overture PLA Professional seamlessly out of the box with its stock brass nozzle and open-frame architecture. You can reliably achieve real-world print speeds up to 179 mm/s without underextrusion, capped safely at the hotend's 15 mm³/s volumetric flow limit.",
+  "retractionDistanceMm": 0.8,
+  "retractionSpeedMmS": 40,
+  "coolingFanMinPct": 80,
+  "coolingFanMaxPct": 100,
+  "firstLayerSpeedMmS": 30,
+  "bedSurfaceRecommendation": "Stock Textured PC / PEI Sheet (Clean with Isopropyl Alcohol, no adhesive needed)",
+  "slicerTweaks": [
+    "Set 'Max volumetric speed' to 15 mm³/s under Filament Settings > Basic Information to automatically cap print speeds safely within the hotend melt capacity.",
+    "Tune Pressure Advance to 0.042 s under Printer Settings > Extruder to ensure sharp corners and eliminate bulging at 179 mm/s outer wall transitions.",
+    "Set outer wall speed to 120 mm/s and inner walls/infill to 180 mm/s to balance high-speed throughput with clean surface finish.",
+    "Configure part cooling fan threshold to kick in at 100% starting on layer 3, reducing to 0% for layer 1 and 2 to guarantee strong first-layer adhesion."
+  ],
+  "troubleshootingMatrix": [
+    {
+      "issue": "Stringing and fine whisker buildup during non-print travel moves",
+      "rootCause": "Overture PLA Professional contains impact-modifying additives that lower melt viscosity, causing oozing if retraction or travel acceleration is too soft.",
+      "exactFix": "Increase retraction distance from 0.8mm to 1.0mm, enable 'Wipe while retracting' (2mm wipe distance), and raise travel speed to 250 mm/s in OrcaSlicer."
+    },
+    {
+      "issue": "Under-extrusion or clicking extruder gear during continuous high-speed infill runs",
+      "rootCause": "Volumetric flow rate exceeding the melt capacity of the stock hotend when exceeding 15 mm³/s, or nozzle temperature dropping below 210°C.",
+      "exactFix": "Cap the filament profile 'Max volumetric speed' strictly to 14.5-15.0 mm³/s and increase hotend temperature to 215°C for high-speed passes."
+    },
+    {
+      "issue": "First layer corners curling or detaching from the build plate",
+      "rootCause": "Bed temperature set too low for PLA+ blend or residual finger oils contaminating the PC/PEI spring steel build surface.",
+      "exactFix": "Wash the build plate thoroughly with warm water and dish soap, wipe with 99% IPA, and raise bed temperature to 60°C for the first layer."
+    }
+  ],
+  "faq": [
+    {
+      "question": "Can I print Overture PLA Professional using the stock brass nozzle on the Ender 3 V3 SE?",
+      "answer": "Yes, Overture PLA Professional is a non-abrasive modified PLA, so the stock 0.4mm brass nozzle is completely suitable and will not experience accelerated wear."
+    },
+    {
+      "question": "Do I need an enclosure to print this filament on the Ender 3 V3 SE?",
+      "answer": "No, an enclosure is not required and actually discouraged; PLA Professional prints best in open-air ambient environments with strong part cooling to prevent heat creep."
+    },
+    {
+      "question": "What is the true maximum speed I can print Overture PLA+ on the Ender 3 V3 SE?",
+      "answer": "With a standard 0.4mm nozzle, 0.2mm layer height, and 0.42mm extrusion width, the hotend's 15 mm³/s flow limit restricts your safe maximum speed to 179 mm/s."
+    },
+    {
+      "question": "Does Overture PLA Professional need to be dried before printing?",
+      "answer": "While standard PLA is minimally hygroscopic, Overture PLA Pro contains toughening additives that absorb ambient moisture faster; drying at 45-50°C for 4 hours will reduce micro-stringing and pop sounds."
+    }
+  ]
+}

@@ -1,0 +1,88 @@
+{
+  "slug": "creality-ender-3-v3-se-bambu-asa-cf-settings",
+  "status": "completed",
+  "printer": {
+    "name": "Creality Ender 3 V3 SE",
+    "slug": "creality-ender-3-v3-se",
+    "vendor": "Creality",
+    "maxNozzleTempC": 260,
+    "maxBedTempC": 100,
+    "enclosed": false,
+    "extruderType": "Direct Drive",
+    "defaultNozzleMaterial": "Brass",
+    "maxVolumetricFlowBaseline": 15
+  },
+  "filament": {
+    "name": "Bambu ASA-CF",
+    "slug": "bambu-asa-cf",
+    "brand": "Bambu Lab",
+    "materialType": "ASA-CF",
+    "minNozzleTempC": 255,
+    "maxNozzleTempC": 280,
+    "minBedTempC": 90,
+    "maxBedTempC": 105,
+    "volumetricFlowLimitMm3s": 15,
+    "isAbrasive": true,
+    "isHygroscopic": true,
+    "requiresEnclosure": true
+  },
+  "deterministicMath": {
+    "recommendedNozzleTempC": 260,
+    "recommendedBedTempC": 98,
+    "effectiveVolumetricFlowMm3s": 15,
+    "calculatedMaxPrintSpeedMmS": 179,
+    "requiresHardenedNozzleUpgrade": true,
+    "requiresFilamentDryer": true,
+    "enclosureWarning": true
+  },
+  "generatedAt": "2026-12-07T19:19:07.221Z",
+  "compatibilityVerdict": "Requires Upgrade",
+  "heroSummary": "The Creality Ender 3 V3 SE requires a hardened steel nozzle upgrade and a draft enclosure to reliably process Bambu ASA-CF at its safe limit of 179 mm/s (15 mm³/s flow). Without these modifications, the stock brass nozzle will rapidly erode and ambient drafts will cause severe warping at the printer's 260°C hotend limit.",
+  "retractionDistanceMm": 0.8,
+  "retractionSpeedMmS": 40,
+  "coolingFanMinPct": 0,
+  "coolingFanMaxPct": 15,
+  "firstLayerSpeedMmS": 25,
+  "bedSurfaceRecommendation": "Textured PEI Plate with PVP glue stick or Magigoo as a release agent and thermal barrier",
+  "slicerTweaks": [
+    "Cap Maximum Volumetric Speed at 15 mm³/s in the Filament settings to prevent hotend under-extrusion at 260°C.",
+    "Set Part Cooling Fan to 0% for standard layers and allow a threshold max of 15% only for overhangs under 25 seconds.",
+    "Enable a 10 mm wide mouse-ear brim with a 0.1 mm brim-object gap to counteract edge lifting without compromising part removal.",
+    "Set the First Layer Bed Temperature to 98°C and keep subsequent layers at 98°C to maximize bed adhesion near the machine limit."
+  ],
+  "troubleshootingMatrix": [
+    {
+      "issue": "Severe corner lifting and bed detachment",
+      "rootCause": "High thermal contraction of the ASA matrix aggravated by open-frame convective drafts and bed temp under 100°C.",
+      "exactFix": "Place an enclosure or tent over the printer, use an 8-10 mm outer brim, and apply PVP glue stick evenly to the PEI bed."
+    },
+    {
+      "issue": "Rapid nozzle wear and inconsistent extrusion line width",
+      "rootCause": "Abrasive carbon fibers abrading the stock brass nozzle orifice within a few hundred grams of printing.",
+      "exactFix": "Replace the stock brass nozzle with a hardened steel or bi-metal high-durability 0.4 mm nozzle and re-run auto-Z calibration."
+    },
+    {
+      "issue": "Interlayer delamination and weak mechanical strength",
+      "rootCause": "Extruder operating at the bottom of ASA-CF thermal range (260°C) combined with excessive cooling fan speed.",
+      "exactFix": "Disable the part cooling fan completely (0%) and reduce external perimeter print speed to 60-80 mm/s for enhanced melt fusing."
+    }
+  ],
+  "faq": [
+    {
+      "question": "Can I print Bambu ASA-CF on the stock Ender 3 V3 SE without modifications?",
+      "answer": "No. The stock brass nozzle will wear out rapidly due to abrasive carbon fibers, and open-air drafts will cause parts to warp and detach from the bed."
+    },
+    {
+      "question": "Is the 260°C maximum nozzle temperature of the Ender 3 V3 SE sufficient for ASA-CF?",
+      "answer": "It is sufficient but strictly at the lower boundary of Bambu ASA-CF's 255°C-280°C range, meaning part cooling must be disabled to ensure adequate layer bonding."
+    },
+    {
+      "question": "Do I need to dry Bambu ASA-CF prior to printing?",
+      "answer": "Yes. ASA-CF is hygroscopic; dry the spool in a filament dryer at 75°C-80°C for at least 8 hours prior to printing to avoid foaming, stringing, and brittleness."
+    },
+    {
+      "question": "Why is a glue stick recommended on a textured PEI sheet for ASA-CF?",
+      "answer": "ASA binds extremely aggressively to PEI at high bed temperatures (95°C-100°C); a glue layer acts as a sacrificial release agent to prevent sheet tearing."
+    }
+  ]
+}

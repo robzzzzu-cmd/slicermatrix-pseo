@@ -1,0 +1,88 @@
+{
+  "slug": "creality-ender-3-v3-se-colorfabb-xt-cf20-settings",
+  "status": "completed",
+  "printer": {
+    "name": "Creality Ender 3 V3 SE",
+    "slug": "creality-ender-3-v3-se",
+    "vendor": "Creality",
+    "maxNozzleTempC": 260,
+    "maxBedTempC": 100,
+    "enclosed": false,
+    "extruderType": "Direct Drive",
+    "defaultNozzleMaterial": "Brass",
+    "maxVolumetricFlowBaseline": 15
+  },
+  "filament": {
+    "name": "ColorFabb XT-CF20",
+    "slug": "colorfabb-xt-cf20",
+    "brand": "ColorFabb",
+    "materialType": "PETG-CF",
+    "minNozzleTempC": 245,
+    "maxNozzleTempC": 265,
+    "minBedTempC": 70,
+    "maxBedTempC": 80,
+    "volumetricFlowLimitMm3s": 12,
+    "isAbrasive": true,
+    "isHygroscopic": true,
+    "requiresEnclosure": false
+  },
+  "deterministicMath": {
+    "recommendedNozzleTempC": 255,
+    "recommendedBedTempC": 75,
+    "effectiveVolumetricFlowMm3s": 12,
+    "calculatedMaxPrintSpeedMmS": 143,
+    "requiresHardenedNozzleUpgrade": true,
+    "requiresFilamentDryer": true,
+    "enclosureWarning": false
+  },
+  "generatedAt": "2026-12-07T20:14:31.581Z",
+  "compatibilityVerdict": "Requires Upgrade",
+  "heroSummary": "The Creality Ender 3 V3 SE reliably processes ColorFabb XT-CF20 up to a calculated safe speed of 143 mm/s constrained by a 12 mm³/s volumetric flow limit. However, the stock brass nozzle will rapidly erode, strictly requiring an upgrade to a hardened steel nozzle before printing.",
+  "retractionDistanceMm": 0.8,
+  "retractionSpeedMmS": 35,
+  "coolingFanMinPct": 15,
+  "coolingFanMaxPct": 40,
+  "firstLayerSpeedMmS": 25,
+  "bedSurfaceRecommendation": "Textured PEI Plate with PVP glue stick applied as a release agent",
+  "slicerTweaks": [
+    "Cap 'Max volumetric speed' at 12 mm³/s in Filament Settings to enforce the safe maximum feed rate across all extrusion widths.",
+    "Set Hotend Temperature to 255°C for all layers and Bed Temperature to 75°C to maximize inter-layer adhesion on the open-frame chassis.",
+    "Calibrate OrcaSlicer Pressure Advance down to roughly 0.042 to compensate for the stiffness of the 20% carbon fiber fill and eliminate corner bulging.",
+    "Enable 'Avoid crossing perimeters' with a Max detour length of 200% and a 0.2mm spiral Z-hop to avoid abrasive nozzle strikes against internal infill."
+  ],
+  "troubleshootingMatrix": [
+    {
+      "issue": "Severe under-extrusion and dimension degradation mid-print",
+      "rootCause": "The highly abrasive chopped carbon fibers have worn out the stock soft brass nozzle bore, expanding its diameter and disrupting extrusion backpressure.",
+      "exactFix": "Replace the stock nozzle with a hardened steel or tungsten carbide nozzle and recalibrate Z-offset and Flow Ratio."
+    },
+    {
+      "issue": "Print tearing or bed surface tear-out upon part removal",
+      "rootCause": "ColorFabb XT-CF20 creates an aggressive chemical bond directly to PEI surfaces when printed at 75°C.",
+      "exactFix": "Apply a uniform layer of PVP glue stick or liquid bed adhesive to the textured PEI sheet as a sacrificial parting layer prior to preheating."
+    },
+    {
+      "issue": "Brittle parts and weak interlayer adhesion",
+      "rootCause": "Excessive part cooling fan speed or hotend temperature dropping below the material's glass transition/fusion threshold.",
+      "exactFix": "Restrict maximum part cooling fan speed to 30-40% and ensure the nozzle temperature remains stable at 255°C throughout the print."
+    }
+  ],
+  "faq": [
+    {
+      "question": "Can I print ColorFabb XT-CF20 using the stock brass nozzle on the Ender 3 V3 SE?",
+      "answer": "No. The 20% carbon fiber micro-strands are significantly harder than brass and will ream out the stock nozzle diameter within 200-300 grams of filament, causing severe dimensional errors and under-extrusion. You must install a hardened steel nozzle."
+    },
+    {
+      "question": "Does printing ColorFabb XT-CF20 require an enclosure on the Ender 3 V3 SE?",
+      "answer": "No enclosure is mandatory. XT-CF20 is formulated with a modified PETG co-polyester base and carbon fiber reinforcing strands, giving it exceptionally low shrinkage and warp resistance on an open-bed printer when printed with an 75°C bed."
+    },
+    {
+      "question": "Is the Ender 3 V3 SE stock hotend capable of sustaining 255°C?",
+      "answer": "Yes. The Ender 3 V3 SE is factory rated for 260°C and features a heatbreak design that keeps the PTFE guide tube outside the high-heat melt zone, allowing continuous 255°C extrusion safely."
+    },
+    {
+      "question": "What filament drying parameters should I use for ColorFabb XT-CF20?",
+      "answer": "Dry the spool in a dedicated active filament dryer at 65°C for 6 to 8 hours prior to use. Wet XT-CF20 hydrolyzes in the hotend, leading to surface popping, stringing, and severely degraded mechanical strength."
+    }
+  ]
+}

@@ -1,0 +1,88 @@
+{
+  "slug": "creality-ender-3-v3-se-amolen-glow-in-the-dark-pla-settings",
+  "status": "completed",
+  "printer": {
+    "name": "Creality Ender 3 V3 SE",
+    "slug": "creality-ender-3-v3-se",
+    "vendor": "Creality",
+    "maxNozzleTempC": 260,
+    "maxBedTempC": 100,
+    "enclosed": false,
+    "extruderType": "Direct Drive",
+    "defaultNozzleMaterial": "Brass",
+    "maxVolumetricFlowBaseline": 15
+  },
+  "filament": {
+    "name": "Amolen Glow in the Dark PLA",
+    "slug": "amolen-glow-in-the-dark-pla",
+    "brand": "Amolen",
+    "materialType": "Glow PLA",
+    "minNozzleTempC": 205,
+    "maxNozzleTempC": 225,
+    "minBedTempC": 55,
+    "maxBedTempC": 65,
+    "volumetricFlowLimitMm3s": 14,
+    "isAbrasive": true,
+    "isHygroscopic": true,
+    "requiresEnclosure": false
+  },
+  "deterministicMath": {
+    "recommendedNozzleTempC": 215,
+    "recommendedBedTempC": 60,
+    "effectiveVolumetricFlowMm3s": 14,
+    "calculatedMaxPrintSpeedMmS": 167,
+    "requiresHardenedNozzleUpgrade": true,
+    "requiresFilamentDryer": true,
+    "enclosureWarning": false
+  },
+  "generatedAt": "2026-12-07T20:03:02.654Z",
+  "compatibilityVerdict": "Requires Upgrade",
+  "heroSummary": "The Creality Ender 3 V3 SE can comfortably print Amolen Glow in the Dark PLA at speeds up to 167 mm/s based on its 14 mm³/s volumetric flow limit. However, you must upgrade the stock brass nozzle to a hardened steel nozzle immediately, as the strontium aluminate glow additives will rapidly erode brass orifices.",
+  "retractionDistanceMm": 0.8,
+  "retractionSpeedMmS": 40,
+  "coolingFanMinPct": 80,
+  "coolingFanMaxPct": 100,
+  "firstLayerSpeedMmS": 30,
+  "bedSurfaceRecommendation": "Textured PEI Plate cleaned with dish soap and warm water (no glue required at 60°C).",
+  "slicerTweaks": [
+    "Set Max Volumetric Speed to 14 mm³/s under Filament Settings > Advanced to prevent under-extrusion when pushing print speeds near 167 mm/s.",
+    "Set Wall Generator to Arachne and increase Outer Wall Line Width to 0.45 mm to ensure clean perimeter deposition with particulate-filled PLA.",
+    "Increase Printing Temperature to 215°C for all layers (or 220°C if upgrading to a standard hardened steel nozzle to compensate for lower thermal conductivity).",
+    "Enable 'Wipe while retracting' with a 1.0 mm wipe distance to prevent ooze and stringing caused by luminous additive viscosity shifts."
+  ],
+  "troubleshootingMatrix": [
+    {
+      "issue": "Rapid nozzle wear causing over-extrusion, rough walls, and layer inconsistency",
+      "rootCause": "Strontium aluminate particles acting as an abrasive grit against the soft stock brass nozzle orifice.",
+      "exactFix": "Replace the stock brass nozzle with a hardened steel or bi-metal nozzle before starting multi-hour glow prints."
+    },
+    {
+      "issue": "Severe stringing, surface zits, and bubbling during print moves",
+      "rootCause": "Amolen Glow PLA absorbing atmospheric moisture, creating steam bursts in the hotend.",
+      "exactFix": "Dry the spool at 45°C - 50°C for 6 hours in a filament dryer and enable 0.8 mm retraction at 40 mm/s with 1 mm wipe."
+    },
+    {
+      "issue": "First layer peeling or corner lifting during extended prints",
+      "rootCause": "Contamination on the PC/PEI spring steel sheet or bed temperature dropping below the glow PLA glass transition point.",
+      "exactFix": "Wash the build plate thoroughly with warm water and dawn dish soap, then set first layer bed temp to 65°C and subsequent layers to 60°C."
+    }
+  ],
+  "faq": [
+    {
+      "question": "Can I print Amolen Glow in the Dark PLA using the stock Ender 3 V3 SE brass nozzle?",
+      "answer": "You can print a tiny test model, but the phosphorescent particles (strontium aluminate) will bore out a brass 0.4mm nozzle to 0.5mm+ within a few hundred grams, ruining print dimensional accuracy. Upgrading to a hardened steel nozzle is mandatory for regular use."
+    },
+    {
+      "question": "Do I need to enclose the Creality Ender 3 V3 SE for Glow PLA?",
+      "answer": "No, an enclosure is not required. Amolen Glow PLA prints with typical PLA thermal stability and performs best in an open-frame printer with high part cooling (80-100%)."
+    },
+    {
+      "question": "Why is the maximum recommended speed capped at 167 mm/s?",
+      "answer": "At a standard 0.20mm layer height and 0.42mm line width, 167 mm/s corresponds exactly to the 14 mm³/s volumetric flow limit of the Ender 3 V3 SE stock hotend assembly."
+    },
+    {
+      "question": "How do I maximize the glow brightness of my finished prints?",
+      "answer": "Increase the number of wall loops (perimeters) to 3 or 4 and increase sparse infill density to 25% or higher, as thicker solid walls store and emit substantially more light."
+    }
+  ]
+}
