@@ -1,0 +1,88 @@
+{
+  "slug": "creality-ender-3-v3-se-polymaker-polylite-asa-settings",
+  "status": "completed",
+  "printer": {
+    "name": "Creality Ender 3 V3 SE",
+    "slug": "creality-ender-3-v3-se",
+    "vendor": "Creality",
+    "maxNozzleTempC": 260,
+    "maxBedTempC": 100,
+    "enclosed": false,
+    "extruderType": "Direct Drive",
+    "defaultNozzleMaterial": "Brass",
+    "maxVolumetricFlowBaseline": 15
+  },
+  "filament": {
+    "name": "Polymaker PolyLite ASA",
+    "slug": "polymaker-polylite-asa",
+    "brand": "Polymaker",
+    "materialType": "ASA",
+    "minNozzleTempC": 240,
+    "maxNozzleTempC": 260,
+    "minBedTempC": 90,
+    "maxBedTempC": 105,
+    "volumetricFlowLimitMm3s": 17,
+    "isAbrasive": false,
+    "isHygroscopic": true,
+    "requiresEnclosure": true
+  },
+  "deterministicMath": {
+    "recommendedNozzleTempC": 250,
+    "recommendedBedTempC": 98,
+    "effectiveVolumetricFlowMm3s": 15,
+    "calculatedMaxPrintSpeedMmS": 179,
+    "requiresHardenedNozzleUpgrade": false,
+    "requiresFilamentDryer": true,
+    "enclosureWarning": true
+  },
+  "generatedAt": "2026-12-08T18:06:41.115Z",
+  "compatibilityVerdict": "Advanced Setup",
+  "heroSummary": "The Creality Ender 3 V3 SE can extrude Polymaker PolyLite ASA at speeds up to 179 mm/s using a 15 mm³/s volumetric flow limit, but its open-frame design makes an external enclosure essential to prevent severe thermal warping and layer splitting. While the stock 260°C hotend and 100°C bed meet the baseline thermal requirements, draft control and bed adhesion must be meticulously managed.",
+  "retractionDistanceMm": 0.8,
+  "retractionSpeedMmS": 40,
+  "coolingFanMinPct": 0,
+  "coolingFanMaxPct": 15,
+  "firstLayerSpeedMmS": 25,
+  "bedSurfaceRecommendation": "Textured PEI Plate + Layerneer Bed Weld or PVP Glue Stick release agent",
+  "slicerTweaks": [
+    "Cap Max Volumetric Speed at 15 mm³/s in the filament profile to prevent extruder skipping on high-speed infill moves.",
+    "Set Bed Temperature to 98°C for all layers and configure Part Cooling Fan to 0% for standard layers, with a maximum of 15% only for short layer times under 15 seconds.",
+    "Enable an Outer Brim with a width of 8-10 mm and zero Brim-Object Gap to anchor sharp corners against thermal contraction.",
+    "Tune the Direct Drive retraction distance to 0.8 mm at 40 mm/s with Z-hop disabled to minimize stringing without introducing hotend air gaps."
+  ],
+  "troubleshootingMatrix": [
+    {
+      "issue": "Corner lifting and bed detachment (Warpage)",
+      "rootCause": "High thermal contraction coefficient of ASA combined with cold ambient air drafts across the open-frame Ender 3 V3 SE bed.",
+      "exactFix": "Place the printer inside an insulated tent enclosure, raise bed temperature to 98-100°C, clean the PEI sheet with isopropyl alcohol, and apply a 10 mm brim with a dedicated adhesion agent like PVA glue."
+    },
+    {
+      "issue": "Delamination and horizontal layer splitting along the Z-axis",
+      "rootCause": "Excessive part cooling or low ambient chamber temperatures cooling the previous layer below glass transition (Tg) before the next layer fuses.",
+      "exactFix": "Turn off part cooling completely (0% fan), ensure the enclosure retains heat (aim for 35-45°C ambient), and increase nozzle temperature to 255°C to maximize inter-layer weld strength."
+    },
+    {
+      "issue": "Rough surface finish, popping sounds, and heavy stringing",
+      "rootCause": "Moisture absorption within the hygroscopic ASA filament converting to steam at the 250°C nozzle interface.",
+      "exactFix": "Dry the spool in a filament dryer at 70°C for at least 6-8 hours before printing, and print directly from a sealed dry box."
+    }
+  ],
+  "faq": [
+    {
+      "question": "Can I print Polymaker PolyLite ASA on the Ender 3 V3 SE without an enclosure?",
+      "answer": "Only for very small, flat components under 30 mm in footprint. For functional or larger prints, an ambient draft will induce heavy thermal shrinkage, causing severe warping, bed detachment, and layer separation unless an enclosure is used."
+    },
+    {
+      "question": "Does Polymaker PolyLite ASA require a hardened steel nozzle on this printer?",
+      "answer": "No, standard PolyLite ASA is non-abrasive and can be safely printed using the stock Creality brass nozzle without causing premature orifice wear."
+    },
+    {
+      "question": "What is the primary danger of printing ASA in a living area?",
+      "answer": "ASA emits Styrene volatile organic compounds (VOCs) and ultrafine particles during printing, which are harmful and emit a noticeable odor. Always print in a well-ventilated space or use an enclosure equipped with an active carbon HEPA filtration system."
+    },
+    {
+      "question": "Why is the Ender 3 V3 SE bed temperature set to 98°C instead of the recommended 105°C?",
+      "answer": "The Ender 3 V3 SE has a firmware and hardware safety limit of 100°C for the heated bed. Setting it to 98°C operates the printer near its thermal ceiling without triggering safety shutoffs, providing sufficient adhesion when paired with a glue interface."
+    }
+  ]
+}

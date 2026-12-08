@@ -1,0 +1,88 @@
+{
+  "slug": "creality-ender-3-v3-se-sunlu-asa-settings",
+  "status": "completed",
+  "printer": {
+    "name": "Creality Ender 3 V3 SE",
+    "slug": "creality-ender-3-v3-se",
+    "vendor": "Creality",
+    "maxNozzleTempC": 260,
+    "maxBedTempC": 100,
+    "enclosed": false,
+    "extruderType": "Direct Drive",
+    "defaultNozzleMaterial": "Brass",
+    "maxVolumetricFlowBaseline": 15
+  },
+  "filament": {
+    "name": "Sunlu ASA",
+    "slug": "sunlu-asa",
+    "brand": "Sunlu",
+    "materialType": "ASA",
+    "minNozzleTempC": 245,
+    "maxNozzleTempC": 265,
+    "minBedTempC": 90,
+    "maxBedTempC": 105,
+    "volumetricFlowLimitMm3s": 17,
+    "isAbrasive": false,
+    "isHygroscopic": true,
+    "requiresEnclosure": true
+  },
+  "deterministicMath": {
+    "recommendedNozzleTempC": 255,
+    "recommendedBedTempC": 98,
+    "effectiveVolumetricFlowMm3s": 15,
+    "calculatedMaxPrintSpeedMmS": 179,
+    "requiresHardenedNozzleUpgrade": false,
+    "requiresFilamentDryer": true,
+    "enclosureWarning": true
+  },
+  "generatedAt": "2026-12-08T18:32:01.032Z",
+  "compatibilityVerdict": "Advanced Setup",
+  "heroSummary": "The Ender 3 V3 SE can reach up to 179 mm/s based on a 15 mm³/s volumetric flow limit, but printing Sunlu ASA requires an enclosure or strict draft shielding due to the open-frame chassis. Both hotend (255°C) and bed (98°C) operate near the printer's maximum thermal limits (260°C / 100°C), requiring precise temperature stabilization.",
+  "retractionDistanceMm": 0.8,
+  "retractionSpeedMmS": 40,
+  "coolingFanMinPct": 0,
+  "coolingFanMaxPct": 15,
+  "firstLayerSpeedMmS": 25,
+  "bedSurfaceRecommendation": "Textured PEI Plate with PVP Glue Stick release agent",
+  "slicerTweaks": [
+    "Cap Max Volumetric Speed at 15 mm³/s in the Sunlu ASA filament settings to prevent under-extrusion at speeds approaching 179 mm/s.",
+    "Enable 'Draft Shield' (Mode: Auto or Full Height) under Others settings to trap heat around the model on this open-frame bed.",
+    "Configure an Outer Brim with a width of 8–10 mm and set 'Brim-object gap' to 0.0 mm for maximum mechanical bed anchoring.",
+    "Disable the part cooling fan entirely for the first 5 layers, and keep normal layer fan speed at 0% with a 15% maximum for short layer overhangs."
+  ],
+  "troubleshootingMatrix": [
+    {
+      "issue": "Corner lifting and bed warping",
+      "rootCause": "Thermal contraction caused by ambient drafts cooling the ASA unevenly against the 98°C heated bed.",
+      "exactFix": "Apply a uniform layer of PVP glue stick, increase bed temperature to 98°C, add a 10 mm brim with 0 mm gap, and shield the printer from room drafts."
+    },
+    {
+      "issue": "Layer separation and delamination",
+      "rootCause": "Weak inter-layer bonding due to excessive cooling fan or cold ambient air dropping extrusion weld temperatures.",
+      "exactFix": "Turn off part cooling fans completely (0%), increase nozzle temperature to 255°C, and slow outer wall speeds to 60 mm/s."
+    },
+    {
+      "issue": "Fine stringing and surface blobbing",
+      "rootCause": "Sunlu ASA absorbing ambient moisture, coupled with slight nozzle drool at high direct-drive temperatures.",
+      "exactFix": "Dehydrate the spool at 70°C for 6 hours, set retraction distance to 0.8 mm at 40 mm/s, and tune OrcaSlicer Pressure Advance."
+    }
+  ],
+  "faq": [
+    {
+      "question": "Can I print Sunlu ASA on the Ender 3 V3 SE without an enclosure?",
+      "answer": "Only small parts (under 50 mm) can print reliably without an enclosure using a draft shield and wide brim; larger parts will warp and crack due to open-frame heat loss."
+    },
+    {
+      "question": "Does printing ASA at 255°C degrade the stock Ender 3 V3 SE hotend?",
+      "answer": "The Ender 3 V3 SE features an all-metal/bimetallic heatbreak rated to 260°C, so 255°C is safe from PTFE breakdown, but it operates close to the hardware's safety cutoff."
+    },
+    {
+      "question": "Why is the bed temperature limited to 98°C instead of the ASA standard 105°C?",
+      "answer": "The Ender 3 V3 SE firmware and power supply cap heated bed output at 100°C; 98°C provides safe continuous operation without triggering thermal runaway protections."
+    },
+    {
+      "question": "Are VOC fumes an issue when printing Sunlu ASA in a living area?",
+      "answer": "Yes, ASA releases styrene vapors and ultrafine particles; you must operate the printer in a well-ventilated space, an enclosed grow tent, or use an active carbon filtration system."
+    }
+  ]
+}

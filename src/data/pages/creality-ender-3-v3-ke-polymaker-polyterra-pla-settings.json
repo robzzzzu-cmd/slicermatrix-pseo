@@ -1,0 +1,88 @@
+{
+  "slug": "creality-ender-3-v3-ke-polymaker-polyterra-pla-settings",
+  "status": "completed",
+  "printer": {
+    "name": "Creality Ender 3 V3 KE",
+    "slug": "creality-ender-3-v3-ke",
+    "vendor": "Creality",
+    "maxNozzleTempC": 300,
+    "maxBedTempC": 100,
+    "enclosed": false,
+    "extruderType": "Direct Drive",
+    "defaultNozzleMaterial": "Brass",
+    "maxVolumetricFlowBaseline": 22
+  },
+  "filament": {
+    "name": "Polymaker PolyTerra PLA",
+    "slug": "polymaker-polyterra-pla",
+    "brand": "Polymaker",
+    "materialType": "PLA",
+    "minNozzleTempC": 195,
+    "maxNozzleTempC": 225,
+    "minBedTempC": 50,
+    "maxBedTempC": 60,
+    "volumetricFlowLimitMm3s": 21,
+    "isAbrasive": false,
+    "isHygroscopic": false,
+    "requiresEnclosure": false
+  },
+  "deterministicMath": {
+    "recommendedNozzleTempC": 210,
+    "recommendedBedTempC": 55,
+    "effectiveVolumetricFlowMm3s": 21,
+    "calculatedMaxPrintSpeedMmS": 250,
+    "requiresHardenedNozzleUpgrade": false,
+    "requiresFilamentDryer": false,
+    "enclosureWarning": false
+  },
+  "generatedAt": "2026-12-08T18:38:06.870Z",
+  "compatibilityVerdict": "Optimal Match",
+  "heroSummary": "The Creality Ender 3 V3 KE handles Polymaker PolyTerra PLA straight out of the box with exceptional surface finish and layer adhesion. Utilizing the high-flow hotend, it achieves reliable printing at speeds up to 250 mm/s capped at a 21 mm³/s volumetric flow limit with no enclosure or hardened nozzle needed.",
+  "retractionDistanceMm": 0.8,
+  "retractionSpeedMmS": 40,
+  "coolingFanMinPct": 80,
+  "coolingFanMaxPct": 100,
+  "firstLayerSpeedMmS": 35,
+  "bedSurfaceRecommendation": "Textured PEI Plate (clean with warm water and dish soap, no adhesive required)",
+  "slicerTweaks": [
+    "Set Maximum Volumetric Speed to 21 mm³/s in the filament profile to prevent underextrusion during high-speed infill runs.",
+    "Calibrate Pressure Advance to approximately 0.028 s to eliminate corner bulging and stringing on fast direct-drive travel moves.",
+    "Configure Part Cooling Fan threshold to maintain 100% fan on layers below 12 seconds to ensure crisp overhangs and bridges with this matte PLA formulation.",
+    "Set outer wall speed to 120 mm/s and inner wall speed to 200 mm/s to balance superior matte surface aesthetics with high-speed cycle times."
+  ],
+  "troubleshootingMatrix": [
+    {
+      "issue": "Weak interlayer bonding or brittle parts",
+      "rootCause": "Printing at high linear speeds (above 200 mm/s) at the lower end of the temperature range reduces thermal transfer and bond strength.",
+      "exactFix": "Increase nozzle printing temperature from 205°C to 215°C or 220°C and verify volumetric flow does not exceed 21 mm³/s."
+    },
+    {
+      "issue": "Stringing and wisps between travel islands",
+      "rootCause": "PolyTerra PLA contains organic mineral additives that slightly lower melt viscosity, causing oozing if retraction or travel acceleration is unoptimized.",
+      "exactFix": "Increase retraction distance from 0.6mm to 0.8mm at 40 mm/s and enable OrcaSlicer 'Avoid crossing perimeters'."
+    },
+    {
+      "issue": "First layer adhesion failure or lifting corners",
+      "rootCause": "PEI bed contaminated with skin oils, improper Z-offset, or bed temperature set too low.",
+      "exactFix": "Wash the textured PEI sheet with dish soap and warm water, set bed temperature to 55°C-60°C, and run the KE auto-Z offset calibration."
+    }
+  ],
+  "faq": [
+    {
+      "question": "Does Polymaker PolyTerra PLA require a hardened steel nozzle on the Ender 3 V3 KE?",
+      "answer": "No, PolyTerra PLA is blended with non-abrasive organic minerals and cellulose rather than carbon or glass fibers, making it completely safe for the stock brass nozzle."
+    },
+    {
+      "question": "Can I really print PolyTerra PLA at 250 mm/s on the Ender 3 V3 KE?",
+      "answer": "Yes, the Ender 3 V3 KE ceramic heating block and extended melt zone achieve up to 21 mm³/s, allowing full 250 mm/s speeds at standard 0.2mm layer heights."
+    },
+    {
+      "question": "Do I need to enclose the Creality Ender 3 V3 KE for PolyTerra PLA?",
+      "answer": "No, an enclosure is not required and is actually discouraged for PLA, as open-frame cooling prevents heat creep and preserves overhang quality."
+    },
+    {
+      "question": "Why does PolyTerra PLA produce a distinctive matte finish compared to standard PLA?",
+      "answer": "PolyTerra incorporates specialized mineral additives that diffuse reflected light, minimizing visible layer lines and resulting in a uniform matte surface texture."
+    }
+  ]
+}

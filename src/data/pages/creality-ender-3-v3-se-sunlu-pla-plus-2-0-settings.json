@@ -1,0 +1,88 @@
+{
+  "slug": "creality-ender-3-v3-se-sunlu-pla-plus-2-0-settings",
+  "status": "completed",
+  "printer": {
+    "name": "Creality Ender 3 V3 SE",
+    "slug": "creality-ender-3-v3-se",
+    "vendor": "Creality",
+    "maxNozzleTempC": 260,
+    "maxBedTempC": 100,
+    "enclosed": false,
+    "extruderType": "Direct Drive",
+    "defaultNozzleMaterial": "Brass",
+    "maxVolumetricFlowBaseline": 15
+  },
+  "filament": {
+    "name": "Sunlu PLA+ 2.0",
+    "slug": "sunlu-pla-plus-2-0",
+    "brand": "Sunlu",
+    "materialType": "PLA+",
+    "minNozzleTempC": 205,
+    "maxNozzleTempC": 230,
+    "minBedTempC": 55,
+    "maxBedTempC": 65,
+    "volumetricFlowLimitMm3s": 24,
+    "isAbrasive": false,
+    "isHygroscopic": false,
+    "requiresEnclosure": false
+  },
+  "deterministicMath": {
+    "recommendedNozzleTempC": 218,
+    "recommendedBedTempC": 60,
+    "effectiveVolumetricFlowMm3s": 15,
+    "calculatedMaxPrintSpeedMmS": 179,
+    "requiresHardenedNozzleUpgrade": false,
+    "requiresFilamentDryer": false,
+    "enclosureWarning": false
+  },
+  "generatedAt": "2026-12-08T18:25:26.443Z",
+  "compatibilityVerdict": "Optimal Match",
+  "heroSummary": "The Creality Ender 3 V3 SE handles Sunlu PLA+ 2.0 effortlessly out of the box using its stock brass nozzle and open-frame design. You can reliably achieve print speeds up to 179 mm/s at a 0.2mm layer height while operating within the extruder's 15 mm³/s volumetric flow limit.",
+  "retractionDistanceMm": 0.8,
+  "retractionSpeedMmS": 40,
+  "coolingFanMinPct": 100,
+  "coolingFanMaxPct": 100,
+  "firstLayerSpeedMmS": 35,
+  "bedSurfaceRecommendation": "Stock Textured PC Spring Steel Sheet (Clean with Isopropyl Alcohol, no adhesive required)",
+  "slicerTweaks": [
+    "Set Max Volumetric Speed to 15 mm³/s under Filament Settings > Advanced to prevent extruder skipping at high speeds.",
+    "Calibrate Pressure Advance to approximately 0.04-0.045 s in OrcaSlicer to sharpen corners at the 179 mm/s target speed.",
+    "Configure Retraction Distance to 0.8 mm and Retraction Speed to 40 mm/s to match the Sprite direct drive extruder geometry.",
+    "Set Part Cooling Fan to 0% for the first layer, ramping smoothly to 100% by layer 3 to maximize bed adhesion and layer cooling."
+  ],
+  "troubleshootingMatrix": [
+    {
+      "issue": "Fine stringing and whisker formation across open travel paths",
+      "rootCause": "Nozzle temperature set too high (above 220°C) reducing PLA+ melt viscosity, combined with inadequate direct drive retraction.",
+      "exactFix": "Reduce nozzle temperature to 215°C and increase OrcaSlicer retraction distance to 0.8 mm at 40 mm/s with Z-hop disabled."
+    },
+    {
+      "issue": "Under-extrusion and matte banding during high-speed infill runs",
+      "rootCause": "Exceeding the 15 mm³/s volumetric melting capacity of the stock hotend at travel speeds above 180 mm/s.",
+      "exactFix": "Clamp maximum volumetric speed to 15 mm³/s in filament settings or cap inner/sparse infill print speeds to 170 mm/s."
+    },
+    {
+      "issue": "First layer corners warping upward on broad prints",
+      "rootCause": "Bed temperature dropping below glass transition or ambient draft exposure on open frame bed edges.",
+      "exactFix": "Set bed temperature to 60°C throughout the entire print, clean PC sheet thoroughly with dish soap and warm water, and avoid ambient draft."
+    }
+  ],
+  "faq": [
+    {
+      "question": "Does Sunlu PLA+ 2.0 require an upgraded hardened steel nozzle on the Ender 3 V3 SE?",
+      "answer": "No, Sunlu PLA+ 2.0 is non-abrasive and works perfectly with the Ender 3 V3 SE stock 0.4mm brass nozzle without premature wear."
+    },
+    {
+      "question": "Can I print Sunlu PLA+ 2.0 at the Ender 3 V3 SE's advertised 250 mm/s limit?",
+      "answer": "Not at standard layer heights; the stock hotend limits flow to 15 mm³/s, capping your safe speed at roughly 179 mm/s using a 0.2mm layer height and 0.42mm line width."
+    },
+    {
+      "question": "Do I need an enclosure to print Sunlu PLA+ 2.0 on this open-frame printer?",
+      "answer": "No, Sunlu PLA+ 2.0 has minimal shrinkage and prints reliably in open-air environments without the risk of chamber-induced heat creep."
+    },
+    {
+      "question": "Should I dry Sunlu PLA+ 2.0 before printing?",
+      "answer": "While PLA+ is far less hygroscopic than PETG or TPU, drying it at 45-50°C for 4 hours will eliminate minor popping sounds and surface micro-blobs if stored unsealed."
+    }
+  ]
+}

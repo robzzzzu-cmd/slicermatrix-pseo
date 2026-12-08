@@ -1,0 +1,88 @@
+{
+  "slug": "creality-ender-3-v3-se-polymaker-polymax-petg-settings",
+  "status": "completed",
+  "printer": {
+    "name": "Creality Ender 3 V3 SE",
+    "slug": "creality-ender-3-v3-se",
+    "vendor": "Creality",
+    "maxNozzleTempC": 260,
+    "maxBedTempC": 100,
+    "enclosed": false,
+    "extruderType": "Direct Drive",
+    "defaultNozzleMaterial": "Brass",
+    "maxVolumetricFlowBaseline": 15
+  },
+  "filament": {
+    "name": "Polymaker PolyMax PETG",
+    "slug": "polymaker-polymax-petg",
+    "brand": "Polymaker",
+    "materialType": "PETG",
+    "minNozzleTempC": 235,
+    "maxNozzleTempC": 250,
+    "minBedTempC": 70,
+    "maxBedTempC": 80,
+    "volumetricFlowLimitMm3s": 14,
+    "isAbrasive": false,
+    "isHygroscopic": true,
+    "requiresEnclosure": false
+  },
+  "deterministicMath": {
+    "recommendedNozzleTempC": 243,
+    "recommendedBedTempC": 75,
+    "effectiveVolumetricFlowMm3s": 14,
+    "calculatedMaxPrintSpeedMmS": 167,
+    "requiresHardenedNozzleUpgrade": false,
+    "requiresFilamentDryer": true,
+    "enclosureWarning": false
+  },
+  "generatedAt": "2026-12-08T18:12:05.370Z",
+  "compatibilityVerdict": "Optimal Match",
+  "heroSummary": "The Creality Ender 3 V3 SE effortlessly handles Polymaker PolyMax PETG with its stock direct-drive extruder and brass nozzle, achieving real-world print speeds up to 167 mm/s capped by a 14 mm³/s volumetric flow limit. Because PolyMax PETG does not require an enclosure or abrasive-resistant tooling, the open-frame setup delivers high-impact, ductile parts straight out of the box.",
+  "retractionDistanceMm": 0.8,
+  "retractionSpeedMmS": 40,
+  "coolingFanMinPct": 20,
+  "coolingFanMaxPct": 50,
+  "firstLayerSpeedMmS": 30,
+  "bedSurfaceRecommendation": "Textured PEI Plate with thin PVP glue stick barrier as a release agent",
+  "slicerTweaks": [
+    "Set Max Volumetric Speed to 14 mm³/s under Filament Settings > Advanced to automatically throttle linear speed to 167 mm/s and avoid cold extrusion.",
+    "Enable 'Wipe while retracting' with a 1.0 mm wipe distance and 0.4 mm Z-hop when retracting to mitigate PETG stringing and nozzle buildup.",
+    "Configure Bridge Fan Speed to 60% and Layer Time thresholds to slow down when layer time falls below 8 seconds for adequate thermal dissipation.",
+    "Set First Layer Line Width to 0.5 mm and First Layer Height to 0.24 mm with zero squish to prevent aggressive permanent fusion to the build surface."
+  ],
+  "troubleshootingMatrix": [
+    {
+      "issue": "Stringing and severe whisker formation across travel moves",
+      "rootCause": "PolyMax PETG is hygroscopic and exhibits higher molten melt fluidity at 243°C, causing residual ooze during unretracted travels.",
+      "exactFix": "Dry the filament spool at 65°C for 6 hours, enable 'Avoid Crossing Walls' in OrcaSlicer, and increase travel speed to 250 mm/s."
+    },
+    {
+      "issue": "PEI coating tear-out or chunking upon part removal",
+      "rootCause": "Molecular cross-linking between PETG polymer chains and PEI coating creates an excessively high chemical bond strength.",
+      "exactFix": "Apply a uniform film of water-soluble glue stick or Magigoo as a sacrificial release agent and let the bed cool below 35°C before part release."
+    },
+    {
+      "issue": "Brittle layer lines and poor mechanical impact resistance",
+      "rootCause": "Excessive part cooling fan speeds exceeding 50% rapidly freezing extrusion before polymer interdiffusion can complete.",
+      "exactFix": "Lower maximum fan speed to 40% (keep min at 20%) and increase hotend printing temperature by 5°C to target 248°C."
+    }
+  ],
+  "faq": [
+    {
+      "question": "Can I print Polymaker PolyMax PETG using the stock Ender 3 V3 SE brass nozzle?",
+      "answer": "Yes. PolyMax PETG is non-abrasive and the printing target of 243°C is safely within the stock hotend's 260°C PTFE-lined thermal rating."
+    },
+    {
+      "question": "Why is a release agent mandatory on the stock textured PEI sheet for PETG?",
+      "answer": "PETG bonds aggressively to PEI surfaces at 75°C; without a sacrificial glue stick barrier, removing prints can permanently tear away the PEI coating."
+    },
+    {
+      "question": "Does PolyMax PETG require an enclosure on the Ender 3 V3 SE?",
+      "answer": "No, PolyMax PETG features low thermal shrinkage and high interlayer bonding, allowing warp-free printing in ambient open-air environments."
+    },
+    {
+      "question": "How do I avoid filament grinding on the Ender 3 V3 SE's direct-drive extruder?",
+      "answer": "Limit retraction distance to between 0.6 mm and 0.8 mm to ensure warm molten filament is not repeatedly pulled into the cold side of the heat break."
+    }
+  ]
+}

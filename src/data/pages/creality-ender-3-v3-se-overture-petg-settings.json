@@ -1,0 +1,88 @@
+{
+  "slug": "creality-ender-3-v3-se-overture-petg-settings",
+  "status": "completed",
+  "printer": {
+    "name": "Creality Ender 3 V3 SE",
+    "slug": "creality-ender-3-v3-se",
+    "vendor": "Creality",
+    "maxNozzleTempC": 260,
+    "maxBedTempC": 100,
+    "enclosed": false,
+    "extruderType": "Direct Drive",
+    "defaultNozzleMaterial": "Brass",
+    "maxVolumetricFlowBaseline": 15
+  },
+  "filament": {
+    "name": "Overture PETG",
+    "slug": "overture-petg",
+    "brand": "Overture",
+    "materialType": "PETG",
+    "minNozzleTempC": 230,
+    "maxNozzleTempC": 250,
+    "minBedTempC": 75,
+    "maxBedTempC": 85,
+    "volumetricFlowLimitMm3s": 14,
+    "isAbrasive": false,
+    "isHygroscopic": true,
+    "requiresEnclosure": false
+  },
+  "deterministicMath": {
+    "recommendedNozzleTempC": 240,
+    "recommendedBedTempC": 80,
+    "effectiveVolumetricFlowMm3s": 14,
+    "calculatedMaxPrintSpeedMmS": 167,
+    "requiresHardenedNozzleUpgrade": false,
+    "requiresFilamentDryer": true,
+    "enclosureWarning": false
+  },
+  "generatedAt": "2026-12-08T18:21:30.448Z",
+  "compatibilityVerdict": "Optimal Match",
+  "heroSummary": "The Creality Ender 3 V3 SE handles Overture PETG right out of the box at speeds up to 167 mm/s, constrained by a safe volumetric limit of 14 mm³/s. Its Sprite direct drive extruder and 260°C hotend easily manage this non-abrasive material without requiring a hardware upgrade or an enclosure.",
+  "retractionDistanceMm": 0.8,
+  "retractionSpeedMmS": 35,
+  "coolingFanMinPct": 20,
+  "coolingFanMaxPct": 50,
+  "firstLayerSpeedMmS": 30,
+  "bedSurfaceRecommendation": "Textured PEI Plate with PVP Glue Stick (mandatory release agent)",
+  "slicerTweaks": [
+    "Set Maximum Volumetric Speed to 14.0 mm³/s in the filament profile to prevent under-extrusion at high travel feedrates.",
+    "Enable 'Avoid Crossing Walls' (Max detour length: 0 mm) to keep residual nozzle oozing inside the infill volume.",
+    "Increase First Layer Line Width to 0.5 mm and First Layer Height to 0.24 mm to prevent over-squishing into the bed plate.",
+    "Configure Fan Speed Thresholds to keep cooling off for the first 3 layers, ramping to 20% minimum and 50% for overhangs."
+  ],
+  "troubleshootingMatrix": [
+    {
+      "issue": "Severe stringing and fine hair web formation across travel moves",
+      "rootCause": "PETG is inherently hygroscopic and fluid at 240°C, exacerbated by suboptimal retraction and unretracted travel moves.",
+      "exactFix": "Dry filament at 65°C for 6 hours; in OrcaSlicer, set Retraction Distance to 0.8 mm, enable 1.5 mm nozzle wipe on retraction, and enable Z-hop at 0.2 mm (Spiral or Normal)."
+    },
+    {
+      "issue": "Over-adhesion causing torn build surface coating upon part removal",
+      "rootCause": "PETG chemically bonds to smooth PEI and PC surfaces when laid down with standard nozzle squish.",
+      "exactFix": "Apply a uniform thin layer of glue stick as a sacrificial release agent and raise Z-offset slightly by 0.02 mm to lay PETG rather than squish it."
+    },
+    {
+      "issue": "Poor layer-to-layer bonding or brittle perimeter delamination",
+      "rootCause": "Excessive part cooling fan speed or printing too fast for hotend melt capacity at lower temperatures.",
+      "exactFix": "Cap Part Cooling Fan at 40% for general perimeters, increase hotend temperature to 245°C, and ensure inner/outer wall print speed does not exceed 120 mm/s."
+    }
+  ],
+  "faq": [
+    {
+      "question": "Does Overture PETG require an all-metal hotend or enclosure on the Ender 3 V3 SE?",
+      "answer": "No, the Ender 3 V3 SE hotend reaches up to 260°C and its open-frame design is completely adequate since PETG does not suffer from aggressive thermal shrinkage like ABS."
+    },
+    {
+      "question": "Can I print Overture PETG directly on the stock PC spring steel bed?",
+      "answer": "You must use a barrier layer such as a glue stick or hairspray, otherwise PETG can fuse permanently to the stock PC bed and destroy the surface during removal."
+    },
+    {
+      "question": "Why is Overture PETG bubbling and crackling during extrusion?",
+      "answer": "PETG absorbs ambient moisture rapidly; moisture flash-boils into steam inside the nozzle causing surface voids and popping sounds. Dry the spool in a filament dryer at 65°C for 6 hours."
+    },
+    {
+      "question": "What Z-offset adjustment is best for PETG compared to PLA on the auto-leveling sensor?",
+      "answer": "While the CR-Touch sets the mechanical offset, PETG needs slightly less squish than PLA; add +0.02 mm to +0.04 mm baby-stepping offset if first-layer ridges or nozzle dragging occurs."
+    }
+  ]
+}

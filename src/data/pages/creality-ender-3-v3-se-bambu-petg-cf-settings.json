@@ -1,0 +1,88 @@
+{
+  "slug": "creality-ender-3-v3-se-bambu-petg-cf-settings",
+  "status": "completed",
+  "printer": {
+    "name": "Creality Ender 3 V3 SE",
+    "slug": "creality-ender-3-v3-se",
+    "vendor": "Creality",
+    "maxNozzleTempC": 260,
+    "maxBedTempC": 100,
+    "enclosed": false,
+    "extruderType": "Direct Drive",
+    "defaultNozzleMaterial": "Brass",
+    "maxVolumetricFlowBaseline": 15
+  },
+  "filament": {
+    "name": "Bambu PETG-CF",
+    "slug": "bambu-petg-cf",
+    "brand": "Bambu Lab",
+    "materialType": "PETG-CF",
+    "minNozzleTempC": 240,
+    "maxNozzleTempC": 270,
+    "minBedTempC": 65,
+    "maxBedTempC": 80,
+    "volumetricFlowLimitMm3s": 15,
+    "isAbrasive": true,
+    "isHygroscopic": true,
+    "requiresEnclosure": false
+  },
+  "deterministicMath": {
+    "recommendedNozzleTempC": 255,
+    "recommendedBedTempC": 73,
+    "effectiveVolumetricFlowMm3s": 15,
+    "calculatedMaxPrintSpeedMmS": 179,
+    "requiresHardenedNozzleUpgrade": true,
+    "requiresFilamentDryer": true,
+    "enclosureWarning": false
+  },
+  "generatedAt": "2026-12-08T18:17:21.604Z",
+  "compatibilityVerdict": "Requires Upgrade",
+  "heroSummary": "The Creality Ender 3 V3 SE handles Bambu PETG-CF reliably up to 179 mm/s within its 15 mm³/s volumetric flow limit, provided the stock brass nozzle is upgraded to hardened steel. Because this material prints cleanly without an enclosure, the direct-drive extruder delivers strong, dimensionally stable functional parts once dried.",
+  "retractionDistanceMm": 0.8,
+  "retractionSpeedMmS": 35,
+  "coolingFanMinPct": 20,
+  "coolingFanMaxPct": 50,
+  "firstLayerSpeedMmS": 30,
+  "bedSurfaceRecommendation": "Textured PEI Plate with a thin PVA glue stick layer applied as a release agent",
+  "slicerTweaks": [
+    "Cap Filament Max Volumetric Speed to 15 mm³/s to prevent hotend under-extrusion at peak acceleration.",
+    "Set Nozzle Temperature to 255°C and Bed Temperature to 73°C to stay safely under the printer's 260°C firmware limit.",
+    "Enable 'Avoid Crossing Walls' in travel settings to prevent abrasive fiber buildup and dragging artifacts across outer perimeters.",
+    "Configure a 0.2mm Z-hop on retraction and calibrate Pressure Advance to approximately 0.048s to eliminate seam blobbing."
+  ],
+  "troubleshootingMatrix": [
+    {
+      "issue": "Extrusion inconsistency and fuzzy wall dimensions developing mid-print",
+      "rootCause": "Abrasive carbon fibers quickly widening and ovalizing the factory soft brass nozzle bore.",
+      "exactFix": "Install a hardened steel or bi-metal nozzle and re-run the automatic bed leveling and Z-offset calibration."
+    },
+    {
+      "issue": "Severe stringing, rough surface texture, and brittle inter-layer adhesion",
+      "rootCause": "Hydrolytic degradation caused by ambient moisture absorption in the hygroscopic PETG-CF filament.",
+      "exactFix": "Dry the filament spool in an active filament dryer at 65°C for 6 to 8 hours before printing."
+    },
+    {
+      "issue": "Part permanently fusing to the bed or ripping the PEI surface coating upon removal",
+      "rootCause": "PETG polymer bonds excessively to bare PEI sheets when printed without a sacrificial barrier.",
+      "exactFix": "Apply a uniform film of PVA glue stick or dedicated release lacquer across the bed prior to heating."
+    }
+  ],
+  "faq": [
+    {
+      "question": "Can I print Bambu PETG-CF using the stock Ender 3 V3 SE brass nozzle?",
+      "answer": "No; the carbon fibers will erode a brass nozzle within a few hundred grams of printing, drastically degrading dimensional tolerances and flow consistency."
+    },
+    {
+      "question": "Does the Creality Ender 3 V3 SE need an enclosure to print Bambu PETG-CF?",
+      "answer": "No; unlike nylon or ABS composites, PETG-CF experiences minimal thermal shrinkage and does not require an enclosed chamber to avoid warping or cracking."
+    },
+    {
+      "question": "How was the safe maximum print speed of 179 mm/s determined?",
+      "answer": "It is mathematically derived from the printer's 15 mm³/s hotend melt limit divided by the extrusion cross-section of a 0.42mm line width and 0.2mm layer height."
+    },
+    {
+      "question": "Is a 0.4mm nozzle safe against clogs with Bambu PETG-CF?",
+      "answer": "Yes, Bambu uses short-chopped carbon fibers compatible with 0.4mm nozzles, though a 0.6mm hardened nozzle further eliminates clogging risks and enhances layer strength."
+    }
+  ]
+}
