@@ -1,0 +1,88 @@
+{
+  "slug": "creality-ender-3-v3-ke-polymaker-pa6-cf-settings",
+  "status": "completed",
+  "printer": {
+    "name": "Creality Ender 3 V3 KE",
+    "slug": "creality-ender-3-v3-ke",
+    "vendor": "Creality",
+    "maxNozzleTempC": 300,
+    "maxBedTempC": 100,
+    "enclosed": false,
+    "extruderType": "Direct Drive",
+    "defaultNozzleMaterial": "Brass",
+    "maxVolumetricFlowBaseline": 22
+  },
+  "filament": {
+    "name": "Polymaker PA6-CF",
+    "slug": "polymaker-pa6-cf",
+    "brand": "Polymaker",
+    "materialType": "PA6-CF",
+    "minNozzleTempC": 280,
+    "maxNozzleTempC": 300,
+    "minBedTempC": 40,
+    "maxBedTempC": 50,
+    "volumetricFlowLimitMm3s": 11,
+    "isAbrasive": true,
+    "isHygroscopic": true,
+    "requiresEnclosure": true
+  },
+  "deterministicMath": {
+    "recommendedNozzleTempC": 290,
+    "recommendedBedTempC": 45,
+    "effectiveVolumetricFlowMm3s": 11,
+    "calculatedMaxPrintSpeedMmS": 131,
+    "requiresHardenedNozzleUpgrade": true,
+    "requiresFilamentDryer": true,
+    "enclosureWarning": true
+  },
+  "generatedAt": "2026-12-09T20:38:37.215Z",
+  "compatibilityVerdict": "Requires Upgrade",
+  "heroSummary": "The Creality Ender 3 V3 KE can process Polymaker PA6-CF up to a safe print speed of 131 mm/s capped by an 11 mm³/s volumetric limit, but it demands an immediate hardened steel nozzle upgrade to resist severe carbon fiber abrasion. Reliable printing also requires an enclosure to mitigate drafts and active filament drying to prevent moisture-induced layer failure.",
+  "retractionDistanceMm": 0.8,
+  "retractionSpeedMmS": 40,
+  "coolingFanMinPct": 0,
+  "coolingFanMaxPct": 20,
+  "firstLayerSpeedMmS": 30,
+  "bedSurfaceRecommendation": "Textured PEI Plate with Magigoo PA or PVA glue stick interface layer",
+  "slicerTweaks": [
+    "Cap the Max Volumetric Speed at 11 mm³/s in the Filament Settings to prevent under-extrusion at speeds above 131 mm/s.",
+    "Set Part Cooling Fan to 0% for the first 5 layers and cap at 20% for bridging to preserve interlaminar bonding strength.",
+    "Enable a 5mm outer brim with zero brim-object gap to counteract warping forces on the open-frame bed.",
+    "Increase First Layer Flow to 105% and line width to 0.5mm to ensure dense, pore-free bed anchoring."
+  ],
+  "troubleshootingMatrix": [
+    {
+      "issue": "Severe nozzle orifice widening and erratic extrusion within a single spool",
+      "rootCause": "The stock brass nozzle is rapidly worn away by abrasive, high-hardness carbon fiber shards.",
+      "exactFix": "Replace the stock brass nozzle with a hardened steel or bi-metal hardened copper-steel nozzle before printing."
+    },
+    {
+      "issue": "Extruder popping noises, severe stringing, and foamy or porous surface finish",
+      "rootCause": "Polymaker PA6-CF is extremely hygroscopic and has absorbed ambient humidity.",
+      "exactFix": "Dry filament in a dedicated active dryer at 80-100°C for 8-12 hours and feed directly from a dry box."
+    },
+    {
+      "issue": "Corner lifting, bed detachment, and severe part warping mid-print",
+      "rootCause": "Open-frame draft exposure and thermal contraction differentials inherent to semi-crystalline nylon.",
+      "exactFix": "Place an enclosure over the Ender 3 V3 KE, set bed temperature to 45°C, and apply Magigoo PA onto the PEI plate."
+    }
+  ],
+  "faq": [
+    {
+      "question": "Can I print Polymaker PA6-CF on the Ender 3 V3 KE with the stock brass nozzle?",
+      "answer": "No. The chopped carbon fibers will erode the stock brass nozzle opening within a few hundred grams, causing inconsistent flow and ruined tolerances. Install a hardened steel nozzle."
+    },
+    {
+      "question": "Why is the recommended bed temperature set to 45°C instead of typical high nylon bed temps?",
+      "answer": "Polymaker specifically formulates PA6-CF for lower thermal shrinkage near 40-50°C paired with dedicated adhesives (such as Magigoo PA or PVA) on textured PEI to optimize first-layer adhesion."
+    },
+    {
+      "question": "Do I truly need an enclosure for the open-frame Ender 3 V3 KE?",
+      "answer": "While small parts can print without one, medium to large PA6-CF functional parts will warp or delaminate due to ambient drafts unless enclosed in a draft-free tent or chamber."
+    },
+    {
+      "question": "What is the absolute maximum safe printing speed for this setup?",
+      "answer": "At a standard 0.4mm nozzle, 0.2mm layer height, and 0.42mm extrusion width, the safe volumetric ceiling of 11 mm³/s dictates a maximum linear speed of 131 mm/s."
+    }
+  ]
+}

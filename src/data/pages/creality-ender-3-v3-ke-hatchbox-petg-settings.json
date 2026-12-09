@@ -1,0 +1,88 @@
+{
+  "slug": "creality-ender-3-v3-ke-hatchbox-petg-settings",
+  "status": "completed",
+  "printer": {
+    "name": "Creality Ender 3 V3 KE",
+    "slug": "creality-ender-3-v3-ke",
+    "vendor": "Creality",
+    "maxNozzleTempC": 300,
+    "maxBedTempC": 100,
+    "enclosed": false,
+    "extruderType": "Direct Drive",
+    "defaultNozzleMaterial": "Brass",
+    "maxVolumetricFlowBaseline": 22
+  },
+  "filament": {
+    "name": "Hatchbox PETG",
+    "slug": "hatchbox-petg",
+    "brand": "Hatchbox",
+    "materialType": "PETG",
+    "minNozzleTempC": 230,
+    "maxNozzleTempC": 245,
+    "minBedTempC": 70,
+    "maxBedTempC": 85,
+    "volumetricFlowLimitMm3s": 14,
+    "isAbrasive": false,
+    "isHygroscopic": true,
+    "requiresEnclosure": false
+  },
+  "deterministicMath": {
+    "recommendedNozzleTempC": 238,
+    "recommendedBedTempC": 78,
+    "effectiveVolumetricFlowMm3s": 14,
+    "calculatedMaxPrintSpeedMmS": 167,
+    "requiresHardenedNozzleUpgrade": false,
+    "requiresFilamentDryer": true,
+    "enclosureWarning": false
+  },
+  "generatedAt": "2026-12-09T21:01:05.644Z",
+  "compatibilityVerdict": "Optimal Match",
+  "heroSummary": "The Creality Ender 3 V3 KE handles Hatchbox PETG right out of the box using its direct-drive extruder and all-metal hotend without requiring an enclosure or nozzle upgrade. Based on an effective volumetric flow cap of 14 mm³/s, this setup safely reaches print speeds up to 167 mm/s with standard 0.2mm layer geometry.",
+  "retractionDistanceMm": 0.8,
+  "retractionSpeedMmS": 40,
+  "coolingFanMinPct": 20,
+  "coolingFanMaxPct": 50,
+  "firstLayerSpeedMmS": 30,
+  "bedSurfaceRecommendation": "Textured PEI Plate + Glue Stick release agent",
+  "slicerTweaks": [
+    "Set Max Volumetric Speed to 14 mm³/s in the filament settings to automatically throttle print moves to the safe 167 mm/s threshold.",
+    "Enable Z-Hop When Retracting at 0.2mm (Normal or Spiral) to prevent the nozzle from colliding with solidified PETG blobs during rapid travels.",
+    "Configure Part Cooling Fan threshold: Keep fan off for the first 3 layers, then ramp between 20% minimum for layer adhesion and 50% maximum for overhangs.",
+    "Add a +0.02mm to +0.04mm Z-Offset adjustment or First Layer Flow of 95% to avoid over-squishing PETG into the textured bed."
+  ],
+  "troubleshootingMatrix": [
+    {
+      "issue": "Severe stringing and fine hair cobwebs across open travel moves",
+      "rootCause": "PETG is highly hygroscopic and oozes readily when ambient moisture boils inside the melt zone.",
+      "exactFix": "Dry filament in a dedicated dryer at 65°C for 6 hours, then set retraction distance to 0.8mm at 40 mm/s and enable wipe on retract (2mm)."
+    },
+    {
+      "issue": "First layer tearing or permanent fusion tearing the PEI coating off the bed",
+      "rootCause": "PETG chemically fuses directly to bare PEI when squished with zero clearance.",
+      "exactFix": "Apply a thin, uniform layer of PVA glue stick or hairspray as a sacrificial release agent, and raise Z-offset slightly by +0.03mm."
+    },
+    {
+      "issue": "Brittle layer bonding or parts delaminating along layer lines under stress",
+      "rootCause": "Excessive part cooling fan speed quenching the extruded PETG bead too quickly.",
+      "exactFix": "Cap the maximum part cooling fan at 40-50%, increase nozzle temperature to 240°C, and ensure printer is shielded from ambient room drafts."
+    }
+  ],
+  "faq": [
+    {
+      "question": "Does printing Hatchbox PETG on the Ender 3 V3 KE require an enclosure?",
+      "answer": "No, an enclosure is not required. Hatchbox PETG prints reliably in open-air environments provided the printer is kept away from cold room drafts and air conditioner vents."
+    },
+    {
+      "question": "Can I print Hatchbox PETG with the stock brass nozzle on the KE?",
+      "answer": "Yes, standard Hatchbox PETG is completely non-abrasive, making the stock brass nozzle ideal for thermal conductivity and smooth extrusion."
+    },
+    {
+      "question": "Why is glue stick recommended on a textured PEI plate for PETG?",
+      "answer": "On textured PEI, glue stick acts as a release barrier rather than an adhesive, preventing PETG from chemically bonding too aggressively and tearing away chunks of the PEI coating upon removal."
+    },
+    {
+      "question": "Why should I cap the maximum print speed to 167 mm/s on this machine?",
+      "answer": "At standard 0.42mm line width and 0.2mm layer height, 167 mm/s perfectly reaches the 14 mm³/s safe volumetric flow limit of the hotend, preventing under-extrusion and extruder clicking."
+    }
+  ]
+}

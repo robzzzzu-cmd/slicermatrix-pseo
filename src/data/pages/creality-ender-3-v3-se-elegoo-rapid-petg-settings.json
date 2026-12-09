@@ -1,0 +1,88 @@
+{
+  "slug": "creality-ender-3-v3-se-elegoo-rapid-petg-settings",
+  "status": "completed",
+  "printer": {
+    "name": "Creality Ender 3 V3 SE",
+    "slug": "creality-ender-3-v3-se",
+    "vendor": "Creality",
+    "maxNozzleTempC": 260,
+    "maxBedTempC": 100,
+    "enclosed": false,
+    "extruderType": "Direct Drive",
+    "defaultNozzleMaterial": "Brass",
+    "maxVolumetricFlowBaseline": 15
+  },
+  "filament": {
+    "name": "Elegoo Rapid PETG",
+    "slug": "elegoo-rapid-petg",
+    "brand": "Elegoo",
+    "materialType": "PETG",
+    "minNozzleTempC": 230,
+    "maxNozzleTempC": 255,
+    "minBedTempC": 70,
+    "maxBedTempC": 85,
+    "volumetricFlowLimitMm3s": 20,
+    "isAbrasive": false,
+    "isHygroscopic": true,
+    "requiresEnclosure": false
+  },
+  "deterministicMath": {
+    "recommendedNozzleTempC": 243,
+    "recommendedBedTempC": 78,
+    "effectiveVolumetricFlowMm3s": 15,
+    "calculatedMaxPrintSpeedMmS": 179,
+    "requiresHardenedNozzleUpgrade": false,
+    "requiresFilamentDryer": true,
+    "enclosureWarning": false
+  },
+  "generatedAt": "2026-12-09T20:29:06.040Z",
+  "compatibilityVerdict": "Optimal Match",
+  "heroSummary": "The Creality Ender 3 V3 SE handles Elegoo Rapid PETG natively without hardware modifications, reaching speeds up to 179 mm/s capped by a 15 mm³/s volumetric flow limit. The stock brass nozzle and open-frame design are well suited for this material, though a release agent is recommended to prevent bed damage.",
+  "retractionDistanceMm": 0.8,
+  "retractionSpeedMmS": 40,
+  "coolingFanMinPct": 20,
+  "coolingFanMaxPct": 50,
+  "firstLayerSpeedMmS": 30,
+  "bedSurfaceRecommendation": "Textured PEI Plate + Glue Stick or PVA release agent",
+  "slicerTweaks": [
+    "Set Max Volumetric Speed to 15 mm³/s under Filament Settings > Advanced to prevent under-extrusion at high speeds.",
+    "Enable 'Wipe while Retracting' with a 1.0 mm wipe distance to eliminate stringing and nozzle oozing characteristic of PETG.",
+    "Set Pressure Advance to approximately 0.045 s to ensure crisp corner transitions without material bulging.",
+    "Adjust Z-hop type to 'Spiral' with a 0.2 mm height to avoid colliding with curled PETG overhangs during rapid travel moves."
+  ],
+  "troubleshootingMatrix": [
+    {
+      "issue": "Severe stringing and fine filament webs between travel paths",
+      "rootCause": "PETG is hygroscopic and oozes easily when moisture-laden or when nozzle temperatures run high without adequate retraction.",
+      "exactFix": "Dry filament spool at 65°C for 6 hours; in OrcaSlicer, enable 'Avoid Crossing Walls' and set retraction to 0.8 mm at 40 mm/s."
+    },
+    {
+      "issue": "Print tears away chunks of the PEI coating upon removal",
+      "rootCause": "PETG creates an overly aggressive chemical bond with smooth and textured PEI when applied directly to a clean plate.",
+      "exactFix": "Apply a thin layer of washable glue stick or hairspray across the bed surface as a sacrificial release interface before heating."
+    },
+    {
+      "issue": "Layer separation and weak interlayer adhesion",
+      "rootCause": "Excessive part cooling fan speeds cool extruded Rapid PETG too quickly before molecular cross-linking completes.",
+      "exactFix": "Cap the maximum cooling fan threshold to 50% in OrcaSlicer Filament Cooling settings and verify hotend is printing at 243°C."
+    }
+  ],
+  "faq": [
+    {
+      "question": "Does printing Elegoo Rapid PETG require an all-metal hotend on the Ender 3 V3 SE?",
+      "answer": "No. The Ender 3 V3 SE utilizes a heatbreak capable of safely hitting 260°C, and the recommended 243°C print temperature for Elegoo Rapid PETG operates well within safe stock operational limits."
+    },
+    {
+      "question": "Why is a release agent mandatory on a textured PEI sheet for PETG?",
+      "answer": "PETG bonds chemically to PEI coatings; upon cooling, thermal contraction can tear the PEI film straight off the spring steel sheet unless a barrier like glue stick is applied."
+    },
+    {
+      "question": "Can I hit the rated 250 mm/s printer speed with this filament?",
+      "answer": "Not reliably on a standard 0.4 mm nozzle. The hotend flow is capped at 15 mm³/s, which mathematically limits safe line speeds to 179 mm/s at 0.2 mm layer height and 0.42 mm line width."
+    },
+    {
+      "question": "How should I store Elegoo Rapid PETG when not printing?",
+      "answer": "Store the spool in a sealed dry box or vacuum bag with activated desiccant, as PETG absorbs ambient humidity within 24-48 hours, causing foaming, stringing, and brittle layers."
+    }
+  ]
+}

@@ -1,0 +1,88 @@
+{
+  "slug": "creality-ender-3-v3-ke-bambu-pla-cf-settings",
+  "status": "completed",
+  "printer": {
+    "name": "Creality Ender 3 V3 KE",
+    "slug": "creality-ender-3-v3-ke",
+    "vendor": "Creality",
+    "maxNozzleTempC": 300,
+    "maxBedTempC": 100,
+    "enclosed": false,
+    "extruderType": "Direct Drive",
+    "defaultNozzleMaterial": "Brass",
+    "maxVolumetricFlowBaseline": 22
+  },
+  "filament": {
+    "name": "Bambu PLA-CF",
+    "slug": "bambu-pla-cf",
+    "brand": "Bambu Lab",
+    "materialType": "PLA-CF",
+    "minNozzleTempC": 210,
+    "maxNozzleTempC": 240,
+    "minBedTempC": 45,
+    "maxBedTempC": 65,
+    "volumetricFlowLimitMm3s": 16,
+    "isAbrasive": true,
+    "isHygroscopic": true,
+    "requiresEnclosure": false
+  },
+  "deterministicMath": {
+    "recommendedNozzleTempC": 225,
+    "recommendedBedTempC": 55,
+    "effectiveVolumetricFlowMm3s": 16,
+    "calculatedMaxPrintSpeedMmS": 190,
+    "requiresHardenedNozzleUpgrade": true,
+    "requiresFilamentDryer": true,
+    "enclosureWarning": false
+  },
+  "generatedAt": "2026-12-09T20:33:59.092Z",
+  "compatibilityVerdict": "Requires Upgrade",
+  "heroSummary": "The Creality Ender 3 V3 KE handles Bambu PLA-CF exceptionally well up to 190 mm/s (16 mm³/s volumetric flow limit), maintaining structural stiffness and a clean matte finish. However, printing this abrasive carbon-fiber-filled material safely requires replacing the stock brass nozzle with a hardened steel or bi-metal nozzle to avoid rapid orifice erosion.",
+  "retractionDistanceMm": 0.8,
+  "retractionSpeedMmS": 40,
+  "coolingFanMinPct": 50,
+  "coolingFanMaxPct": 80,
+  "firstLayerSpeedMmS": 30,
+  "bedSurfaceRecommendation": "Textured PEI Plate with clean surface (optional thin glue stick for release and protection)",
+  "slicerTweaks": [
+    "Set Maximum Volumetric Speed to 16 mm³/s in the filament profile to prevent under-extrusion at high print speeds.",
+    "Adjust Part Cooling Fan to 50% min and 80% max to preserve interlaminar shear strength with carbon fiber fillers.",
+    "Increase Nozzle Temperature to 225°C to compensate for the reduced thermal conductivity of a hardened steel nozzle replacement.",
+    "Enable 'Avoid Crossing Walls' with a max detour length to reduce stringing and surface scarring from fiber-loaded ooze."
+  ],
+  "troubleshootingMatrix": [
+    {
+      "issue": "Premature nozzle wear and inconsistent extrusion diameter",
+      "rootCause": "The abrasive chopped carbon fibers rapidly enlarge and deform the stock brass nozzle aperture.",
+      "exactFix": "Upgrade the Ender 3 V3 KE hotend with a Creality hardened steel K1/KE unicorn or volcano-style hardened nozzle before printing."
+    },
+    {
+      "issue": "Partial hotend clogging or extruder clicking during retractions",
+      "rootCause": "High retraction distance pulling viscous, fiber-laden molten filament into the cold zone causing a freeze plug.",
+      "exactFix": "Cap retraction distance at 0.8 mm or lower and increase hotend temperature to 230°C to lower melt viscosity."
+    },
+    {
+      "issue": "Poor layer adhesion and brittle vertical walls",
+      "rootCause": "Excessive part cooling fan combined with chopped carbon fibers hindering inter-layer polymer diffusion.",
+      "exactFix": "Reduce maximum fan speed to 70% and raise the print temperature by 5-10°C to improve melt cohesion."
+    }
+  ],
+  "faq": [
+    {
+      "question": "Can I print Bambu PLA-CF on the Ender 3 V3 KE with the stock brass nozzle?",
+      "answer": "You can for a few hours, but it is strongly discouraged; the chopped carbon fibers act like sandpaper, quickly widening the nozzle bore and ruining extrusion consistency."
+    },
+    {
+      "question": "Do I need an enclosure to print Bambu PLA-CF on this printer?",
+      "answer": "No, PLA-CF does not require an enclosure and prints best in open-air ambient environments to avoid heat creep and poor cooling."
+    },
+    {
+      "question": "Does Bambu PLA-CF require drying before printing on the KE?",
+      "answer": "Yes, the carbon fiber fill increases hygroscopic absorption; dry the spool at 50-55°C for 6 to 8 hours prior to printing to eliminate stringing and surface roughness."
+    },
+    {
+      "question": "What maximum print speed can I set in OrcaSlicer for this setup?",
+      "answer": "Set your outer walls and top surfaces around 120-150 mm/s and infill up to 190 mm/s, keeping within the 16 mm³/s maximum volumetric flow rate."
+    }
+  ]
+}

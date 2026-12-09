@@ -1,0 +1,88 @@
+{
+  "slug": "creality-ender-3-v3-ke-sainsmart-glow-tpu-settings",
+  "status": "completed",
+  "printer": {
+    "name": "Creality Ender 3 V3 KE",
+    "slug": "creality-ender-3-v3-ke",
+    "vendor": "Creality",
+    "maxNozzleTempC": 300,
+    "maxBedTempC": 100,
+    "enclosed": false,
+    "extruderType": "Direct Drive",
+    "defaultNozzleMaterial": "Brass",
+    "maxVolumetricFlowBaseline": 22
+  },
+  "filament": {
+    "name": "Sainsmart Glow TPU",
+    "slug": "sainsmart-glow-tpu",
+    "brand": "SainSmart",
+    "materialType": "Glow TPU",
+    "minNozzleTempC": 215,
+    "maxNozzleTempC": 230,
+    "minBedTempC": 45,
+    "maxBedTempC": 60,
+    "volumetricFlowLimitMm3s": 4,
+    "isAbrasive": true,
+    "isHygroscopic": true,
+    "requiresEnclosure": false
+  },
+  "deterministicMath": {
+    "recommendedNozzleTempC": 223,
+    "recommendedBedTempC": 53,
+    "effectiveVolumetricFlowMm3s": 4,
+    "calculatedMaxPrintSpeedMmS": 48,
+    "requiresHardenedNozzleUpgrade": true,
+    "requiresFilamentDryer": true,
+    "enclosureWarning": false
+  },
+  "generatedAt": "2026-12-09T20:41:12.652Z",
+  "compatibilityVerdict": "Requires Upgrade",
+  "heroSummary": "The Creality Ender 3 V3 KE can print Sainsmart Glow TPU reliably up to 48 mm/s (4 mm³/s volumetric flow), but requires an immediate nozzle upgrade to hardened steel due to highly abrasive phosphorescent additives. While an enclosure is not needed, using the stock brass nozzle will result in rapid bore degradation and print failure.",
+  "retractionDistanceMm": 0.6,
+  "retractionSpeedMmS": 30,
+  "coolingFanMinPct": 40,
+  "coolingFanMaxPct": 80,
+  "firstLayerSpeedMmS": 25,
+  "bedSurfaceRecommendation": "Textured PEI Plate with a uniform layer of PVA glue stick as a release agent",
+  "slicerTweaks": [
+    "Cap 'Max volumetric speed' in the filament profile to 4.0 mm³/s to automatically throttle print speeds and avoid extruder buckling.",
+    "Set Retraction Distance to 0.6 mm and Retraction Speed to 30 mm/s while disabling 'Wipe while retracting' to prevent filament grinding in the direct drive gears.",
+    "Enable 'Avoid crossing perimeters' (Avoid crossing walls) to restrict travel moves to the infill area and minimize wispy TPU stringing.",
+    "Set outer wall speed to 35 mm/s and inner wall speed to 45 mm/s to ensure consistent pressure and uniform glowing pigment distribution."
+  ],
+  "troubleshootingMatrix": [
+    {
+      "issue": "Rapid nozzle orifice enlargement, severe over-extrusion, and loss of dimensional accuracy",
+      "rootCause": "The glow-in-the-dark strontium aluminate particles are abrasive ceramic minerals that quickly erode standard brass nozzles.",
+      "exactFix": "Install a hardened steel or bi-metal wear-resistant nozzle designed for the Ender 3 V3 KE hotend assembly."
+    },
+    {
+      "issue": "TPU permanently bonding to the PEI bed surface, tearing the PEI film upon part removal",
+      "rootCause": "Direct thermal adhesion between polyurethane and PEI polymer chains creates an inseparable molecular bond.",
+      "exactFix": "Apply a generous, even layer of glue stick or liquid release agent across the print area to serve as a sacrificial separation barrier."
+    },
+    {
+      "issue": "Severe stringing, rough surface texture, and popping sounds at the hotend during printing",
+      "rootCause": "Moisture absorption from ambient air turning to steam within the meltzone, forcing uncontrolled oozing.",
+      "exactFix": "Dry the filament spool in an active filament dryer at 55°C for 6 to 8 hours and feed directly from the dry box during printing."
+    }
+  ],
+  "faq": [
+    {
+      "question": "Why does a flexible filament like Sainsmart Glow TPU require a hardened nozzle?",
+      "answer": "Although the TPU polymer base is soft, the glow additive consists of hard phosphorescent crystals (typically strontium aluminate) that abrade and widen soft brass nozzles within hours of printing."
+    },
+    {
+      "question": "Can I print Sainsmart Glow TPU faster than 48 mm/s on the Ender 3 V3 KE?",
+      "answer": "No. The elastic nature and melt viscosity of this TPU limit safe volumetric throughput to 4 mm³/s; pushing beyond 48 mm/s at 0.2mm layer height risks extruder slipping and jams."
+    },
+    {
+      "question": "Is an enclosure required to print Glow TPU on the Ender 3 V3 KE?",
+      "answer": "No, an enclosure is not required. TPU has low thermal contraction and minimal warpage, making the open-frame design of the Ender 3 V3 KE suitable as long as drafts are minimized."
+    },
+    {
+      "question": "What is the best way to remove completed Glow TPU prints without damaging the bed?",
+      "answer": "Wait until the bed cools completely below 30°C, flex the spring steel plate gently, and if adhesion is still high, apply a small amount of isopropyl alcohol around the print edges to release the glue interface."
+    }
+  ]
+}

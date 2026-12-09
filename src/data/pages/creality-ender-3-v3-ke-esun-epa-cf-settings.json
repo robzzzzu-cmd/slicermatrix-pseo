@@ -1,0 +1,88 @@
+{
+  "slug": "creality-ender-3-v3-ke-esun-epa-cf-settings",
+  "status": "completed",
+  "printer": {
+    "name": "Creality Ender 3 V3 KE",
+    "slug": "creality-ender-3-v3-ke",
+    "vendor": "Creality",
+    "maxNozzleTempC": 300,
+    "maxBedTempC": 100,
+    "enclosed": false,
+    "extruderType": "Direct Drive",
+    "defaultNozzleMaterial": "Brass",
+    "maxVolumetricFlowBaseline": 22
+  },
+  "filament": {
+    "name": "eSUN ePA-CF",
+    "slug": "esun-epa-cf",
+    "brand": "eSUN",
+    "materialType": "PA-CF",
+    "minNozzleTempC": 265,
+    "maxNozzleTempC": 285,
+    "minBedTempC": 75,
+    "maxBedTempC": 90,
+    "volumetricFlowLimitMm3s": 11,
+    "isAbrasive": true,
+    "isHygroscopic": true,
+    "requiresEnclosure": true
+  },
+  "deterministicMath": {
+    "recommendedNozzleTempC": 275,
+    "recommendedBedTempC": 83,
+    "effectiveVolumetricFlowMm3s": 11,
+    "calculatedMaxPrintSpeedMmS": 131,
+    "requiresHardenedNozzleUpgrade": true,
+    "requiresFilamentDryer": true,
+    "enclosureWarning": true
+  },
+  "generatedAt": "2026-12-09T20:52:27.810Z",
+  "compatibilityVerdict": "Requires Upgrade",
+  "heroSummary": "The Creality Ender 3 V3 KE can print eSUN ePA-CF at speeds up to 131 mm/s governed by an 11 mm³/s volumetric limit, but it requires a hardened steel nozzle upgrade to prevent rapid abrasive wear. Additionally, because the KE has an open-frame chassis, a draft-shielding enclosure is strongly advised to prevent severe nylon warping.",
+  "retractionDistanceMm": 0.8,
+  "retractionSpeedMmS": 35,
+  "coolingFanMinPct": 0,
+  "coolingFanMaxPct": 20,
+  "firstLayerSpeedMmS": 25,
+  "bedSurfaceRecommendation": "Textured PEI Plate with PVA-based glue stick or Magigoo PA release agent",
+  "slicerTweaks": [
+    "Set Maximum Volumetric Speed to 11 mm³/s in the filament profile to cap print speeds safely at 131 mm/s for a 0.4mm nozzle.",
+    "Disable part cooling entirely for the first 3 layers, then set cooling fan thresholds between 0% min and 20% max to maintain interlayer bonding.",
+    "Enable a 5mm outer brim with a 0.1mm brim-object gap to combat corner lifting on the open-frame bed.",
+    "Set the nozzle temperature to 275°C and bed temperature to 85°C, ensuring the hotend maintains thermal stability with the upgraded hardened nozzle."
+  ],
+  "troubleshootingMatrix": [
+    {
+      "issue": "Severe corner lifting and warping off the build plate",
+      "rootCause": "Ambient drafts cooling the high-shrinkage polyamide matrix unevenly on an open-frame bed.",
+      "exactFix": "Apply a dedicated nylon bed adhesive (such as Magigoo PA) over the PEI sheet, add an external tent enclosure, and increase bed temperature to 85°C-90°C."
+    },
+    {
+      "issue": "Rough surface finish, excessive oozing, and crackling hotend noises",
+      "rootCause": "Moisture absorption within the highly hygroscopic PA-CF filament vaporizing inside the nozzle.",
+      "exactFix": "Dry the spool in an active filament dryer at 70°C-80°C for at least 8 to 12 hours before printing, and print directly from a sealed dry box."
+    },
+    {
+      "issue": "Extrusion inconsistency and rapid nozzle diameter widening after minimal use",
+      "rootCause": "Abrasive carbon fibers grinding out the stock brass nozzle orifice.",
+      "exactFix": "Swap the stock brass nozzle for a Creality K1/KE-compatible hardened steel or bi-metal tipped nozzle, and increase nozzle temp by 5°C to compensate for lower thermal conductivity."
+    }
+  ],
+  "faq": [
+    {
+      "question": "Can I print eSUN ePA-CF with the stock brass nozzle on the Ender 3 V3 KE?",
+      "answer": "No, the chopped carbon fibers in ePA-CF will rapidly erode a standard brass nozzle within a few hundred grams of printing, ruining tolerances and extrusion consistency. You must install a compatible hardened steel nozzle."
+    },
+    {
+      "question": "Is an enclosure strictly necessary for printing ePA-CF on the KE?",
+      "answer": "While small, low-profile parts can sometimes succeed with a wide brim, medium-to-large structural parts will warp or delaminate due to room drafts. An enclosure is strongly recommended to trap ambient heat."
+    },
+    {
+      "question": "Why is the maximum print speed restricted to 131 mm/s?",
+      "answer": "The Ender 3 V3 KE hotend reliably pushes eSUN ePA-CF up to a volumetric flow rate of roughly 11 mm³/s. At a standard 0.4mm line width and 0.2mm layer height, 11 mm³/s equates mathematically to an upper safe speed limit of 131 mm/s."
+    },
+    {
+      "question": "Will eSUN ePA-CF damage the stock textured PEI sheet upon removal?",
+      "answer": "Polyamide bonds aggressively to PEI and can tear the PEI coating off the spring steel sheet upon removal. Always apply a thin layer of PVA glue stick or specialized nylon bed adhesive as an interface release agent."
+    }
+  ]
+}

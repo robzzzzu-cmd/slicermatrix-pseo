@@ -1,0 +1,88 @@
+{
+  "slug": "creality-ender-3-v3-ke-polymaker-polylite-asa-settings",
+  "status": "completed",
+  "printer": {
+    "name": "Creality Ender 3 V3 KE",
+    "slug": "creality-ender-3-v3-ke",
+    "vendor": "Creality",
+    "maxNozzleTempC": 300,
+    "maxBedTempC": 100,
+    "enclosed": false,
+    "extruderType": "Direct Drive",
+    "defaultNozzleMaterial": "Brass",
+    "maxVolumetricFlowBaseline": 22
+  },
+  "filament": {
+    "name": "Polymaker PolyLite ASA",
+    "slug": "polymaker-polylite-asa",
+    "brand": "Polymaker",
+    "materialType": "ASA",
+    "minNozzleTempC": 240,
+    "maxNozzleTempC": 260,
+    "minBedTempC": 90,
+    "maxBedTempC": 105,
+    "volumetricFlowLimitMm3s": 17,
+    "isAbrasive": false,
+    "isHygroscopic": true,
+    "requiresEnclosure": true
+  },
+  "deterministicMath": {
+    "recommendedNozzleTempC": 250,
+    "recommendedBedTempC": 98,
+    "effectiveVolumetricFlowMm3s": 17,
+    "calculatedMaxPrintSpeedMmS": 202,
+    "requiresHardenedNozzleUpgrade": false,
+    "requiresFilamentDryer": true,
+    "enclosureWarning": true
+  },
+  "generatedAt": "2026-12-09T20:44:38.205Z",
+  "compatibilityVerdict": "Advanced Setup",
+  "heroSummary": "The Creality Ender 3 V3 KE can print Polymaker PolyLite ASA at speeds up to 202 mm/s constrained by a 17 mm³/s maximum volumetric flow rate. However, an external enclosure is strongly required to prevent severe warping and layer separation on this open-frame bedslinger.",
+  "retractionDistanceMm": 0.8,
+  "retractionSpeedMmS": 40,
+  "coolingFanMinPct": 0,
+  "coolingFanMaxPct": 15,
+  "firstLayerSpeedMmS": 25,
+  "bedSurfaceRecommendation": "Textured PEI Plate with PVP glue stick or Magigoo as a thermal release agent and adhesion barrier",
+  "slicerTweaks": [
+    "Set Bed Temperature to 98°C and First Layer Bed to 100°C to maximize build plate heat retention within hardware limits.",
+    "Limit Part Cooling Fan to 0% baseline with a maximum of 15% only for short layer times under 20 seconds to prevent layer splitting.",
+    "Enable a 5mm to 8mm wide Mouse-ear or Outer Brim with a 0.0mm Brim-Object Gap to anchor sharp corners against shrinkage.",
+    "Cap Maximum Volumetric Speed at 17 mm³/s in the filament settings to eliminate high-speed underextrusion."
+  ],
+  "troubleshootingMatrix": [
+    {
+      "issue": "Corner lifting and severe print bed detachment",
+      "rootCause": "High thermal contraction gradient caused by ambient drafts on an open-frame printer operating near the 100°C bed limit.",
+      "exactFix": "Place the printer in a draft-free enclosure or tent, apply a uniform layer of PVP glue stick to textured PEI, and increase brim width to 8mm."
+    },
+    {
+      "issue": "Inter-layer cracking and splitting along the Z-axis",
+      "rootCause": "Excessive part cooling or low chamber ambient temperature preventing molten polymer chains from diffusing across layers.",
+      "exactFix": "Disable the part cooling fan entirely (set coolingFanMinPct and coolingFanMaxPct to 0) and increase nozzle temperature to 255°C."
+    },
+    {
+      "issue": "Fine stringing and rough surface texture",
+      "rootCause": "Moisture absorption in hygroscopic ASA resin leading to steam expansion and uneven melt pressure during retractions.",
+      "exactFix": "Dry the filament spool in a dedicated dryer at 70°C for at least 6 hours, and set retraction distance to 0.8mm at 40 mm/s."
+    }
+  ],
+  "faq": [
+    {
+      "question": "Can I print Polymaker PolyLite ASA on the Ender 3 V3 KE without an enclosure?",
+      "answer": "Small parts under 30mm tall may succeed in a warm, draft-free room with a wide brim, but medium to large functional parts will almost certainly warp or delaminate without an enclosure."
+    },
+    {
+      "question": "Is the stock brass nozzle on the Ender 3 V3 KE safe for PolyLite ASA?",
+      "answer": "Yes, PolyLite ASA is non-abrasive, so the stock 300°C-capable brass nozzle handles printing temperatures up to 260°C without premature bore wear."
+    },
+    {
+      "question": "What is the true maximum print speed for PolyLite ASA on this setup?",
+      "answer": "At standard 0.2mm layer height and 0.42mm line width, the 17 mm³/s volumetric limit dictates a maximum safe print speed of 202 mm/s."
+    },
+    {
+      "question": "Are ASA fumes dangerous when printing on an open-frame printer?",
+      "answer": "Yes, ASA emits styrene and volatile organic compounds during extrusion; always operate in a well-ventilated space or use an enclosed setup with HEPA/carbon filtration."
+    }
+  ]
+}

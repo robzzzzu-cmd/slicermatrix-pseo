@@ -1,0 +1,88 @@
+{
+  "slug": "creality-ender-3-v3-ke-amolen-glow-in-the-dark-pla-settings",
+  "status": "completed",
+  "printer": {
+    "name": "Creality Ender 3 V3 KE",
+    "slug": "creality-ender-3-v3-ke",
+    "vendor": "Creality",
+    "maxNozzleTempC": 300,
+    "maxBedTempC": 100,
+    "enclosed": false,
+    "extruderType": "Direct Drive",
+    "defaultNozzleMaterial": "Brass",
+    "maxVolumetricFlowBaseline": 22
+  },
+  "filament": {
+    "name": "Amolen Glow in the Dark PLA",
+    "slug": "amolen-glow-in-the-dark-pla",
+    "brand": "Amolen",
+    "materialType": "Glow PLA",
+    "minNozzleTempC": 205,
+    "maxNozzleTempC": 225,
+    "minBedTempC": 55,
+    "maxBedTempC": 65,
+    "volumetricFlowLimitMm3s": 14,
+    "isAbrasive": true,
+    "isHygroscopic": true,
+    "requiresEnclosure": false
+  },
+  "deterministicMath": {
+    "recommendedNozzleTempC": 215,
+    "recommendedBedTempC": 60,
+    "effectiveVolumetricFlowMm3s": 14,
+    "calculatedMaxPrintSpeedMmS": 167,
+    "requiresHardenedNozzleUpgrade": true,
+    "requiresFilamentDryer": true,
+    "enclosureWarning": false
+  },
+  "generatedAt": "2026-12-09T21:04:55.511Z",
+  "compatibilityVerdict": "Requires Upgrade",
+  "heroSummary": "The Creality Ender 3 V3 KE can capably print Amolen Glow in the Dark PLA up to a safe maximum print speed of 167 mm/s (14 mm³/s volumetric flow limit). However, you must replace the stock brass nozzle with a hardened steel or bi-metal nozzle because the phosphorescent strontium aluminate additives are severely abrasive.",
+  "retractionDistanceMm": 0.8,
+  "retractionSpeedMmS": 40,
+  "coolingFanMinPct": 80,
+  "coolingFanMaxPct": 100,
+  "firstLayerSpeedMmS": 30,
+  "bedSurfaceRecommendation": "Textured PEI Plate with a clean surface (wash with warm water and dish soap, no adhesive required)",
+  "slicerTweaks": [
+    "Set Max Volumetric Speed to 14 mm³/s in the Filament Settings to cap extrusion rates automatically at 167 mm/s for 0.4mm line widths.",
+    "Increase default nozzle temperature by 5°C to 220°C if upgrading to a hardened steel nozzle to compensate for lower thermal conductivity.",
+    "Enable 'Wipe while Retracting' and set wipe distance to 1.5mm to mitigate stringing caused by luminous particulate nucleations.",
+    "Increase Wall Loops to at least 4 to ensure high phosphorescent pigment density and an intense, long-lasting glow effect."
+  ],
+  "troubleshootingMatrix": [
+    {
+      "issue": "Sudden over-extrusion and dimensional inaccuracy after printing 100-200g of filament",
+      "rootCause": "The abrasive strontium aluminate particles eroded the soft factory brass nozzle, enlarging the orifice diameter beyond 0.4mm.",
+      "exactFix": "Install a hardened steel Creality K1/KE compatible nozzle and recalibrate Z-offset and flow rate."
+    },
+    {
+      "issue": "Severe stringing, surface micro-blobs, and cracking sounds during printing",
+      "rootCause": "Amolen Glow PLA is noticeably hygroscopic; trapped moisture boils in the melt zone causing irregular pressure and stringing.",
+      "exactFix": "Dry the spool in an active filament dryer at 45-50°C for 6 to 8 hours before printing."
+    },
+    {
+      "issue": "Partial clogging or clicking extruder during high-speed infill passes",
+      "rootCause": "Exceeding the melt capacity of 14 mm³/s, or insoluble luminescent particles accumulating at the nozzle orifice taper.",
+      "exactFix": "Clamp print speed to 160 mm/s, set nozzle temp to 215-220°C, and perform a hot pull or switch to a 0.6mm hardened nozzle."
+    }
+  ],
+  "faq": [
+    {
+      "question": "Can I print Amolen Glow PLA with the stock brass nozzle on my Ender 3 V3 KE?",
+      "answer": "No. The phosphorescent additives are extremely abrasive ceramic crystals that will ruin a brass nozzle within a single spool, quickly enlarging the orifice and degrading print quality."
+    },
+    {
+      "question": "Does printing Amolen Glow PLA on the Ender 3 V3 KE require an enclosure?",
+      "answer": "No. Glow PLA maintains standard PLA thermal dynamics and does not require an enclosure; printing inside a closed chamber can actually lead to heat creep."
+    },
+    {
+      "question": "Why does my Glow PLA print appear faint in the dark?",
+      "answer": "Luminescence depends on the volume of glow particles deposited. Increase outer wall count to 4-5 perimeters and top/bottom layers to 4 or more rather than using low-density infill."
+    },
+    {
+      "question": "What is the maximum practical print speed for Glow PLA on the Ender 3 V3 KE?",
+      "answer": "Because of flow viscosity and particle drag, volumetric flow is capped at 14 mm³/s, yielding a reliable maximum print speed of 167 mm/s at 0.2mm layer height and 0.42mm line width."
+    }
+  ]
+}

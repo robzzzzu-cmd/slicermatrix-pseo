@@ -1,0 +1,88 @@
+{
+  "slug": "creality-ender-3-v3-se-hatchbox-petg-settings",
+  "status": "completed",
+  "printer": {
+    "name": "Creality Ender 3 V3 SE",
+    "slug": "creality-ender-3-v3-se",
+    "vendor": "Creality",
+    "maxNozzleTempC": 260,
+    "maxBedTempC": 100,
+    "enclosed": false,
+    "extruderType": "Direct Drive",
+    "defaultNozzleMaterial": "Brass",
+    "maxVolumetricFlowBaseline": 15
+  },
+  "filament": {
+    "name": "Hatchbox PETG",
+    "slug": "hatchbox-petg",
+    "brand": "Hatchbox",
+    "materialType": "PETG",
+    "minNozzleTempC": 230,
+    "maxNozzleTempC": 245,
+    "minBedTempC": 70,
+    "maxBedTempC": 85,
+    "volumetricFlowLimitMm3s": 14,
+    "isAbrasive": false,
+    "isHygroscopic": true,
+    "requiresEnclosure": false
+  },
+  "deterministicMath": {
+    "recommendedNozzleTempC": 238,
+    "recommendedBedTempC": 78,
+    "effectiveVolumetricFlowMm3s": 14,
+    "calculatedMaxPrintSpeedMmS": 167,
+    "requiresHardenedNozzleUpgrade": false,
+    "requiresFilamentDryer": true,
+    "enclosureWarning": false
+  },
+  "generatedAt": "2026-12-09T20:26:54.042Z",
+  "compatibilityVerdict": "Optimal Match",
+  "heroSummary": "The Creality Ender 3 V3 SE handles Hatchbox PETG natively out of the box using its stock brass nozzle and direct drive extruder, reaching a safe maximum print speed of 167 mm/s capped by the 14 mm³/s volumetric flow limit. An enclosure is not required, though using a release agent on the bed is critical to avoid surface bonding damage.",
+  "retractionDistanceMm": 0.8,
+  "retractionSpeedMmS": 40,
+  "coolingFanMinPct": 20,
+  "coolingFanMaxPct": 50,
+  "firstLayerSpeedMmS": 30,
+  "bedSurfaceRecommendation": "Textured PEI Plate with glue stick or hairspray as a release agent",
+  "slicerTweaks": [
+    "Set Max Volumetric Speed to 14 mm³/s under Filament Settings to prevent extruder skipping past 167 mm/s.",
+    "Configure Part Cooling Fan threshold to 20% minimum and 50% maximum, keeping the fan off for the first 3 layers to ensure proper bed adhesion and layer welding.",
+    "Enable 'Wipe while Retracting' (distance: 1-2 mm) and set Z-hop when retracting to 0.2 mm to minimize PETG stringing and nozzle buildup.",
+    "Adjust Pressure Advance to approximately 0.045 s in OrcaSlicer to sharpen corners and eliminate bulges at direct-drive deceleration points."
+  ],
+  "troubleshootingMatrix": [
+    {
+      "issue": "Severe stringing and fine filament webbing across travel moves",
+      "rootCause": "PETG is hygroscopic and retains moisture, combined with slightly excessive nozzle temperature or insufficient wipe on travel.",
+      "exactFix": "Dry the filament at 65°C for 6 hours, lower nozzle temperature toward 235°C, and enable 'Avoid Crossing Walls' with 2 mm wipe in OrcaSlicer."
+    },
+    {
+      "issue": "Part tearing chunks out of the build plate during removal",
+      "rootCause": "PETG creates an overly aggressive chemical bond with smooth and textured PEI surfaces when printed directly on clean beds.",
+      "exactFix": "Apply a uniform layer of PVP glue stick or hairspray as a sacrificial interface layer, and let the bed cool below 35°C before part removal."
+    },
+    {
+      "issue": "Inter-layer delamination or brittle parts under mechanical stress",
+      "rootCause": "Excessive part cooling fan speed preventing polymer chains between layers from fusing completely.",
+      "exactFix": "Reduce cooling fan maximum speed to 30-40% and bump nozzle printing temperature to 240°C to improve thermal fusion."
+    }
+  ],
+  "faq": [
+    {
+      "question": "Can the stock Creality Ender 3 V3 SE hotend reach the temperatures required for Hatchbox PETG?",
+      "answer": "Yes, the Ender 3 V3 SE hotend handles up to 260°C, which is well within the 230°C-245°C requirement for Hatchbox PETG."
+    },
+    {
+      "question": "Is an enclosure necessary to print Hatchbox PETG on the Ender 3 V3 SE?",
+      "answer": "No, an enclosure is not required for PETG because it does not suffer from thermal contraction warping as severely as ABS or ASA."
+    },
+    {
+      "question": "Why does PETG stick too well to the PC or PEI spring steel sheet?",
+      "answer": "PETG shares molecular compatibility with PEI and PC coatings, causing it to weld directly to the surface; always apply a thin barrier layer of glue stick or hairspray to serve as a release agent."
+    },
+    {
+      "question": "What is the primary speed limitation when running Hatchbox PETG on this machine?",
+      "answer": "The hotend flow capacity of 14 mm³/s restricts speed to roughly 167 mm/s at a 0.2 mm layer height and 0.42 mm line width to prevent severe underextrusion."
+    }
+  ]
+}

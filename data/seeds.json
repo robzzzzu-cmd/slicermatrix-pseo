@@ -11173,7 +11173,7 @@
   },
   {
     "slug": "creality-ender-3-v3-se-polymaker-fiberon-pa612-cf15-settings",
-    "status": "pending",
+    "status": "completed",
     "printer": {
       "name": "Creality Ender 3 V3 SE",
       "slug": "creality-ender-3-v3-se",
@@ -11591,7 +11591,7 @@
   },
   {
     "slug": "creality-ender-3-v3-se-overture-rock-pla-settings",
-    "status": "pending",
+    "status": "completed",
     "printer": {
       "name": "Creality Ender 3 V3 SE",
       "slug": "creality-ender-3-v3-se",
@@ -11667,7 +11667,7 @@
   },
   {
     "slug": "creality-ender-3-v3-se-sunlu-high-speed-pla-settings",
-    "status": "pending",
+    "status": "completed",
     "printer": {
       "name": "Creality Ender 3 V3 SE",
       "slug": "creality-ender-3-v3-se",
@@ -11781,7 +11781,7 @@
   },
   {
     "slug": "creality-ender-3-v3-se-prusament-petg-settings",
-    "status": "pending",
+    "status": "completed",
     "printer": {
       "name": "Creality Ender 3 V3 SE",
       "slug": "creality-ender-3-v3-se",
@@ -11819,7 +11819,7 @@
   },
   {
     "slug": "creality-ender-3-v3-se-hatchbox-pla-settings",
-    "status": "pending",
+    "status": "completed",
     "printer": {
       "name": "Creality Ender 3 V3 SE",
       "slug": "creality-ender-3-v3-se",
@@ -11857,7 +11857,7 @@
   },
   {
     "slug": "creality-ender-3-v3-se-hatchbox-petg-settings",
-    "status": "pending",
+    "status": "completed",
     "printer": {
       "name": "Creality Ender 3 V3 SE",
       "slug": "creality-ender-3-v3-se",
@@ -11895,7 +11895,7 @@
   },
   {
     "slug": "creality-ender-3-v3-se-hatchbox-wood-pla-settings",
-    "status": "pending",
+    "status": "completed",
     "printer": {
       "name": "Creality Ender 3 V3 SE",
       "slug": "creality-ender-3-v3-se",
@@ -11971,7 +11971,7 @@
   },
   {
     "slug": "creality-ender-3-v3-se-elegoo-rapid-petg-settings",
-    "status": "pending",
+    "status": "completed",
     "printer": {
       "name": "Creality Ender 3 V3 SE",
       "slug": "creality-ender-3-v3-se",
@@ -12047,7 +12047,7 @@
   },
   {
     "slug": "creality-ender-3-v3-se-proto-pasta-high-temp-carbon-fiber-pla-settings",
-    "status": "pending",
+    "status": "completed",
     "printer": {
       "name": "Creality Ender 3 V3 SE",
       "slug": "creality-ender-3-v3-se",
@@ -12123,7 +12123,7 @@
   },
   {
     "slug": "creality-ender-3-v3-se-ninjatek-ninjaflex-85a-settings",
-    "status": "pending",
+    "status": "completed",
     "printer": {
       "name": "Creality Ender 3 V3 SE",
       "slug": "creality-ender-3-v3-se",
@@ -12161,7 +12161,7 @@
   },
   {
     "slug": "creality-ender-3-v3-ke-polymaker-polylite-petg-settings",
-    "status": "pending",
+    "status": "completed",
     "printer": {
       "name": "Creality Ender 3 V3 KE",
       "slug": "creality-ender-3-v3-ke",
@@ -12275,7 +12275,7 @@
   },
   {
     "slug": "creality-ender-3-v3-ke-bambu-pla-cf-settings",
-    "status": "pending",
+    "status": "completed",
     "printer": {
       "name": "Creality Ender 3 V3 KE",
       "slug": "creality-ender-3-v3-ke",
@@ -12313,7 +12313,7 @@
   },
   {
     "slug": "creality-ender-3-v3-ke-overture-tpu-95a-settings",
-    "status": "pending",
+    "status": "completed",
     "printer": {
       "name": "Creality Ender 3 V3 KE",
       "slug": "creality-ender-3-v3-ke",
@@ -12351,7 +12351,7 @@
   },
   {
     "slug": "creality-ender-3-v3-ke-sunlu-petg-settings",
-    "status": "pending",
+    "status": "completed",
     "printer": {
       "name": "Creality Ender 3 V3 KE",
       "slug": "creality-ender-3-v3-ke",
@@ -12389,7 +12389,7 @@
   },
   {
     "slug": "creality-ender-3-v3-ke-eryone-silk-pla-settings",
-    "status": "pending",
+    "status": "completed",
     "printer": {
       "name": "Creality Ender 3 V3 KE",
       "slug": "creality-ender-3-v3-ke",
@@ -12427,7 +12427,7 @@
   },
   {
     "slug": "creality-ender-3-v3-ke-polymaker-pa6-cf-settings",
-    "status": "pending",
+    "status": "completed",
     "printer": {
       "name": "Creality Ender 3 V3 KE",
       "slug": "creality-ender-3-v3-ke",
@@ -12465,7 +12465,7 @@
   },
   {
     "slug": "creality-ender-3-v3-ke-prusament-pc-blend-settings",
-    "status": "pending",
+    "status": "completed",
     "printer": {
       "name": "Creality Ender 3 V3 KE",
       "slug": "creality-ender-3-v3-ke",
@@ -12503,7 +12503,7 @@
   },
   {
     "slug": "creality-ender-3-v3-ke-sainsmart-glow-tpu-settings",
-    "status": "pending",
+    "status": "completed",
     "printer": {
       "name": "Creality Ender 3 V3 KE",
       "slug": "creality-ender-3-v3-ke",
@@ -12579,7 +12579,7 @@
   },
   {
     "slug": "creality-ender-3-v3-ke-polymaker-polylite-asa-settings",
-    "status": "pending",
+    "status": "completed",
     "printer": {
       "name": "Creality Ender 3 V3 KE",
       "slug": "creality-ender-3-v3-ke",
@@ -12617,7 +12617,7 @@
   },
   {
     "slug": "creality-ender-3-v3-ke-polymaker-polylite-abs-settings",
-    "status": "pending",
+    "status": "completed",
     "printer": {
       "name": "Creality Ender 3 V3 KE",
       "slug": "creality-ender-3-v3-ke",
@@ -12655,7 +12655,7 @@
   },
   {
     "slug": "creality-ender-3-v3-ke-polymaker-polymax-petg-settings",
-    "status": "pending",
+    "status": "completed",
     "printer": {
       "name": "Creality Ender 3 V3 KE",
       "slug": "creality-ender-3-v3-ke",
@@ -12693,7 +12693,7 @@
   },
   {
     "slug": "creality-ender-3-v3-ke-polymaker-fiberon-pa612-cf15-settings",
-    "status": "pending",
+    "status": "completed",
     "printer": {
       "name": "Creality Ender 3 V3 KE",
       "slug": "creality-ender-3-v3-ke",
@@ -12959,7 +12959,7 @@
   },
   {
     "slug": "creality-ender-3-v3-ke-esun-epa-cf-settings",
-    "status": "pending",
+    "status": "completed",
     "printer": {
       "name": "Creality Ender 3 V3 KE",
       "slug": "creality-ender-3-v3-ke",
@@ -13377,7 +13377,7 @@
   },
   {
     "slug": "creality-ender-3-v3-ke-hatchbox-petg-settings",
-    "status": "pending",
+    "status": "completed",
     "printer": {
       "name": "Creality Ender 3 V3 KE",
       "slug": "creality-ender-3-v3-ke",
@@ -13529,7 +13529,7 @@
   },
   {
     "slug": "creality-ender-3-v3-ke-amolen-glow-in-the-dark-pla-settings",
-    "status": "pending",
+    "status": "completed",
     "printer": {
       "name": "Creality Ender 3 V3 KE",
       "slug": "creality-ender-3-v3-ke",

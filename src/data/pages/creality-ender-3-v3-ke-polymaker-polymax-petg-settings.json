@@ -1,0 +1,88 @@
+{
+  "slug": "creality-ender-3-v3-ke-polymaker-polymax-petg-settings",
+  "status": "completed",
+  "printer": {
+    "name": "Creality Ender 3 V3 KE",
+    "slug": "creality-ender-3-v3-ke",
+    "vendor": "Creality",
+    "maxNozzleTempC": 300,
+    "maxBedTempC": 100,
+    "enclosed": false,
+    "extruderType": "Direct Drive",
+    "defaultNozzleMaterial": "Brass",
+    "maxVolumetricFlowBaseline": 22
+  },
+  "filament": {
+    "name": "Polymaker PolyMax PETG",
+    "slug": "polymaker-polymax-petg",
+    "brand": "Polymaker",
+    "materialType": "PETG",
+    "minNozzleTempC": 235,
+    "maxNozzleTempC": 250,
+    "minBedTempC": 70,
+    "maxBedTempC": 80,
+    "volumetricFlowLimitMm3s": 14,
+    "isAbrasive": false,
+    "isHygroscopic": true,
+    "requiresEnclosure": false
+  },
+  "deterministicMath": {
+    "recommendedNozzleTempC": 243,
+    "recommendedBedTempC": 75,
+    "effectiveVolumetricFlowMm3s": 14,
+    "calculatedMaxPrintSpeedMmS": 167,
+    "requiresHardenedNozzleUpgrade": false,
+    "requiresFilamentDryer": true,
+    "enclosureWarning": false
+  },
+  "generatedAt": "2026-12-09T20:46:13.303Z",
+  "compatibilityVerdict": "Optimal Match",
+  "heroSummary": "The Creality Ender 3 V3 KE handles Polymaker PolyMax PETG straight out of the box, reaching high-integrity print speeds up to 167 mm/s governed by a 14 mm³/s volumetric flow limit. Because PolyMax PETG is non-abrasive and prints reliably on an open-frame bed slinger, neither a hardened nozzle nor an enclosure is required.",
+  "retractionDistanceMm": 0.8,
+  "retractionSpeedMmS": 40,
+  "coolingFanMinPct": 25,
+  "coolingFanMaxPct": 50,
+  "firstLayerSpeedMmS": 30,
+  "bedSurfaceRecommendation": "Textured PEI Plate with PVP glue stick or specialized release agent",
+  "slicerTweaks": [
+    "Cap the Maximum Volumetric Speed to 14 mm³/s in the filament profile to prevent extruder skipping at high travel rates.",
+    "Set nozzle temperature to 243°C and heatbed to 75°C, ensuring the part cooling fan stays completely off for the first 3 layers.",
+    "Enable 'Wipe while Retracting' with a 2 mm wipe distance to minimize fine stringing inherent to impact-modified PETG.",
+    "Calibrate Pressure Advance to approximately 0.042 s for the stock direct-drive Sprite-derived extruder to prevent bulging on corners."
+  ],
+  "troubleshootingMatrix": [
+    {
+      "issue": "Severe stringing and fine filament webbing across travel moves",
+      "rootCause": "PolyMax PETG is hygroscopic and picks up atmospheric moisture rapidly, which boils at the nozzle and oozes under pressure.",
+      "exactFix": "Dry the spool at 65°C for 6 hours in a dedicated filament dryer, then enable 'Avoid Crossing Walls' and set retraction to 0.8 mm at 40 mm/s."
+    },
+    {
+      "issue": "Excessive bed adhesion tearing off chunks of the PEI coating",
+      "rootCause": "PETG chemically bonds with bare PEI surfaces at elevated bed temperatures (75°C).",
+      "exactFix": "Apply a thin, uniform layer of glue stick or Magigoo to act as a sacrificial release interface rather than an adhesion promoter."
+    },
+    {
+      "issue": "Poor layer adhesion and brittle parts along the Z-axis",
+      "rootCause": "Excessive part cooling fan speeds exceeding 50% quenching the extruded bead too quickly.",
+      "exactFix": "Reduce cooling fan speed to 25% min and 45% max, ensuring layer time thresholds only trigger maximum cooling under 6 seconds."
+    }
+  ],
+  "faq": [
+    {
+      "question": "Does printing PolyMax PETG on the Ender 3 V3 KE require an enclosure?",
+      "answer": "No, PolyMax PETG possesses low thermal shrinkage and prints cleanly in an open-frame environment without ambient air entrapment."
+    },
+    {
+      "question": "Can I use the stock brass nozzle that comes with the Ender 3 V3 KE?",
+      "answer": "Yes, PolyMax PETG is non-abrasive, so the stock brass nozzle provides optimal thermal conductivity without suffering premature wear."
+    },
+    {
+      "question": "Why is the print speed capped at 167 mm/s if the Ender 3 V3 KE can hit 500 mm/s?",
+      "answer": "The hotend flow capacity for PolyMax PETG safely tops out at 14 mm³/s; pushing beyond 167 mm/s at 0.2 mm layer height causes severe under-extrusion."
+    },
+    {
+      "question": "Why does PETG stick too well to my textured PEI build plate?",
+      "answer": "PETG has a natural affinity for PEI at glass transition temperatures; using a thin layer of glue stick acts as a necessary release barrier."
+    }
+  ]
+}

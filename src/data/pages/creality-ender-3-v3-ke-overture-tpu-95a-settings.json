@@ -1,0 +1,88 @@
+{
+  "slug": "creality-ender-3-v3-ke-overture-tpu-95a-settings",
+  "status": "completed",
+  "printer": {
+    "name": "Creality Ender 3 V3 KE",
+    "slug": "creality-ender-3-v3-ke",
+    "vendor": "Creality",
+    "maxNozzleTempC": 300,
+    "maxBedTempC": 100,
+    "enclosed": false,
+    "extruderType": "Direct Drive",
+    "defaultNozzleMaterial": "Brass",
+    "maxVolumetricFlowBaseline": 22
+  },
+  "filament": {
+    "name": "Overture TPU 95A",
+    "slug": "overture-tpu-95a",
+    "brand": "Overture",
+    "materialType": "TPU",
+    "minNozzleTempC": 215,
+    "maxNozzleTempC": 235,
+    "minBedTempC": 40,
+    "maxBedTempC": 60,
+    "volumetricFlowLimitMm3s": 4.5,
+    "isAbrasive": false,
+    "isHygroscopic": true,
+    "requiresEnclosure": false
+  },
+  "deterministicMath": {
+    "recommendedNozzleTempC": 225,
+    "recommendedBedTempC": 50,
+    "effectiveVolumetricFlowMm3s": 4.5,
+    "calculatedMaxPrintSpeedMmS": 54,
+    "requiresHardenedNozzleUpgrade": false,
+    "requiresFilamentDryer": true,
+    "enclosureWarning": false
+  },
+  "generatedAt": "2026-12-09T20:34:38.641Z",
+  "compatibilityVerdict": "Optimal Match",
+  "heroSummary": "The Creality Ender 3 V3 KE handles Overture TPU 95A out of the box thanks to its integrated Sprite direct drive extruder, requiring neither an enclosure nor a hardened nozzle. To prevent buckling and under-extrusion, cap your maximum volumetric flow rate at 4.5 mm³/s, corresponding to a safe print speed limit of 54 mm/s at standard layer heights.",
+  "retractionDistanceMm": 0.8,
+  "retractionSpeedMmS": 30,
+  "coolingFanMinPct": 30,
+  "coolingFanMaxPct": 70,
+  "firstLayerSpeedMmS": 25,
+  "bedSurfaceRecommendation": "Textured PEI Plate with a thin layer of PVA glue stick or blue painter's tape as a release agent",
+  "slicerTweaks": [
+    "Set Maximum Volumetric Speed to 4.5 mm³/s under Filament Settings to clamp all movement speeds at or below 54 mm/s.",
+    "Enable 'Avoid Crossing Walls' and set 'Max detour length' to 0 to minimize travel moves across perimeters and prevent stringing.",
+    "Lower Extrusion Jerk to 5 mm/s and Travel Acceleration to 3000 mm/s² to minimize pressure buildup and filament deformation in the direct drive gears.",
+    "Disable 'Wipe while Retracting' and set Z-hop to 0 mm to avoid pulling viscous elastomeric strings vertically into subsequent layer paths."
+  ],
+  "troubleshootingMatrix": [
+    {
+      "issue": "Filament wrapping around the extruder gears or jamming before the heatbreak",
+      "rootCause": "Extruder backpressure caused by printing too fast or high extruder tension deforming the soft filament path.",
+      "exactFix": "Loosen the extruder idler tension screw slightly on the Sprite toolhead and ensure print speed does not exceed 54 mm/s (4.5 mm³/s flow limit)."
+    },
+    {
+      "issue": "Severe stringing and fine cobwebs across open gaps",
+      "rootCause": "Hygroscopic moisture absorption in the TPU or unoptimized pressure bleed during open travel moves.",
+      "exactFix": "Dry the filament in a dedicated dryer at 55°C for 6 to 8 hours, then enable retraction at 0.8 mm at 30 mm/s with Avoid Crossing Walls active."
+    },
+    {
+      "issue": "Print fuses irreversibly to the PEI sheet, risking coating tear-out",
+      "rootCause": "Polyurethane naturally forms an excessively strong molecular bond with hot PEI surfaces.",
+      "exactFix": "Apply a uniform layer of washable glue stick or hairspray to serve as a sacrificial release barrier before heating the bed."
+    }
+  ],
+  "faq": [
+    {
+      "question": "Do I need to upgrade to a hardened steel nozzle to print Overture TPU 95A on the Ender 3 V3 KE?",
+      "answer": "No, standard Overture TPU 95A is completely non-abrasive, so the stock brass nozzle on your Ender 3 V3 KE is fully compatible and provides excellent thermal conductivity."
+    },
+    {
+      "question": "Can I feed Overture TPU through the stock Creality reverse Bowden guide tube?",
+      "answer": "Yes, but ensure the spool rotates smoothly with minimal drag; if friction causes stretching or under-extrusion, mount the spool directly above the toolhead to ensure an unconstrained downward feed."
+    },
+    {
+      "question": "Why is my Ender 3 V3 KE under-extruding when printing TPU at default high speeds?",
+      "answer": "The Ender 3 V3 KE defaults to high print speeds (up to 300 mm/s) suited for rigid plastics; flexible 95A TPU buckles under high backpressure, requiring you to cap the volumetric speed to 4.5 mm³/s (roughly 54 mm/s linear speed)."
+    },
+    {
+      "question": "Is it safe to print Overture TPU directly on the textured PEI sheet without glue?",
+      "answer": "No, TPU adheres aggressively to PEI and can permanently fuse to or tear the coating upon removal; always apply a thin layer of PVA glue stick as a release agent."
+    }
+  ]
+}

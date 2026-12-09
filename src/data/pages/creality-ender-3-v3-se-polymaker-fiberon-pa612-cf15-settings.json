@@ -1,0 +1,88 @@
+{
+  "slug": "creality-ender-3-v3-se-polymaker-fiberon-pa612-cf15-settings",
+  "status": "completed",
+  "printer": {
+    "name": "Creality Ender 3 V3 SE",
+    "slug": "creality-ender-3-v3-se",
+    "vendor": "Creality",
+    "maxNozzleTempC": 260,
+    "maxBedTempC": 100,
+    "enclosed": false,
+    "extruderType": "Direct Drive",
+    "defaultNozzleMaterial": "Brass",
+    "maxVolumetricFlowBaseline": 15
+  },
+  "filament": {
+    "name": "Polymaker Fiberon PA612-CF15",
+    "slug": "polymaker-fiberon-pa612-cf15",
+    "brand": "Polymaker",
+    "materialType": "PA612-CF",
+    "minNozzleTempC": 275,
+    "maxNozzleTempC": 295,
+    "minBedTempC": 45,
+    "maxBedTempC": 55,
+    "volumetricFlowLimitMm3s": 12,
+    "isAbrasive": true,
+    "isHygroscopic": true,
+    "requiresEnclosure": true
+  },
+  "deterministicMath": {
+    "recommendedNozzleTempC": 260,
+    "recommendedBedTempC": 50,
+    "effectiveVolumetricFlowMm3s": 12,
+    "calculatedMaxPrintSpeedMmS": 143,
+    "requiresHardenedNozzleUpgrade": true,
+    "requiresFilamentDryer": true,
+    "enclosureWarning": true
+  },
+  "generatedAt": "2026-12-09T20:18:00.331Z",
+  "compatibilityVerdict": "Requires Upgrade",
+  "heroSummary": "The Creality Ender 3 V3 SE can achieve print speeds up to 143 mm/s at a 12 mm³/s volumetric flow limit, but it strictly requires an upgraded hardened steel nozzle to survive carbon fiber abrasion. Because the stock hotend tops out at 260°C—below the nominal 275°C+ range—slower speeds and an enclosure or draft shield are strongly advised to ensure sufficient layer fusion.",
+  "retractionDistanceMm": 0.8,
+  "retractionSpeedMmS": 35,
+  "coolingFanMinPct": 0,
+  "coolingFanMaxPct": 20,
+  "firstLayerSpeedMmS": 25,
+  "bedSurfaceRecommendation": "Textured PEI Plate coated with Magigoo PA or PVP glue stick as an adhesion and release barrier",
+  "slicerTweaks": [
+    "Cap 'Max Volumetric Speed' to 12 mm³/s in Filament Settings > Advanced to prevent exceeding the melt rate of the stock hotend.",
+    "Set Hotend Temperature to 260°C (hardware maximum) for all layers and Bed Temperature to 50°C to stay within the PA612 polymer processing window.",
+    "Disable Part Cooling Fan (Min 0%, Max 20% strictly for short layer times/bridges) to prevent rapid nylon crystallization and layer separation.",
+    "Enable a 6mm outer brim with a 0.1mm brim-object offset and activate a draft shield in OrcaSlicer to isolate the print from open-room air currents."
+  ],
+  "troubleshootingMatrix": [
+    {
+      "issue": "Severe layer delamination and weak mechanical strength",
+      "rootCause": "Hotend limited to 260°C (below the ideal 275-295°C melt range) compounded by ambient drafts from the open frame",
+      "exactFix": "Reduce wall and infill printing speeds to 50-70 mm/s to increase melt chamber residence time, turn cooling fans off, and place an enclosure over the printer."
+    },
+    {
+      "issue": "Extruder skipping and hotend blockage",
+      "rootCause": "Carbon fiber agglomeration inside an eroded brass nozzle or severe wet filament steam expansion causing heat creep",
+      "exactFix": "Replace the stock brass nozzle with a hardened steel nozzle and dry the spool at 80°C for 8-12 hours in a dedicated filament dryer."
+    },
+    {
+      "issue": "Corner lifting and print detachment from bed",
+      "rootCause": "Uneven thermal contraction of the nylon polymer matrix on the PEI surface without adequate chemical bonding agent",
+      "exactFix": "Clean PEI thoroughly with warm soapy water, apply an even coat of PVP glue stick or Magigoo PA, and verify initial layer bed temperature is 50°C."
+    }
+  ],
+  "faq": [
+    {
+      "question": "Can I print Polymaker PA612-CF15 using the stock Ender 3 V3 SE brass nozzle?",
+      "answer": "No. The 15% chopped carbon fibers will wear out the stock brass nozzle in less than 200 grams of filament, widening the orifice and ruining dimensional accuracy."
+    },
+    {
+      "question": "Is 260°C hot enough for Fiberon PA612-CF15 on the Ender 3 V3 SE?",
+      "answer": "It is at the bare minimum functional threshold; you will achieve printability, but inter-layer bonding will be suboptimal unless you print slower (under 80 mm/s) to maximize heat transfer."
+    },
+    {
+      "question": "Does this filament require an active heated chamber or enclosure on this open printer?",
+      "answer": "While PA612 warps significantly less than PA6, an enclosure or OrcaSlicer draft shield is highly recommended on open-frame printers like the V3 SE to avoid draft-induced layer splits."
+    },
+    {
+      "question": "How sensitive is PA612-CF15 to moisture, and how should it be dried?",
+      "answer": "It is highly hygroscopic; wet filament causes immediate foaming, stringing, and brittle extrusions. Bake the filament at 80°C for 8 to 12 hours before use and feed it from a sealed dry box."
+    }
+  ]
+}

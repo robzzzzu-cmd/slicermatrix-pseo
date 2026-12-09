@@ -1,0 +1,88 @@
+{
+  "slug": "creality-ender-3-v3-ke-prusament-pc-blend-settings",
+  "status": "completed",
+  "printer": {
+    "name": "Creality Ender 3 V3 KE",
+    "slug": "creality-ender-3-v3-ke",
+    "vendor": "Creality",
+    "maxNozzleTempC": 300,
+    "maxBedTempC": 100,
+    "enclosed": false,
+    "extruderType": "Direct Drive",
+    "defaultNozzleMaterial": "Brass",
+    "maxVolumetricFlowBaseline": 22
+  },
+  "filament": {
+    "name": "Prusament PC Blend",
+    "slug": "prusament-pc-blend",
+    "brand": "Prusament",
+    "materialType": "PC",
+    "minNozzleTempC": 265,
+    "maxNozzleTempC": 285,
+    "minBedTempC": 105,
+    "maxBedTempC": 115,
+    "volumetricFlowLimitMm3s": 12,
+    "isAbrasive": false,
+    "isHygroscopic": true,
+    "requiresEnclosure": true
+  },
+  "deterministicMath": {
+    "recommendedNozzleTempC": 275,
+    "recommendedBedTempC": 100,
+    "effectiveVolumetricFlowMm3s": 12,
+    "calculatedMaxPrintSpeedMmS": 143,
+    "requiresHardenedNozzleUpgrade": false,
+    "requiresFilamentDryer": true,
+    "enclosureWarning": true
+  },
+  "generatedAt": "2026-12-09T20:40:02.104Z",
+  "compatibilityVerdict": "Advanced Setup",
+  "heroSummary": "The Creality Ender 3 V3 KE can print Prusament PC Blend up to a safe calculated speed of 143 mm/s (limited by a 12 mm³/s volumetric flow limit), but requires an external enclosure to mitigate severe warping on this open-frame bed slinger. Furthermore, while the stock hotend easily reaches the required 275°C, the bed is constrained to its 100°C hardware maximum, requiring specialized adhesion aids and draft protection.",
+  "retractionDistanceMm": 0.8,
+  "retractionSpeedMmS": 40,
+  "coolingFanMinPct": 0,
+  "coolingFanMaxPct": 20,
+  "firstLayerSpeedMmS": 25,
+  "bedSurfaceRecommendation": "Textured PEI Plate with a dedicated PVP glue stick release agent/adhesion promoter",
+  "slicerTweaks": [
+    "Set Bed Temperature to 100°C across all layers (hardware maximum) and Nozzle Temperature to 275°C.",
+    "Cap Max Volumetric Speed at 12 mm³/s to prevent underextrusion during high-speed moves.",
+    "Disable part cooling entirely for the first 5 layers, capping maximum fan speed at 20% only for overhangs shorter than 25 seconds.",
+    "Enable a 5mm to 8mm outer brim with a 0.0mm brim-object gap to mechanically restrain corners from peeling."
+  ],
+  "troubleshootingMatrix": [
+    {
+      "issue": "Severe corner lifting and bed warping",
+      "rootCause": "The open-frame architecture exposes the high-shrinkage polycarbonate blend to ambient room drafts, and the bed temperature is constrained to 100°C.",
+      "exactFix": "Install an external draft enclosure, apply a uniform layer of PVP glue stick, and enable an 8mm solid brim in OrcaSlicer."
+    },
+    {
+      "issue": "Interlayer splitting / delamination",
+      "rootCause": "Excessive part cooling or cold ambient air preventing thermal fusion between extruded layers.",
+      "exactFix": "Turn off part cooling fans (set min/max to 0% for regular perimeters) and ensure the chamber/enclosure reaches at least 35-40°C passively."
+    },
+    {
+      "issue": "Hissing, bubbling at nozzle, and severe stringing",
+      "rootCause": "Prusament PC Blend is hygroscopic and has absorbed ambient moisture.",
+      "exactFix": "Dry the filament in a dedicated filament dryer at 80°C for 8-12 hours before printing, and print directly from a sealed dry box."
+    }
+  ],
+  "faq": [
+    {
+      "question": "Can I print Prusament PC Blend safely without an enclosure on the Ender 3 V3 KE?",
+      "answer": "Only for tiny parts under 20mm in height; anything larger will warp or split due to thermal contraction from ambient air currents, making an enclosure strongly recommended."
+    },
+    {
+      "question": "The filament calls for 105-115°C on the bed, but the V3 KE maxes out at 100°C. Will it work?",
+      "answer": "Yes, running the bed at its 100°C maximum works reliably if paired with an enclosure, a textured PEI sheet, and a PVP glue stick barrier to augment adhesion."
+    },
+    {
+      "question": "Do I need to upgrade to a hardened steel nozzle for Prusament PC Blend?",
+      "answer": "No, standard Prusament PC Blend is an unfilled polycarbonate copolymer and is non-abrasive, so the stock brass/copper-alloy nozzle is completely safe."
+    },
+    {
+      "question": "Why is the glue stick recommended if I am using a textured PEI plate?",
+      "answer": "Polycarbonate can fuse permanently to bare PEI at high temperatures; the glue stick acts as both an adhesion booster and a vital sacrificial release layer to avoid damaging the plate."
+    }
+  ]
+}

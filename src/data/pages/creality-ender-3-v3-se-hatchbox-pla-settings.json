@@ -1,0 +1,88 @@
+{
+  "slug": "creality-ender-3-v3-se-hatchbox-pla-settings",
+  "status": "completed",
+  "printer": {
+    "name": "Creality Ender 3 V3 SE",
+    "slug": "creality-ender-3-v3-se",
+    "vendor": "Creality",
+    "maxNozzleTempC": 260,
+    "maxBedTempC": 100,
+    "enclosed": false,
+    "extruderType": "Direct Drive",
+    "defaultNozzleMaterial": "Brass",
+    "maxVolumetricFlowBaseline": 15
+  },
+  "filament": {
+    "name": "Hatchbox PLA",
+    "slug": "hatchbox-pla",
+    "brand": "Hatchbox",
+    "materialType": "PLA",
+    "minNozzleTempC": 195,
+    "maxNozzleTempC": 215,
+    "minBedTempC": 50,
+    "maxBedTempC": 60,
+    "volumetricFlowLimitMm3s": 19,
+    "isAbrasive": false,
+    "isHygroscopic": false,
+    "requiresEnclosure": false
+  },
+  "deterministicMath": {
+    "recommendedNozzleTempC": 205,
+    "recommendedBedTempC": 55,
+    "effectiveVolumetricFlowMm3s": 15,
+    "calculatedMaxPrintSpeedMmS": 179,
+    "requiresHardenedNozzleUpgrade": false,
+    "requiresFilamentDryer": false,
+    "enclosureWarning": false
+  },
+  "generatedAt": "2026-12-09T20:25:40.407Z",
+  "compatibilityVerdict": "Optimal Match",
+  "heroSummary": "The Creality Ender 3 V3 SE handles Hatchbox PLA straight out of the box with exceptional reliability on its stock brass nozzle and open-frame layout. Supported by a volumetric flow limit of 15 mm³/s, the printer reliably achieves safe peak printing speeds up to 179 mm/s using standard layer heights.",
+  "retractionDistanceMm": 0.8,
+  "retractionSpeedMmS": 40,
+  "coolingFanMinPct": 100,
+  "coolingFanMaxPct": 100,
+  "firstLayerSpeedMmS": 30,
+  "bedSurfaceRecommendation": "Stock PC Spring Steel Sheet (Clean with Isopropyl Alcohol, no adhesive required)",
+  "slicerTweaks": [
+    "Set Max Volumetric Speed to 15 mm³/s under Filament Settings > Filament to cap flow rate safely within the hotend melt capacity.",
+    "Configure Retraction Length to 0.8 mm and Retraction Speed to 40 mm/s to match the 'Sprite' direct drive extruder characteristics.",
+    "Set Initial Layer Nozzle Temperature to 210°C and Other Layers to 205°C, with Bed Temperature steady at 55°C throughout.",
+    "Enable Pressure Advance (K-factor) calibration, targeting an initial starting value around 0.04 to sharpen corners at 179 mm/s."
+  ],
+  "troubleshootingMatrix": [
+    {
+      "issue": "Stringing and fine wisps across open travel moves",
+      "rootCause": "Nozzle temperature slightly too high or insufficient travel wipe on non-print moves.",
+      "exactFix": "Reduce nozzle temperature by 5°C to 200°C and enable 'Wipe while retracting' set to 1 mm in OrcaSlicer Extruder settings."
+    },
+    {
+      "issue": "First layer peeling or corner warping",
+      "rootCause": "Build plate contaminated with fingerprint oils or excessive Z-offset gap from stock auto-leveling.",
+      "exactFix": "Wash the build plate with warm dish soap and water, then micro-step the Z-offset down by 0.02-0.04 mm during the first layer."
+    },
+    {
+      "issue": "Extruder clicking and under-extrusion at high speeds",
+      "rootCause": "Volumetric flow rate exceeding hotend capacity on long continuous infill lines.",
+      "exactFix": "Ensure Max Volumetric Speed is locked at 15 mm³/s in OrcaSlicer or lower Outer Wall speed to 120 mm/s."
+    }
+  ],
+  "faq": [
+    {
+      "question": "Can I print Hatchbox PLA on the Ender 3 V3 SE without an enclosure?",
+      "answer": "Yes, PLA thrives in open-frame environments because it benefits from maximum ambient airflow to solidify quickly."
+    },
+    {
+      "question": "Does Hatchbox PLA require a hardened steel nozzle on the Ender 3 V3 SE?",
+      "answer": "No, standard Hatchbox PLA contains no abrasive fibers or particles, making the stock brass nozzle ideal for superior thermal conductivity."
+    },
+    {
+      "question": "What is the absolute maximum print speed achievable for this pairing?",
+      "answer": "At a 0.2mm layer height and 0.42mm extrusion width, the stock hotend flow limit of 15 mm³/s caps your safe speed at approximately 179 mm/s."
+    },
+    {
+      "question": "Do I need to apply glue stick or hairspray to the stock bed for Hatchbox PLA?",
+      "answer": "No, the stock PC-coated spring steel sheet provides excellent adhesion for PLA at 55°C when cleaned properly with Isopropyl Alcohol."
+    }
+  ]
+}

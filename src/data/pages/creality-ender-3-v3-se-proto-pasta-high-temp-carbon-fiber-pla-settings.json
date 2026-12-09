@@ -1,0 +1,88 @@
+{
+  "slug": "creality-ender-3-v3-se-proto-pasta-high-temp-carbon-fiber-pla-settings",
+  "status": "completed",
+  "printer": {
+    "name": "Creality Ender 3 V3 SE",
+    "slug": "creality-ender-3-v3-se",
+    "vendor": "Creality",
+    "maxNozzleTempC": 260,
+    "maxBedTempC": 100,
+    "enclosed": false,
+    "extruderType": "Direct Drive",
+    "defaultNozzleMaterial": "Brass",
+    "maxVolumetricFlowBaseline": 15
+  },
+  "filament": {
+    "name": "Proto-pasta High Temp Carbon Fiber PLA",
+    "slug": "proto-pasta-high-temp-carbon-fiber-pla",
+    "brand": "Proto-pasta",
+    "materialType": "PLA-CF",
+    "minNozzleTempC": 210,
+    "maxNozzleTempC": 230,
+    "minBedTempC": 55,
+    "maxBedTempC": 65,
+    "volumetricFlowLimitMm3s": 13,
+    "isAbrasive": true,
+    "isHygroscopic": true,
+    "requiresEnclosure": false
+  },
+  "deterministicMath": {
+    "recommendedNozzleTempC": 220,
+    "recommendedBedTempC": 60,
+    "effectiveVolumetricFlowMm3s": 13,
+    "calculatedMaxPrintSpeedMmS": 155,
+    "requiresHardenedNozzleUpgrade": true,
+    "requiresFilamentDryer": true,
+    "enclosureWarning": false
+  },
+  "generatedAt": "2026-12-09T20:31:02.581Z",
+  "compatibilityVerdict": "Requires Upgrade",
+  "heroSummary": "The Creality Ender 3 V3 SE requires a hardened steel nozzle upgrade to handle abrasive Proto-pasta High Temp Carbon Fiber PLA without rapidly destroying the stock brass orifice. Once upgraded, it reliably achieves print speeds up to 155 mm/s capped by a safe volumetric flow limit of 13 mm³/s.",
+  "retractionDistanceMm": 0.8,
+  "retractionSpeedMmS": 40,
+  "coolingFanMinPct": 60,
+  "coolingFanMaxPct": 90,
+  "firstLayerSpeedMmS": 30,
+  "bedSurfaceRecommendation": "Textured PEI Plate cleaned with Isopropyl Alcohol (Glue stick optional as a protective release barrier)",
+  "slicerTweaks": [
+    "Set the Filament Max Volumetric Speed cap to 13 mm³/s in OrcaSlicer to prevent under-extrusion during high-speed segments.",
+    "Increase default nozzle temperature to 225°C to offset the lower thermal conductivity of the required hardened steel nozzle.",
+    "Set Retraction Distance to 0.8 mm and Retraction Speed to 40 mm/s on the Sprite direct drive extruder to minimize stringing without risking clogs.",
+    "Set Wall Generator to Arachne and set minimum layer height to 0.16 mm to prevent carbon fiber clumping across thin wall paths."
+  ],
+  "troubleshootingMatrix": [
+    {
+      "issue": "Rapid nozzle bore enlargement and inconsistent extrusion widths",
+      "rootCause": "Abrasive carbon fibers grinding away the soft factory-installed brass nozzle orifice during sustained extrusion.",
+      "exactFix": "Replace the stock brass nozzle with a hardened steel or copper-alloy hardened tip nozzle rated for composite materials."
+    },
+    {
+      "issue": "Intermittent hotend clogging during high-detail or low-speed layers",
+      "rootCause": "Short carbon fiber particles aggregating in the melt zone combined with heat creep inside the low-velocity heat sink.",
+      "exactFix": "Keep layer heights at or above 0.16 mm, purge with standard PLA after prints, and maintain volumetric flow above 3 mm³/s."
+    },
+    {
+      "issue": "Poor layer-to-layer adhesion resulting in brittle structural parts",
+      "rootCause": "Suspended carbon fibers inhibiting polymer entanglement when cooled too rapidly by the part cooling fan.",
+      "exactFix": "Lower maximum cooling fan speed to 70% in OrcaSlicer and increase print temperature by 5°C to 225°C-230°C."
+    }
+  ],
+  "faq": [
+    {
+      "question": "Can I print Proto-pasta HTPLA-CF using the stock Ender 3 V3 SE brass nozzle?",
+      "answer": "No. The abrasive milled carbon fibers will erode a brass nozzle's 0.4 mm orifice within a single spool, causing severe over-extrusion and surface degradation. Install a hardened steel nozzle first."
+    },
+    {
+      "question": "Does Proto-pasta High Temp Carbon Fiber PLA require an enclosure on the Ender 3 V3 SE?",
+      "answer": "No. HTPLA-CF is a modified PLA base that prints exceptionally well in open-air environments with minimal warping, making the open-frame Ender 3 V3 SE completely suitable."
+    },
+    {
+      "question": "How do I achieve the high heat deflection temperature advertised by Proto-pasta?",
+      "answer": "You must post-anneal the printed parts in an oven at 95°C to 110°C for roughly 30 to 60 minutes to promote crystallization, which raises thermal resistance up to 140°C."
+    },
+    {
+      "question": "Do I need to dry this filament before feeding it into the direct drive extruder?",
+      "answer": "Yes. Carbon fiber fillers accelerate moisture absorption through capillary action. Dry the spool in a filament dryer at 45°C to 50°C for 4 to 6 hours before printing for optimal surface finish."
+    }
+  ]
+}

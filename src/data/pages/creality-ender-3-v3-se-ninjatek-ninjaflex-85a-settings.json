@@ -1,0 +1,88 @@
+{
+  "slug": "creality-ender-3-v3-se-ninjatek-ninjaflex-85a-settings",
+  "status": "completed",
+  "printer": {
+    "name": "Creality Ender 3 V3 SE",
+    "slug": "creality-ender-3-v3-se",
+    "vendor": "Creality",
+    "maxNozzleTempC": 260,
+    "maxBedTempC": 100,
+    "enclosed": false,
+    "extruderType": "Direct Drive",
+    "defaultNozzleMaterial": "Brass",
+    "maxVolumetricFlowBaseline": 15
+  },
+  "filament": {
+    "name": "NinjaTek NinjaFlex 85A",
+    "slug": "ninjatek-ninjaflex-85a",
+    "brand": "NinjaTek",
+    "materialType": "TPU 85A",
+    "minNozzleTempC": 225,
+    "maxNozzleTempC": 240,
+    "minBedTempC": 40,
+    "maxBedTempC": 55,
+    "volumetricFlowLimitMm3s": 2.8,
+    "isAbrasive": false,
+    "isHygroscopic": true,
+    "requiresEnclosure": false
+  },
+  "deterministicMath": {
+    "recommendedNozzleTempC": 233,
+    "recommendedBedTempC": 48,
+    "effectiveVolumetricFlowMm3s": 2.8,
+    "calculatedMaxPrintSpeedMmS": 33,
+    "requiresHardenedNozzleUpgrade": false,
+    "requiresFilamentDryer": true,
+    "enclosureWarning": false
+  },
+  "generatedAt": "2026-12-09T20:31:55.782Z",
+  "compatibilityVerdict": "Optimal Match",
+  "heroSummary": "The Creality Ender 3 V3 SE handles NinjaTek NinjaFlex 85A out of the box thanks to its 'Sprite' direct drive extruder, provided volumetric speeds remain strictly capped. Keep print speeds limited to a safe maximum of 33 mm/s (max volumetric flow 2.8 mm³/s) to prevent the ultra-flexible 85A filament from buckling past the drive gears.",
+  "retractionDistanceMm": 0.8,
+  "retractionSpeedMmS": 25,
+  "coolingFanMinPct": 30,
+  "coolingFanMaxPct": 60,
+  "firstLayerSpeedMmS": 15,
+  "bedSurfaceRecommendation": "Stock PC Spring Steel Sheet with Glue Stick or Blue Painter's Tape release agent (never print directly on bare PEI/PC)",
+  "slicerTweaks": [
+    "Set Max Volumetric Speed limit to 2.8 mm³/s under Filament Settings > Filament to automatically cap extrusion flow across all line types.",
+    "Disable 'Reduce infill retraction' and enable 'Avoid crossing walls' (Max detour length: 0) to minimize messy stringing and oozing across travel paths.",
+    "Lower outer wall and inner wall speeds uniformly to 30 mm/s and first layer speed to 15 mm/s to eliminate backpressure spikes.",
+    "Set Pressure Advance to disabled (0.0) or tune conservatively down to 0.02s, as aggressive linear advance causes filament binding in flexible paths."
+  ],
+  "troubleshootingMatrix": [
+    {
+      "issue": "Filament wrapping around the extruder gears or jamming before the heatbreak",
+      "rootCause": "Excessive print speed, aggressive retraction, or backpressure forcing flexible 85A TPU into the gaps of the drive housing.",
+      "exactFix": "Reduce print speed below 33 mm/s, lower retraction distance to 0.6–0.8 mm at 25 mm/s, and verify nozzle temperature is at least 230°C."
+    },
+    {
+      "issue": "Severe stringing, cobwebbing, and heavy oozing during travel moves",
+      "rootCause": "Moisture absorption in hygroscopic TPU and excessive hotend temperatures causing fluid melt-pool leakage.",
+      "exactFix": "Dry the filament spool at 55°C for 6 to 8 hours before printing, enable 'Avoid crossing perimeters', and reduce nozzle temperature by 5°C."
+    },
+    {
+      "issue": "Print permanently fusing to the build plate, tearing the coating upon removal",
+      "rootCause": "Direct molecular bonding between molten TPU elastomer and the porous PC/PEI build sheet surface.",
+      "exactFix": "Apply an even layer of PVA glue stick or blue painter's tape to act as a sacrificial release interface, and let the bed cool fully before removal."
+    }
+  ],
+  "faq": [
+    {
+      "question": "Can the stock Ender 3 V3 SE extruder print flexible filaments as soft as 85A?",
+      "answer": "Yes, the direct drive 'Sprite' extruder has a constrained filament path capable of feeding 85A TPU, but print speeds must stay at or below 33 mm/s."
+    },
+    {
+      "question": "Do I need to upgrade to a hardened steel nozzle to print NinjaFlex 85A?",
+      "answer": "No, standard NinjaFlex 85A is non-abrasive, so the stock Ender 3 V3 SE brass nozzle is completely compatible and delivers superior thermal conductivity."
+    },
+    {
+      "question": "Why is a glue stick required if TPU adheres well to the bed?",
+      "answer": "Glue stick acts as a release agent rather than an adhesive; TPU can chemically bond to the stock PC bed coating and permanently damage the build plate upon removal."
+    },
+    {
+      "question": "Can I use high-speed input shaping and input acceleration with NinjaFlex?",
+      "answer": "No, flexible 85A acts as a dampener inside the hotend; keep acceleration capped between 500-1000 mm/s² to prevent extrusion lag and buckling."
+    }
+  ]
+}

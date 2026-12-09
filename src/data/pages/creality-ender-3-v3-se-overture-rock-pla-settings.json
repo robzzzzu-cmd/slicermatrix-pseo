@@ -1,0 +1,88 @@
+{
+  "slug": "creality-ender-3-v3-se-overture-rock-pla-settings",
+  "status": "completed",
+  "printer": {
+    "name": "Creality Ender 3 V3 SE",
+    "slug": "creality-ender-3-v3-se",
+    "vendor": "Creality",
+    "maxNozzleTempC": 260,
+    "maxBedTempC": 100,
+    "enclosed": false,
+    "extruderType": "Direct Drive",
+    "defaultNozzleMaterial": "Brass",
+    "maxVolumetricFlowBaseline": 15
+  },
+  "filament": {
+    "name": "Overture Rock PLA",
+    "slug": "overture-rock-pla",
+    "brand": "Overture",
+    "materialType": "Matte PLA",
+    "minNozzleTempC": 195,
+    "maxNozzleTempC": 220,
+    "minBedTempC": 50,
+    "maxBedTempC": 60,
+    "volumetricFlowLimitMm3s": 16,
+    "isAbrasive": true,
+    "isHygroscopic": false,
+    "requiresEnclosure": false
+  },
+  "deterministicMath": {
+    "recommendedNozzleTempC": 208,
+    "recommendedBedTempC": 55,
+    "effectiveVolumetricFlowMm3s": 15,
+    "calculatedMaxPrintSpeedMmS": 179,
+    "requiresHardenedNozzleUpgrade": true,
+    "requiresFilamentDryer": false,
+    "enclosureWarning": false
+  },
+  "generatedAt": "2026-12-09T20:20:36.123Z",
+  "compatibilityVerdict": "Requires Upgrade",
+  "heroSummary": "The Creality Ender 3 V3 SE can comfortably achieve up to 179 mm/s using a 15 mm³/s volumetric flow limit with Overture Rock PLA. However, because the mineral particles in this stone-effect filament are abrasive, you must replace the stock brass nozzle with a hardened steel or bi-metal nozzle before prolonged printing.",
+  "retractionDistanceMm": 0.8,
+  "retractionSpeedMmS": 40,
+  "coolingFanMinPct": 80,
+  "coolingFanMaxPct": 100,
+  "firstLayerSpeedMmS": 30,
+  "bedSurfaceRecommendation": "Textured PC/PEI Spring Steel Sheet (cleaned with Isopropyl Alcohol, no adhesive required)",
+  "slicerTweaks": [
+    "Set 'Max volumetric speed' to 15 mm³/s under the Filament > Advanced tab to prevent extruder skipping at high speeds.",
+    "Adjust 'Nozzle Temperature' to 208°C for all layers (or 212°C if using a hardened steel nozzle to account for lower thermal conductivity).",
+    "Configure Retraction Length to 0.8 mm and Retraction Speed to 40 mm/s to match the 'Sprite' direct drive extruder characteristics.",
+    "Enable 'Scarf joint seam' under Quality > Seam to eliminate visible layer start/stops on the matte textured surface."
+  ],
+  "troubleshootingMatrix": [
+    {
+      "issue": "Rapid nozzle wear and inconsistent extrusion over time",
+      "rootCause": "Overture Rock PLA contains abrasive stone/mineral powder additives that erode the stock brass nozzle orifice rapidly.",
+      "exactFix": "Install a hardened steel or wear-resistant nozzle and increase print temperature by 5°C to compensate for lower thermal conductivity."
+    },
+    {
+      "issue": "Intermittent nozzle clogging during fine detail printing",
+      "rootCause": "Mineral inclusions can aggregate in standard 0.4mm nozzles during low-speed, high-retraction movements.",
+      "exactFix": "Increase layer height to 0.2mm or higher, reduce retraction count, or step up to a 0.6mm hardened steel nozzle for flawless particle passage."
+    },
+    {
+      "issue": "Weak interlayer bonding / brittle printed parts",
+      "rootCause": "Matte additives and mineral fillers reduce polymer chain fusion when cooled too rapidly or printed too cold.",
+      "exactFix": "Increase nozzle temperature by 5-8°C (up to 215°C) and reduce cooling fan speed to 70-80% on structural models."
+    }
+  ],
+  "faq": [
+    {
+      "question": "Can I print Overture Rock PLA using the stock brass nozzle on the Ender 3 V3 SE?",
+      "answer": "You can print a single small test, but the rock/mineral additives are abrasive and will rapidly enlarge and deform the stock brass nozzle orifice. A hardened steel nozzle upgrade is strongly recommended."
+    },
+    {
+      "question": "Does Overture Rock PLA require an enclosure on the Ender 3 V3 SE?",
+      "answer": "No, it is a modified PLA base material and prints perfectly in an open-frame environment without warping or draft-related cracking."
+    },
+    {
+      "question": "Why is the calculated max print speed capped at 179 mm/s?",
+      "answer": "With a standard 0.4mm nozzle, 0.42mm extrusion width, and 0.2mm layer height, 179 mm/s fully saturates the Ender 3 V3 SE hotend's reliable flow limit of 15 mm³/s."
+    },
+    {
+      "question": "Do I need to dry Overture Rock PLA before running a print?",
+      "answer": "PLA is not aggressively hygroscopic, so standard indoor storage is usually fine; however, if left exposed in humid environments, drying at 45°C for 4-6 hours improves stringing and surface consistency."
+    }
+  ]
+}

@@ -1,0 +1,88 @@
+{
+  "slug": "creality-ender-3-v3-se-sunlu-high-speed-pla-settings",
+  "status": "completed",
+  "printer": {
+    "name": "Creality Ender 3 V3 SE",
+    "slug": "creality-ender-3-v3-se",
+    "vendor": "Creality",
+    "maxNozzleTempC": 260,
+    "maxBedTempC": 100,
+    "enclosed": false,
+    "extruderType": "Direct Drive",
+    "defaultNozzleMaterial": "Brass",
+    "maxVolumetricFlowBaseline": 15
+  },
+  "filament": {
+    "name": "Sunlu High Speed PLA",
+    "slug": "sunlu-high-speed-pla",
+    "brand": "Sunlu",
+    "materialType": "HS-PLA",
+    "minNozzleTempC": 210,
+    "maxNozzleTempC": 235,
+    "minBedTempC": 55,
+    "maxBedTempC": 65,
+    "volumetricFlowLimitMm3s": 26,
+    "isAbrasive": false,
+    "isHygroscopic": false,
+    "requiresEnclosure": false
+  },
+  "deterministicMath": {
+    "recommendedNozzleTempC": 223,
+    "recommendedBedTempC": 60,
+    "effectiveVolumetricFlowMm3s": 15,
+    "calculatedMaxPrintSpeedMmS": 179,
+    "requiresHardenedNozzleUpgrade": false,
+    "requiresFilamentDryer": false,
+    "enclosureWarning": false
+  },
+  "generatedAt": "2026-12-09T20:23:09.491Z",
+  "compatibilityVerdict": "Optimal Match",
+  "heroSummary": "The Creality Ender 3 V3 SE handles Sunlu High Speed PLA out of the box with zero hardware upgrades needed, operating comfortably on the stock brass nozzle and open-frame layout. At its volumetric limit of 15 mm³/s, the system reliably achieves a safe maximum print speed of 179 mm/s at standard 0.2mm layer heights.",
+  "retractionDistanceMm": 0.8,
+  "retractionSpeedMmS": 40,
+  "coolingFanMinPct": 80,
+  "coolingFanMaxPct": 100,
+  "firstLayerSpeedMmS": 35,
+  "bedSurfaceRecommendation": "Stock textured PC spring steel sheet or Textured PEI Plate cleaned with 99% Isopropyl Alcohol (no adhesive required).",
+  "slicerTweaks": [
+    "Set Maximum Volumetric Speed to 15 mm³/s under Filament Settings > Advanced to prevent under-extrusion at high print velocities.",
+    "Configure Outer Wall Speed to 120 mm/s and Inner Wall/Infill Speed to 179 mm/s to balance surface finish with peak throughput.",
+    "Enable Pressure Advance in OrcaSlicer with a calibrated value of approximately 0.042s tailored for the Sprite direct drive extruder.",
+    "Set Part Cooling Fan to 0% for the first 2 layers, ramping linearly to 100% by layer 4 to guarantee bed adhesion and prevent thermal warping."
+  ],
+  "troubleshootingMatrix": [
+    {
+      "issue": "Corner rounding and blobbing during directional transitions",
+      "rootCause": "High flow rate coupled with uncalibrated Pressure Advance causing pressure buildup in the nozzle before decelerations.",
+      "exactFix": "Run OrcaSlicer Pressure Advance Line or Pattern calibration and set the resulting value (typically 0.038 - 0.046) in the filament override profile."
+    },
+    {
+      "issue": "Intermittent under-extrusion or clicking extruder gear on long infill runs",
+      "rootCause": "Print speed exceeding the hotend melt capacity beyond the safe limit of 15 mm³/s or printing below 220°C.",
+      "exactFix": "Cap volumetric flow strictly to 15 mm³/s and increase nozzle temperature to 223°C-225°C to lower melt viscosity."
+    },
+    {
+      "issue": "Fine wispy stringing across open travels",
+      "rootCause": "Sunlu HS-PLA has lower melt viscosity than standard PLA and drools if travel acceleration or retraction distance is insufficient.",
+      "exactFix": "Tune retraction distance to 0.8 mm at 40 mm/s, enable Z-hop type Normal at 0.2 mm, and set travel speed to 250 mm/s."
+    }
+  ],
+  "faq": [
+    {
+      "question": "Do I need an enclosure to print Sunlu High Speed PLA on the Ender 3 V3 SE?",
+      "answer": "No, Sunlu HS-PLA is formulated for low shrinkage and requires an open-frame printer with high airflow; an enclosure will induce heat creep and cause premature clogs in the hotend."
+    },
+    {
+      "question": "Does Sunlu High Speed PLA require a hardened steel nozzle?",
+      "answer": "No, standard Sunlu HS-PLA is non-abrasive, making the stock brass 0.4mm nozzle on the Ender 3 V3 SE ideal due to its superior thermal conductivity."
+    },
+    {
+      "question": "Why am I capped at 179 mm/s if the filament advertises speeds up to 300 mm/s or higher?",
+      "answer": "The 179 mm/s limit is bound by the Ender 3 V3 SE stock hotend maximum flow capacity of 15 mm³/s at a 0.2mm layer height and 0.42mm line width, not the filament itself."
+    },
+    {
+      "question": "What bed temperature provides optimal adhesion for this filament on the stock bed?",
+      "answer": "A bed temperature of 60°C delivers maximum grip to the stock PC spring sheet during the print and allows effortless self-release once cooled below 35°C."
+    }
+  ]
+}

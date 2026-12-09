@@ -1,0 +1,88 @@
+{
+  "slug": "creality-ender-3-v3-se-prusament-petg-settings",
+  "status": "completed",
+  "printer": {
+    "name": "Creality Ender 3 V3 SE",
+    "slug": "creality-ender-3-v3-se",
+    "vendor": "Creality",
+    "maxNozzleTempC": 260,
+    "maxBedTempC": 100,
+    "enclosed": false,
+    "extruderType": "Direct Drive",
+    "defaultNozzleMaterial": "Brass",
+    "maxVolumetricFlowBaseline": 15
+  },
+  "filament": {
+    "name": "Prusament PETG",
+    "slug": "prusament-petg",
+    "brand": "Prusament",
+    "materialType": "PETG",
+    "minNozzleTempC": 240,
+    "maxNozzleTempC": 255,
+    "minBedTempC": 75,
+    "maxBedTempC": 90,
+    "volumetricFlowLimitMm3s": 15,
+    "isAbrasive": false,
+    "isHygroscopic": true,
+    "requiresEnclosure": false
+  },
+  "deterministicMath": {
+    "recommendedNozzleTempC": 248,
+    "recommendedBedTempC": 83,
+    "effectiveVolumetricFlowMm3s": 15,
+    "calculatedMaxPrintSpeedMmS": 179,
+    "requiresHardenedNozzleUpgrade": false,
+    "requiresFilamentDryer": true,
+    "enclosureWarning": false
+  },
+  "generatedAt": "2026-12-09T20:24:32.770Z",
+  "compatibilityVerdict": "Optimal Match",
+  "heroSummary": "The Creality Ender 3 V3 SE handles Prusament PETG straight out of the box with its stock brass nozzle and open frame design. With a maximum volumetric flow rate of 15 mm³/s, the system reliably achieves printing speeds up to 179 mm/s at standard 0.2mm layer heights.",
+  "retractionDistanceMm": 0.8,
+  "retractionSpeedMmS": 40,
+  "coolingFanMinPct": 20,
+  "coolingFanMaxPct": 50,
+  "firstLayerSpeedMmS": 30,
+  "bedSurfaceRecommendation": "Textured PEI plate or stock PC sheet with PVA glue stick applied as a sacrificial release agent",
+  "slicerTweaks": [
+    "Set Max Volumetric Speed to 15 mm³/s in Filament Settings to automatically cap volumetric throughput to Creality hotend limits.",
+    "Enable 'Avoid Crossing Walls' (Travel settings) to minimize PETG stringing and nozzle whisker drag across outer perimeters.",
+    "Set First Layer Line Width to 0.5 mm and First Layer Height to 0.24 mm to avoid excessive squish and nozzle dragging in PETG.",
+    "Configure Z-hop when retracting to 0.2 mm with type set to 'Spiral' to avoid knocking delicate infill structures."
+  ],
+  "troubleshootingMatrix": [
+    {
+      "issue": "Severe bed tearing or permanent adhesion on stock PC sheet",
+      "rootCause": "PETG bonds molecularly to raw Polycarbonate (PC) and PEI surfaces when compressed directly at high bed temperatures.",
+      "exactFix": "Apply a uniform thin layer of washable glue stick to serve as a release boundary and increase Z-offset by +0.02 mm to lay filament rather than squish it."
+    },
+    {
+      "issue": "Fine hair-like stringing and nozzle buildup",
+      "rootCause": "PETG's hygroscopic nature combined with excessive hotend temperature or inadequate retraction travel wiping.",
+      "exactFix": "Dry filament at 65°C for 6 hours, lower nozzle temperature from 255°C down to 245°C, and enable Wipe while Retracting with 2 mm wipe distance."
+    },
+    {
+      "issue": "Interlayer separation and poor layer adhesion on functional parts",
+      "rootCause": "Part cooling fan running too fast, rapidly quenching extruded PETG before polymer chains can interlock.",
+      "exactFix": "Cap maximum cooling fan speed at 40% to 50% and keep fan speed at 0% for the first 3 layers."
+    }
+  ],
+  "faq": [
+    {
+      "question": "Can the Ender 3 V3 SE stock PTFE-lined or all-metal hotend withstand 248°C printing?",
+      "answer": "Yes. The Ender 3 V3 SE hotend is factory-rated up to 260°C, safely allowing 248°C Prusament PETG printing without exceeding thermal limits."
+    },
+    {
+      "question": "Do I need an enclosure to print Prusament PETG on the Ender 3 V3 SE?",
+      "answer": "No. PETG has low thermal shrinkage compared to ABS/ASA, so it prints reliably in open-air environments shielded from direct ambient drafts."
+    },
+    {
+      "question": "Why does PETG stick too strongly to the stock Ender 3 V3 SE build surface?",
+      "answer": "The stock PC spring steel bed creates an aggressive chemical bond with molten PETG. Always use PVA glue stick or switch to textured PEI to avoid gouging the plate."
+    },
+    {
+      "question": "What Pressure Advance value should I start with for Prusament PETG on the Sprite SE extruder?",
+      "answer": "Start with a Pressure Advance value between 0.035 and 0.045 s in OrcaSlicer to ensure sharp corners and eliminate bulging after retractions."
+    }
+  ]
+}

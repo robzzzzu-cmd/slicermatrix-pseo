@@ -1,0 +1,88 @@
+{
+  "slug": "creality-ender-3-v3-ke-eryone-silk-pla-settings",
+  "status": "completed",
+  "printer": {
+    "name": "Creality Ender 3 V3 KE",
+    "slug": "creality-ender-3-v3-ke",
+    "vendor": "Creality",
+    "maxNozzleTempC": 300,
+    "maxBedTempC": 100,
+    "enclosed": false,
+    "extruderType": "Direct Drive",
+    "defaultNozzleMaterial": "Brass",
+    "maxVolumetricFlowBaseline": 22
+  },
+  "filament": {
+    "name": "Eryone Silk PLA",
+    "slug": "eryone-silk-pla",
+    "brand": "Eryone",
+    "materialType": "Silk PLA",
+    "minNozzleTempC": 205,
+    "maxNozzleTempC": 225,
+    "minBedTempC": 55,
+    "maxBedTempC": 65,
+    "volumetricFlowLimitMm3s": 12,
+    "isAbrasive": false,
+    "isHygroscopic": false,
+    "requiresEnclosure": false
+  },
+  "deterministicMath": {
+    "recommendedNozzleTempC": 215,
+    "recommendedBedTempC": 60,
+    "effectiveVolumetricFlowMm3s": 12,
+    "calculatedMaxPrintSpeedMmS": 143,
+    "requiresHardenedNozzleUpgrade": false,
+    "requiresFilamentDryer": false,
+    "enclosureWarning": false
+  },
+  "generatedAt": "2026-12-09T20:37:16.413Z",
+  "compatibilityVerdict": "Optimal Match",
+  "heroSummary": "The Creality Ender 3 V3 KE is natively equipped to print Eryone Silk PLA directly out of the box using its stock brass nozzle and direct drive extruder. Operating at a volumetric flow limit of 12 mm³/s caps the safe print speed to 143 mm/s to preserve silk sheen and prevent inter-layer weakness.",
+  "retractionDistanceMm": 0.8,
+  "retractionSpeedMmS": 40,
+  "coolingFanMinPct": 80,
+  "coolingFanMaxPct": 100,
+  "firstLayerSpeedMmS": 35,
+  "bedSurfaceRecommendation": "Textured PEI Plate (no adhesive required; clean with warm water and dish soap)",
+  "slicerTweaks": [
+    "Cap the Max Volumetric Speed at 12 mm³/s in the filament profile to prevent under-extrusion and matte banding.",
+    "Set outer wall speed to 60-80 mm/s to maintain a consistent high-gloss metallic finish across all exterior surfaces.",
+    "Increase nozzle temperature to 215°C across all layers to counteract the thermal drop during high acceleration movements.",
+    "Enable Wipe While Retracting with a distance of 1.0 mm to mitigate fine silk PLA stringing and nozzle oozing."
+  ],
+  "troubleshootingMatrix": [
+    {
+      "issue": "Dull or matte finish instead of high silk gloss",
+      "rootCause": "Excessive printing speed or insufficient extrusion temperature, which disrupts the elastomer alignment responsible for the silk sheen.",
+      "exactFix": "Reduce outer wall speed to 60 mm/s and raise nozzle temperature to 220°C."
+    },
+    {
+      "issue": "Brittle parts and poor layer adhesion (delamination)",
+      "rootCause": "Silk PLA additives reduce layer bonding strength when printed too cold or over-cooled at higher speeds.",
+      "exactFix": "Set print temperature to 215-220°C, lower minimum fan speed to 70%, and ensure volumetric flow remains below 12 mm³/s."
+    },
+    {
+      "issue": "Stringing and micro-blobs across travels",
+      "rootCause": "Direct drive retraction tuned too short or ooze due to moisture and thermal expansion of the modified PLA blend.",
+      "exactFix": "Set retraction distance to 0.8 mm at 40 mm/s, enable 1 mm retraction wipe, and enable z-hop only over printed surfaces."
+    }
+  ],
+  "faq": [
+    {
+      "question": "Can the Creality Ender 3 V3 KE print Eryone Silk PLA at its advertised 500 mm/s top speed?",
+      "answer": "No. Silk PLA has a lower melt flow index and requires higher heat dwell time; capping speed at 143 mm/s (12 mm³/s flow) ensures proper sheen and structural integrity."
+    },
+    {
+      "question": "Do I need an enclosure or a hardened steel nozzle for Eryone Silk PLA?",
+      "answer": "No. Silk PLA does not contain abrasive fibers, making the stock brass nozzle ideal. Additionally, an enclosure is not recommended because ambient heat can lead to heat creep."
+    },
+    {
+      "question": "Why does my print look glossy in some sections but matte in others?",
+      "answer": "Inconsistent print speeds cause uneven cooling rates. Standardize your inner wall, outer wall, and top surface speeds within 10-15% of each other in OrcaSlicer to achieve uniform gloss."
+    },
+    {
+      "question": "What is the best bed temperature to avoid warping on the PEI spring steel sheet?",
+      "answer": "Set the bed temperature to 60°C for all layers. Clean the textured PEI surface thoroughly with dish soap and warm water to eliminate skin oils."
+    }
+  ]
+}

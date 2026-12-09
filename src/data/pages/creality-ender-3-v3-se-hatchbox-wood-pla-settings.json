@@ -1,0 +1,88 @@
+{
+  "slug": "creality-ender-3-v3-se-hatchbox-wood-pla-settings",
+  "status": "completed",
+  "printer": {
+    "name": "Creality Ender 3 V3 SE",
+    "slug": "creality-ender-3-v3-se",
+    "vendor": "Creality",
+    "maxNozzleTempC": 260,
+    "maxBedTempC": 100,
+    "enclosed": false,
+    "extruderType": "Direct Drive",
+    "defaultNozzleMaterial": "Brass",
+    "maxVolumetricFlowBaseline": 15
+  },
+  "filament": {
+    "name": "Hatchbox Wood PLA",
+    "slug": "hatchbox-wood-pla",
+    "brand": "Hatchbox",
+    "materialType": "Wood PLA",
+    "minNozzleTempC": 195,
+    "maxNozzleTempC": 220,
+    "minBedTempC": 50,
+    "maxBedTempC": 60,
+    "volumetricFlowLimitMm3s": 11,
+    "isAbrasive": true,
+    "isHygroscopic": true,
+    "requiresEnclosure": false
+  },
+  "deterministicMath": {
+    "recommendedNozzleTempC": 208,
+    "recommendedBedTempC": 55,
+    "effectiveVolumetricFlowMm3s": 11,
+    "calculatedMaxPrintSpeedMmS": 131,
+    "requiresHardenedNozzleUpgrade": true,
+    "requiresFilamentDryer": true,
+    "enclosureWarning": false
+  },
+  "generatedAt": "2026-12-09T20:28:07.694Z",
+  "compatibilityVerdict": "Requires Upgrade",
+  "heroSummary": "The Creality Ender 3 V3 SE can comfortably print Hatchbox Wood PLA at speeds up to 131 mm/s capped by an 11 mm³/s volumetric flow limit. However, the stock brass nozzle will quickly erode from the wood fiber particulate, requiring an immediate upgrade to a hardened steel nozzle (ideally 0.5mm or 0.6mm to prevent clogs).",
+  "retractionDistanceMm": 0.8,
+  "retractionSpeedMmS": 40,
+  "coolingFanMinPct": 80,
+  "coolingFanMaxPct": 100,
+  "firstLayerSpeedMmS": 30,
+  "bedSurfaceRecommendation": "Textured PEI Plate cleaned with isopropyl alcohol; no additional adhesives required.",
+  "slicerTweaks": [
+    "Set Maximum Volumetric Speed to 11 mm³/s in the Filament Settings to automatically cap print head velocity within safe melt-zone limits.",
+    "Enable 'Avoid Crossing Walls' and set 'Max Detour Length' to reduce stringing and ooze over exterior surfaces caused by porous wood fibers.",
+    "Set Seam Position to 'Aligned' or 'Rear' with 'Scarf Joint Seam' enabled to hide the naturally visible retraction points on organic-filled filaments.",
+    "Set Line Width to 0.44 mm (or 0.6 mm if upgrading to a 0.6mm hardened nozzle) to ensure continuous, clog-free particulate flow."
+  ],
+  "troubleshootingMatrix": [
+    {
+      "issue": "Nozzle Clogging / Extruder Clicking",
+      "rootCause": "Wood particulate accumulation aggregating at the bottleneck of the standard 0.4mm nozzle or filament baking during long dwell times.",
+      "exactFix": "Increase printing temperature by 5°C (to 213°C), purge thoroughly with cleaning filament, and upgrade to a 0.5mm or 0.6mm hardened steel nozzle."
+    },
+    {
+      "issue": "Severe Oozing and Fuzzy Stringing",
+      "rootCause": "Hatchbox Wood PLA absorbs ambient humidity rapidly, causing boiling moisture and low-viscosity drool across travel paths.",
+      "exactFix": "Dehydrate the spool in a filament dryer at 50°C for 6 to 8 hours, then set retraction distance to 0.8mm at 40 mm/s with 100% part cooling."
+    },
+    {
+      "issue": "Weak Layer Adhesion / Brittle Parts",
+      "rootCause": "Wood fibers inhibit inter-layer polymer diffusion, aggravated by excessive cooling or printing below optimal melt temperature.",
+      "exactFix": "Raise hotend temperature to 215°C, reduce layer cooling fan to 70% for dense solid layers, and lower outer wall speed to 60 mm/s."
+    }
+  ],
+  "faq": [
+    {
+      "question": "Can I print Hatchbox Wood PLA with the stock Ender 3 V3 SE brass nozzle?",
+      "answer": "Technically yes for a few small prints, but the wood fibers are abrasive and will rapidly enlarge and distort the soft brass orifice, ruining extrusion accuracy. A hardened steel nozzle is strongly recommended."
+    },
+    {
+      "question": "Is a 0.4mm nozzle safe, or should I switch to a 0.6mm nozzle?",
+      "answer": "Hatchbox Wood PLA can pass through a 0.4mm nozzle, but particulate clumps carry a moderate clog risk. Upgrading to a 0.6mm hardened steel nozzle virtually eliminates clogging and provides a richer, natural wood grain finish."
+    },
+    {
+      "question": "Can I stain or sand prints made with Hatchbox Wood PLA?",
+      "answer": "Yes. Hatchbox Wood PLA contains real wood particles and responds exceptionally well to 120-400 grit sandpaper, wood filler, and oil-based or gel wood stains."
+    },
+    {
+      "question": "Does printing Hatchbox Wood PLA require an enclosure on the Ender 3 V3 SE?",
+      "answer": "No. Wood PLA is a modified PLA base that suffers minimal thermal shrinkage, making the open-frame design of the Ender 3 V3 SE optimal while preventing heat creep."
+    }
+  ]
+}

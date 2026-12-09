@@ -1,0 +1,88 @@
+{
+  "slug": "creality-ender-3-v3-ke-sunlu-petg-settings",
+  "status": "completed",
+  "printer": {
+    "name": "Creality Ender 3 V3 KE",
+    "slug": "creality-ender-3-v3-ke",
+    "vendor": "Creality",
+    "maxNozzleTempC": 300,
+    "maxBedTempC": 100,
+    "enclosed": false,
+    "extruderType": "Direct Drive",
+    "defaultNozzleMaterial": "Brass",
+    "maxVolumetricFlowBaseline": 22
+  },
+  "filament": {
+    "name": "Sunlu PETG",
+    "slug": "sunlu-petg",
+    "brand": "Sunlu",
+    "materialType": "PETG",
+    "minNozzleTempC": 230,
+    "maxNozzleTempC": 250,
+    "minBedTempC": 70,
+    "maxBedTempC": 85,
+    "volumetricFlowLimitMm3s": 15,
+    "isAbrasive": false,
+    "isHygroscopic": true,
+    "requiresEnclosure": false
+  },
+  "deterministicMath": {
+    "recommendedNozzleTempC": 240,
+    "recommendedBedTempC": 78,
+    "effectiveVolumetricFlowMm3s": 15,
+    "calculatedMaxPrintSpeedMmS": 179,
+    "requiresHardenedNozzleUpgrade": false,
+    "requiresFilamentDryer": true,
+    "enclosureWarning": false
+  },
+  "generatedAt": "2026-12-09T20:35:34.522Z",
+  "compatibilityVerdict": "Optimal Match",
+  "heroSummary": "The Creality Ender 3 V3 KE handles Sunlu PETG exceptionally well out of the box with its 300°C Sprite direct drive extruder, requiring no enclosure or hardened nozzle upgrades. Running within the hotend's 15 mm³/s volumetric flow limit allows reliable, clean prints up to a calculated safe maximum speed of 179 mm/s at standard 0.2mm layer heights.",
+  "retractionDistanceMm": 0.8,
+  "retractionSpeedMmS": 40,
+  "coolingFanMinPct": 20,
+  "coolingFanMaxPct": 50,
+  "firstLayerSpeedMmS": 30,
+  "bedSurfaceRecommendation": "Textured PEI Plate with PVP Glue Stick release agent",
+  "slicerTweaks": [
+    "Cap Max Volumetric Speed at 15.0 mm³/s in the filament profile to prevent under-extrusion at high print velocities.",
+    "Set Pressure Advance to 0.038 s (test range 0.03 - 0.05 s) to eliminate corner bulging and stringing on the KE's direct drive toolhead.",
+    "Enable Z-Hop When Retracting at 0.2 mm with spiral Z-hop type to prevent the nozzle from knocking over printed PETG perimeters.",
+    "Lower outer wall acceleration to 3000 mm/s² and outer wall speed to 100 mm/s to ensure glossy, uniform surface finish without flow-induced matte patches."
+  ],
+  "troubleshootingMatrix": [
+    {
+      "issue": "Fine hair-like stringing across open travels",
+      "rootCause": "Sunlu PETG is hygroscopic and retains moisture, combined with excessive nozzle temperature or oozing during non-retract travel.",
+      "exactFix": "Dry the filament at 65°C for 6 hours; in OrcaSlicer, enable 'Avoid Crossing Walls' and set retraction to 0.8 mm at 40 mm/s with 240°C nozzle temperature."
+    },
+    {
+      "issue": "Bed adhesion failure or PETG chunks tearing off the PEI sheet",
+      "rootCause": "PETG bonds aggressively to bare PEI surfaces when hot, leading to surface damage or premature detachment from finger oils.",
+      "exactFix": "Wash the build plate with warm water and Dawn dish soap, then apply a thin layer of PVA glue stick as a sacrificial release agent; set bed temperature to 78°C."
+    },
+    {
+      "issue": "Weak interlayer bonding or brittle parts",
+      "rootCause": "Excessive part cooling fan speed cooling the extruded bead too quickly before polymer chains can interlock.",
+      "exactFix": "Reduce part cooling fan to 20% minimum and 50% maximum, and ensure cooling remains completely off for the first 3 layers."
+    }
+  ],
+  "faq": [
+    {
+      "question": "Does printing Sunlu PETG on the Ender 3 V3 KE require an enclosure?",
+      "answer": "No, an enclosure is not required. Sunlu PETG prints reliably in open-air environments as long as ambient drafts from open windows or HVAC vents are avoided to prevent warping."
+    },
+    {
+      "question": "Can I hit Creality's advertised 500 mm/s speed with Sunlu PETG?",
+      "answer": "No. Due to the melt rate limitation of PETG in the stock hotend (15 mm³/s max volumetric flow), the safe maximum speed is 179 mm/s for standard 0.42mm line width and 0.2mm layer height."
+    },
+    {
+      "question": "Can I print Sunlu PETG directly onto the stock textured PEI sheet without glue?",
+      "answer": "It is strongly advised to apply a thin layer of glue stick. PETG can molecularly fuse with PEI coatings, potentially tearing the coating off the spring steel sheet during part removal."
+    },
+    {
+      "question": "Do I need to upgrade to a hardened steel nozzle for Sunlu PETG?",
+      "answer": "No, standard Sunlu PETG is non-abrasive, so the factory-installed brass nozzle on the Ender 3 V3 KE is completely sufficient and delivers superior thermal conductivity."
+    }
+  ]
+}

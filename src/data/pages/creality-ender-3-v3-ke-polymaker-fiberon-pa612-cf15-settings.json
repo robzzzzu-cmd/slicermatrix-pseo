@@ -1,0 +1,88 @@
+{
+  "slug": "creality-ender-3-v3-ke-polymaker-fiberon-pa612-cf15-settings",
+  "status": "completed",
+  "printer": {
+    "name": "Creality Ender 3 V3 KE",
+    "slug": "creality-ender-3-v3-ke",
+    "vendor": "Creality",
+    "maxNozzleTempC": 300,
+    "maxBedTempC": 100,
+    "enclosed": false,
+    "extruderType": "Direct Drive",
+    "defaultNozzleMaterial": "Brass",
+    "maxVolumetricFlowBaseline": 22
+  },
+  "filament": {
+    "name": "Polymaker Fiberon PA612-CF15",
+    "slug": "polymaker-fiberon-pa612-cf15",
+    "brand": "Polymaker",
+    "materialType": "PA612-CF",
+    "minNozzleTempC": 275,
+    "maxNozzleTempC": 295,
+    "minBedTempC": 45,
+    "maxBedTempC": 55,
+    "volumetricFlowLimitMm3s": 12,
+    "isAbrasive": true,
+    "isHygroscopic": true,
+    "requiresEnclosure": true
+  },
+  "deterministicMath": {
+    "recommendedNozzleTempC": 285,
+    "recommendedBedTempC": 50,
+    "effectiveVolumetricFlowMm3s": 12,
+    "calculatedMaxPrintSpeedMmS": 143,
+    "requiresHardenedNozzleUpgrade": true,
+    "requiresFilamentDryer": true,
+    "enclosureWarning": true
+  },
+  "generatedAt": "2026-12-09T20:47:04.339Z",
+  "compatibilityVerdict": "Requires Upgrade",
+  "heroSummary": "The Creality Ender 3 V3 KE can process Polymaker Fiberon PA612-CF15 up to a calculated safe speed of 143 mm/s (12 mm³/s volumetric limit), but strictly requires replacing the stock brass nozzle with a hardened steel tip. Because this open-frame bed slinger lacks a heated enclosure, draft shielding or a tent enclosure is highly recommended to control thermal gradients and prevent warping on larger parts.",
+  "retractionDistanceMm": 0.8,
+  "retractionSpeedMmS": 40,
+  "coolingFanMinPct": 0,
+  "coolingFanMaxPct": 20,
+  "firstLayerSpeedMmS": 25,
+  "bedSurfaceRecommendation": "Textured PEI Plate with PVP glue stick or Magigoo PA as a release and adhesion interface",
+  "slicerTweaks": [
+    "Set Maximum Volumetric Speed to 12 mm³/s in the Filament Settings to eliminate underextrusion at high speeds.",
+    "Lower Part Cooling Fan to 0% baseline and cap at 20% only for overhangs and layer times under 15 seconds to maximize layer bonding.",
+    "Enable a 5mm outer brim with zero brim-object gap to combat corner lifting on the open-frame bed.",
+    "Set Nozzle Temperature to 285°C and Bed Temperature to 50°C, adding +5°C to the first layer for optimal initial tack."
+  ],
+  "troubleshootingMatrix": [
+    {
+      "issue": "Severe nozzle wear leading to extreme overextrusion and bore deformation",
+      "rootCause": "The stock brass nozzle is rapidly eroded by the 15% chopped carbon fiber matrix in PA612-CF15.",
+      "exactFix": "Install a Creality K1/V3 KE compatible hardened steel or bi-metal tipped nozzle before running abrasive carbon fiber filaments."
+    },
+    {
+      "issue": "Extruder clicking, severe foaming, and stringing during travel moves",
+      "rootCause": "Moisture absorption in the nylon filament turning to steam inside the 285°C melt zone.",
+      "exactFix": "Dry filament in a dedicated blast oven or active dryer at 80°C for 8-12 hours, then feed directly from a heated dry box."
+    },
+    {
+      "issue": "Part warping and bed detachment at sharp corners mid-print",
+      "rootCause": "Ambient draft exposure and thermal shock on the open-frame Ender 3 V3 KE platform.",
+      "exactFix": "Apply PVP glue stick to the PEI sheet, print with a draft shield or enclosure, and maintain the bed at a constant 50°C."
+    }
+  ],
+  "faq": [
+    {
+      "question": "Can I print Polymaker PA612-CF on the Ender 3 V3 KE using the stock brass nozzle?",
+      "answer": "No. The 15% carbon fiber loading will wear out a brass nozzle within a few hundred grams of printing, drastically altering extrusion width and destroying print accuracy. Upgrade to a hardened steel nozzle first."
+    },
+    {
+      "question": "Is an enclosure strictly necessary for printing Fiberon PA612-CF on this machine?",
+      "answer": "While PA612-CF has significantly lower shrinkage than standard PA6, an open-frame printer like the V3 KE is prone to ambient drafts that cause warping on parts wider than 100mm. A simple zipper enclosure is strongly advised."
+    },
+    {
+      "question": "Why is the maximum volumetric flow limited to 12 mm³/s?",
+      "answer": "Carbon fiber particles increase melt viscosity, and the V3 KE hotend cannot reliably melt filled polyamides faster without thermal degradation or extruder gear slippage, limiting safe print speed to ~143 mm/s at 0.2mm layer height."
+    },
+    {
+      "question": "Can I leave Fiberon PA612-CF loaded in the printer between prints?",
+      "answer": "No. PA612 is hygroscopic and will absorb atmospheric moisture within hours. Unload the filament immediately after printing and store it in an airtight dry box with active desiccant."
+    }
+  ]
+}

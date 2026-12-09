@@ -1,0 +1,88 @@
+{
+  "slug": "creality-ender-3-v3-ke-polymaker-polylite-petg-settings",
+  "status": "completed",
+  "printer": {
+    "name": "Creality Ender 3 V3 KE",
+    "slug": "creality-ender-3-v3-ke",
+    "vendor": "Creality",
+    "maxNozzleTempC": 300,
+    "maxBedTempC": 100,
+    "enclosed": false,
+    "extruderType": "Direct Drive",
+    "defaultNozzleMaterial": "Brass",
+    "maxVolumetricFlowBaseline": 22
+  },
+  "filament": {
+    "name": "Polymaker PolyLite PETG",
+    "slug": "polymaker-polylite-petg",
+    "brand": "Polymaker",
+    "materialType": "PETG",
+    "minNozzleTempC": 230,
+    "maxNozzleTempC": 250,
+    "minBedTempC": 70,
+    "maxBedTempC": 80,
+    "volumetricFlowLimitMm3s": 14,
+    "isAbrasive": false,
+    "isHygroscopic": true,
+    "requiresEnclosure": false
+  },
+  "deterministicMath": {
+    "recommendedNozzleTempC": 240,
+    "recommendedBedTempC": 75,
+    "effectiveVolumetricFlowMm3s": 14,
+    "calculatedMaxPrintSpeedMmS": 167,
+    "requiresHardenedNozzleUpgrade": false,
+    "requiresFilamentDryer": true,
+    "enclosureWarning": false
+  },
+  "generatedAt": "2026-12-09T20:32:32.602Z",
+  "compatibilityVerdict": "Optimal Match",
+  "heroSummary": "The Creality Ender 3 V3 KE handles Polymaker PolyLite PETG exceptionally well right out of the box using its stock direct drive extruder and brass nozzle. By respecting a 14 mm³/s volumetric flow ceiling, you can reliably reach print speeds up to 167 mm/s with zero hardware modifications or enclosures needed.",
+  "retractionDistanceMm": 0.8,
+  "retractionSpeedMmS": 40,
+  "coolingFanMinPct": 20,
+  "coolingFanMaxPct": 50,
+  "firstLayerSpeedMmS": 30,
+  "bedSurfaceRecommendation": "Textured PEI Plate with a thin layer of PVA glue stick as a release agent",
+  "slicerTweaks": [
+    "Set Maximum Volumetric Speed to 14 mm³/s in the Filament Settings to cap speeds within melt limits automatically.",
+    "Enable 'Wipe while retracting' with a 2 mm wipe distance to minimize PETG nozzle oozing and branch stringing.",
+    "Configure part cooling to 0% for the first 3 layers, scaling from 20% baseline up to 50% only when layer times drop below 12 seconds.",
+    "Set Z-hop type to 'Spiral' with a 0.4 mm height to eliminate nozzle scraping across previous PETG infill lines."
+  ],
+  "troubleshootingMatrix": [
+    {
+      "issue": "Fine wispy stringing and branching across open travel moves",
+      "rootCause": "PolyLite PETG has absorbed ambient moisture and oozes easily when unretracted hot material travels over empty space.",
+      "exactFix": "Dehydrate the filament at 65°C for 6 hours; set retraction distance to 0.8 mm, retraction speed to 40 mm/s, and turn on 'Avoid crossing walls' in OrcaSlicer."
+    },
+    {
+      "issue": "First layer bonding too aggressively and damaging the PEI coating",
+      "rootCause": "Molecular affinity between molten PETG and PEI causes mechanical fusion rather than standard adhesion.",
+      "exactFix": "Apply a uniform layer of PVA glue stick to serve as a sacrificial release barrier, and raise Z-offset by +0.02 mm to prevent excessive squish."
+    },
+    {
+      "issue": "Delamination and brittle structural parts snapping along layer lines",
+      "rootCause": "Part cooling fan is running too fast or nozzle temperature is too low, preventing proper thermal bonding between layers.",
+      "exactFix": "Lower maximum fan speed to 40% (20% normal), turn off fan for overhangs under 45 degrees, and increase nozzle temperature to 245°C."
+    }
+  ],
+  "faq": [
+    {
+      "question": "Do I need an enclosure to print PolyLite PETG on the Creality Ender 3 V3 KE?",
+      "answer": "No, PolyLite PETG does not suffer from rapid thermal shrinkage like ABS or ASA, so the open-frame Ender 3 V3 KE can easily print it at room temperature."
+    },
+    {
+      "question": "Is the stock brass nozzle safe to use with Polymaker PolyLite PETG?",
+      "answer": "Yes, PolyLite PETG is non-abrasive and operates well within the 300°C limit of the Ender 3 V3 KE brass hotend assembly."
+    },
+    {
+      "question": "Why is glue stick recommended if the printer has a textured PEI plate?",
+      "answer": "PETG adheres excessively well to PEI and can rip the coating off during part removal; glue stick acts as a release interface rather than an adhesion promoter."
+    },
+    {
+      "question": "Why is the print speed capped at 167 mm/s despite the KE being advertised for higher speeds?",
+      "answer": "The stock hotend safely melts standard PETG up to approximately 14 mm³/s, which mathematically limits standard 0.4 mm line width and 0.2 mm layer heights to 167 mm/s."
+    }
+  ]
+}
