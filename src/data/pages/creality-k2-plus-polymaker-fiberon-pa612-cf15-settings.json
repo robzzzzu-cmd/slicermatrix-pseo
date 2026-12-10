@@ -1,0 +1,88 @@
+{
+  "slug": "creality-k2-plus-polymaker-fiberon-pa612-cf15-settings",
+  "status": "completed",
+  "printer": {
+    "name": "Creality K2 Plus",
+    "slug": "creality-k2-plus",
+    "vendor": "Creality",
+    "maxNozzleTempC": 350,
+    "maxBedTempC": 120,
+    "enclosed": true,
+    "extruderType": "Direct Drive",
+    "defaultNozzleMaterial": "Hardened Steel",
+    "maxVolumetricFlowBaseline": 32
+  },
+  "filament": {
+    "name": "Polymaker Fiberon PA612-CF15",
+    "slug": "polymaker-fiberon-pa612-cf15",
+    "brand": "Polymaker",
+    "materialType": "PA612-CF",
+    "minNozzleTempC": 275,
+    "maxNozzleTempC": 295,
+    "minBedTempC": 45,
+    "maxBedTempC": 55,
+    "volumetricFlowLimitMm3s": 12,
+    "isAbrasive": true,
+    "isHygroscopic": true,
+    "requiresEnclosure": true
+  },
+  "deterministicMath": {
+    "recommendedNozzleTempC": 285,
+    "recommendedBedTempC": 50,
+    "effectiveVolumetricFlowMm3s": 12,
+    "calculatedMaxPrintSpeedMmS": 143,
+    "requiresHardenedNozzleUpgrade": false,
+    "requiresFilamentDryer": true,
+    "enclosureWarning": false
+  },
+  "generatedAt": "2026-12-10T22:39:29.954Z",
+  "compatibilityVerdict": "Advanced Setup",
+  "heroSummary": "The Creality K2 Plus handles Polymaker Fiberon PA612-CF15 effectively out of the box thanks to its stock hardened steel nozzle and fully enclosed direct-drive architecture. With a capped volumetric flow rate of 12 mm³/s, the safe operational ceiling is 143 mm/s to preserve inter-layer bond strength and prevent carbon fiber clog events.",
+  "retractionDistanceMm": 0.6,
+  "retractionSpeedMmS": 35,
+  "coolingFanMinPct": 0,
+  "coolingFanMaxPct": 20,
+  "firstLayerSpeedMmS": 30,
+  "bedSurfaceRecommendation": "Textured PEI Plate with a thin layer of PVP glue stick or Magigoo PA as a release agent",
+  "slicerTweaks": [
+    "Clamp OrcaSlicer Max Volumetric Speed to 12 mm³/s to automatically calculate proper line speed ceilings without under-extrusion.",
+    "Set Hotend Temperature to 285°C for all layers and Heatbed Temperature to 50°C to match PA612 low-shrinkage thermal kinetics.",
+    "Turn off part cooling fan completely (0%) for standard printing, allowing a maximum of 20% strictly on overhangs steeper than 50 degrees.",
+    "Enable 'Avoid Crossing Perimeters' and set 'Wipe on Loops' to 1.5 mm to prevent carbon fiber whisker deposition and nozzle drag artifacts."
+  ],
+  "troubleshootingMatrix": [
+    {
+      "issue": "Rough surface finish, heavy stringing, and micro-popping sounds at the nozzle",
+      "rootCause": "Atmospheric moisture absorption by the hygroscopic PA612 base resin.",
+      "exactFix": "Bake the filament spool in an active filament dryer or circulating oven at 80°C for 8 to 12 hours before printing, and feed directly from a dry box."
+    },
+    {
+      "issue": "Delamination and poor inter-layer bonding under tensile stress",
+      "rootCause": "Excessive part cooling or low extrusion temperature causing weak crystalline bond formation between layers.",
+      "exactFix": "Disable cooling fan (0% normal), restrict chamber extraction exhaust, and increase nozzle temperature to 290°C."
+    },
+    {
+      "issue": "Severe bed adhesion causing PEI film tearing or local edge lift",
+      "rootCause": "PA bonding directly to bare PEI without a barrier, combined with uneven localized bed thermal gradients.",
+      "exactFix": "Apply a uniform layer of PVP glue stick or specialty PA bed adhesive to act as a release interface, and ensure bed temp stays pinned at 50°C."
+    }
+  ],
+  "faq": [
+    {
+      "question": "Why is the recommended bed temperature only 50°C for a nylon composite?",
+      "answer": "Polymaker Fiberon PA612-CF15 is formulated with a long-chain copolymer exhibiting lower crystallization shrinkage than standard PA6, requiring only 45-55°C bed temperature to prevent both thermal stress warping and premature heat creep."
+    },
+    {
+      "question": "Does the Creality K2 Plus require any hardware upgrades to print PA612-CF15?",
+      "answer": "No upgrades are required; the K2 Plus features a factory-installed hardened steel nozzle rated up to 350°C and a dual-gear direct drive extruder designed to handle abrasive carbon fibers."
+    },
+    {
+      "question": "Should the active chamber heater of the K2 Plus be used for PA612-CF?",
+      "answer": "Keep the chamber heater moderate at around 40°C to 45°C; setting it too high near the 50°C bed temperature risks softening the filament before it reaches the melt zone, causing direct-drive motor jams."
+    },
+    {
+      "question": "Can I print Fiberon PA612-CF15 immediately out of the factory vacuum packaging?",
+      "answer": "While pre-dried at the factory, moisture often migrates into the outer wraps during packaging and storage; drying the spool at 80°C for at least 8 hours prior to initial printing is necessary for optimal mechanical properties."
+    }
+  ]
+}

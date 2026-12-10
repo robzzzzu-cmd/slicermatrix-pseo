@@ -1,0 +1,88 @@
+{
+  "slug": "creality-ender-3-v3-ke-esun-pla-plus-settings",
+  "status": "completed",
+  "printer": {
+    "name": "Creality Ender 3 V3 KE",
+    "slug": "creality-ender-3-v3-ke",
+    "vendor": "Creality",
+    "maxNozzleTempC": 300,
+    "maxBedTempC": 100,
+    "enclosed": false,
+    "extruderType": "Direct Drive",
+    "defaultNozzleMaterial": "Brass",
+    "maxVolumetricFlowBaseline": 22
+  },
+  "filament": {
+    "name": "eSUN PLA+",
+    "slug": "esun-pla-plus",
+    "brand": "eSUN",
+    "materialType": "PLA+",
+    "minNozzleTempC": 205,
+    "maxNozzleTempC": 225,
+    "minBedTempC": 55,
+    "maxBedTempC": 65,
+    "volumetricFlowLimitMm3s": 22,
+    "isAbrasive": false,
+    "isHygroscopic": false,
+    "requiresEnclosure": false
+  },
+  "deterministicMath": {
+    "recommendedNozzleTempC": 215,
+    "recommendedBedTempC": 60,
+    "effectiveVolumetricFlowMm3s": 22,
+    "calculatedMaxPrintSpeedMmS": 262,
+    "requiresHardenedNozzleUpgrade": false,
+    "requiresFilamentDryer": false,
+    "enclosureWarning": false
+  },
+  "generatedAt": "2026-12-10T22:12:11.741Z",
+  "compatibilityVerdict": "Optimal Match",
+  "heroSummary": "The Creality Ender 3 V3 KE is an optimal out-of-the-box match for eSUN PLA+, easily achieving sustained print speeds up to 262 mm/s based on its 22 mm³/s volumetric flow limit. Thanks to the stock direct drive extruder and high-flow hotend, no nozzle upgrades or enclosures are required for top-tier results.",
+  "retractionDistanceMm": 0.8,
+  "retractionSpeedMmS": 40,
+  "coolingFanMinPct": 80,
+  "coolingFanMaxPct": 100,
+  "firstLayerSpeedMmS": 35,
+  "bedSurfaceRecommendation": "Textured PEI Plate (clean with Isopropyl Alcohol, no adhesive required)",
+  "slicerTweaks": [
+    "Set Max Volumetric Speed to 22 mm³/s in the Filament Settings to cap extrusion requests reliably at high speeds.",
+    "Tune Pressure Advance to 0.032 s in the printer extruder tab to eliminate corner bulging during rapid decelerations.",
+    "Enable Scarf Joint Seam under Quality settings with an inner-before-outer wall order to completely hide Z-seam blips.",
+    "Set outer wall speed to 150 mm/s and inner walls to 250 mm/s to balance superior surface finish with high production speed."
+  ],
+  "troubleshootingMatrix": [
+    {
+      "issue": "Under-extrusion and matte finish at high printing speeds",
+      "rootCause": "Hotend heater cannot melt filament fast enough when approaching the 22 mm³/s volumetric limit at default temperature.",
+      "exactFix": "Increase nozzle temperature by 5-10°C (up to 225°C) or reduce outer wall speed to 180 mm/s in OrcaSlicer."
+    },
+    {
+      "issue": "Stringing and light whisker formation across open travels",
+      "rootCause": "Slightly elevated nozzle temperature combined with insufficient travel acceleration or sub-optimal retraction.",
+      "exactFix": "Set retraction distance to 0.8 mm at 40 mm/s, check Wipe While Retracting (2 mm), and enable Avoid Crossing Walls."
+    },
+    {
+      "issue": "First layer peeling or edge warping on large flat prints",
+      "rootCause": "PEI plate contaminated with finger oils or draft cooling the first layer prematurely.",
+      "exactFix": "Scrub the textured PEI plate with warm water and dish soap, increase initial bed temperature to 65°C, and keep part cooling fan off for the first 3 layers."
+    }
+  ],
+  "faq": [
+    {
+      "question": "Can I hit the advertised 500 mm/s printer speed with eSUN PLA+?",
+      "answer": "No; standard 0.4 mm line widths and 0.2 mm layer heights with a 22 mm³/s flow limit cap safe sustained printing at 262 mm/s to prevent severe under-extrusion."
+    },
+    {
+      "question": "Does eSUN PLA+ need a hardened steel nozzle on the Ender 3 V3 KE?",
+      "answer": "No, eSUN PLA+ is non-abrasive, so the stock brass nozzle delivers ideal thermal conductivity and wear resistance."
+    },
+    {
+      "question": "Do I need to dry eSUN PLA+ before printing?",
+      "answer": "eSUN PLA+ is relatively non-hygroscopic; drying is rarely needed unless the spool has been exposed to high relative humidity for several weeks."
+    },
+    {
+      "question": "Should I print eSUN PLA+ with an enclosure on the Ender 3 V3 KE?",
+      "answer": "No, PLA+ prints best in an open-air environment to ensure rapid cooling and prevent heat creep in the extruder cold block."
+    }
+  ]
+}

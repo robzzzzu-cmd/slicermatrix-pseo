@@ -1,0 +1,88 @@
+{
+  "slug": "creality-k2-plus-polymaker-polyterra-pla-settings",
+  "status": "completed",
+  "printer": {
+    "name": "Creality K2 Plus",
+    "slug": "creality-k2-plus",
+    "vendor": "Creality",
+    "maxNozzleTempC": 350,
+    "maxBedTempC": 120,
+    "enclosed": true,
+    "extruderType": "Direct Drive",
+    "defaultNozzleMaterial": "Hardened Steel",
+    "maxVolumetricFlowBaseline": 32
+  },
+  "filament": {
+    "name": "Polymaker PolyTerra PLA",
+    "slug": "polymaker-polyterra-pla",
+    "brand": "Polymaker",
+    "materialType": "PLA",
+    "minNozzleTempC": 195,
+    "maxNozzleTempC": 225,
+    "minBedTempC": 50,
+    "maxBedTempC": 60,
+    "volumetricFlowLimitMm3s": 21,
+    "isAbrasive": false,
+    "isHygroscopic": false,
+    "requiresEnclosure": false
+  },
+  "deterministicMath": {
+    "recommendedNozzleTempC": 210,
+    "recommendedBedTempC": 55,
+    "effectiveVolumetricFlowMm3s": 21,
+    "calculatedMaxPrintSpeedMmS": 250,
+    "requiresHardenedNozzleUpgrade": false,
+    "requiresFilamentDryer": false,
+    "enclosureWarning": false
+  },
+  "generatedAt": "2026-12-10T22:30:30.112Z",
+  "compatibilityVerdict": "Optimal Match",
+  "heroSummary": "The Creality K2 Plus easily handles Polymaker PolyTerra PLA straight out of the box, hitting reliable sustained speeds up to 250 mm/s backed by a 21 mm³/s volumetric flow limit. Thanks to the stock direct drive extruder and factory-installed hardened steel nozzle, high-speed matte printing performs flawlessly without hardware modifications, provided the chamber is adequately vented.",
+  "retractionDistanceMm": 0.6,
+  "retractionSpeedMmS": 35,
+  "coolingFanMinPct": 80,
+  "coolingFanMaxPct": 100,
+  "firstLayerSpeedMmS": 40,
+  "bedSurfaceRecommendation": "Textured PEI Plate (no adhesive required; clean with warm water and dish soap)",
+  "slicerTweaks": [
+    "Set Maximum Volumetric Speed to 21 mm³/s in the filament profile to cap line speeds safely around 250 mm/s.",
+    "Enable 'Wipe while retracting' with a 1.5 mm wipe distance to prevent nozzle oozing and surface pockmarks characteristic of mineral-filled matte PLA.",
+    "Keep the top lid vented or door slightly cracked to maintain chamber temperature below 35°C and prevent cold-side heat creep.",
+    "Calibrate Pressure Advance (PA) in OrcaSlicer to approximately 0.024s to avoid corner swelling at high acceleration."
+  ],
+  "troubleshootingMatrix": [
+    {
+      "issue": "Extruder grinding or mid-print cold-side clogging (Heat Creep)",
+      "rootCause": "The enclosed chamber of the K2 Plus retains too much ambient heat, causing PolyTerra's low glass-transition PLA base to soften prematurely in the heatbreak.",
+      "exactFix": "Print with the top glass cover tilted/removed or front door propped open to maintain internal chamber ambient temperature below 35°C."
+    },
+    {
+      "issue": "Weak layer adhesion and brittle parts",
+      "rootCause": "PolyTerra PLA contains organic mineral fillers that reduce inter-layer bonding if printed too cold at high speed through a hardened steel nozzle.",
+      "exactFix": "Increase printing temperature by 10°C (up to 215°C–220°C) to compensate for the lower thermal conductivity of the stock hardened steel nozzle."
+    },
+    {
+      "issue": "Visible stringing or fuzzy branch artifacts during rapid travels",
+      "rootCause": "Direct drive retraction distance too low or unoptimized travel z-hop dragging low-viscosity melted material across travel gaps.",
+      "exactFix": "Set retraction distance to 0.6 mm, retraction speed to 35 mm/s, and enable 'Avoid Crossing Walls' with a 0.2 mm spiral Z-hop."
+    }
+  ],
+  "faq": [
+    {
+      "question": "Do I need to keep the Creality K2 Plus door open when printing PolyTerra PLA?",
+      "answer": "Yes, leaving the front door cracked or removing the top lid is strongly recommended because PLA has a low glass transition temperature (~55°C–60°C), making it prone to heat creep clogs inside a sealed chamber."
+    },
+    {
+      "question": "Does the stock hardened steel nozzle on the K2 Plus affect PolyTerra print temperature?",
+      "answer": "Yes. Hardened steel has lower thermal conductivity than brass, so you should run the hotend at roughly 215°C to 220°C (near the top of PolyTerra's 195°C–225°C range) to maintain adequate melt performance at 250 mm/s."
+    },
+    {
+      "question": "Can I reach the full 600 mm/s rated speed of the K2 Plus with PolyTerra PLA?",
+      "answer": "No. Due to PolyTerra's volumetric flow ceiling of approximately 21 mm³/s, the calculated safe maximum print speed at a standard 0.4 mm nozzle line profile (0.2 mm layer height, 0.42 mm line width) is 250 mm/s."
+    },
+    {
+      "question": "Do I need glue stick on the K2 Plus Textured PEI sheet for PolyTerra PLA?",
+      "answer": "No, PolyTerra PLA adheres exceptionally well to clean textured PEI at 55°C without any adhesives; simply ensure the sheet is degreased with warm water and mild dish soap."
+    }
+  ]
+}

@@ -1,0 +1,88 @@
+{
+  "slug": "creality-ender-3-v3-ke-sunlu-asa-settings",
+  "status": "completed",
+  "printer": {
+    "name": "Creality Ender 3 V3 KE",
+    "slug": "creality-ender-3-v3-ke",
+    "vendor": "Creality",
+    "maxNozzleTempC": 300,
+    "maxBedTempC": 100,
+    "enclosed": false,
+    "extruderType": "Direct Drive",
+    "defaultNozzleMaterial": "Brass",
+    "maxVolumetricFlowBaseline": 22
+  },
+  "filament": {
+    "name": "Sunlu ASA",
+    "slug": "sunlu-asa",
+    "brand": "Sunlu",
+    "materialType": "ASA",
+    "minNozzleTempC": 245,
+    "maxNozzleTempC": 265,
+    "minBedTempC": 90,
+    "maxBedTempC": 105,
+    "volumetricFlowLimitMm3s": 17,
+    "isAbrasive": false,
+    "isHygroscopic": true,
+    "requiresEnclosure": true
+  },
+  "deterministicMath": {
+    "recommendedNozzleTempC": 255,
+    "recommendedBedTempC": 98,
+    "effectiveVolumetricFlowMm3s": 17,
+    "calculatedMaxPrintSpeedMmS": 202,
+    "requiresHardenedNozzleUpgrade": false,
+    "requiresFilamentDryer": true,
+    "enclosureWarning": true
+  },
+  "generatedAt": "2026-12-10T22:22:13.267Z",
+  "compatibilityVerdict": "Advanced Setup",
+  "heroSummary": "The Creality Ender 3 V3 KE can process Sunlu ASA at speeds up to 202 mm/s backed by a 17 mm³/s volumetric flow limit, but requires an external enclosure to prevent severe warping on this open-frame bed slinger. While the 300°C hotend and stock brass nozzle handle ASA effortlessly, the heated bed must run near its 100°C hardware ceiling to maintain adhesion.",
+  "retractionDistanceMm": 0.8,
+  "retractionSpeedMmS": 40,
+  "coolingFanMinPct": 0,
+  "coolingFanMaxPct": 15,
+  "firstLayerSpeedMmS": 25,
+  "bedSurfaceRecommendation": "Textured PEI Plate with PVA glue stick or Magigoo as an interface release agent",
+  "slicerTweaks": [
+    "Cap Maximum Volumetric Speed to 17 mm³/s in the filament settings to eliminate high-speed underextrusion on outer walls.",
+    "Set Bed Temperature to 98°C for all layers and disable part cooling fans for the first 4 layers to maximize base layer adhesion.",
+    "Enable a 5mm outer brim with a 0.1mm brim-object gap to counteract thermal contraction on sharp corners.",
+    "Configure Draft Shield to 'Auto' or full height in OrcaSlicer if printing without a dedicated physical enclosure."
+  ],
+  "troubleshootingMatrix": [
+    {
+      "issue": "Severe corner lifting and bed detachment (warping)",
+      "rootCause": "High thermal shrinkage coefficient of ASA triggered by ambient drafts on an open-frame printer.",
+      "exactFix": "Increase bed temperature to 100°C, apply PVA glue stick to the textured PEI sheet, and house the printer in a draft-free enclosure or pop-up tent."
+    },
+    {
+      "issue": "Inter-layer separation and brittle delamination along the Z-axis",
+      "rootCause": "Excessive part cooling or low chamber temperatures preventing polymer chain interdiffusion between layers.",
+      "exactFix": "Lower maximum cooling fan speed to 10-15%, increase hotend temperature to 260°C, and allow the print chamber/enclosure to heat soak before printing."
+    },
+    {
+      "issue": "Fine stringing and rough surface finish on travel moves",
+      "rootCause": "Sunlu ASA absorbing ambient moisture, coupled with insufficient retraction or wet filament boiling in the meltzone.",
+      "exactFix": "Dry the filament spool at 70°C for 6 to 8 hours in a filament dryer, and set Direct Drive retraction to 0.8mm at 40 mm/s with wipe on retract enabled."
+    }
+  ],
+  "faq": [
+    {
+      "question": "Can I safely print Sunlu ASA on the Ender 3 V3 KE without an enclosure?",
+      "answer": "Only for very small, flat parts using a draft shield in OrcaSlicer; medium-to-large models will inevitably warp and delaminate due to open-air temperature fluctuations."
+    },
+    {
+      "question": "Do I need to replace the stock brass nozzle on the KE to print ASA?",
+      "answer": "No, standard Sunlu ASA is non-abrasive, so the stock brass nozzle handles it fine, though you must stay within the 245°C-265°C range."
+    },
+    {
+      "question": "Why is the bed temperature limited to 98°C-100°C on this machine?",
+      "answer": "The Creality Ender 3 V3 KE hardware has a maximum bed temperature limit of 100°C; running at 98°C provides optimal thermal transfer for ASA without triggering firmware temperature faults."
+    },
+    {
+      "question": "Does printing ASA release harmful fumes, and how should it be managed?",
+      "answer": "Yes, ASA releases styrene and VOCs when heated; you must vent the printer outdoors or use an enclosure equipped with an active carbon HEPA filtration system."
+    }
+  ]
+}

@@ -1,0 +1,88 @@
+{
+  "slug": "creality-ender-3-v3-ke-esun-petg-settings",
+  "status": "completed",
+  "printer": {
+    "name": "Creality Ender 3 V3 KE",
+    "slug": "creality-ender-3-v3-ke",
+    "vendor": "Creality",
+    "maxNozzleTempC": 300,
+    "maxBedTempC": 100,
+    "enclosed": false,
+    "extruderType": "Direct Drive",
+    "defaultNozzleMaterial": "Brass",
+    "maxVolumetricFlowBaseline": 22
+  },
+  "filament": {
+    "name": "eSUN PETG",
+    "slug": "esun-petg",
+    "brand": "eSUN",
+    "materialType": "PETG",
+    "minNozzleTempC": 230,
+    "maxNozzleTempC": 250,
+    "minBedTempC": 70,
+    "maxBedTempC": 85,
+    "volumetricFlowLimitMm3s": 14,
+    "isAbrasive": false,
+    "isHygroscopic": true,
+    "requiresEnclosure": false
+  },
+  "deterministicMath": {
+    "recommendedNozzleTempC": 240,
+    "recommendedBedTempC": 78,
+    "effectiveVolumetricFlowMm3s": 14,
+    "calculatedMaxPrintSpeedMmS": 167,
+    "requiresHardenedNozzleUpgrade": false,
+    "requiresFilamentDryer": true,
+    "enclosureWarning": false
+  },
+  "generatedAt": "2026-12-10T22:16:47.819Z",
+  "compatibilityVerdict": "Optimal Match",
+  "heroSummary": "The Creality Ender 3 V3 KE is fully capable of printing eSUN PETG out of the box using its direct drive extruder and 300°C hotend without requiring an enclosure or nozzle upgrade. Based on the 14 mm³/s volumetric flow limit, the printer reliably caps out at a safe print speed of 167 mm/s for standard 0.2mm layer heights.",
+  "retractionDistanceMm": 0.8,
+  "retractionSpeedMmS": 40,
+  "coolingFanMinPct": 20,
+  "coolingFanMaxPct": 50,
+  "firstLayerSpeedMmS": 30,
+  "bedSurfaceRecommendation": "Textured PEI Plate with a thin layer of PVA glue stick or Magigoo as a release agent",
+  "slicerTweaks": [
+    "Set Max Volumetric Speed to 14 mm³/s in the Filament Settings to prevent underextrusion at high speeds.",
+    "Enable 'Wipe while retracting' with a 1.0 mm wipe distance to minimize PETG oozing and stringing across open perimeters.",
+    "Lower the auxiliary part cooling fan to 0% and keep the primary part fan between 20% and 50% to prevent poor layer adhesion and delamination.",
+    "Set the First Layer Height to 0.24mm and increase First Layer Line Width to 0.5mm with a 0.02mm Z-hop on retraction to prevent nozzle dragging."
+  ],
+  "troubleshootingMatrix": [
+    {
+      "issue": "Severe stringing and fine whisker buildup across travels",
+      "rootCause": "PETG absorbs moisture quickly and exhibits low melt viscosity, causing drool during non-print travel moves.",
+      "exactFix": "Dry the filament at 65°C for 6 hours, set retraction to 0.8mm at 40mm/s, and enable 'Avoid Crossing Walls' in OrcaSlicer."
+    },
+    {
+      "issue": "Build surface tearing or damage during part removal",
+      "rootCause": "PETG chemically fuses to bare PEI when hot, creating an excessively aggressive bond that strips the coating.",
+      "exactFix": "Apply a thin layer of glue stick to serve as a sacrificial release interface, and let the bed cool below 30°C before removing parts."
+    },
+    {
+      "issue": "Under-extrusion or clicking extruder on fast infill runs",
+      "rootCause": "Print speed exceeding the 14 mm³/s volumetric melt capacity of the stock hotend assembly.",
+      "exactFix": "Clamp maximum volumetric flow to 14 mm³/s in OrcaSlicer and ensure maximum print speed does not exceed 167 mm/s."
+    }
+  ],
+  "faq": [
+    {
+      "question": "Do I need an enclosure to print eSUN PETG on the Ender 3 V3 KE?",
+      "answer": "No, eSUN PETG does not require an enclosure because it has lower thermal contraction than ABS or ASA, making it well-suited for open-frame printers."
+    },
+    {
+      "question": "Why is my PETG sticking too hard to the textured PEI sheet?",
+      "answer": "PETG has a high chemical affinity for PEI and can fuse directly to the coating; always apply a thin layer of glue stick or hairspray as a release agent."
+    },
+    {
+      "question": "What is the optimal printing temperature for eSUN PETG on this setup?",
+      "answer": "A nozzle temperature of 240°C paired with a bed temperature of 78°C provides the best balance of layer fusion, minimal stringing, and bed adhesion."
+    },
+    {
+      "question": "Can I run the Ender 3 V3 KE at its rated 500 mm/s speed with eSUN PETG?",
+      "answer": "No, because the melt zone limits eSUN PETG to roughly 14 mm³/s volumetric throughput, capping standard 0.2mm layer prints to a safe maximum of 167 mm/s."
+    }
+  ]
+}

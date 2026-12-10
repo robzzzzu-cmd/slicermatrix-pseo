@@ -1,0 +1,88 @@
+{
+  "slug": "creality-k2-plus-esun-epa-cf-settings",
+  "status": "completed",
+  "printer": {
+    "name": "Creality K2 Plus",
+    "slug": "creality-k2-plus",
+    "vendor": "Creality",
+    "maxNozzleTempC": 350,
+    "maxBedTempC": 120,
+    "enclosed": true,
+    "extruderType": "Direct Drive",
+    "defaultNozzleMaterial": "Hardened Steel",
+    "maxVolumetricFlowBaseline": 32
+  },
+  "filament": {
+    "name": "eSUN ePA-CF",
+    "slug": "esun-epa-cf",
+    "brand": "eSUN",
+    "materialType": "PA-CF",
+    "minNozzleTempC": 265,
+    "maxNozzleTempC": 285,
+    "minBedTempC": 75,
+    "maxBedTempC": 90,
+    "volumetricFlowLimitMm3s": 11,
+    "isAbrasive": true,
+    "isHygroscopic": true,
+    "requiresEnclosure": true
+  },
+  "deterministicMath": {
+    "recommendedNozzleTempC": 275,
+    "recommendedBedTempC": 83,
+    "effectiveVolumetricFlowMm3s": 11,
+    "calculatedMaxPrintSpeedMmS": 131,
+    "requiresHardenedNozzleUpgrade": false,
+    "requiresFilamentDryer": true,
+    "enclosureWarning": false
+  },
+  "generatedAt": "2026-12-10T22:44:59.143Z",
+  "compatibilityVerdict": "Advanced Setup",
+  "heroSummary": "The Creality K2 Plus natively handles eSUN ePA-CF with its factory hardened steel nozzle and heated chamber, reaching a safe ceiling print speed of 131 mm/s governed by an 11 mm³/s volumetric flow limit. Because nylon is extremely hygroscopic and warp-prone, active pre-drying and a stabilized chamber thermal profile are strictly necessary for structural reliability.",
+  "retractionDistanceMm": 0.8,
+  "retractionSpeedMmS": 35,
+  "coolingFanMinPct": 0,
+  "coolingFanMaxPct": 20,
+  "firstLayerSpeedMmS": 30,
+  "bedSurfaceRecommendation": "Textured PEI Plate + PVP glue stick (acting as a release agent to prevent bed surface tearing)",
+  "slicerTweaks": [
+    "Cap Maximum Volumetric Speed to 11 mm³/s in the Filament Settings tab to eliminate under-extrusion at high feed rates.",
+    "Set Part Cooling Fan to 0% for standard layers, allowing a threshold burst to 20% only when layer time falls below 8 seconds.",
+    "Enable 'Wipe while Retracting' with a 2 mm wipe distance to prevent ooze blobs on seam surfaces caused by carbon fiber drag.",
+    "Configure a 5 mm outer brim with a 0.1 mm brim-object gap to guarantee bed adhesion on sharp geometry corners."
+  ],
+  "troubleshootingMatrix": [
+    {
+      "issue": "Severe stringing, rough surface texture, and popping sounds during extrusion",
+      "rootCause": "eSUN ePA-CF has absorbed moisture from ambient air, converting into steam in the hotend melt zone.",
+      "exactFix": "Dry the spool in a dedicated active filament dryer at 80°C for at least 8 to 12 hours before printing, and print directly from a sealed drybox."
+    },
+    {
+      "issue": "Inter-layer delamination or micro-cracking across tall Z-height structural features",
+      "rootCause": "Excessive part cooling or chamber temperature fluctuation causing rapid uneven crystallization and shrinkage.",
+      "exactFix": "Turn off part cooling completely, ensure the K2 Plus door and top lid remain fully sealed, and preheat the chamber to 50°C+ via the heated bed before starting."
+    },
+    {
+      "issue": "First layer adhesion failure or lifting of corners (warping)",
+      "rootCause": "Bed temperature too low or inadequate interface layer between nylon and the PEI sheet.",
+      "exactFix": "Raise bed temperature to 85°C, apply a uniform layer of PVP glue stick or liquid adhesive as a bonding agent, and slow first layer speed to 25-30 mm/s."
+    }
+  ],
+  "faq": [
+    {
+      "question": "Can the Creality K2 Plus print eSUN ePA-CF right out of the box?",
+      "answer": "Yes, the K2 Plus features a stock hardened steel nozzle, all-metal hotend rated to 350°C, and a closed chamber capable of handling abrasive carbon-filled nylon out of the box."
+    },
+    {
+      "question": "Why is the print speed limited to 131 mm/s when the K2 Plus can travel much faster?",
+      "answer": "eSUN ePA-CF has a melt flow index that safely sustains up to 11 mm³/s; pushing beyond 131 mm/s at 0.2 mm layer height with a 0.42 mm line width will cause severe under-extrusion and nozzle clogging."
+    },
+    {
+      "question": "Is an adhesive like glue stick mandatory on the textured PEI plate?",
+      "answer": "Yes. Nylon can bond chemically to bare PEI, risking permanent tearing of the PEI coating upon part removal; glue stick acts both as an adhesion promoter and a critical release barrier."
+    },
+    {
+      "question": "Do I need to leave the printer top lid cracked or open while printing ePA-CF?",
+      "answer": "No, keep the top lid and front door completely closed. Retaining passive and bed-generated chamber heat is essential to minimize thermal gradient shock and prevent nylon warpage."
+    }
+  ]
+}

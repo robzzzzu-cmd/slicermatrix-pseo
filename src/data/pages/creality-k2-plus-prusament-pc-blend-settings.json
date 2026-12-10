@@ -1,0 +1,88 @@
+{
+  "slug": "creality-k2-plus-prusament-pc-blend-settings",
+  "status": "completed",
+  "printer": {
+    "name": "Creality K2 Plus",
+    "slug": "creality-k2-plus",
+    "vendor": "Creality",
+    "maxNozzleTempC": 350,
+    "maxBedTempC": 120,
+    "enclosed": true,
+    "extruderType": "Direct Drive",
+    "defaultNozzleMaterial": "Hardened Steel",
+    "maxVolumetricFlowBaseline": 32
+  },
+  "filament": {
+    "name": "Prusament PC Blend",
+    "slug": "prusament-pc-blend",
+    "brand": "Prusament",
+    "materialType": "PC",
+    "minNozzleTempC": 265,
+    "maxNozzleTempC": 285,
+    "minBedTempC": 105,
+    "maxBedTempC": 115,
+    "volumetricFlowLimitMm3s": 12,
+    "isAbrasive": false,
+    "isHygroscopic": true,
+    "requiresEnclosure": true
+  },
+  "deterministicMath": {
+    "recommendedNozzleTempC": 275,
+    "recommendedBedTempC": 110,
+    "effectiveVolumetricFlowMm3s": 12,
+    "calculatedMaxPrintSpeedMmS": 143,
+    "requiresHardenedNozzleUpgrade": false,
+    "requiresFilamentDryer": true,
+    "enclosureWarning": false
+  },
+  "generatedAt": "2026-12-10T22:35:01.948Z",
+  "compatibilityVerdict": "Advanced Setup",
+  "heroSummary": "The Creality K2 Plus natively handles Prusament PC Blend due to its 350°C hardened steel hotend and enclosed chamber, achieving reliable prints up to a calculated safe maximum of 143 mm/s at 12 mm³/s volumetric flow. Consistent success requires utilizing the active chamber heating to prevent severe warping while maintaining low cooling fan speeds.",
+  "retractionDistanceMm": 0.6,
+  "retractionSpeedMmS": 35,
+  "coolingFanMinPct": 0,
+  "coolingFanMaxPct": 20,
+  "firstLayerSpeedMmS": 25,
+  "bedSurfaceRecommendation": "Textured PEI Plate with PVP Glue Stick (mandatory release agent to prevent PEI damage)",
+  "slicerTweaks": [
+    "Cap Maximum Volumetric Speed at 12 mm³/s under Filament Settings > Advanced to eliminate underextrusion at high speeds.",
+    "Set Chamber Temperature target to 55°C-60°C and enable chamber preheat for 15 minutes before printing to minimize thermal stress.",
+    "Configure Part Cooling Fan to 0% for the first 5 layers, scaling to a maximum of 20% only on overhangs and bridges over 50%.",
+    "Enable a 5mm outer brim with a 0.1mm Brim-Object gap to ensure high corner adhesion and prevent warping on large footprints."
+  ],
+  "troubleshootingMatrix": [
+    {
+      "issue": "Corner Lifting and Bed Delamination",
+      "rootCause": "Severe thermal contraction due to high glass transition temperature and insufficient ambient chamber heat.",
+      "exactFix": "Increase bed temperature to 115°C, raise active chamber target to 60°C, and apply an even layer of PVP glue stick as an adhesion promoter."
+    },
+    {
+      "issue": "Stringing and Surface Blobs",
+      "rootCause": "Material absorbed ambient moisture (PC is hygroscopic) causing steam expansion in the nozzle melt zone.",
+      "exactFix": "Dry the spool at 80°C for 8 to 12 hours in an active filament dryer and print directly from a sealed dry box."
+    },
+    {
+      "issue": "Interlayer Separation and Weak Parts",
+      "rootCause": "Excessive cooling fan airflow preventing polymer chain fusion across adjacent layer boundaries.",
+      "exactFix": "Disable the auxiliary side fan completely, set part cooling fan to 0% for normal perimeters, and print at 280°C nozzle temperature."
+    }
+  ],
+  "faq": [
+    {
+      "question": "Can I print Prusament PC Blend on the Creality K2 Plus without glue stick?",
+      "answer": "No. Polycarbonate fuses aggressively to PEI coatings; a glue stick is mandatory as a release interface to prevent tearing chunks of the PEI coating off the bed."
+    },
+    {
+      "question": "What is the maximum speed limit for Prusament PC Blend on this printer?",
+      "answer": "With a standard 0.4mm nozzle, 0.2mm layer height, and 0.42mm extrusion width, the safe maximum speed is 143 mm/s governed by the material's 12 mm³/s maximum volumetric flow rate."
+    },
+    {
+      "question": "Should I keep the K2 Plus door and top lid closed when printing PC?",
+      "answer": "Yes, keep the chamber fully sealed and turn on the active chamber heater to retain internal heat, preventing internal stresses and cracking."
+    },
+    {
+      "question": "Does Prusament PC Blend require an all-metal hardened nozzle on the K2 Plus?",
+      "answer": "While Prusament PC Blend is unreinforced and non-abrasive, its required printing temperature of 275°C demands the all-metal hotend already standard on the K2 Plus."
+    }
+  ]
+}

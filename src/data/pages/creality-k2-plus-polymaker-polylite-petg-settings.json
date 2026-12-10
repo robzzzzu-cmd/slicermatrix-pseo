@@ -1,0 +1,88 @@
+{
+  "slug": "creality-k2-plus-polymaker-polylite-petg-settings",
+  "status": "completed",
+  "printer": {
+    "name": "Creality K2 Plus",
+    "slug": "creality-k2-plus",
+    "vendor": "Creality",
+    "maxNozzleTempC": 350,
+    "maxBedTempC": 120,
+    "enclosed": true,
+    "extruderType": "Direct Drive",
+    "defaultNozzleMaterial": "Hardened Steel",
+    "maxVolumetricFlowBaseline": 32
+  },
+  "filament": {
+    "name": "Polymaker PolyLite PETG",
+    "slug": "polymaker-polylite-petg",
+    "brand": "Polymaker",
+    "materialType": "PETG",
+    "minNozzleTempC": 230,
+    "maxNozzleTempC": 250,
+    "minBedTempC": 70,
+    "maxBedTempC": 80,
+    "volumetricFlowLimitMm3s": 14,
+    "isAbrasive": false,
+    "isHygroscopic": true,
+    "requiresEnclosure": false
+  },
+  "deterministicMath": {
+    "recommendedNozzleTempC": 240,
+    "recommendedBedTempC": 75,
+    "effectiveVolumetricFlowMm3s": 14,
+    "calculatedMaxPrintSpeedMmS": 167,
+    "requiresHardenedNozzleUpgrade": false,
+    "requiresFilamentDryer": true,
+    "enclosureWarning": false
+  },
+  "generatedAt": "2026-12-10T22:29:42.244Z",
+  "compatibilityVerdict": "Optimal Match",
+  "heroSummary": "The Creality K2 Plus natively handles Polymaker PolyLite PETG with outstanding precision, reaching safe printing speeds up to 167 mm/s capped by its 14 mm³/s volumetric flow limit. Thanks to the stock direct drive extruder and hardened steel nozzle, high-speed PETG extrusion requires only mild chamber ventilation to avoid heat-related stringing.",
+  "retractionDistanceMm": 0.8,
+  "retractionSpeedMmS": 35,
+  "coolingFanMinPct": 20,
+  "coolingFanMaxPct": 50,
+  "firstLayerSpeedMmS": 30,
+  "bedSurfaceRecommendation": "Textured PEI Plate with PVP glue stick or liquid release agent",
+  "slicerTweaks": [
+    "Cap Maximum Volumetric Speed to 14 mm³/s in OrcaSlicer filament settings to prevent high-speed underextrusion.",
+    "Set Chamber Fan/Exhaust Fan to active (or crack the top glass lid) to keep the internal chamber below 40°C during extended prints.",
+    "Tune Pressure Advance to approximately 0.042 s to eliminate corner bulging and oozing artifacts common to PETG.",
+    "Enable Wipe While Retracting (0.5 mm) and Retract on Layer Change to cleanly break strings during rapid head repositioning."
+  ],
+  "troubleshootingMatrix": [
+    {
+      "issue": "Severe fine stringing and web formation across travel gaps",
+      "rootCause": "PolyLite PETG absorbs ambient moisture quickly, causing steam micro-explosions in the melt zone, exacerbated by printing in a fully sealed hot chamber.",
+      "exactFix": "Dry filament at 65°C for 6 to 8 hours before printing, open the chamber top cover slightly, and set retraction distance to 0.8 mm at 35 mm/s."
+    },
+    {
+      "issue": "Build plate surface damage or PEI coating peeling off with the part",
+      "rootCause": "PETG creates an overly aggressive molecular bond to PEI surfaces when printed directly without a sacrificial interface layer.",
+      "exactFix": "Apply a uniform layer of PVP glue stick or liquid release agent onto the textured PEI plate before starting the print."
+    },
+    {
+      "issue": "Poor layer adhesion and matte, brittle walls at high speeds",
+      "rootCause": "Volumetric flow bottleneck causing hotend temperature drops when printing near the 167 mm/s boundary, coupled with excessive part cooling.",
+      "exactFix": "Increase nozzle temperature to 245°C, cap the part cooling fan maximum to 50%, and ensure the maximum volumetric flow rate does not exceed 14 mm³/s."
+    }
+  ],
+  "faq": [
+    {
+      "question": "Should I keep the Creality K2 Plus enclosure door closed when printing PolyLite PETG?",
+      "answer": "It is best to leave the door slightly ajar or crack the top lid; excessive chamber heat above 40°C can cause PETG to soften prematurely in the direct drive cold zone and worsen stringing."
+    },
+    {
+      "question": "Can I push the print speed past 167 mm/s on the K2 Plus?",
+      "answer": "Only if you increase nozzle temperature slightly or reduce layer thickness, because at a 0.2mm layer height and 0.42mm line width, 167 mm/s fully saturates the filament's safe 14 mm³/s volumetric flow limit."
+    },
+    {
+      "question": "Does the stock hardened steel nozzle of the K2 Plus affect PETG thermal transfer?",
+      "answer": "Hardened steel conducts heat slightly slower than brass, so running the nozzle at 240°C to 245°C ensures the core melt remains fully plasticized during rapid moves."
+    },
+    {
+      "question": "Why is a release agent mandatory on the textured PEI plate for PETG?",
+      "answer": "PETG chemically fuses to PEI sheets under heat; using a glue stick acts as a release barrier that protects the build plate from tearing during part removal."
+    }
+  ]
+}

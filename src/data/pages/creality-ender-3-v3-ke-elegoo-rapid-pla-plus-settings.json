@@ -1,0 +1,88 @@
+{
+  "slug": "creality-ender-3-v3-ke-elegoo-rapid-pla-plus-settings",
+  "status": "completed",
+  "printer": {
+    "name": "Creality Ender 3 V3 KE",
+    "slug": "creality-ender-3-v3-ke",
+    "vendor": "Creality",
+    "maxNozzleTempC": 300,
+    "maxBedTempC": 100,
+    "enclosed": false,
+    "extruderType": "Direct Drive",
+    "defaultNozzleMaterial": "Brass",
+    "maxVolumetricFlowBaseline": 22
+  },
+  "filament": {
+    "name": "Elegoo Rapid PLA+",
+    "slug": "elegoo-rapid-pla-plus",
+    "brand": "Elegoo",
+    "materialType": "HS-PLA+",
+    "minNozzleTempC": 210,
+    "maxNozzleTempC": 230,
+    "minBedTempC": 55,
+    "maxBedTempC": 65,
+    "volumetricFlowLimitMm3s": 25,
+    "isAbrasive": false,
+    "isHygroscopic": false,
+    "requiresEnclosure": false
+  },
+  "deterministicMath": {
+    "recommendedNozzleTempC": 220,
+    "recommendedBedTempC": 60,
+    "effectiveVolumetricFlowMm3s": 22,
+    "calculatedMaxPrintSpeedMmS": 262,
+    "requiresHardenedNozzleUpgrade": false,
+    "requiresFilamentDryer": false,
+    "enclosureWarning": false
+  },
+  "generatedAt": "2026-12-10T22:26:29.085Z",
+  "compatibilityVerdict": "Optimal Match",
+  "heroSummary": "The Creality Ender 3 V3 KE is an optimal out-of-the-box match for Elegoo Rapid PLA+, easily sustaining a safe print speed of 262 mm/s at its 22 mm³/s volumetric flow limit. With its direct drive extruder, stock brass nozzle, and open-frame design, no hardware upgrades or enclosure are required.",
+  "retractionDistanceMm": 0.8,
+  "retractionSpeedMmS": 40,
+  "coolingFanMinPct": 90,
+  "coolingFanMaxPct": 100,
+  "firstLayerSpeedMmS": 35,
+  "bedSurfaceRecommendation": "Textured PEI Plate (clean with Isopropyl Alcohol, no adhesive required)",
+  "slicerTweaks": [
+    "Set Maximum Volumetric Speed to 22 mm³/s under the Filament > Flow ratio tab to prevent high-speed under-extrusion.",
+    "Configure Pressure Advance to 0.034 s (calibrate via OrcaSlicer line method) to eliminate corner bulging at 262 mm/s transitions.",
+    "Enable Wipe While Retracting with a 1.0 mm wipe distance to prevent stringing caused by the low melt viscosity of HS-PLA+.",
+    "Set Outer Wall Speed to 150 mm/s and Inner Wall/Infill Speed to 260 mm/s to balance surface finish with peak flow capacity."
+  ],
+  "troubleshootingMatrix": [
+    {
+      "issue": "Matte finish or under-extrusion bands at high speeds",
+      "rootCause": "Hotend flow bottleneck exceeding the melt capacity of the stock heater block during sustained high-velocity infill moves.",
+      "exactFix": "Increase nozzle temperature from 210°C to 225°C or cap Max Volumetric Flow strictly at 20-22 mm³/s in OrcaSlicer filament settings."
+    },
+    {
+      "issue": "Fine wispy stringing during non-print travel moves",
+      "rootCause": "Rapid PLA+ features ultra-low melt viscosity that oozes quickly when unretracted during long open-air travels.",
+      "exactFix": "Increase travel speed to 350 mm/s, enable 'Avoid Crossing Walls', and raise retraction distance to 0.8 mm at 40 mm/s."
+    },
+    {
+      "issue": "Curling or deformation on sharp overhangs",
+      "rootCause": "Insufficient directional cooling on rapid toolhead passes before the subsequent layer is deposited.",
+      "exactFix": "Set Part Cooling Fan to 100% after layer 2, enable 'Slow down for overhangs', and maintain minimum layer time at 3.0 seconds."
+    }
+  ],
+  "faq": [
+    {
+      "question": "Can the stock brass nozzle on the Ender 3 V3 KE handle Elegoo Rapid PLA+ long-term?",
+      "answer": "Yes. Elegoo Rapid PLA+ is non-abrasive and lacks carbon, glass, or glow particles, making the stock brass nozzle completely safe from premature wear."
+    },
+    {
+      "question": "Does printing this high-speed filament require an enclosure?",
+      "answer": "No. PLA+ crystallizes best in well-ventilated environments; an enclosure can actually cause heat creep and clogging due to excessively warm ambient temperatures."
+    },
+    {
+      "question": "Why is print speed limited to 262 mm/s when the printer advertises up to 500 mm/s?",
+      "answer": "At standard 0.2mm layer height and 0.42mm line width, 262 mm/s consumes the hotend's reliable 22 mm³/s melt volume limit. Going faster requires thinner layers or a high-flow CHT nozzle upgrade."
+    },
+    {
+      "question": "Do I need glue stick on the Ender 3 V3 KE textured PEI sheet for this filament?",
+      "answer": "No glue is needed. Clean the PEI plate thoroughly with dish soap and warm water, then wipe with 99% IPA; PLA+ adheres firmly at 60°C and releases naturally upon cooling."
+    }
+  ]
+}

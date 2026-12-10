@@ -1,0 +1,88 @@
+{
+  "slug": "creality-ender-3-v3-ke-siraya-tech-abs-gf-settings",
+  "status": "completed",
+  "printer": {
+    "name": "Creality Ender 3 V3 KE",
+    "slug": "creality-ender-3-v3-ke",
+    "vendor": "Creality",
+    "maxNozzleTempC": 300,
+    "maxBedTempC": 100,
+    "enclosed": false,
+    "extruderType": "Direct Drive",
+    "defaultNozzleMaterial": "Brass",
+    "maxVolumetricFlowBaseline": 22
+  },
+  "filament": {
+    "name": "Siraya Tech ABS-GF",
+    "slug": "siraya-tech-abs-gf",
+    "brand": "Siraya Tech",
+    "materialType": "ABS-GF",
+    "minNozzleTempC": 250,
+    "maxNozzleTempC": 270,
+    "minBedTempC": 95,
+    "maxBedTempC": 110,
+    "volumetricFlowLimitMm3s": 15,
+    "isAbrasive": true,
+    "isHygroscopic": true,
+    "requiresEnclosure": true
+  },
+  "deterministicMath": {
+    "recommendedNozzleTempC": 260,
+    "recommendedBedTempC": 100,
+    "effectiveVolumetricFlowMm3s": 15,
+    "calculatedMaxPrintSpeedMmS": 179,
+    "requiresHardenedNozzleUpgrade": true,
+    "requiresFilamentDryer": true,
+    "enclosureWarning": true
+  },
+  "generatedAt": "2026-12-10T22:12:57.666Z",
+  "compatibilityVerdict": "Requires Upgrade",
+  "heroSummary": "The Creality Ender 3 V3 KE can process Siraya Tech ABS-GF up to a safe print speed of 179 mm/s constrained by a 15 mm³/s volumetric flow limit. However, successful printing requires upgrading the stock brass nozzle to hardened steel and placing the open-frame machine inside an enclosure to mitigate severe thermal warping.",
+  "retractionDistanceMm": 0.8,
+  "retractionSpeedMmS": 40,
+  "coolingFanMinPct": 0,
+  "coolingFanMaxPct": 15,
+  "firstLayerSpeedMmS": 25,
+  "bedSurfaceRecommendation": "Textured PEI Plate with PVP-based Glue Stick release agent",
+  "slicerTweaks": [
+    "Set Max Volumetric Speed to 15 mm³/s under the Filament profile to enforce a safe upper ceiling of 179 mm/s at 0.2mm layer height.",
+    "Configure Nozzle Temperature to 260°C and Bed Temperature to 100°C across all layers to ensure sufficient layer fusion near the bed limit.",
+    "Disable part cooling entirely for the first 3 layers and cap cooling fan speed between 0% and 15% for subsequent layers to prevent inter-layer delamination.",
+    "Enable a 5mm to 8mm Brim with a 0.0mm Brim-object gap to maximize mechanical bed anchoring on open-frame printing environments."
+  ],
+  "troubleshootingMatrix": [
+    {
+      "issue": "Extruder clogging or severe nozzle wear after short runtime",
+      "rootCause": "Abrasive glass fibers inside ABS-GF rapidly erode the stock brass nozzle and cause bore degradation or extrusion failure.",
+      "exactFix": "Install a hardened steel or bimetallic K1/V3 KE compatible nozzle and run PID tuning at 260°C."
+    },
+    {
+      "issue": "Corner lifting, print warping, or complete bed detachment",
+      "rootCause": "The open-frame bed slinger cools the high-shrinkage ABS matrix unevenly while running at the bed limit of 100°C.",
+      "exactFix": "Enclose the printer inside a draft tent/chamber, apply a thin PVP glue stick layer to PEI, and set brim width to 8mm."
+    },
+    {
+      "issue": "Layer separation and weak Z-axis mechanical strength",
+      "rootCause": "Excessive part cooling fan speeds or ambient air drafts quenching molten ABS-GF before cross-polymer bonding completes.",
+      "exactFix": "Set part cooling fan max to 10-15%, keep enclosure doors sealed, and bump printing temperature to 265°C within the volumetric flow limit."
+    }
+  ],
+  "faq": [
+    {
+      "question": "Can I print Siraya Tech ABS-GF with the stock brass nozzle on the Ender 3 V3 KE?",
+      "answer": "No. Glass fibers are highly abrasive and will enlarge a stock brass nozzle aperture within hours, degrading print accuracy and flow control. Upgrade to a hardened steel nozzle."
+    },
+    {
+      "question": "Is an enclosure strictly necessary for ABS-GF on an Ender 3 V3 KE?",
+      "answer": "Yes. While glass fibers reduce warping compared to neat ABS, the open-frame design and moving Y-axis bed induce thermal drafts that cause corner lifting and layer separation on medium to large parts without an enclosure."
+    },
+    {
+      "question": "What filament drying parameters should I use before printing Siraya Tech ABS-GF?",
+      "answer": "Dry the spool in a dedicated filament dryer at 70°C to 80°C for at least 4 to 6 hours before printing, as moisture causes micro-foaming and severe structural brittleness."
+    },
+    {
+      "question": "Why cap print speed at 179 mm/s if the Ender 3 V3 KE is rated for 500 mm/s?",
+      "answer": "The hotend melt zone and ABS-GF viscosity safely yield an effective max volumetric flow of 15 mm³/s; at a standard 0.4mm nozzle, 0.42mm line width, and 0.2mm layer height, 15 mm³/s caps linear speed at approximately 179 mm/s to prevent under-extrusion."
+    }
+  ]
+}

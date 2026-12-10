@@ -1,0 +1,88 @@
+{
+  "slug": "creality-ender-3-v3-ke-bambu-paht-cf-settings",
+  "status": "completed",
+  "printer": {
+    "name": "Creality Ender 3 V3 KE",
+    "slug": "creality-ender-3-v3-ke",
+    "vendor": "Creality",
+    "maxNozzleTempC": 300,
+    "maxBedTempC": 100,
+    "enclosed": false,
+    "extruderType": "Direct Drive",
+    "defaultNozzleMaterial": "Brass",
+    "maxVolumetricFlowBaseline": 22
+  },
+  "filament": {
+    "name": "Bambu PAHT-CF",
+    "slug": "bambu-paht-cf",
+    "brand": "Bambu Lab",
+    "materialType": "PAHT-CF",
+    "minNozzleTempC": 275,
+    "maxNozzleTempC": 295,
+    "minBedTempC": 90,
+    "maxBedTempC": 105,
+    "volumetricFlowLimitMm3s": 11,
+    "isAbrasive": true,
+    "isHygroscopic": true,
+    "requiresEnclosure": true
+  },
+  "deterministicMath": {
+    "recommendedNozzleTempC": 285,
+    "recommendedBedTempC": 98,
+    "effectiveVolumetricFlowMm3s": 11,
+    "calculatedMaxPrintSpeedMmS": 131,
+    "requiresHardenedNozzleUpgrade": true,
+    "requiresFilamentDryer": true,
+    "enclosureWarning": true
+  },
+  "generatedAt": "2026-12-10T22:15:26.622Z",
+  "compatibilityVerdict": "Requires Upgrade",
+  "heroSummary": "The Creality Ender 3 V3 KE can process Bambu PAHT-CF at a safe maximum speed of 131 mm/s governed by an 11 mm³/s volumetric limit, but it strictly requires upgrading the stock brass nozzle to hardened steel. Additionally, an external enclosure is essential to prevent severe warping and layer separation on an open-frame bedslinger.",
+  "retractionDistanceMm": 0.8,
+  "retractionSpeedMmS": 40,
+  "coolingFanMinPct": 0,
+  "coolingFanMaxPct": 20,
+  "firstLayerSpeedMmS": 25,
+  "bedSurfaceRecommendation": "Textured PEI Plate with a uniform layer of PVP glue stick or specialized Magigoo PA release agent",
+  "slicerTweaks": [
+    "Cap 'Max volumetric speed' at 11 mm³/s under the Filament Settings tab to prevent under-extrusion and extruder grinding at higher layer speeds.",
+    "Lower 'Part Cooling Fan' to 0% default and set maximum cooling to 20% for layer times under 12 seconds to preserve high inter-layer bonding strength.",
+    "Enable a 5mm outer brim with a 0.1mm brim-object gap in 'Others > Bed Adhesion' to counteract corner lifting on the open-frame bed.",
+    "Set nozzle temperature to 285°C and bed temperature to 98°C (near the KE maximum rated bed limit of 100°C) with initial layer printing at 25 mm/s."
+  ],
+  "troubleshootingMatrix": [
+    {
+      "issue": "Severe corner lifting and bed detachment during mid-print",
+      "rootCause": "Thermal contraction stress of nylon exacerbated by draft exposure and operating without an enclosure on a high-temperature bed.",
+      "exactFix": "Install an external enclosure or tent around the Ender 3 V3 KE to elevate ambient temperature to at least 40-50°C, and use a dedicated nylon adhesive on clean textured PEI."
+    },
+    {
+      "issue": "Severe layer delamination (cracking along Z-axis layer lines)",
+      "rootCause": "Excessive part cooling fan airflow and cool ambient room temperatures hindering molecular chain fusion between nylon layers.",
+      "exactFix": "Turn part cooling fan completely OFF (0%) for standard layers, reduce print speed to under 100 mm/s, and shield the printer from external air drafts."
+    },
+    {
+      "issue": "Rapid nozzle orifice wear leading to extreme over-extrusion and line width bloat",
+      "rootCause": "The stock brass nozzle on the KE is rapidly eroded by the highly abrasive chopped carbon fibers in Bambu PAHT-CF.",
+      "exactFix": "Replace the stock brass nozzle with an official Creality K1/Ender-3 V3 KE hardened steel or bi-metal hardened nozzle prior to printing."
+    }
+  ],
+  "faq": [
+    {
+      "question": "Can I print Bambu PAHT-CF on the stock Ender 3 V3 KE without buying any parts?",
+      "answer": "No. The stock nozzle is standard brass, which will wear out within a single spool of carbon fiber filament, ruining dimensional accuracy. You must upgrade to a hardened steel nozzle."
+    },
+    {
+      "question": "Is an enclosure strictly necessary for printing PAHT-CF on the KE?",
+      "answer": "Yes, for anything larger than small test pieces. High-temperature nylons exhibit aggressive thermal contraction, meaning open drafts on a bedslinger will cause warping and layer splitting without a draft shield or tent enclosure."
+    },
+    {
+      "question": "How should I dry Bambu PAHT-CF before feeding it to the Ender 3 V3 KE?",
+      "answer": "Dry the filament spool in an active filament dryer or blast oven at 80°C to 90°C for at least 8 to 12 hours before printing, and feed it directly from a sealed drybox."
+    },
+    {
+      "question": "Why is the maximum print speed limited to 131 mm/s?",
+      "answer": "Bambu PAHT-CF has a recommended flow limit of 11 mm³/s in standard hotends; using standard 0.4mm nozzle geometry (0.2mm layer height and 0.42mm extrusion width), 131 mm/s is the calculated physical threshold before under-extrusion occurs."
+    }
+  ]
+}

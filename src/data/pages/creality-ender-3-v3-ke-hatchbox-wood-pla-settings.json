@@ -1,0 +1,88 @@
+{
+  "slug": "creality-ender-3-v3-ke-hatchbox-wood-pla-settings",
+  "status": "completed",
+  "printer": {
+    "name": "Creality Ender 3 V3 KE",
+    "slug": "creality-ender-3-v3-ke",
+    "vendor": "Creality",
+    "maxNozzleTempC": 300,
+    "maxBedTempC": 100,
+    "enclosed": false,
+    "extruderType": "Direct Drive",
+    "defaultNozzleMaterial": "Brass",
+    "maxVolumetricFlowBaseline": 22
+  },
+  "filament": {
+    "name": "Hatchbox Wood PLA",
+    "slug": "hatchbox-wood-pla",
+    "brand": "Hatchbox",
+    "materialType": "Wood PLA",
+    "minNozzleTempC": 195,
+    "maxNozzleTempC": 220,
+    "minBedTempC": 50,
+    "maxBedTempC": 60,
+    "volumetricFlowLimitMm3s": 11,
+    "isAbrasive": true,
+    "isHygroscopic": true,
+    "requiresEnclosure": false
+  },
+  "deterministicMath": {
+    "recommendedNozzleTempC": 208,
+    "recommendedBedTempC": 55,
+    "effectiveVolumetricFlowMm3s": 11,
+    "calculatedMaxPrintSpeedMmS": 131,
+    "requiresHardenedNozzleUpgrade": true,
+    "requiresFilamentDryer": true,
+    "enclosureWarning": false
+  },
+  "generatedAt": "2026-12-10T22:25:39.557Z",
+  "compatibilityVerdict": "Requires Upgrade",
+  "heroSummary": "The Creality Ender 3 V3 KE can run Hatchbox Wood PLA at a calculated safe maximum print speed of 131 mm/s governed by its 11 mm³/s volumetric flow limit. However, printing requires upgrading from the stock brass nozzle to a hardened steel or bi-metal nozzle to avoid rapid bore erosion from wood fibers.",
+  "retractionDistanceMm": 0.8,
+  "retractionSpeedMmS": 40,
+  "coolingFanMinPct": 80,
+  "coolingFanMaxPct": 100,
+  "firstLayerSpeedMmS": 35,
+  "bedSurfaceRecommendation": "Textured PEI Plate cleaned with isopropyl alcohol; no glue required.",
+  "slicerTweaks": [
+    "Set Max Volumetric Speed cap to 11 mm³/s in the Hatchbox Wood PLA filament profile to prevent under-extrusion at high speeds.",
+    "Increase default Line Width from 0.40mm to 0.44mm or 0.48mm to reduce backpressure and mitigate partial particle clogs.",
+    "Enable 'Wipe while retracting' (1.5mm distance) in OrcaSlicer Extruder settings to prevent stringing and nozzle oozing without excessive retraction.",
+    "Set outer wall speed to 60 mm/s and inner walls to 100 mm/s to ensure consistent surface wood grain texture and avoid shear-induced discoloration."
+  ],
+  "troubleshootingMatrix": [
+    {
+      "issue": "Intermittent clogs or total extrusion failure mid-print",
+      "rootCause": "Wood particulate agglomeration in the 0.4mm nozzle orifice or heat creep causing premature filament softening.",
+      "exactFix": "Increase nozzle temperature to 215°C, purge with cleaning filament, and consider upgrading to a 0.6mm hardened nozzle if fibers exceed standard tolerances."
+    },
+    {
+      "issue": "Stringing and rough whisker formation across travel moves",
+      "rootCause": "Hygroscopic moisture absorption in the organic wood flour component causing micro-steam bursts and uncontrolled oozing.",
+      "exactFix": "Dry the filament spool in a dedicated dryer at 50°C for 6 to 8 hours before printing, and increase Z-hop to 0.4mm with spiral retract."
+    },
+    {
+      "issue": "First layer peeling or curling at perimeter edges",
+      "rootCause": "Insufficient initial squeeze or organic material adhesion loss due to bed contamination.",
+      "exactFix": "Wash the textured PEI sheet with warm water and dish soap, set initial bed temperature to 60°C, and lower Z-offset by 0.02mm."
+    }
+  ],
+  "faq": [
+    {
+      "question": "Can I print Hatchbox Wood PLA using the stock brass nozzle on my Ender 3 V3 KE?",
+      "answer": "You can print short test runs, but the real wood fibers act as an abrasive that will quickly erode and widen a brass nozzle orifice, leading to irregular extrusion; a hardened steel nozzle upgrade is strongly recommended."
+    },
+    {
+      "question": "Why is the printing speed restricted to 131 mm/s when the printer can reach 500 mm/s?",
+      "answer": "The maximum printing speed is limited by Hatchbox Wood PLA's safe volumetric melt rate of 11 mm³/s, which correlates to 131 mm/s at standard 0.2mm layer height and 0.42mm line width."
+    },
+    {
+      "question": "Is an enclosure necessary for printing Hatchbox Wood PLA on the Ender 3 V3 KE?",
+      "answer": "No, an enclosure is not required because Wood PLA behaves mechanically like standard PLA with minimal thermal shrinkage, requiring ample open-air cooling."
+    },
+    {
+      "question": "Should I switch to a 0.6mm nozzle instead of the standard 0.4mm nozzle?",
+      "answer": "While a 0.4mm hardened nozzle works well with Hatchbox, a 0.6mm hardened nozzle dramatically reduces clogging risks from wood particles and yields an authentic timber-like layer finish."
+    }
+  ]
+}

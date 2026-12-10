@@ -1,0 +1,88 @@
+{
+  "slug": "creality-ender-3-v3-ke-elegoo-rapid-petg-settings",
+  "status": "completed",
+  "printer": {
+    "name": "Creality Ender 3 V3 KE",
+    "slug": "creality-ender-3-v3-ke",
+    "vendor": "Creality",
+    "maxNozzleTempC": 300,
+    "maxBedTempC": 100,
+    "enclosed": false,
+    "extruderType": "Direct Drive",
+    "defaultNozzleMaterial": "Brass",
+    "maxVolumetricFlowBaseline": 22
+  },
+  "filament": {
+    "name": "Elegoo Rapid PETG",
+    "slug": "elegoo-rapid-petg",
+    "brand": "Elegoo",
+    "materialType": "PETG",
+    "minNozzleTempC": 230,
+    "maxNozzleTempC": 255,
+    "minBedTempC": 70,
+    "maxBedTempC": 85,
+    "volumetricFlowLimitMm3s": 20,
+    "isAbrasive": false,
+    "isHygroscopic": true,
+    "requiresEnclosure": false
+  },
+  "deterministicMath": {
+    "recommendedNozzleTempC": 243,
+    "recommendedBedTempC": 78,
+    "effectiveVolumetricFlowMm3s": 20,
+    "calculatedMaxPrintSpeedMmS": 238,
+    "requiresHardenedNozzleUpgrade": false,
+    "requiresFilamentDryer": true,
+    "enclosureWarning": false
+  },
+  "generatedAt": "2026-12-10T22:27:21.919Z",
+  "compatibilityVerdict": "Optimal Match",
+  "heroSummary": "The Creality Ender 3 V3 KE is fully capable of printing Elegoo Rapid PETG out of the box at an impressive safe maximum speed of 238 mm/s backed by a 20 mm³/s volumetric flow limit. Thanks to its direct drive Sprite extruder and 300°C hotend, no enclosure or hardened nozzle upgrades are required for reliable, high-speed output.",
+  "retractionDistanceMm": 0.8,
+  "retractionSpeedMmS": 40,
+  "coolingFanMinPct": 20,
+  "coolingFanMaxPct": 50,
+  "firstLayerSpeedMmS": 35,
+  "bedSurfaceRecommendation": "Textured PEI Plate with PVP glue stick or specialized release agent",
+  "slicerTweaks": [
+    "Set Max Volumetric Speed to 20 mm³/s in the Elegoo Rapid PETG filament profile to prevent extrusion bottlenecks at high linear speeds.",
+    "Enable Wipe While Retracting (set to 2 mm) and Retract on Layer Change to mitigate PETG surface oozing and stringing on open travel moves.",
+    "Configure Z-hop when retracting to 0.2 mm (Spiral or Normal) to stop the stock brass nozzle from catching on curled overhangs or infill intersections.",
+    "Adjust Pressure Advance to roughly 0.038 s in OrcaSlicer (calibrate via lines method) to ensure sharp, non-bulging corners at 200+ mm/s speeds."
+  ],
+  "troubleshootingMatrix": [
+    {
+      "issue": "Severe stringing and fine cobwebs between travel moves",
+      "rootCause": "PETG is highly hygroscopic and absorbs ambient moisture rapidly, which flashes to steam in the hotend and forces liquid plastic through the nozzle.",
+      "exactFix": "Dry the filament spool at 65°C for 6 to 8 hours in a dedicated filament dryer, and increase travel acceleration to 5000 mm/s² in OrcaSlicer to minimize travel time."
+    },
+    {
+      "issue": "First layer tearing chunks out of the PEI build plate coating",
+      "rootCause": "PETG naturally forms an overly aggressive chemical bond to smooth and textured PEI surfaces when compressed during printing.",
+      "exactFix": "Apply a thin, uniform layer of washable glue stick to serve as a sacrificial release interface, and increase the Z-offset by +0.02 mm to prevent excessive squish."
+    },
+    {
+      "issue": "Weak interlayer bonding and brittle parts along layer lines",
+      "rootCause": "Excessive part cooling fan speeds chilling the extruded Rapid PETG before molecular cross-linking can occur.",
+      "exactFix": "Cap maximum part cooling fan speed to 50% for standard layers and ensure cooling is disabled completely for the first 3 layers in OrcaSlicer."
+    }
+  ],
+  "faq": [
+    {
+      "question": "Can the Ender 3 V3 KE print Elegoo Rapid PETG using the stock brass nozzle?",
+      "answer": "Yes, Elegoo Rapid PETG is non-abrasive, meaning the stock brass nozzle on the Ender 3 V3 KE handles it without premature wear or degradation."
+    },
+    {
+      "question": "Is an enclosure required to print Rapid PETG on this open-frame printer?",
+      "answer": "No, an enclosure is not required. PETG possesses low thermal shrinkage compared to ABS or ASA, so it prints reliably in open ambient air provided drafty room conditions are minimized."
+    },
+    {
+      "question": "What is the recommended drying temperature and duration for Elegoo Rapid PETG?",
+      "answer": "Dry the spool in a heated filament dryer at 65°C for 6 to 8 hours before printing, as moist PETG causes severe foaming, stringing, and diminished mechanical strength."
+    },
+    {
+      "question": "Why does OrcaSlicer cap my print speeds lower than the KE's advertised 500 mm/s limit?",
+      "answer": "OrcaSlicer enforces the 20 mm³/s maximum volumetric flow rate, which mathematically limits safe sustained printing to 238 mm/s at 0.2 mm layer height and 0.42 mm line width to prevent severe under-extrusion."
+    }
+  ]
+}

@@ -1,0 +1,88 @@
+{
+  "slug": "creality-ender-3-v3-ke-prusament-petg-settings",
+  "status": "completed",
+  "printer": {
+    "name": "Creality Ender 3 V3 KE",
+    "slug": "creality-ender-3-v3-ke",
+    "vendor": "Creality",
+    "maxNozzleTempC": 300,
+    "maxBedTempC": 100,
+    "enclosed": false,
+    "extruderType": "Direct Drive",
+    "defaultNozzleMaterial": "Brass",
+    "maxVolumetricFlowBaseline": 22
+  },
+  "filament": {
+    "name": "Prusament PETG",
+    "slug": "prusament-petg",
+    "brand": "Prusament",
+    "materialType": "PETG",
+    "minNozzleTempC": 240,
+    "maxNozzleTempC": 255,
+    "minBedTempC": 75,
+    "maxBedTempC": 90,
+    "volumetricFlowLimitMm3s": 15,
+    "isAbrasive": false,
+    "isHygroscopic": true,
+    "requiresEnclosure": false
+  },
+  "deterministicMath": {
+    "recommendedNozzleTempC": 248,
+    "recommendedBedTempC": 83,
+    "effectiveVolumetricFlowMm3s": 15,
+    "calculatedMaxPrintSpeedMmS": 179,
+    "requiresHardenedNozzleUpgrade": false,
+    "requiresFilamentDryer": true,
+    "enclosureWarning": false
+  },
+  "generatedAt": "2026-12-10T22:24:07.270Z",
+  "compatibilityVerdict": "Optimal Match",
+  "heroSummary": "The Creality Ender 3 V3 KE is natively equipped to print Prusament PETG right out of the box, reaching safe print speeds of up to 179 mm/s based on its 15 mm³/s volumetric flow limit. Thanks to its stock 300°C Sprite direct drive extruder and 100°C heated bed, no enclosure or hardened nozzle upgrades are required for reliable, high-strength results.",
+  "retractionDistanceMm": 0.8,
+  "retractionSpeedMmS": 40,
+  "coolingFanMinPct": 20,
+  "coolingFanMaxPct": 50,
+  "firstLayerSpeedMmS": 35,
+  "bedSurfaceRecommendation": "Textured PEI Plate with PVP glue stick or liquid release agent",
+  "slicerTweaks": [
+    "Set Maximum Volumetric Speed to 15.0 mm³/s in the Filament Settings to cap speeds at the calculated safe limit of 179 mm/s for a 0.4mm nozzle.",
+    "Enable Z-Hop When Retracting at 0.2 mm with 'Spiral Z-hop' type to prevent the nozzle from clipping sticky PETG infill lines.",
+    "Tune Pressure Advance to 0.038 s in OrcaSlicer to eliminate PETG seam bulging on the direct drive KE toolhead.",
+    "Set Fan Speed Threshold to 12s layer time, maintaining minimum part cooling at 20% and maximum at 50% for optimal inter-layer adhesion."
+  ],
+  "troubleshootingMatrix": [
+    {
+      "issue": "Severe fine stringing and web-like hairs across open travels",
+      "rootCause": "PETG is hygroscopic and oozes easily when moisture boils off at 248°C, exacerbated by suboptimal travel moves.",
+      "exactFix": "Dry filament at 65°C for 6 hours; enable 'Avoid Crossing Walls' and set wipe distance to 1.5 mm in OrcaSlicer."
+    },
+    {
+      "issue": "First layer tearing PEI coating upon part removal",
+      "rootCause": "PETG has excessive chemical affinity to hot PEI and fuses directly to the surface coating.",
+      "exactFix": "Apply a thin, even layer of PVP glue stick as a sacrificial release agent and increase first layer Z-offset by +0.02 mm."
+    },
+    {
+      "issue": "Brittle layer bonding and weak mechanical impact resistance",
+      "rootCause": "Excessive cooling fan speed (above 60%) or printing too cold for the 179 mm/s high-flow extrusion.",
+      "exactFix": "Cap the part cooling fan at 40-50% maximum and verify the hotend maintains 248°C to 250°C during high-speed moves."
+    }
+  ],
+  "faq": [
+    {
+      "question": "Can I print Prusament PETG on the Ender 3 V3 KE without an enclosure?",
+      "answer": "Yes, PETG does not suffer from extreme thermal shrinkage like ABS or ASA, so it prints reliably in an open-frame environment away from cold drafts."
+    },
+    {
+      "question": "Do I need to swap to a hardened steel nozzle for Prusament PETG?",
+      "answer": "No, standard Prusament PETG is non-abrasive, meaning the stock brass nozzle on the KE will have zero premature wear issues."
+    },
+    {
+      "question": "Why is glue stick needed if the Ender 3 V3 KE has a textured PEI plate?",
+      "answer": "For PETG, glue stick acts as a release barrier rather than an adhesive, preventing the material from permanently fusing to and ripping the PEI coating off the spring steel sheet."
+    },
+    {
+      "question": "How do I calculate the 179 mm/s speed limit in OrcaSlicer?",
+      "answer": "Using the formula Speed = Flow / (Layer Height × Line Width): 15 mm³/s divided by (0.2 mm × 0.42 mm) equals approximately 178.6 mm/s, which caps the safe speed ceiling."
+    }
+  ]
+}

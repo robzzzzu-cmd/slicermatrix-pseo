@@ -1,0 +1,88 @@
+{
+  "slug": "creality-ender-3-v3-ke-colorfabb-xt-cf20-settings",
+  "status": "completed",
+  "printer": {
+    "name": "Creality Ender 3 V3 KE",
+    "slug": "creality-ender-3-v3-ke",
+    "vendor": "Creality",
+    "maxNozzleTempC": 300,
+    "maxBedTempC": 100,
+    "enclosed": false,
+    "extruderType": "Direct Drive",
+    "defaultNozzleMaterial": "Brass",
+    "maxVolumetricFlowBaseline": 22
+  },
+  "filament": {
+    "name": "ColorFabb XT-CF20",
+    "slug": "colorfabb-xt-cf20",
+    "brand": "ColorFabb",
+    "materialType": "PETG-CF",
+    "minNozzleTempC": 245,
+    "maxNozzleTempC": 265,
+    "minBedTempC": 70,
+    "maxBedTempC": 80,
+    "volumetricFlowLimitMm3s": 12,
+    "isAbrasive": true,
+    "isHygroscopic": true,
+    "requiresEnclosure": false
+  },
+  "deterministicMath": {
+    "recommendedNozzleTempC": 255,
+    "recommendedBedTempC": 75,
+    "effectiveVolumetricFlowMm3s": 12,
+    "calculatedMaxPrintSpeedMmS": 143,
+    "requiresHardenedNozzleUpgrade": true,
+    "requiresFilamentDryer": true,
+    "enclosureWarning": false
+  },
+  "generatedAt": "2026-12-10T22:28:28.832Z",
+  "compatibilityVerdict": "Requires Upgrade",
+  "heroSummary": "The Creality Ender 3 V3 KE can handle ColorFabb XT-CF20 reliably up to a safe max speed of 143 mm/s (limited by a 12 mm³/s volumetric flow rate), but the stock brass nozzle will rapidly erode. You must swap to a hardened steel or bi-metal hardened nozzle before printing this 20% carbon fiber reinforced copolyester.",
+  "retractionDistanceMm": 0.8,
+  "retractionSpeedMmS": 40,
+  "coolingFanMinPct": 20,
+  "coolingFanMaxPct": 50,
+  "firstLayerSpeedMmS": 30,
+  "bedSurfaceRecommendation": "Textured PEI Plate with a thin layer of PVA glue stick or Magigoo as a release agent",
+  "slicerTweaks": [
+    "Set Maximum Volumetric Speed to 12 mm³/s in the filament profile to prevent extruder skipping at high print speeds.",
+    "Enable 'Wipe while retracting' (2 mm distance) and 'Retract on layer change' to control oozing and stringing typical of PETG-CF.",
+    "Lower outer wall acceleration to 3000 mm/s² and outer wall speed to 80 mm/s to ensure a flawless matte carbon fiber surface finish.",
+    "Set the Pressure Advance value to 0.042 s (calibrated for the Sprite direct drive extruder) to prevent corner bulging."
+  ],
+  "troubleshootingMatrix": [
+    {
+      "issue": "Severe nozzle bore enlargement and under-extrusion over time",
+      "rootCause": "The 20% micro-carbon fiber content is highly abrasive and rapidly wears out the stock brass nozzle on the Ender 3 V3 KE.",
+      "exactFix": "Install a Creality K1/V3 KE compatible hardened steel or DLC-coated nozzle before running this material."
+    },
+    {
+      "issue": "Excessive stringing, surface fuzz, and brittle layer bonding",
+      "rootCause": "ColorFabb XT-CF20 is hygroscopic and has absorbed ambient moisture, causing hydrolytic degradation and steam bursting in the melt zone.",
+      "exactFix": "Dry the spool in a filament dryer at 65°C to 70°C for at least 6 to 8 hours prior to printing, and print from a dry box if possible."
+    },
+    {
+      "issue": "Bed adhesion failure or PEI surface chunking/damage upon removal",
+      "rootCause": "PETG-based copolyesters bond aggressively to bare PEI, causing either tearing upon removal or premature release if the bed temperature drops below glass transition.",
+      "exactFix": "Apply a standard PVA glue stick or specialized release interface to the textured PEI sheet and maintain a steady bed temperature of 75°C."
+    }
+  ],
+  "faq": [
+    {
+      "question": "Can I print ColorFabb XT-CF20 with the stock Ender 3 V3 KE nozzle?",
+      "answer": "No. The stock nozzle is brass and will wear out within a few hundred grams of printing, ruining tolerances and extrusion consistency. Upgrade to a hardened steel nozzle first."
+    },
+    {
+      "question": "Does ColorFabb XT-CF20 require an enclosed chamber on the Ender 3 V3 KE?",
+      "answer": "No enclosure is required. XT-CF20 is an amphorous PETG-based copolyester modified with carbon fiber, providing low shrinkage and negligible warping on open-frame beds heated to 75°C."
+    },
+    {
+      "question": "What is the maximum printing speed I can achieve on the V3 KE?",
+      "answer": "While the motion system supports up to 500 mm/s, XT-CF20's high melt viscosity caps maximum volumetric flow at 12 mm³/s, yielding a safe calculated print speed of 143 mm/s at 0.2mm layer height and 0.42mm line width."
+    },
+    {
+      "question": "Should I use a 0.4mm or 0.6mm nozzle for XT-CF20?",
+      "answer": "A 0.4mm hardened nozzle works fine because the micro-carbon fibers in XT-CF20 are finely milled, but a 0.6mm hardened nozzle virtually eliminates the risk of clogs and allows higher volumetric throughput."
+    }
+  ]
+}

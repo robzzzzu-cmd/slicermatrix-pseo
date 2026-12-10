@@ -1,0 +1,88 @@
+{
+  "slug": "creality-ender-3-v3-ke-overture-pla-professional-settings",
+  "status": "completed",
+  "printer": {
+    "name": "Creality Ender 3 V3 KE",
+    "slug": "creality-ender-3-v3-ke",
+    "vendor": "Creality",
+    "maxNozzleTempC": 300,
+    "maxBedTempC": 100,
+    "enclosed": false,
+    "extruderType": "Direct Drive",
+    "defaultNozzleMaterial": "Brass",
+    "maxVolumetricFlowBaseline": 22
+  },
+  "filament": {
+    "name": "Overture PLA Professional",
+    "slug": "overture-pla-professional",
+    "brand": "Overture",
+    "materialType": "PLA+",
+    "minNozzleTempC": 200,
+    "maxNozzleTempC": 220,
+    "minBedTempC": 50,
+    "maxBedTempC": 65,
+    "volumetricFlowLimitMm3s": 21,
+    "isAbrasive": false,
+    "isHygroscopic": false,
+    "requiresEnclosure": false
+  },
+  "deterministicMath": {
+    "recommendedNozzleTempC": 210,
+    "recommendedBedTempC": 58,
+    "effectiveVolumetricFlowMm3s": 21,
+    "calculatedMaxPrintSpeedMmS": 250,
+    "requiresHardenedNozzleUpgrade": false,
+    "requiresFilamentDryer": false,
+    "enclosureWarning": false
+  },
+  "generatedAt": "2026-12-10T22:18:28.828Z",
+  "compatibilityVerdict": "Optimal Match",
+  "heroSummary": "The Creality Ender 3 V3 KE is an optimal match out of the box for Overture PLA Professional, requiring no enclosure or nozzle upgrades. Thanks to the high-flow hotend reaching an effective 21 mm³/s volumetric speed, it comfortably sustains print speeds up to 250 mm/s with exceptional layer adhesion.",
+  "retractionDistanceMm": 0.8,
+  "retractionSpeedMmS": 40,
+  "coolingFanMinPct": 80,
+  "coolingFanMaxPct": 100,
+  "firstLayerSpeedMmS": 35,
+  "bedSurfaceRecommendation": "Textured PEI Plate (clean with Isopropyl Alcohol, no adhesive required)",
+  "slicerTweaks": [
+    "Set Max Volumetric Speed cap to 21 mm³/s in the filament profile to prevent underextrusion at high speeds.",
+    "Configure Pressure Advance to 0.034s (calibrated for the direct drive Sprite-style extruder and Overture PLA+).",
+    "Keep Part Cooling Fan off for the first layer, ramping to 80% at layer 2 and 100% for layers taking under 8 seconds.",
+    "Set outer wall speed to 150 mm/s and inner walls/infill up to 250 mm/s for optimal dimensional accuracy and surface finish."
+  ],
+  "troubleshootingMatrix": [
+    {
+      "issue": "Stringing and fine wisps across travel moves",
+      "rootCause": "Direct drive retraction length too short or nozzle temperature slightly high for rapid travel moves.",
+      "exactFix": "Increase retraction distance from 0.8mm to 1.0mm, enable 'Wipe while retracting' (2mm), and lower hotend temperature to 205°C."
+    },
+    {
+      "issue": "Corner lifting or warping on large prints",
+      "rootCause": "Bed temperature too low or draft cooling lower layers unevenly on the open-frame bed.",
+      "exactFix": "Raise bed temperature to 60°C for the first layer (58°C subsequent), clean the PEI sheet with dish soap and warm water, and use a 5mm brim."
+    },
+    {
+      "issue": "Matte finish or under-extrusion at top speeds (250 mm/s)",
+      "rootCause": "Exceeding the melt capacity of the filament at lower temperature limits during high flow rates.",
+      "exactFix": "Bump printing temperature from 210°C to 220°C when exceeding 200 mm/s, or clamp maximum volumetric speed to 19 mm³/s in OrcaSlicer."
+    }
+  ],
+  "faq": [
+    {
+      "question": "Does Overture PLA Professional require an enclosure on the Ender 3 V3 KE?",
+      "answer": "No, Overture PLA Professional prints exceptionally well on open-frame printers like the Ender 3 V3 KE and does not require an enclosure."
+    },
+    {
+      "question": "Can I use the stock brass nozzle with this filament?",
+      "answer": "Yes, Overture PLA Professional is non-abrasive, so the stock brass nozzle on your Ender 3 V3 KE will not experience premature wear."
+    },
+    {
+      "question": "Why is Overture PLA Professional printing stringier than standard PLA?",
+      "answer": "PLA+ blends contain impact modifiers that alter melt viscosity; fine-tuning OrcaSlicer retraction to 0.8mm at 40 mm/s and dialing in Pressure Advance eliminates this."
+    },
+    {
+      "question": "What is the maximum safe speed to print this filament on the KE?",
+      "answer": "With the KE's 21 mm³/s flow capability, you can reliably run standard 0.2mm layer heights at up to 250 mm/s while maintaining mechanical strength."
+    }
+  ]
+}

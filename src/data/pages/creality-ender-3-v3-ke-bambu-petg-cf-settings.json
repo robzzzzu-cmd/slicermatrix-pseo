@@ -1,0 +1,88 @@
+{
+  "slug": "creality-ender-3-v3-ke-bambu-petg-cf-settings",
+  "status": "completed",
+  "printer": {
+    "name": "Creality Ender 3 V3 KE",
+    "slug": "creality-ender-3-v3-ke",
+    "vendor": "Creality",
+    "maxNozzleTempC": 300,
+    "maxBedTempC": 100,
+    "enclosed": false,
+    "extruderType": "Direct Drive",
+    "defaultNozzleMaterial": "Brass",
+    "maxVolumetricFlowBaseline": 22
+  },
+  "filament": {
+    "name": "Bambu PETG-CF",
+    "slug": "bambu-petg-cf",
+    "brand": "Bambu Lab",
+    "materialType": "PETG-CF",
+    "minNozzleTempC": 240,
+    "maxNozzleTempC": 270,
+    "minBedTempC": 65,
+    "maxBedTempC": 80,
+    "volumetricFlowLimitMm3s": 15,
+    "isAbrasive": true,
+    "isHygroscopic": true,
+    "requiresEnclosure": false
+  },
+  "deterministicMath": {
+    "recommendedNozzleTempC": 255,
+    "recommendedBedTempC": 73,
+    "effectiveVolumetricFlowMm3s": 15,
+    "calculatedMaxPrintSpeedMmS": 179,
+    "requiresHardenedNozzleUpgrade": true,
+    "requiresFilamentDryer": true,
+    "enclosureWarning": false
+  },
+  "generatedAt": "2026-12-10T22:14:59.253Z",
+  "compatibilityVerdict": "Requires Upgrade",
+  "heroSummary": "The Creality Ender 3 V3 KE achieves up to 179 mm/s at a 15 mm³/s volumetric flow limit when printing Bambu PETG-CF. However, a hardened steel or bi-metal nozzle upgrade is strictly required prior to printing to prevent rapid wear of the stock brass nozzle by carbon fibers.",
+  "retractionDistanceMm": 0.6,
+  "retractionSpeedMmS": 40,
+  "coolingFanMinPct": 20,
+  "coolingFanMaxPct": 50,
+  "firstLayerSpeedMmS": 30,
+  "bedSurfaceRecommendation": "Textured PEI Plate with a thin layer of PVP glue stick applied as a release agent",
+  "slicerTweaks": [
+    "Set Maximum Volumetric Speed to 15 mm³/s in the Bambu PETG-CF filament profile to avoid extruder skipping at high print velocities.",
+    "Enable Wipe While Retracting with a distance of 1.5 mm to prevent ooze and clumping around the nozzle tip during rapid travel moves.",
+    "Adjust Nozzle Temperature to 255°C and Bed Temperature to 73°C across all layers to balance layer bonding with dimensional stability.",
+    "Set Initial Layer Line Width to 0.5 mm and First Layer Speed to 30 mm/s to secure uniform squish and compensate for carbon fiber roughness."
+  ],
+  "troubleshootingMatrix": [
+    {
+      "issue": "Severe stringing and hairy whisker formation across open travels",
+      "rootCause": "PETG-CF is highly hygroscopic and absorbs ambient moisture, combined with excessive nozzle temperature or insufficient wipe.",
+      "exactFix": "Dry the filament in a dedicated dryer at 65°C for 6 to 8 hours, ensure retraction is 0.6 mm at 40 mm/s, and enable 1.5 mm nozzle wipe on loop."
+    },
+    {
+      "issue": "Intermittent extrusion or heat creep clogs during extended prints",
+      "rootCause": "Carbon fiber particles accumulating in a standard brass orifice or excessive retractions causing fiber clustering in the heatbreak.",
+      "exactFix": "Install a 0.4 mm or 0.6 mm hardened steel nozzle, reduce retraction count by limiting retract on layer change, and maintain extruder fan operation."
+    },
+    {
+      "issue": "Bed surface tear-out or permanent fusion to the build plate",
+      "rootCause": "PETG-CF bonds aggressively to clean PEI coatings without a sacrificial boundary interface.",
+      "exactFix": "Apply a uniform coat of washable glue stick or liquid bed adhesive to serve as a release agent before initiating the print."
+    }
+  ],
+  "faq": [
+    {
+      "question": "Can I print Bambu PETG-CF on the Ender 3 V3 KE with the stock brass nozzle?",
+      "answer": "No, the carbon fibers will erode the stock brass nozzle within a few hundred grams of printing, enlarging the bore and ruining dimensional accuracy. Upgrade to a hardened steel or hardened bi-metal nozzle first."
+    },
+    {
+      "question": "Does the Creality Ender 3 V3 KE require an enclosure to print Bambu PETG-CF?",
+      "answer": "No, PETG-CF has negligible thermal shrinkage compared to ABS or nylon, meaning an enclosure is not required. Shield the open frame printer from ambient drafts to prevent uneven cooling."
+    },
+    {
+      "question": "Why is the safe maximum speed limited to 179 mm/s on this setup?",
+      "answer": "At standard layer heights of 0.2 mm and a line width of 0.42 mm, 179 mm/s hits the 15 mm³/s melt volume limit of the standard hotend. Pushing speeds higher results in severe under-extrusion and reduced layer strength."
+    },
+    {
+      "question": "What is the optimal drying protocol for Bambu PETG-CF before running it on the KE?",
+      "answer": "Dry the spool in a blast filament dryer at 65°C for 6 to 8 hours before printing, and print from an active dry box if relative room humidity exceeds 30%."
+    }
+  ]
+}

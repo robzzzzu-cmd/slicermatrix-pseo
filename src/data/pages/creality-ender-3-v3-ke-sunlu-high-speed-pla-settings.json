@@ -1,0 +1,88 @@
+{
+  "slug": "creality-ender-3-v3-ke-sunlu-high-speed-pla-settings",
+  "status": "completed",
+  "printer": {
+    "name": "Creality Ender 3 V3 KE",
+    "slug": "creality-ender-3-v3-ke",
+    "vendor": "Creality",
+    "maxNozzleTempC": 300,
+    "maxBedTempC": 100,
+    "enclosed": false,
+    "extruderType": "Direct Drive",
+    "defaultNozzleMaterial": "Brass",
+    "maxVolumetricFlowBaseline": 22
+  },
+  "filament": {
+    "name": "Sunlu High Speed PLA",
+    "slug": "sunlu-high-speed-pla",
+    "brand": "Sunlu",
+    "materialType": "HS-PLA",
+    "minNozzleTempC": 210,
+    "maxNozzleTempC": 235,
+    "minBedTempC": 55,
+    "maxBedTempC": 65,
+    "volumetricFlowLimitMm3s": 26,
+    "isAbrasive": false,
+    "isHygroscopic": false,
+    "requiresEnclosure": false
+  },
+  "deterministicMath": {
+    "recommendedNozzleTempC": 223,
+    "recommendedBedTempC": 60,
+    "effectiveVolumetricFlowMm3s": 22,
+    "calculatedMaxPrintSpeedMmS": 262,
+    "requiresHardenedNozzleUpgrade": false,
+    "requiresFilamentDryer": false,
+    "enclosureWarning": false
+  },
+  "generatedAt": "2026-12-10T22:21:36.783Z",
+  "compatibilityVerdict": "Optimal Match",
+  "heroSummary": "The Creality Ender 3 V3 KE is an optimal match for Sunlu High Speed PLA right out of the box, comfortably reaching a safe print speed of 262 mm/s at its 22 mm³/s volumetric flow limit. Thanks to the stock ceramic hotend and direct-drive extruder, no enclosure or hardened nozzle upgrade is required to achieve exceptional high-speed results.",
+  "retractionDistanceMm": 0.8,
+  "retractionSpeedMmS": 40,
+  "coolingFanMinPct": 80,
+  "coolingFanMaxPct": 100,
+  "firstLayerSpeedMmS": 35,
+  "bedSurfaceRecommendation": "Textured PEI Plate (clean with Isopropyl Alcohol or dish soap, no adhesive required)",
+  "slicerTweaks": [
+    "Set Maximum Volumetric Speed to 22 mm³/s in the filament profile to prevent extrusion bottlenecking above 262 mm/s.",
+    "Calibrate Pressure Advance in OrcaSlicer to approximately 0.038 s to prevent corner bulging at high acceleration.",
+    "Configure Nozzle Temperature to 223°C for standard print layers and 225°C for the first layer to guarantee complete polymer melting at high flow rates.",
+    "Enable Wipe While Retracting with a 1.0 mm wipe distance to eliminate high-speed stringing on outer perimeters."
+  ],
+  "troubleshootingMatrix": [
+    {
+      "issue": "Under-extrusion and matte banding at high travel speeds",
+      "rootCause": "Volumetric flow rate exceeding the melt capacity of the hotend during rapid acceleration phases.",
+      "exactFix": "Cap the Maximum Volumetric Speed to 22 mm³/s and increase hotend temperature from 215°C to 225°C."
+    },
+    {
+      "issue": "Corner bulging and seam blobbing",
+      "rootCause": "Improper Pressure Advance timing causing excessive residual pressure during deceleration.",
+      "exactFix": "Run the OrcaSlicer PA Line calibration test and dial in Pressure Advance between 0.032 and 0.042."
+    },
+    {
+      "issue": "Curling on sharp overhangs and small layer features",
+      "rootCause": "Inadequate part cooling due to extremely fast layer times combined with high melt temperature.",
+      "exactFix": "Increase Maximum Fan Speed to 100% and enable 'Slow down for overhangs' with a minimum layer time threshold of 4 seconds."
+    }
+  ],
+  "faq": [
+    {
+      "question": "Can the stock Creality Ender 3 V3 KE print Sunlu High Speed PLA without hardware upgrades?",
+      "answer": "Yes, the Ender 3 V3 KE handles Sunlu High Speed PLA natively out of the box because it features a 60W ceramic heating block and direct drive extruder capable of processing high-flow filaments without modifications."
+    },
+    {
+      "question": "Why is the safe max print speed capped at 262 mm/s?",
+      "answer": "At a standard 0.42 mm line width and 0.2 mm layer height, 262 mm/s utilizes 22.0 mm³/s of filament, which matches the sustained melt capacity of the KE hotend."
+    },
+    {
+      "question": "Do I need an enclosure to print Sunlu High Speed PLA?",
+      "answer": "No, Sunlu HS-PLA has very low shrinkage and warping tendencies, making an open-frame printer like the Ender 3 V3 KE ideal for optimal cooling."
+    },
+    {
+      "question": "Should I use glue stick on the stock textured PEI sheet for this filament?",
+      "answer": "No glue stick is necessary; Sunlu HS-PLA adheres firmly to a clean PEI surface at 60°C and releases easily once the plate cools below 35°C."
+    }
+  ]
+}

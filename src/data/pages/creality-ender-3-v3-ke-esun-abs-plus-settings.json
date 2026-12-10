@@ -1,0 +1,88 @@
+{
+  "slug": "creality-ender-3-v3-ke-esun-abs-plus-settings",
+  "status": "completed",
+  "printer": {
+    "name": "Creality Ender 3 V3 KE",
+    "slug": "creality-ender-3-v3-ke",
+    "vendor": "Creality",
+    "maxNozzleTempC": 300,
+    "maxBedTempC": 100,
+    "enclosed": false,
+    "extruderType": "Direct Drive",
+    "defaultNozzleMaterial": "Brass",
+    "maxVolumetricFlowBaseline": 22
+  },
+  "filament": {
+    "name": "eSUN ABS+",
+    "slug": "esun-abs-plus",
+    "brand": "eSUN",
+    "materialType": "ABS+",
+    "minNozzleTempC": 240,
+    "maxNozzleTempC": 260,
+    "minBedTempC": 90,
+    "maxBedTempC": 105,
+    "volumetricFlowLimitMm3s": 18,
+    "isAbrasive": false,
+    "isHygroscopic": true,
+    "requiresEnclosure": true
+  },
+  "deterministicMath": {
+    "recommendedNozzleTempC": 250,
+    "recommendedBedTempC": 98,
+    "effectiveVolumetricFlowMm3s": 18,
+    "calculatedMaxPrintSpeedMmS": 214,
+    "requiresHardenedNozzleUpgrade": false,
+    "requiresFilamentDryer": true,
+    "enclosureWarning": true
+  },
+  "generatedAt": "2026-12-10T22:17:16.181Z",
+  "compatibilityVerdict": "Advanced Setup",
+  "heroSummary": "The Creality Ender 3 V3 KE can process eSUN ABS+ at speeds up to 214 mm/s utilizing its 18 mm³/s max volumetric flow rate with the stock brass nozzle. However, because the KE is an open-frame printer, a dedicated ambient enclosure is mandatory to prevent severe warping and layer delamination.",
+  "retractionDistanceMm": 0.8,
+  "retractionSpeedMmS": 40,
+  "coolingFanMinPct": 0,
+  "coolingFanMaxPct": 15,
+  "firstLayerSpeedMmS": 30,
+  "bedSurfaceRecommendation": "Textured PEI Plate with a thin layer of PVA glue stick or Magigoo to promote adhesion and serve as a release agent",
+  "slicerTweaks": [
+    "Set the Maximum Volumetric Speed limit to 18 mm³/s in OrcaSlicer filament settings to prevent under-extrusion at high velocities.",
+    "Disable the auxiliary side fan completely and constrain part cooling fan speeds between 0% and 15% to mitigate ambient draft cracking.",
+    "Add an outer brim of at least 8-10 mm with a 0.0 mm brim-object gap to mechanically anchor sharp corners to the build plate.",
+    "Configure OrcaSlicer Pressure Advance to approximately 0.038 s and set Bed Temperature to 98°C, remaining just under the printer's 100°C hardware ceiling."
+  ],
+  "troubleshootingMatrix": [
+    {
+      "issue": "Severe Corner Lifting and Bed Detachment",
+      "rootCause": "Thermal contraction caused by low bed temperature and exposure to open-air room drafts.",
+      "exactFix": "Operate the printer inside a draft-free enclosure, maximize bed temperature to 98°C, and use a 10 mm brim with adhesive on textured PEI."
+    },
+    {
+      "issue": "Inter-layer Splitting and Weak Z-Strength",
+      "rootCause": "Excessive cooling fan speed preventing polymer chains from fusing across layer boundaries.",
+      "exactFix": "Turn off auxiliary fans, set regular part cooling to 0%, and allow a maximum of 15% only on short overhang layers under 25 seconds."
+    },
+    {
+      "issue": "Surface Bubbling and Fine Stringing",
+      "rootCause": "Moisture absorption by hygroscopic ABS+ resin and poor melt-pool retraction.",
+      "exactFix": "Dry the spool at 70°C for 6 to 8 hours before printing and verify OrcaSlicer retraction distance is set to 0.8 mm at 40 mm/s."
+    }
+  ],
+  "faq": [
+    {
+      "question": "Can I print eSUN ABS+ on the Ender 3 V3 KE without an enclosure?",
+      "answer": "While tiny components may succeed, medium to large functional parts will almost certainly warp or delaminate due to the open-frame design; an enclosure is strongly advised."
+    },
+    {
+      "question": "Is the stock brass nozzle on the Ender 3 V3 KE safe for eSUN ABS+?",
+      "answer": "Yes, eSUN ABS+ is an unfilled, non-abrasive polymer, meaning the stock high-flow brass nozzle handles printing up to 260°C without premature wear."
+    },
+    {
+      "question": "Why is the bed temperature limited to 98°C in this profile?",
+      "answer": "The Ender 3 V3 KE has a hardware maximum bed temperature limit of 100°C, so 98°C maximizes thermal adhesion while preventing thermal runaway warnings."
+    },
+    {
+      "question": "How do I avoid clogging the direct drive extruder when using an enclosure?",
+      "answer": "Keep the passive chamber ambient temperature below 50°C and avoid extended idle times at 250°C to prevent heat creep up the short heatbreak."
+    }
+  ]
+}

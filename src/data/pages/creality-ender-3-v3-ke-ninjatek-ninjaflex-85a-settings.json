@@ -1,0 +1,88 @@
+{
+  "slug": "creality-ender-3-v3-ke-ninjatek-ninjaflex-85a-settings",
+  "status": "completed",
+  "printer": {
+    "name": "Creality Ender 3 V3 KE",
+    "slug": "creality-ender-3-v3-ke",
+    "vendor": "Creality",
+    "maxNozzleTempC": 300,
+    "maxBedTempC": 100,
+    "enclosed": false,
+    "extruderType": "Direct Drive",
+    "defaultNozzleMaterial": "Brass",
+    "maxVolumetricFlowBaseline": 22
+  },
+  "filament": {
+    "name": "NinjaTek NinjaFlex 85A",
+    "slug": "ninjatek-ninjaflex-85a",
+    "brand": "NinjaTek",
+    "materialType": "TPU 85A",
+    "minNozzleTempC": 225,
+    "maxNozzleTempC": 240,
+    "minBedTempC": 40,
+    "maxBedTempC": 55,
+    "volumetricFlowLimitMm3s": 2.8,
+    "isAbrasive": false,
+    "isHygroscopic": true,
+    "requiresEnclosure": false
+  },
+  "deterministicMath": {
+    "recommendedNozzleTempC": 233,
+    "recommendedBedTempC": 48,
+    "effectiveVolumetricFlowMm3s": 2.8,
+    "calculatedMaxPrintSpeedMmS": 33,
+    "requiresHardenedNozzleUpgrade": false,
+    "requiresFilamentDryer": true,
+    "enclosureWarning": false
+  },
+  "generatedAt": "2026-12-10T22:29:06.453Z",
+  "compatibilityVerdict": "Optimal Match",
+  "heroSummary": "The Creality Ender 3 V3 KE handles NinjaTek NinjaFlex 85A effectively out of the box using its direct-drive Sprite-style extruder, running safely at a calibrated print speed of 33 mm/s (2.8 mm³/s max volumetric speed). No hardened nozzle or heated enclosure is required, but filament must be completely dry and printed with minimal backpressure.",
+  "retractionDistanceMm": 0.6,
+  "retractionSpeedMmS": 25,
+  "coolingFanMinPct": 30,
+  "coolingFanMaxPct": 60,
+  "firstLayerSpeedMmS": 15,
+  "bedSurfaceRecommendation": "Textured PEI Plate + Glue Stick (acting as a mandatory release agent to prevent permanent bonding)",
+  "slicerTweaks": [
+    "Cap 'Max volumetric speed' in the filament profile strictly to 2.8 mm³/s to prevent 85A filament buckling inside the drive gears.",
+    "Disable 'Reduce infill retraction' and enable 'Avoid crossing walls' (Max detour length: 0) to minimize stringing and surface oozing without aggressive retractions.",
+    "Set Retraction Length to 0.6 mm with Retraction Speed capped at 25 mm/s and Deretraction Speed at 20 mm/s.",
+    "Set Pressure Advance to 0.08 s (or re-calibrate using line method) and disable high acceleration, capping acceleration to 1000 mm/s² across all features."
+  ],
+  "troubleshootingMatrix": [
+    {
+      "issue": "Filament wrapping around drive gears / Jamming before heatbreak",
+      "rootCause": "Excessive volumetric flow rate or print speed exceeding 33 mm/s creates backpressure, buckling the soft 85A shore filament in the small gap below the drive gears.",
+      "exactFix": "Lower maximum volumetric speed to 2.5–2.8 mm³/s, reduce extruder idler tension slightly if over-compressed, and maintain printing temperature at 233°C."
+    },
+    {
+      "issue": "Excessive wispy stringing and hairy branch artifacts",
+      "rootCause": "High hygroscopic moisture absorption in the polyurethane matrix and excessive travel speeds across unretracted open air.",
+      "exactFix": "Dry the spool at 65°C for at least 6 hours prior to printing, enable 'Wipe while retracting' (2 mm), and set nozzle travel speed to 150 mm/s."
+    },
+    {
+      "issue": "Part permanently bonded to PEI sheet, tearing coating on removal",
+      "rootCause": "TPU molecularly adheres to hot PEI surfaces, creating a bond strength higher than the tensile strength of the PEI coating.",
+      "exactFix": "Apply a uniform layer of PVA glue stick or blue painter's tape as a sacrificial separation barrier, and allow the bed to cool to below 30°C before removing."
+    }
+  ],
+  "faq": [
+    {
+      "question": "Can I print NinjaFlex 85A faster than 33 mm/s on the Ender 3 V3 KE?",
+      "answer": "No. The 85A shore hardness is extremely flexible, and pushing past 2.8 mm³/s (roughly 33 mm/s at 0.2mm layer height and 0.42mm line width) will cause the filament to buckle and tangle around the direct-drive extruder gears."
+    },
+    {
+      "question": "Do I need a hardened steel nozzle to print NinjaFlex 85A?",
+      "answer": "No, standard brass nozzles are ideal. NinjaTek NinjaFlex 85A is non-abrasive, and brass provides better thermal conductivity than hardened steel, ensuring uniform melt flow."
+    },
+    {
+      "question": "Why is a glue stick required on a Textured PEI bed for TPU?",
+      "answer": "On PEI surfaces, TPU bonds excessively well. The glue stick is not used for adhesion promotion, but as an essential release agent to prevent tearing the PEI coating upon part removal."
+    },
+    {
+      "question": "Should NinjaFlex be dried before printing on the Ender 3 V3 KE?",
+      "answer": "Yes, NinjaFlex 85A is highly hygroscopic. Wet filament causes popping sounds, severe stringing, and weak layer adhesion; dry the spool at 65°C for 6 to 8 hours and print directly from a drybox if possible."
+    }
+  ]
+}

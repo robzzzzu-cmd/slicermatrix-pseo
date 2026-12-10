@@ -1,0 +1,88 @@
+{
+  "slug": "creality-ender-3-v3-ke-prusament-pla-settings",
+  "status": "completed",
+  "printer": {
+    "name": "Creality Ender 3 V3 KE",
+    "slug": "creality-ender-3-v3-ke",
+    "vendor": "Creality",
+    "maxNozzleTempC": 300,
+    "maxBedTempC": 100,
+    "enclosed": false,
+    "extruderType": "Direct Drive",
+    "defaultNozzleMaterial": "Brass",
+    "maxVolumetricFlowBaseline": 22
+  },
+  "filament": {
+    "name": "Prusament PLA",
+    "slug": "prusament-pla",
+    "brand": "Prusament",
+    "materialType": "PLA",
+    "minNozzleTempC": 205,
+    "maxNozzleTempC": 220,
+    "minBedTempC": 55,
+    "maxBedTempC": 60,
+    "volumetricFlowLimitMm3s": 20,
+    "isAbrasive": false,
+    "isHygroscopic": false,
+    "requiresEnclosure": false
+  },
+  "deterministicMath": {
+    "recommendedNozzleTempC": 213,
+    "recommendedBedTempC": 58,
+    "effectiveVolumetricFlowMm3s": 20,
+    "calculatedMaxPrintSpeedMmS": 238,
+    "requiresHardenedNozzleUpgrade": false,
+    "requiresFilamentDryer": false,
+    "enclosureWarning": false
+  },
+  "generatedAt": "2026-12-10T22:23:14.659Z",
+  "compatibilityVerdict": "Optimal Match",
+  "heroSummary": "The Creality Ender 3 V3 KE handles Prusament PLA natively at speeds up to 238 mm/s supported by a 20 mm³/s max volumetric flow rate. The stock brass nozzle and open-frame direct-drive configuration provide ideal thermal dynamics with no hardware upgrades required.",
+  "retractionDistanceMm": 0.6,
+  "retractionSpeedMmS": 40,
+  "coolingFanMinPct": 80,
+  "coolingFanMaxPct": 100,
+  "firstLayerSpeedMmS": 35,
+  "bedSurfaceRecommendation": "Clean Textured PEI Plate without adhesives",
+  "slicerTweaks": [
+    "Cap Filament > Max volumetric speed strictly to 20 mm³/s in OrcaSlicer to prevent high-speed extrusion starvation.",
+    "Calibrate Pressure Advance using OrcaSlicer line method, setting the starting baseline to 0.034s for sharp corners without bulging.",
+    "Configure nozzle temperature to 213°C and heatbed to 58°C, maintaining the cooling fan at 0% for the initial 3 layers.",
+    "Enable Scarf Joint Seam under Quality > Seam to eliminate visible Z-seam start/stop blobs at 200+ mm/s print speeds."
+  ],
+  "troubleshootingMatrix": [
+    {
+      "issue": "Fine wispy stringing across rapid travel paths",
+      "rootCause": "Slight thermal oozing during high-speed travel movements across open pockets",
+      "exactFix": "Enable 'Wipe while retracting' with a 2 mm wipe distance and lower nozzle printing temperature from 213°C to 208°C."
+    },
+    {
+      "issue": "Sharp perimeter edge lifting and corner warping",
+      "rootCause": "Fingerprint oil contamination on PEI sheet or premature part cooling on early layers",
+      "exactFix": "Wash the textured PEI sheet with warm water and grease-cutting dish soap, and set OrcaSlicer first-layer bed temperature to 60°C."
+    },
+    {
+      "issue": "Matte striping and intermittent underextrusion on high-speed infill",
+      "rootCause": "Volumetric demand exceeding hotend melt zone throughput during acceleration peaks",
+      "exactFix": "Ensure Max Volumetric Speed is clamped at 20 mm³/s and limit infill acceleration to 5000 mm/s²."
+    }
+  ],
+  "faq": [
+    {
+      "question": "Does the Ender 3 V3 KE need an enclosure to print Prusament PLA?",
+      "answer": "No, an enclosure is not recommended; Prusament PLA requires unrestricted airflow, and an enclosed chamber increases heat creep risk."
+    },
+    {
+      "question": "Can the stock brass nozzle wear out quickly with Prusament PLA?",
+      "answer": "No, standard Prusament PLA is non-abrasive, so the factory brass nozzle provides optimal thermal conductivity without premature degradation."
+    },
+    {
+      "question": "What is the recommended OrcaSlicer Pressure Advance value for this setup?",
+      "answer": "The direct-drive extruder on the Ender 3 V3 KE performs best with a Pressure Advance value between 0.032s and 0.036s."
+    },
+    {
+      "question": "Why does the print fail to adhere to the PEI bed even after auto-leveling?",
+      "answer": "Finger oils on the textured PEI plate compromise adhesion; scrub the plate with dish soap and ensure the automatic Z-offset probe tip is clean."
+    }
+  ]
+}

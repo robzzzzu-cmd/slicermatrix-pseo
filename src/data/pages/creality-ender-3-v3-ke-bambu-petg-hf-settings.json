@@ -1,0 +1,88 @@
+{
+  "slug": "creality-ender-3-v3-ke-bambu-petg-hf-settings",
+  "status": "completed",
+  "printer": {
+    "name": "Creality Ender 3 V3 KE",
+    "slug": "creality-ender-3-v3-ke",
+    "vendor": "Creality",
+    "maxNozzleTempC": 300,
+    "maxBedTempC": 100,
+    "enclosed": false,
+    "extruderType": "Direct Drive",
+    "defaultNozzleMaterial": "Brass",
+    "maxVolumetricFlowBaseline": 22
+  },
+  "filament": {
+    "name": "Bambu PETG HF",
+    "slug": "bambu-petg-hf",
+    "brand": "Bambu Lab",
+    "materialType": "PETG",
+    "minNozzleTempC": 230,
+    "maxNozzleTempC": 260,
+    "minBedTempC": 65,
+    "maxBedTempC": 75,
+    "volumetricFlowLimitMm3s": 21,
+    "isAbrasive": false,
+    "isHygroscopic": true,
+    "requiresEnclosure": false
+  },
+  "deterministicMath": {
+    "recommendedNozzleTempC": 245,
+    "recommendedBedTempC": 70,
+    "effectiveVolumetricFlowMm3s": 21,
+    "calculatedMaxPrintSpeedMmS": 250,
+    "requiresHardenedNozzleUpgrade": false,
+    "requiresFilamentDryer": true,
+    "enclosureWarning": false
+  },
+  "generatedAt": "2026-12-10T22:13:56.917Z",
+  "compatibilityVerdict": "Optimal Match",
+  "heroSummary": "The Creality Ender 3 V3 KE handles Bambu PETG HF exceptionally well, reaching safe printing speeds up to 250 mm/s thanks to its 21 mm³/s volumetric flow capacity. With a 300°C direct-drive hotend and zero need for an abrasive-resistant nozzle or enclosure, it delivers reliable production straight out of the box.",
+  "retractionDistanceMm": 0.6,
+  "retractionSpeedMmS": 35,
+  "coolingFanMinPct": 20,
+  "coolingFanMaxPct": 50,
+  "firstLayerSpeedMmS": 30,
+  "bedSurfaceRecommendation": "Textured PEI Plate + Glue Stick release agent",
+  "slicerTweaks": [
+    "Set Filament Max Volumetric Speed to 21 mm³/s in OrcaSlicer to prevent under-extrusion at 250 mm/s peak travel.",
+    "Tune Pressure Advance to 0.038s using the direct-drive OrcaSlicer calibration pattern to eliminate corner bulges.",
+    "Enable 'Wipe While Retracting' (2mm) and Spiral Z-Hop (0.2mm) to suppress PETG oozing and nozzle collision across perimeters.",
+    "Turn off the part cooling fan for the first 3 layers, ramping linearly to a 20-50% operational envelope to maintain layer strength."
+  ],
+  "troubleshootingMatrix": [
+    {
+      "issue": "Fine wispy stringing and surface blobs",
+      "rootCause": "Hygroscopic moisture uptake in the filament exacerbating low-viscosity drool at high nozzle temperatures.",
+      "exactFix": "Dry the filament spool at 65°C for 6 to 8 hours before printing, and reduce nozzle temperature by 5°C in OrcaSlicer."
+    },
+    {
+      "issue": "PEI plate coating damage or tearing upon part removal",
+      "rootCause": "PETG chemically fuses directly with hot PEI surfaces without an intervening separation barrier.",
+      "exactFix": "Apply a light, uniform layer of glue stick to serve as a release agent, and wait until the bed cools under 30°C before removing parts."
+    },
+    {
+      "issue": "Interlayer delamination and weak mechanical parts",
+      "rootCause": "Part cooling fan running excessively high (>60%) during high-speed extrusion passes, shocking the melt zone.",
+      "exactFix": "Clamp maximum fan cooling to 50% in OrcaSlicer and ensure print temperature is maintained at 245°C to 250°C."
+    }
+  ],
+  "faq": [
+    {
+      "question": "Does the Ender 3 V3 KE need a hardened steel nozzle for Bambu PETG HF?",
+      "answer": "No, Bambu PETG HF contains no abrasive fibers or particles, making the stock brass nozzle entirely safe for long-term production use."
+    },
+    {
+      "question": "Is an enclosure required to print Bambu PETG HF on the open-frame KE?",
+      "answer": "No, PETG exhibits low thermal shrinkage and does not require an ambient chamber; printing open-air prevents heat creep in the direct drive."
+    },
+    {
+      "question": "Why is a glue stick required on a textured PEI sheet for PETG?",
+      "answer": "For PETG, glue stick acts as a sacrificial release interface rather than an adhesive, preventing the plastic from bonding permanently to and destroying the PEI coating."
+    },
+    {
+      "question": "How does Bambu PETG HF achieve 250 mm/s compared to standard PETG?",
+      "answer": "PETG HF features tailored polymer chain lengths that reduce shear viscosity, allowing the KE hotend to achieve 21 mm³/s flow without skipping steps."
+    }
+  ]
+}

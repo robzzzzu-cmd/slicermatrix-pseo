@@ -1,0 +1,88 @@
+{
+  "slug": "creality-k2-plus-eryone-silk-pla-settings",
+  "status": "completed",
+  "printer": {
+    "name": "Creality K2 Plus",
+    "slug": "creality-k2-plus",
+    "vendor": "Creality",
+    "maxNozzleTempC": 350,
+    "maxBedTempC": 120,
+    "enclosed": true,
+    "extruderType": "Direct Drive",
+    "defaultNozzleMaterial": "Hardened Steel",
+    "maxVolumetricFlowBaseline": 32
+  },
+  "filament": {
+    "name": "Eryone Silk PLA",
+    "slug": "eryone-silk-pla",
+    "brand": "Eryone",
+    "materialType": "Silk PLA",
+    "minNozzleTempC": 205,
+    "maxNozzleTempC": 225,
+    "minBedTempC": 55,
+    "maxBedTempC": 65,
+    "volumetricFlowLimitMm3s": 12,
+    "isAbrasive": false,
+    "isHygroscopic": false,
+    "requiresEnclosure": false
+  },
+  "deterministicMath": {
+    "recommendedNozzleTempC": 215,
+    "recommendedBedTempC": 60,
+    "effectiveVolumetricFlowMm3s": 12,
+    "calculatedMaxPrintSpeedMmS": 143,
+    "requiresHardenedNozzleUpgrade": false,
+    "requiresFilamentDryer": false,
+    "enclosureWarning": false
+  },
+  "generatedAt": "2026-12-10T22:33:56.445Z",
+  "compatibilityVerdict": "Optimal Match",
+  "heroSummary": "The Creality K2 Plus easily handles Eryone Silk PLA out of the box using its direct drive extruder and stock hardened steel nozzle. Printing at a volumetric flow limit of 12 mm³/s caps your safe speed at 143 mm/s to ensure a flawless, ultra-shiny surface sheen without under-extrusion.",
+  "retractionDistanceMm": 0.6,
+  "retractionSpeedMmS": 35,
+  "coolingFanMinPct": 80,
+  "coolingFanMaxPct": 100,
+  "firstLayerSpeedMmS": 30,
+  "bedSurfaceRecommendation": "Textured PEI Plate (clean with Isopropyl Alcohol or warm dish soap, no adhesive required)",
+  "slicerTweaks": [
+    "Set Max Volumetric Speed to 12 mm³/s in the filament profile to prevent matte banding caused by varying extrusion rates.",
+    "Limit outer wall print speed to 60-80 mm/s to maximize the reflective silk luster on exterior perimeters.",
+    "Enable 'Wipe while retracting' with a 1.5mm wipe distance to mitigate fine wispy stringing typical of silk additives.",
+    "Keep chamber door vented or top cover propped open during long prints to prevent heat creep in the enclosed K2 Plus toolhead."
+  ],
+  "troubleshootingMatrix": [
+    {
+      "issue": "Dull or matte surface finish instead of a reflective sheen",
+      "rootCause": "Printing too fast or nozzle temperature is set too low for the elastomer-modified silk polymer to melt homogeneously.",
+      "exactFix": "Increase nozzle temperature to 220°C and drop outer wall speed to 60 mm/s in OrcaSlicer Quality settings."
+    },
+    {
+      "issue": "Poor interlayer bonding and delamination under light mechanical stress",
+      "rootCause": "Excessive cooling fan speed combined with silk additives reducing molecular diffusion across layers.",
+      "exactFix": "Lower maximum part cooling fan speed to 80% and raise nozzle temperature to 220°C."
+    },
+    {
+      "issue": "Severe stringing and fine spiderweb wisps on travel moves",
+      "rootCause": "High thermal expansion and elastomeric elasticity of the silk additives inside the melt pool.",
+      "exactFix": "Increase retraction distance from 0.6mm to 0.8mm at 35 mm/s and turn on 'Avoid crossing walls' in OrcaSlicer."
+    }
+  ],
+  "faq": [
+    {
+      "question": "Can I print Eryone Silk PLA at the K2 Plus maximum speed of 600 mm/s?",
+      "answer": "No, Silk PLA requires a low maximum volumetric flow rate of 12 mm³/s (roughly 143 mm/s with standard 0.4mm nozzle geometry) to avoid extruder skipping and to maintain its signature high-gloss finish."
+    },
+    {
+      "question": "Should I keep the Creality K2 Plus enclosure door closed when printing Silk PLA?",
+      "answer": "No, it is recommended to keep the door cracked or the lid vented because low-glass-transition PLA can soften prematurely inside an enclosed heated chamber, causing heat creep jams in the direct drive extruder."
+    },
+    {
+      "question": "Does the stock hardened steel nozzle of the K2 Plus affect Silk PLA temps?",
+      "answer": "Yes, hardened steel conducts heat slightly slower than brass. Running at 215°C to 220°C provides the necessary thermal compensation for optimal layer adhesion and gloss."
+    },
+    {
+      "question": "Is glue stick necessary for Eryone Silk PLA on the K2 Plus build plate?",
+      "answer": "No, Eryone Silk PLA adheres reliably to the stock textured PEI sheet at 60°C without glue; ensure the plate is degreased with isopropyl alcohol or warm dish soap."
+    }
+  ]
+}

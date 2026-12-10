@@ -1,0 +1,88 @@
+{
+  "slug": "creality-ender-3-v3-ke-overture-petg-settings",
+  "status": "completed",
+  "printer": {
+    "name": "Creality Ender 3 V3 KE",
+    "slug": "creality-ender-3-v3-ke",
+    "vendor": "Creality",
+    "maxNozzleTempC": 300,
+    "maxBedTempC": 100,
+    "enclosed": false,
+    "extruderType": "Direct Drive",
+    "defaultNozzleMaterial": "Brass",
+    "maxVolumetricFlowBaseline": 22
+  },
+  "filament": {
+    "name": "Overture PETG",
+    "slug": "overture-petg",
+    "brand": "Overture",
+    "materialType": "PETG",
+    "minNozzleTempC": 230,
+    "maxNozzleTempC": 250,
+    "minBedTempC": 75,
+    "maxBedTempC": 85,
+    "volumetricFlowLimitMm3s": 14,
+    "isAbrasive": false,
+    "isHygroscopic": true,
+    "requiresEnclosure": false
+  },
+  "deterministicMath": {
+    "recommendedNozzleTempC": 240,
+    "recommendedBedTempC": 80,
+    "effectiveVolumetricFlowMm3s": 14,
+    "calculatedMaxPrintSpeedMmS": 167,
+    "requiresHardenedNozzleUpgrade": false,
+    "requiresFilamentDryer": true,
+    "enclosureWarning": false
+  },
+  "generatedAt": "2026-12-10T22:19:13.954Z",
+  "compatibilityVerdict": "Optimal Match",
+  "heroSummary": "The Creality Ender 3 V3 KE handles Overture PETG out of the box with exceptional reliability, requiring no hardened nozzle upgrades or heated enclosure. By tuning for a maximum volumetric flow rate of 14 mm³/s, the printer safely achieves printing speeds up to 167 mm/s without under-extrusion.",
+  "retractionDistanceMm": 0.8,
+  "retractionSpeedMmS": 40,
+  "coolingFanMinPct": 20,
+  "coolingFanMaxPct": 50,
+  "firstLayerSpeedMmS": 30,
+  "bedSurfaceRecommendation": "Textured PEI Plate with a thin layer of PVA glue stick or Magigoo as a release agent",
+  "slicerTweaks": [
+    "Set Max Volumetric Speed to 14 mm³/s in the Filament Settings to cap speeds cleanly at 167 mm/s and avoid cold extrusion jams.",
+    "Enable 'Avoid Crossing Walls' (Max detour length 0) to prevent the nozzle from dragging oozed PETG whiskers across visible exterior perimeters.",
+    "Set Pressure Advance to 0.042 s (calibrate via OrcaSlicer line method) to eliminate PETG seam bulging on direct-drive starts and stops.",
+    "Lower Part Cooling Fan to 20% minimum and 50% maximum, keeping the auxiliary fan completely off to maintain optimal interlayer adhesion."
+  ],
+  "troubleshootingMatrix": [
+    {
+      "issue": "Severe Stringing and Cobwebbing",
+      "rootCause": "PETG is hygroscopic and oozes significantly when moisture boils in the melt zone, combined with excessive nozzle temperature.",
+      "exactFix": "Dry filament at 65°C for 6 hours; lower nozzle temp from 245°C to 235-240°C, and ensure retraction distance is set between 0.6-0.8 mm with 40 mm/s speed."
+    },
+    {
+      "issue": "First Layer Tearing or Excessive Bed Adhesion",
+      "rootCause": "PETG fuses chemically to bare PEI surfaces and tears if squished too flat like PLA.",
+      "exactFix": "Apply a PVA glue stick layer to act as a sacrificial release interface, and adjust Z-offset up by +0.02 mm to lightly lay down the bead rather than squish it."
+    },
+    {
+      "issue": "Brittle Parts with Weak Layer Adhesion",
+      "rootCause": "Part cooling fan speed running too high (over 60%) or auxiliary cooling fan activated on open-frame bed.",
+      "exactFix": "Disable the side auxiliary fan entirely in OrcaSlicer cooling overrides and lock part cooling between 20% and 40% with a minimum layer time threshold of 12 seconds."
+    }
+  ],
+  "faq": [
+    {
+      "question": "Do I need an enclosure to print Overture PETG on the Ender 3 V3 KE?",
+      "answer": "No, PETG does not require an enclosure because it experiences far less thermal shrinkage and warping than ABS or ASA, making the open-frame KE optimal."
+    },
+    {
+      "question": "Can I print Overture PETG directly onto the stock textured PEI sheet without glue?",
+      "answer": "While it may release when fully cooled, PETG adheres so strongly to PEI that it risks permanently tearing the coating; always use glue stick as a release agent."
+    },
+    {
+      "question": "Why does the Ender 3 V3 KE struggle to reach its advertised 500 mm/s with PETG?",
+      "answer": "PETG has a higher melt viscosity than high-speed PLA, capping safe volumetric flow at 14 mm³/s, which restricts standard 0.2mm layer line speeds to approximately 167 mm/s."
+    },
+    {
+      "question": "Does Overture PETG require drying straight out of the vacuum-sealed package?",
+      "answer": "Yes, PETG absorbs moisture rapidly during manufacturing water-bath cooling; drying for 4 to 6 hours at 65°C before use prevents bubbling, oozing, and brittle layers."
+    }
+  ]
+}

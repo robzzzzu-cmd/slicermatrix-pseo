@@ -1,0 +1,88 @@
+{
+  "slug": "creality-ender-3-v3-ke-overture-rock-pla-settings",
+  "status": "completed",
+  "printer": {
+    "name": "Creality Ender 3 V3 KE",
+    "slug": "creality-ender-3-v3-ke",
+    "vendor": "Creality",
+    "maxNozzleTempC": 300,
+    "maxBedTempC": 100,
+    "enclosed": false,
+    "extruderType": "Direct Drive",
+    "defaultNozzleMaterial": "Brass",
+    "maxVolumetricFlowBaseline": 22
+  },
+  "filament": {
+    "name": "Overture Rock PLA",
+    "slug": "overture-rock-pla",
+    "brand": "Overture",
+    "materialType": "Matte PLA",
+    "minNozzleTempC": 195,
+    "maxNozzleTempC": 220,
+    "minBedTempC": 50,
+    "maxBedTempC": 60,
+    "volumetricFlowLimitMm3s": 16,
+    "isAbrasive": true,
+    "isHygroscopic": false,
+    "requiresEnclosure": false
+  },
+  "deterministicMath": {
+    "recommendedNozzleTempC": 208,
+    "recommendedBedTempC": 55,
+    "effectiveVolumetricFlowMm3s": 16,
+    "calculatedMaxPrintSpeedMmS": 190,
+    "requiresHardenedNozzleUpgrade": true,
+    "requiresFilamentDryer": false,
+    "enclosureWarning": false
+  },
+  "generatedAt": "2026-12-10T22:20:01.419Z",
+  "compatibilityVerdict": "Requires Upgrade",
+  "heroSummary": "The Creality Ender 3 V3 KE can comfortably print Overture Rock PLA up to 190 mm/s capped by a 16 mm³/s volumetric flow limit. However, because the mineral rock particulates are abrasive, you must replace the stock brass nozzle with a hardened steel nozzle to prevent rapid orifice erosion.",
+  "retractionDistanceMm": 0.8,
+  "retractionSpeedMmS": 40,
+  "coolingFanMinPct": 80,
+  "coolingFanMaxPct": 100,
+  "firstLayerSpeedMmS": 35,
+  "bedSurfaceRecommendation": "Textured PEI Plate (clean with Isopropyl Alcohol, no adhesive required)",
+  "slicerTweaks": [
+    "Set Maximum Volumetric Speed to 16 mm³/s in the Filament Settings to ensure the print speed caps smoothly at roughly 190 mm/s during standard extrusion widths.",
+    "Configure Retraction Distance to 0.8 mm at 40 mm/s with 1.5 mm wipe distance to eliminate wisps caused by matte additive rheology on the Sprite direct-drive extruder.",
+    "Set Nozzle Temperature to 212°C for all layers (slightly higher than the 208°C brass target) to compensate for the lower thermal conductivity of the required hardened steel nozzle.",
+    "Increase Pressure Advance to approximately 0.042 s (calibrate via OrcaSlicer PA Pattern test) to prevent bulging corners induced by high-particulate mineral loading."
+  ],
+  "troubleshootingMatrix": [
+    {
+      "issue": "Extruder clicking, under-extrusion, or bore wear after short usage",
+      "rootCause": "The rock/stone particulate fillers in Overture Rock PLA are abrasive, rapidly widening and deforming the factory-installed brass nozzle or causing particle jams at high feed rates.",
+      "exactFix": "Install a Creality K1/Ender 3 V3 KE hardened steel or bi-metal nozzle and boost printing temperature by 5°C to offset reduced thermal conductivity."
+    },
+    {
+      "issue": "Brittle layer bonding and structural delamination along Z-axis",
+      "rootCause": "Mineral and matte additives hinder interlayer molecular diffusion, exacerbated by excessive cooling fan speeds on thick sections.",
+      "exactFix": "Raise printing temperature to 215°C, reduce cooling fan minimum threshold to 60-70% for standard layers, and limit inner wall speed to 140 mm/s."
+    },
+    {
+      "issue": "First layer peeling or perimeter lifting at sharp corners",
+      "rootCause": "Fingerprint oil contamination on the textured PEI sheet or insufficient first layer squish combined with 55°C bed setpoint.",
+      "exactFix": "Wash the PEI sheet with warm water and dish soap, set the initial bed temperature to 60°C, and lower the Z-offset by -0.02 mm in Klipper."
+    }
+  ],
+  "faq": [
+    {
+      "question": "Can I print Overture Rock PLA with the stock brass nozzle on the Ender 3 V3 KE?",
+      "answer": "It is not recommended; the rock/mineral additives act as an abrasive that will erode the stock brass nozzle opening within 200-500 grams of printing, ruining tolerances and print quality. Upgrade to a hardened steel nozzle first."
+    },
+    {
+      "question": "Why does my maximum print speed cap at 190 mm/s if the Ender 3 V3 KE is rated for 500 mm/s?",
+      "answer": "The Ender 3 V3 KE hotend reliably melts Overture Rock PLA up to an effective volumetric limit of 16 mm³/s. At a standard 0.2mm layer height and 0.42mm extrusion width, 190 mm/s fully utilizes this melting capacity without causing severe under-extrusion."
+    },
+    {
+      "question": "Do I need to enclose the Ender 3 V3 KE to print Overture Rock PLA?",
+      "answer": "No, an enclosure is not required. Overture Rock PLA behaves like standard PLA regarding thermal shrinkage and prints cleanly in an open-frame environment without warping."
+    },
+    {
+      "question": "Do I need to dry Overture Rock PLA before running a print?",
+      "answer": "Overture Rock PLA is not hygroscopic like PETG, TPU, or Nylon, so drying is typically unnecessary unless the spool was exposed to high ambient humidity for an extended period."
+    }
+  ]
+}

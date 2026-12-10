@@ -1,0 +1,88 @@
+{
+  "slug": "creality-ender-3-v3-ke-bambu-asa-cf-settings",
+  "status": "completed",
+  "printer": {
+    "name": "Creality Ender 3 V3 KE",
+    "slug": "creality-ender-3-v3-ke",
+    "vendor": "Creality",
+    "maxNozzleTempC": 300,
+    "maxBedTempC": 100,
+    "enclosed": false,
+    "extruderType": "Direct Drive",
+    "defaultNozzleMaterial": "Brass",
+    "maxVolumetricFlowBaseline": 22
+  },
+  "filament": {
+    "name": "Bambu ASA-CF",
+    "slug": "bambu-asa-cf",
+    "brand": "Bambu Lab",
+    "materialType": "ASA-CF",
+    "minNozzleTempC": 255,
+    "maxNozzleTempC": 280,
+    "minBedTempC": 90,
+    "maxBedTempC": 105,
+    "volumetricFlowLimitMm3s": 15,
+    "isAbrasive": true,
+    "isHygroscopic": true,
+    "requiresEnclosure": true
+  },
+  "deterministicMath": {
+    "recommendedNozzleTempC": 268,
+    "recommendedBedTempC": 98,
+    "effectiveVolumetricFlowMm3s": 15,
+    "calculatedMaxPrintSpeedMmS": 179,
+    "requiresHardenedNozzleUpgrade": true,
+    "requiresFilamentDryer": true,
+    "enclosureWarning": true
+  },
+  "generatedAt": "2026-12-10T22:16:14.196Z",
+  "compatibilityVerdict": "Requires Upgrade",
+  "heroSummary": "The Creality Ender 3 V3 KE can run Bambu ASA-CF at up to 179 mm/s capped by a 15 mm³/s volumetric flow limit, but it strictly requires upgrading to a hardened steel nozzle to prevent rapid wear. Additionally, an external enclosure is mandatory to prevent severe warping and layer delamination on this open-frame bed slinger.",
+  "retractionDistanceMm": 0.8,
+  "retractionSpeedMmS": 40,
+  "coolingFanMinPct": 0,
+  "coolingFanMaxPct": 15,
+  "firstLayerSpeedMmS": 25,
+  "bedSurfaceRecommendation": "Textured PEI Plate coated with PVP glue stick or liquid adhesive as a thermal bonding and release interface",
+  "slicerTweaks": [
+    "Cap Maximum Volumetric Speed to 15 mm³/s and configure Nozzle Temperature to 268°C with Bed Temperature at 98°C.",
+    "Set Part Cooling Fan to 0% for standard layers and allow a threshold max of 15% only for short layer times under 12 seconds.",
+    "Enable a 5mm outer brim with a 0.1mm Brim-Object Gap to reinforce sharp corners and counteract high thermal shrinkage forces.",
+    "Adjust Extrusion Multiplier (Flow Ratio) to 0.94 - 0.96 to account for the internal carbon fiber volume displacement."
+  ],
+  "troubleshootingMatrix": [
+    {
+      "issue": "Severe bed lifting and corner curling during mid-print",
+      "rootCause": "Ambient drafts and convective heat loss on an open-frame printer causing rapid ASA thermal contraction.",
+      "exactFix": "Place the printer inside an active or passive enclosure, raise bed temperature to 100°C, and use a wide brim with adhesive."
+    },
+    {
+      "issue": "Intermittent extrusion or rapid nozzle bore enlargement",
+      "rootCause": "Abrasive carbon fibers quickly eroding the stock brass nozzle, altering extrusion geometry and causing backpressure.",
+      "exactFix": "Swap the factory brass nozzle for a Creality K1/V3 KE hardened steel or bi-metal copper-titanium tipped nozzle."
+    },
+    {
+      "issue": "Rough surface finish and brittle inter-layer adhesion",
+      "rootCause": "Hydrolyzed filament due to moisture absorption by the ASA polymer matrix.",
+      "exactFix": "Bake the filament spool in a dedicated filament dryer at 80°C for 8 to 12 hours prior to printing and print from a dry box."
+    }
+  ],
+  "faq": [
+    {
+      "question": "Can I print Bambu ASA-CF on the Ender 3 V3 KE without an enclosure?",
+      "answer": "Tiny parts under 20mm may succeed, but an enclosure is strongly recommended for standard parts to prevent severe warping and splitting caused by ambient drafts."
+    },
+    {
+      "question": "Will Bambu ASA-CF destroy the stock Ender 3 V3 KE nozzle?",
+      "answer": "Yes, the stock nozzle is brass, which will wear out and lose dimensional accuracy within 200-500 grams of printing; a hardened steel nozzle is mandatory."
+    },
+    {
+      "question": "Why is the print speed capped at 179 mm/s instead of the printer's advertised 500 mm/s?",
+      "answer": "The melting capacity for dense ASA-CF limits flow to 15 mm³/s; exceeding 179 mm/s at 0.2mm layer height and 0.42mm line width causes severe underextrusion and extruder skipping."
+    },
+    {
+      "question": "What is the primary benefit of Bambu ASA-CF over standard ASA on this machine?",
+      "answer": "The embedded chopped carbon fibers improve dimensional stability, reduce the shrinkage coefficient to minimize warping, and yield an exceptional matte finish that hides layer lines."
+    }
+  ]
+}

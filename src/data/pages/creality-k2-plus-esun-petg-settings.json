@@ -1,0 +1,88 @@
+{
+  "slug": "creality-k2-plus-esun-petg-settings",
+  "status": "completed",
+  "printer": {
+    "name": "Creality K2 Plus",
+    "slug": "creality-k2-plus",
+    "vendor": "Creality",
+    "maxNozzleTempC": 350,
+    "maxBedTempC": 120,
+    "enclosed": true,
+    "extruderType": "Direct Drive",
+    "defaultNozzleMaterial": "Hardened Steel",
+    "maxVolumetricFlowBaseline": 32
+  },
+  "filament": {
+    "name": "eSUN PETG",
+    "slug": "esun-petg",
+    "brand": "eSUN",
+    "materialType": "PETG",
+    "minNozzleTempC": 230,
+    "maxNozzleTempC": 250,
+    "minBedTempC": 70,
+    "maxBedTempC": 85,
+    "volumetricFlowLimitMm3s": 14,
+    "isAbrasive": false,
+    "isHygroscopic": true,
+    "requiresEnclosure": false
+  },
+  "deterministicMath": {
+    "recommendedNozzleTempC": 240,
+    "recommendedBedTempC": 78,
+    "effectiveVolumetricFlowMm3s": 14,
+    "calculatedMaxPrintSpeedMmS": 167,
+    "requiresHardenedNozzleUpgrade": false,
+    "requiresFilamentDryer": true,
+    "enclosureWarning": false
+  },
+  "generatedAt": "2026-12-10T22:43:23.777Z",
+  "compatibilityVerdict": "Optimal Match",
+  "heroSummary": "The Creality K2 Plus easily handles eSUN PETG out of the box with its stock direct drive extruder and hardened steel nozzle, achieving reliable print speeds up to 167 mm/s capped at a 14 mm³/s volumetric flow rate. Keep the chamber ventilated or the door cracked during printing to prevent heat creep and excessive chamber temperatures.",
+  "retractionDistanceMm": 0.6,
+  "retractionSpeedMmS": 35,
+  "coolingFanMinPct": 20,
+  "coolingFanMaxPct": 50,
+  "firstLayerSpeedMmS": 30,
+  "bedSurfaceRecommendation": "Textured PEI Plate with PVP glue stick or liquid release agent",
+  "slicerTweaks": [
+    "Cap Maximum Volumetric Speed to 14 mm³/s in OrcaSlicer filament settings to prevent under-extrusion at high linear speeds.",
+    "Set Retraction Distance to 0.6 mm and Retraction Speed to 35 mm/s to eliminate PETG oozing without stressing the direct drive gears.",
+    "Lower Chamber Fan and crack the top lid or door slightly to maintain internal chamber temps below 40°C and prevent extruder heat creep.",
+    "Enable 'Avoid Crossing Walls' and set Z-hop type to 'Normal' or 'Spiral' at 0.2 mm to avoid surface scarring on travels."
+  ],
+  "troubleshootingMatrix": [
+    {
+      "issue": "Severe stringing and fine hair-like wisps across open travel moves",
+      "rootCause": "PETG is hygroscopic and highly fluid at 240°C; ambient moisture absorption drastically exacerbates oozing during non-print moves.",
+      "exactFix": "Dry the filament at 65°C for 6 to 8 hours before printing, increase retraction speed to 40 mm/s, and enable wipe on retraction."
+    },
+    {
+      "issue": "Permanent bed adhesion or tearing off chunks of the PEI coating",
+      "rootCause": "PETG chemically bonds to smooth or bare PEI surfaces when heated beyond 75°C, creating excessive adhesion upon cooling.",
+      "exactFix": "Apply a uniform layer of glue stick or specialized bed release agent on a Textured PEI plate to act as an interface barrier."
+    },
+    {
+      "issue": "Extruder clicking and mid-print under-extrusion on long jobs",
+      "rootCause": "Heat creep caused by fully enclosing PETG inside the K2 Plus heated chamber, softening filament above the heatbreak before the melt zone.",
+      "exactFix": "Ventilate the chamber by propping open the front glass door or removing the top cover glass, ensuring chamber temperature remains under 40°C."
+    }
+  ],
+  "faq": [
+    {
+      "question": "Do I need to keep the Creality K2 Plus door closed when printing eSUN PETG?",
+      "answer": "No, it is strongly recommended to keep the door cracked or top lid vented. Excessive internal chamber heat can cause PETG to soften prematurely in the direct drive cold zone, leading to jams."
+    },
+    {
+      "question": "Why is the print speed capped at 167 mm/s for a high-speed machine like the K2 Plus?",
+      "answer": "Standard eSUN PETG has a maximum safe volumetric melt rate of roughly 14 mm³/s. Printing faster than 167 mm/s at standard 0.2mm layer heights exceeds this flow limit, resulting in severe under-extrusion and weak layer bonding."
+    },
+    {
+      "question": "Can I print eSUN PETG directly on the stock smooth plate without glue?",
+      "answer": "No. PETG can fuse directly to bare PEI and rip the coating off during part removal. Always use a textured plate and apply a thin layer of glue stick as a sacrificial release agent."
+    },
+    {
+      "question": "What is the recommended drying temperature and duration for eSUN PETG?",
+      "answer": "Dry eSUN PETG at 65°C for 6 to 8 hours in a filament dryer or the Creality K2 Plus heated chamber before printing to eliminate stringing and ensure optimal mechanical strength."
+    }
+  ]
+}

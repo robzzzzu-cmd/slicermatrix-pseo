@@ -1,0 +1,88 @@
+{
+  "slug": "creality-k2-plus-bambu-pla-cf-settings",
+  "status": "completed",
+  "printer": {
+    "name": "Creality K2 Plus",
+    "slug": "creality-k2-plus",
+    "vendor": "Creality",
+    "maxNozzleTempC": 350,
+    "maxBedTempC": 120,
+    "enclosed": true,
+    "extruderType": "Direct Drive",
+    "defaultNozzleMaterial": "Hardened Steel",
+    "maxVolumetricFlowBaseline": 32
+  },
+  "filament": {
+    "name": "Bambu PLA-CF",
+    "slug": "bambu-pla-cf",
+    "brand": "Bambu Lab",
+    "materialType": "PLA-CF",
+    "minNozzleTempC": 210,
+    "maxNozzleTempC": 240,
+    "minBedTempC": 45,
+    "maxBedTempC": 65,
+    "volumetricFlowLimitMm3s": 16,
+    "isAbrasive": true,
+    "isHygroscopic": true,
+    "requiresEnclosure": false
+  },
+  "deterministicMath": {
+    "recommendedNozzleTempC": 225,
+    "recommendedBedTempC": 55,
+    "effectiveVolumetricFlowMm3s": 16,
+    "calculatedMaxPrintSpeedMmS": 190,
+    "requiresHardenedNozzleUpgrade": false,
+    "requiresFilamentDryer": true,
+    "enclosureWarning": false
+  },
+  "generatedAt": "2026-12-10T22:32:04.589Z",
+  "compatibilityVerdict": "Optimal Match",
+  "heroSummary": "The Creality K2 Plus natively handles Bambu PLA-CF out of the box thanks to its factory hardened steel nozzle and high-flow direct drive extruder. Operating within the safe volumetric limit of 16 mm³/s yields a calculated maximum printing speed of 190 mm/s with exceptional layer bonding and matte surface quality.",
+  "retractionDistanceMm": 0.6,
+  "retractionSpeedMmS": 35,
+  "coolingFanMinPct": 40,
+  "coolingFanMaxPct": 80,
+  "firstLayerSpeedMmS": 40,
+  "bedSurfaceRecommendation": "Textured PEI Plate cleaned with 99% IPA (no glue stick required)",
+  "slicerTweaks": [
+    "Set Max Volumetric Speed cap to 16 mm³/s in the Bambu PLA-CF filament profile to avoid underextrusion at high speeds.",
+    "Keep top lid cracked or open the front door during printing to avoid heat creep clogging inside the fully enclosed chamber.",
+    "Enable Wipe While Retracting with a 1.0 mm wipe distance to prevent carbon fiber nozzle oozing and surface pockmarks.",
+    "Set outer wall speed to 120 mm/s and inner walls to 190 mm/s for optimal CF surface dispersion and uniform matte finish."
+  ],
+  "troubleshootingMatrix": [
+    {
+      "issue": "Extruder clicking and under-extrusion mid-print",
+      "rootCause": "Heat creep caused by PLA softening in an enclosed chamber, exacerbated by CF fibers thickening melt viscosity.",
+      "exactFix": "Vent the top chamber glass or leave the front door slightly open, and verify hotend cooling fan is running at 100%."
+    },
+    {
+      "issue": "Nozzle clogs on small details or after travel moves",
+      "rootCause": "Excessive retraction distance pulling fiber agglomerations into the cold transition zone.",
+      "exactFix": "Reduce retraction distance to 0.5-0.6 mm, increase nozzle temperature to 230°C, and avoid retracting more than 35 mm/s."
+    },
+    {
+      "issue": "Weak interlayer adhesion and brittle parts along Z-axis",
+      "rootCause": "Overcooling preventing short carbon fiber alignment and cross-layer molecular bonding.",
+      "exactFix": "Reduce auxiliary side fan to 0%, lower part cooling fan to 40-60%, and increase nozzle printing temperature to 230-235°C."
+    }
+  ],
+  "faq": [
+    {
+      "question": "Can I use the stock Creality K2 Plus nozzle for Bambu PLA-CF?",
+      "answer": "Yes, the K2 Plus comes standard with a hardened steel tipped nozzle, fully capable of resisting the abrasive carbon fibers in Bambu PLA-CF without rapid wear."
+    },
+    {
+      "question": "Should I print Bambu PLA-CF with the K2 Plus chamber door closed?",
+      "answer": "No, keep the door ajar or remove the top glass lid. PLA-CF softens at roughly 55-60°C, and an enclosed chamber causes heat creep and extruder gear jams."
+    },
+    {
+      "question": "Does Bambu PLA-CF need to be dried before printing on the K2 Plus?",
+      "answer": "Yes, carbon fiber filaments are hygroscopic. Dry the spool at 50-55°C for 6 to 8 hours prior to printing to prevent stringing and micro-voids in layer lines."
+    },
+    {
+      "question": "What is the true maximum speed I can print Bambu PLA-CF on the K2 Plus?",
+      "answer": "With a standard 0.4mm nozzle at 0.2mm layer height and 0.42mm line width, the material's 16 mm³/s volumetric flow limit caps your safe speed at 190 mm/s."
+    }
+  ]
+}

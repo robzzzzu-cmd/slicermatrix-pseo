@@ -1,0 +1,88 @@
+{
+  "slug": "creality-ender-3-v3-ke-sunlu-pla-plus-2-0-settings",
+  "status": "completed",
+  "printer": {
+    "name": "Creality Ender 3 V3 KE",
+    "slug": "creality-ender-3-v3-ke",
+    "vendor": "Creality",
+    "maxNozzleTempC": 300,
+    "maxBedTempC": 100,
+    "enclosed": false,
+    "extruderType": "Direct Drive",
+    "defaultNozzleMaterial": "Brass",
+    "maxVolumetricFlowBaseline": 22
+  },
+  "filament": {
+    "name": "Sunlu PLA+ 2.0",
+    "slug": "sunlu-pla-plus-2-0",
+    "brand": "Sunlu",
+    "materialType": "PLA+",
+    "minNozzleTempC": 205,
+    "maxNozzleTempC": 230,
+    "minBedTempC": 55,
+    "maxBedTempC": 65,
+    "volumetricFlowLimitMm3s": 24,
+    "isAbrasive": false,
+    "isHygroscopic": false,
+    "requiresEnclosure": false
+  },
+  "deterministicMath": {
+    "recommendedNozzleTempC": 218,
+    "recommendedBedTempC": 60,
+    "effectiveVolumetricFlowMm3s": 22,
+    "calculatedMaxPrintSpeedMmS": 262,
+    "requiresHardenedNozzleUpgrade": false,
+    "requiresFilamentDryer": false,
+    "enclosureWarning": false
+  },
+  "generatedAt": "2026-12-10T22:20:52.714Z",
+  "compatibilityVerdict": "Optimal Match",
+  "heroSummary": "The Creality Ender 3 V3 KE is an optimal match for Sunlu PLA+ 2.0, effortlessly sustaining print speeds up to 262 mm/s backed by a 22 mm³/s maximum volumetric flow rate. Thanks to the stock high-flow hotend and direct-drive extruder, no enclosure or nozzle upgrades are required to achieve flawless high-speed prints.",
+  "retractionDistanceMm": 0.8,
+  "retractionSpeedMmS": 40,
+  "coolingFanMinPct": 80,
+  "coolingFanMaxPct": 100,
+  "firstLayerSpeedMmS": 35,
+  "bedSurfaceRecommendation": "Textured PEI Plate (clean with warm soapy water or IPA, no glue required)",
+  "slicerTweaks": [
+    "Cap the 'Max volumetric speed' under Filament Settings to 22 mm³/s to prevent severe under-extrusion during peak acceleration moves.",
+    "Tune Pressure Advance in OrcaSlicer to approximately 0.032 s to eliminate corner bulging and blobbing at 262 mm/s.",
+    "Enable 'Scarf Joint Seam' under Quality > Seam to disguise layer transitions and remove z-seam defects on outer perimeters.",
+    "Set outer wall speed to 200 mm/s and inner wall speed to 250 mm/s to balance external surface finish with maximum volumetric throughput."
+  ],
+  "troubleshootingMatrix": [
+    {
+      "issue": "Corner bulging and line overshoot at high print speeds",
+      "rootCause": "High extrusion pressure buildup in the nozzle during sharp deceleration phases with default pressure advance.",
+      "exactFix": "Run the OrcaSlicer Pressure Advance PA-Line calibration and set the resulting value (typically 0.030-0.035) in the filament profile."
+    },
+    {
+      "issue": "First layer peeling or edge detachment on broad models",
+      "rootCause": "Fingerprint oil contamination on the PEI surface or inadequate initial thermal adhesion.",
+      "exactFix": "Wash the removable PEI plate with dish soap and hot water, set the first layer bed temperature to 65°C (60°C thereafter), and keep the cooling fan at 0% for the first 3 layers."
+    },
+    {
+      "issue": "Hairy wisps and stringing over open travel moves",
+      "rootCause": "Thermal oozing compounded by high melt zone temperatures and unoptimized travel dynamics.",
+      "exactFix": "Reduce nozzle temperature by 5°C (to 213°C), enable 'Wipe while retracting' with a 1.0 mm wipe distance, and increase travel speed to 350 mm/s."
+    }
+  ],
+  "faq": [
+    {
+      "question": "Can the stock brass nozzle on the Ender 3 V3 KE handle high-speed printing with Sunlu PLA+ 2.0?",
+      "answer": "Yes, Sunlu PLA+ 2.0 is completely non-abrasive, and the stock brass nozzle offers superior thermal conductivity for achieving the required 22 mm³/s melt rate without needing a hardened steel upgrade."
+    },
+    {
+      "question": "Should I print Sunlu PLA+ 2.0 inside an enclosure on the Ender 3 V3 KE?",
+      "answer": "No, an enclosure is not recommended because PLA has a low glass transition temperature (~55°C-60°C); trapped chamber heat will induce heat creep and jam the direct-drive extruder."
+    },
+    {
+      "question": "Why does the model surface sheen change between walls and top layers?",
+      "answer": "Significant speed drops between outer perimeters and top surfaces vary the filament melt residence time; unify outer wall and top surface speeds to achieve consistent gloss."
+    },
+    {
+      "question": "Does Sunlu PLA+ 2.0 need to be dried before printing?",
+      "answer": "Usually fresh spools print well out of the vacuum bag, but if left exposed to ambient room humidity for over a week, dry at 45°C to 50°C for 4 to 6 hours to eliminate popping and fine stringing."
+    }
+  ]
+}
