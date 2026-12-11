@@ -1,0 +1,88 @@
+{
+  "slug": "creality-k2-plus-sunlu-asa-settings",
+  "status": "completed",
+  "printer": {
+    "name": "Creality K2 Plus",
+    "slug": "creality-k2-plus",
+    "vendor": "Creality",
+    "maxNozzleTempC": 350,
+    "maxBedTempC": 120,
+    "enclosed": true,
+    "extruderType": "Direct Drive",
+    "defaultNozzleMaterial": "Hardened Steel",
+    "maxVolumetricFlowBaseline": 32
+  },
+  "filament": {
+    "name": "Sunlu ASA",
+    "slug": "sunlu-asa",
+    "brand": "Sunlu",
+    "materialType": "ASA",
+    "minNozzleTempC": 245,
+    "maxNozzleTempC": 265,
+    "minBedTempC": 90,
+    "maxBedTempC": 105,
+    "volumetricFlowLimitMm3s": 17,
+    "isAbrasive": false,
+    "isHygroscopic": true,
+    "requiresEnclosure": true
+  },
+  "deterministicMath": {
+    "recommendedNozzleTempC": 255,
+    "recommendedBedTempC": 98,
+    "effectiveVolumetricFlowMm3s": 17,
+    "calculatedMaxPrintSpeedMmS": 202,
+    "requiresHardenedNozzleUpgrade": false,
+    "requiresFilamentDryer": true,
+    "enclosureWarning": false
+  },
+  "generatedAt": "2026-12-11T23:22:01.654Z",
+  "compatibilityVerdict": "Optimal Match",
+  "heroSummary": "The Creality K2 Plus natively handles Sunlu ASA out of the box thanks to its actively heated, enclosed chamber and high-temp hardened steel nozzle. Leveraging a 17 mm³/s volumetric flow limit, the machine reliably prints this material at speeds up to 202 mm/s without layer delamination.",
+  "retractionDistanceMm": 0.6,
+  "retractionSpeedMmS": 35,
+  "coolingFanMinPct": 10,
+  "coolingFanMaxPct": 25,
+  "firstLayerSpeedMmS": 30,
+  "bedSurfaceRecommendation": "Textured PEI Plate with PVP glue stick or liquid adhesive as a release agent",
+  "slicerTweaks": [
+    "Set Max Volumetric Speed to 17 mm³/s in the Sunlu ASA filament profile to prevent extrusion starvation at high feedrates.",
+    "Configure Chamber Temperature control to 50°C and enable a 15-minute bed preheat soak at 100°C prior to printing.",
+    "Set Part Cooling Fan to 0% for the first 3 layers, then scale between 10% min and 25% max with auxiliary side cooling completely disabled.",
+    "Enable Pressure Advance at 0.038s and adjust Outer Wall speed to 120 mm/s to ensure sharp, warp-free overhangs and corners."
+  ],
+  "troubleshootingMatrix": [
+    {
+      "issue": "Corner lifting and first-layer warping",
+      "rootCause": "Chamber temperature too low causing rapid differential thermal contraction of the bottom layers.",
+      "exactFix": "Increase bed temperature to 100°C, set chamber target to 50°C-55°C, apply a thin coat of glue stick, and add a 5mm mouse-ear brim."
+    },
+    {
+      "issue": "Interlayer splitting / delamination along Z-axis",
+      "rootCause": "Excessive part cooling or excessive auxiliary fan air freezing the extruded polymer before molecular bonding occurs.",
+      "exactFix": "Turn off the auxiliary side fan completely in OrcaSlicer and cap the toolhead part cooling fan to a maximum of 20%."
+    },
+    {
+      "issue": "Rough surface finish, stringing, and internal micro-voids",
+      "rootCause": "Hydrolysis caused by moisture absorption in hygroscopic ASA filament.",
+      "exactFix": "Dry the Sunlu ASA spool in a dedicated filament dryer or the Creality CFS at 70°C for 6 to 8 hours before printing."
+    }
+  ],
+  "faq": [
+    {
+      "question": "Can I print Sunlu ASA on the Creality K2 Plus without venting or filtration?",
+      "answer": "No; ASA emits styrene fumes and ultra-fine particles during printing, so you should ensure the K2 Plus internal air filtration is running and vent the room properly."
+    },
+    {
+      "question": "Why is the print speed capped at 202 mm/s on a machine that can reach 600 mm/s?",
+      "answer": "The maximum printing speed is constrained by the 17 mm³/s melt rate of Sunlu ASA; exceeding 202 mm/s at standard 0.2mm layer heights results in under-extrusion and weak interlayer bonds."
+    },
+    {
+      "question": "Do I need to apply glue stick to the K2 Plus textured PEI sheet for ASA?",
+      "answer": "Yes, but primarily as a release agent; ASA adheres extremely strongly to hot PEI and can rip off patches of the PEI coating upon removal if no barrier is present."
+    },
+    {
+      "question": "Can the CFS (Creality Filament System) automatically dry Sunlu ASA?",
+      "answer": "While the CFS provides sealed desiccant storage and heating functionality, heavily saturated ASA should first be thoroughly dried in an active 70°C oven or dryer for 6 to 8 hours."
+    }
+  ]
+}

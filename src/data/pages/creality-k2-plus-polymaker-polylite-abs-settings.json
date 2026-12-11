@@ -1,0 +1,88 @@
+{
+  "slug": "creality-k2-plus-polymaker-polylite-abs-settings",
+  "status": "completed",
+  "printer": {
+    "name": "Creality K2 Plus",
+    "slug": "creality-k2-plus",
+    "vendor": "Creality",
+    "maxNozzleTempC": 350,
+    "maxBedTempC": 120,
+    "enclosed": true,
+    "extruderType": "Direct Drive",
+    "defaultNozzleMaterial": "Hardened Steel",
+    "maxVolumetricFlowBaseline": 32
+  },
+  "filament": {
+    "name": "Polymaker PolyLite ABS",
+    "slug": "polymaker-polylite-abs",
+    "brand": "Polymaker",
+    "materialType": "ABS",
+    "minNozzleTempC": 245,
+    "maxNozzleTempC": 265,
+    "minBedTempC": 90,
+    "maxBedTempC": 105,
+    "volumetricFlowLimitMm3s": 18,
+    "isAbrasive": false,
+    "isHygroscopic": true,
+    "requiresEnclosure": true
+  },
+  "deterministicMath": {
+    "recommendedNozzleTempC": 255,
+    "recommendedBedTempC": 98,
+    "effectiveVolumetricFlowMm3s": 18,
+    "calculatedMaxPrintSpeedMmS": 214,
+    "requiresHardenedNozzleUpgrade": false,
+    "requiresFilamentDryer": true,
+    "enclosureWarning": false
+  },
+  "generatedAt": "2026-12-11T23:07:58.621Z",
+  "compatibilityVerdict": "Optimal Match",
+  "heroSummary": "The Creality K2 Plus natively handles Polymaker PolyLite ABS with ease thanks to its fully enclosed build chamber, high-temperature bed, and stock hardened steel nozzle. You can comfortably print up to 214 mm/s given the filament's 18 mm³/s max volumetric flow limit while maintaining strong inter-layer adhesion.",
+  "retractionDistanceMm": 0.6,
+  "retractionSpeedMmS": 40,
+  "coolingFanMinPct": 0,
+  "coolingFanMaxPct": 20,
+  "firstLayerSpeedMmS": 30,
+  "bedSurfaceRecommendation": "Textured PEI Plate with PVP glue stick or liquid adhesive as a release agent",
+  "slicerTweaks": [
+    "Cap 'Max volumetric speed' at 18 mm³/s under the Filament > Advanced tab to prevent under-extrusion at high speeds.",
+    "Disable part cooling entirely for the first 3 layers, keeping min fan speed at 0% and max fan speed at 15-20% only for layer times under 15 seconds.",
+    "Set the heated bed temperature to 98°C and allow a 10-15 minute chamber pre-heat before printing to minimize thermal gradient shock.",
+    "Enable a 5mm outer brim with 0.1mm brim-object gap in Others > Bed Adhesion to prevent sharp corner peeling on broad geometries."
+  ],
+  "troubleshootingMatrix": [
+    {
+      "issue": "Corner lifting or base warping",
+      "rootCause": "Chamber temperature too low causing rapid cooling and differential thermal contraction across the part.",
+      "exactFix": "Preheat the bed to 100°C with chamber doors shut for 15 minutes prior to printing, lower part cooling to 0%, and apply a thin layer of PVA/PVP glue stick."
+    },
+    {
+      "issue": "Layer separation / delamination on tall prints",
+      "rootCause": "Excessive part cooling or insufficient hotend temperature degrading inter-layer polymer fusion.",
+      "exactFix": "Increase nozzle temperature to 260°C, ensure the auxiliary side fan and top exhaust fans are completely disabled, and set max part cooling to 10%."
+    },
+    {
+      "issue": "Fine stringing and rough surface finish",
+      "rootCause": "PolyLite ABS has absorbed atmospheric moisture, causing micro-steam explosions during extrusion.",
+      "exactFix": "Dry the spool in an active filament dryer at 70°C for 6 to 8 hours before printing, and keep the direct drive retraction at 0.6mm at 40 mm/s."
+    }
+  ],
+  "faq": [
+    {
+      "question": "Can I run the Creality K2 Plus auxiliary cooling fan with PolyLite ABS?",
+      "answer": "No, auxiliary chamber fans should be turned completely off. Directional drafts cause rapid local cooling, which guarantees severe warping and layer cracking with standard ABS."
+    },
+    {
+      "question": "Do I need glue on the textured PEI sheet for PolyLite ABS?",
+      "answer": "Yes, using a PVP glue stick or dedicated bed adhesive is strongly advised not just for adhesion, but as a release agent to prevent ABS from fusing too aggressively and tearing the PEI coating upon removal."
+    },
+    {
+      "question": "Why cap print speed at 214 mm/s when the K2 Plus can move much faster?",
+      "answer": "At a 0.2mm layer height and 0.42mm line width, 214 mm/s hits the 18 mm³/s safe volumetric melting limit of PolyLite ABS. Moving faster leads to under-extrusion, weak infill, and nozzle clogging."
+    },
+    {
+      "question": "What is the optimal chamber temperature inside the K2 Plus for PolyLite ABS?",
+      "answer": "Aim for an ambient chamber temperature of 45°C to 55°C. Keeping the front door closed, top cover sealed, and bed at 98°C-100°C will naturally maintain this range."
+    }
+  ]
+}

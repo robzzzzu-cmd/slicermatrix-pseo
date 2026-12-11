@@ -1,0 +1,88 @@
+{
+  "slug": "creality-k2-plus-sainsmart-glow-tpu-settings",
+  "status": "completed",
+  "printer": {
+    "name": "Creality K2 Plus",
+    "slug": "creality-k2-plus",
+    "vendor": "Creality",
+    "maxNozzleTempC": 350,
+    "maxBedTempC": 120,
+    "enclosed": true,
+    "extruderType": "Direct Drive",
+    "defaultNozzleMaterial": "Hardened Steel",
+    "maxVolumetricFlowBaseline": 32
+  },
+  "filament": {
+    "name": "Sainsmart Glow TPU",
+    "slug": "sainsmart-glow-tpu",
+    "brand": "SainSmart",
+    "materialType": "Glow TPU",
+    "minNozzleTempC": 215,
+    "maxNozzleTempC": 230,
+    "minBedTempC": 45,
+    "maxBedTempC": 60,
+    "volumetricFlowLimitMm3s": 4,
+    "isAbrasive": true,
+    "isHygroscopic": true,
+    "requiresEnclosure": false
+  },
+  "deterministicMath": {
+    "recommendedNozzleTempC": 223,
+    "recommendedBedTempC": 53,
+    "effectiveVolumetricFlowMm3s": 4,
+    "calculatedMaxPrintSpeedMmS": 48,
+    "requiresHardenedNozzleUpgrade": false,
+    "requiresFilamentDryer": true,
+    "enclosureWarning": false
+  },
+  "generatedAt": "2026-12-11T23:06:30.464Z",
+  "compatibilityVerdict": "Optimal Match",
+  "heroSummary": "The Creality K2 Plus natively handles abrasive Sainsmart Glow TPU out of the box thanks to its standard hardened steel nozzle and direct-drive extruder. With a capped volumetric flow of 4 mm³/s, the safe maximum printing speed is limited to 48 mm/s for standard 0.2mm layer heights.",
+  "retractionDistanceMm": 0.8,
+  "retractionSpeedMmS": 30,
+  "coolingFanMinPct": 40,
+  "coolingFanMaxPct": 80,
+  "firstLayerSpeedMmS": 25,
+  "bedSurfaceRecommendation": "Textured PEI Plate with PVA Glue Stick or Magigoo (mandatory release agent to prevent permanent bonding)",
+  "slicerTweaks": [
+    "Set Max Volumetric Speed to 4.0 mm³/s in the filament profile to prevent extruder grinding and skipping on the elastic filament.",
+    "Enable 'Avoid Crossing Walls' (Max detour length: 0) to minimize stringing and oozing of glowing particulates across open perimeters.",
+    "Increase nozzle printing temperature to 225°C to compensate for the lower thermal conductivity of the stock hardened steel nozzle.",
+    "Keep chamber fan active or leave the top glass lid propped open slightly to prevent chamber heat creep from softening TPU in the drive gears."
+  ],
+  "troubleshootingMatrix": [
+    {
+      "issue": "Extruder gear binding and filament wrapping around the drive gears",
+      "rootCause": "Extruder backpressure caused by attempting to print beyond 4 mm³/s or printing too cold through the hardened steel nozzle.",
+      "exactFix": "Reduce print speed to 40-48 mm/s, set nozzle temperature to 225°C, and loosen extruder tension slightly if accessible."
+    },
+    {
+      "issue": "Severe stringing and rough fuzzy surface finish",
+      "rootCause": "Filament is highly hygroscopic and has absorbed ambient moisture, superheating water pockets into steam inside the nozzle.",
+      "exactFix": "Dry the spool at 55°C for 6 to 8 hours in a filament dryer before feeding directly into the extruder via a dry box."
+    },
+    {
+      "issue": "PEI sheet damage or plate tearing on part removal",
+      "rootCause": "TPU molecularly adheres excessively to PEI when hot, forming a chemical bond that exceeds the surface coating strength.",
+      "exactFix": "Apply a generous, uniform layer of glue stick as a sacrificial release barrier, and wait until the bed cools completely below 30°C before gentle removal."
+    }
+  ],
+  "faq": [
+    {
+      "question": "Can I feed Sainsmart Glow TPU through the Creality CFS (Chroma Filament System)?",
+      "answer": "No, flexible TPU filaments (especially 95A and softer glow variants) are prone to buckling in automated filament switching mechanisms; feed it directly from an external spool holder or drybox directly into the toolhead."
+    },
+    {
+      "question": "Why is Glow-in-the-Dark TPU considered abrasive?",
+      "answer": "Glow TPU contains inorganic phosphorescent additives such as strontium aluminate, which are extremely hard crystals that erode brass nozzles rapidly, making the K2 Plus's stock hardened steel nozzle necessary."
+    },
+    {
+      "question": "Should I print Sainsmart Glow TPU with the K2 Plus door and lid closed?",
+      "answer": "It is recommended to vent the top lid or keep the front door cracked open, as TPU has a very low glass transition temperature and enclosed chamber heat can cause premature softening and feed jams."
+    },
+    {
+      "question": "What is the recommended infill pattern to preserve model flexibility?",
+      "answer": "Use Gyroid or Concentric infill at 15-25% density. Linear patterns like Grid or Rectilinear create rigid internal ribbing that negates the natural elastic properties of TPU."
+    }
+  ]
+}

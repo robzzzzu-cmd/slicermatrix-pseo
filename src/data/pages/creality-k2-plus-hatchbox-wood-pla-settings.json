@@ -1,0 +1,88 @@
+{
+  "slug": "creality-k2-plus-hatchbox-wood-pla-settings",
+  "status": "completed",
+  "printer": {
+    "name": "Creality K2 Plus",
+    "slug": "creality-k2-plus",
+    "vendor": "Creality",
+    "maxNozzleTempC": 350,
+    "maxBedTempC": 120,
+    "enclosed": true,
+    "extruderType": "Direct Drive",
+    "defaultNozzleMaterial": "Hardened Steel",
+    "maxVolumetricFlowBaseline": 32
+  },
+  "filament": {
+    "name": "Hatchbox Wood PLA",
+    "slug": "hatchbox-wood-pla",
+    "brand": "Hatchbox",
+    "materialType": "Wood PLA",
+    "minNozzleTempC": 195,
+    "maxNozzleTempC": 220,
+    "minBedTempC": 50,
+    "maxBedTempC": 60,
+    "volumetricFlowLimitMm3s": 11,
+    "isAbrasive": true,
+    "isHygroscopic": true,
+    "requiresEnclosure": false
+  },
+  "deterministicMath": {
+    "recommendedNozzleTempC": 208,
+    "recommendedBedTempC": 55,
+    "effectiveVolumetricFlowMm3s": 11,
+    "calculatedMaxPrintSpeedMmS": 131,
+    "requiresHardenedNozzleUpgrade": false,
+    "requiresFilamentDryer": true,
+    "enclosureWarning": false
+  },
+  "generatedAt": "2026-12-11T23:25:48.011Z",
+  "compatibilityVerdict": "Optimal Match",
+  "heroSummary": "The Creality K2 Plus easily handles Hatchbox Wood PLA out of the box thanks to its factory hardened steel nozzle and precise direct drive extruder. Print speeds should be capped at 131 mm/s to remain strictly within the material's 11 mm³/s maximum volumetric flow rate to prevent clogging.",
+  "retractionDistanceMm": 0.6,
+  "retractionSpeedMmS": 35,
+  "coolingFanMinPct": 80,
+  "coolingFanMaxPct": 100,
+  "firstLayerSpeedMmS": 35,
+  "bedSurfaceRecommendation": "Textured PEI Plate with no adhesive needed (clean with isopropyl alcohol)",
+  "slicerTweaks": [
+    "Set Maximum Volumetric Speed to 11 mm³/s in the Filament Settings to prevent under-extrusion and heat creep jams.",
+    "Keep the chamber door or top glass propped open during printing to maintain internal temperatures below 35°C and prevent PLA heat creep.",
+    "Enable 'Wipe while retracting' (2 mm wipe distance) and set retraction to 0.6 mm to prevent wood particulate stringing.",
+    "Increase outer wall line width to 0.45 mm and lower outer wall speed to 80 mm/s to optimize surface finish and conceal wood fiber seams."
+  ],
+  "troubleshootingMatrix": [
+    {
+      "issue": "Nozzle Clogging / Extruder Clicking",
+      "rootCause": "Wood particulate accumulation combined with printing above the 11 mm³/s volumetric flow limit or heat creep inside a fully closed chamber.",
+      "exactFix": "Keep the top cover ventilated, purge with cleaning filament, and ensure print speeds do not exceed 131 mm/s at 0.2 mm layer height."
+    },
+    {
+      "issue": "Excessive Fine Stringing / Oozing",
+      "rootCause": "Moisture absorption by organic wood fibers and slightly high travel temperatures.",
+      "exactFix": "Dry the filament spool at 50°C for 6-8 hours in a filament dryer, lower printing temp to 200-205°C, and ensure Z-hop is disabled or set to spiral."
+    },
+    {
+      "issue": "Brittle Layer Adhesion",
+      "rootCause": "Printing too fast for the organic filler, leading to incomplete polymer bonding at lower extrusion temperatures.",
+      "exactFix": "Increase nozzle temperature to 215°C, lower fan speed to 80%, and reduce inner/outer wall speeds to 60-80 mm/s."
+    }
+  ],
+  "faq": [
+    {
+      "question": "Can I use the stock 0.4 mm hardened steel nozzle on the K2 Plus for Hatchbox Wood PLA?",
+      "answer": "Yes, Hatchbox Wood PLA uses finely ground wood powder that passes reliably through a 0.4 mm nozzle, and the stock hardened steel nozzle on the K2 Plus prevents abrasive wear."
+    },
+    {
+      "question": "Should I print Hatchbox Wood PLA with the K2 Plus chamber door closed?",
+      "answer": "No, print with the top lid ventilated or door ajar to avoid chamber temps exceeding 35°C, which causes PLA softening and cold-end clogging."
+    },
+    {
+      "question": "How do I achieve a realistic wood grain effect using OrcaSlicer?",
+      "answer": "Enable variable temperature layers or slight random flow variations, and lightly hand-sand the printed surface after cooling to expose natural wood cellulose."
+    },
+    {
+      "question": "Why is the maximum speed limited to 131 mm/s on a high-speed printer like the K2 Plus?",
+      "answer": "Wood-filled PLA has lower thermal conductivity and a rigid viscosity cap of 11 mm³/s; pushing beyond 131 mm/s at standard 0.2mm layer heights induces severe under-extrusion."
+    }
+  ]
+}

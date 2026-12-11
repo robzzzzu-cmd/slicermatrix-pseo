@@ -1,0 +1,88 @@
+{
+  "slug": "creality-k2-plus-esun-abs-plus-settings",
+  "status": "completed",
+  "printer": {
+    "name": "Creality K2 Plus",
+    "slug": "creality-k2-plus",
+    "vendor": "Creality",
+    "maxNozzleTempC": 350,
+    "maxBedTempC": 120,
+    "enclosed": true,
+    "extruderType": "Direct Drive",
+    "defaultNozzleMaterial": "Hardened Steel",
+    "maxVolumetricFlowBaseline": 32
+  },
+  "filament": {
+    "name": "eSUN ABS+",
+    "slug": "esun-abs-plus",
+    "brand": "eSUN",
+    "materialType": "ABS+",
+    "minNozzleTempC": 240,
+    "maxNozzleTempC": 260,
+    "minBedTempC": 90,
+    "maxBedTempC": 105,
+    "volumetricFlowLimitMm3s": 18,
+    "isAbrasive": false,
+    "isHygroscopic": true,
+    "requiresEnclosure": true
+  },
+  "deterministicMath": {
+    "recommendedNozzleTempC": 250,
+    "recommendedBedTempC": 98,
+    "effectiveVolumetricFlowMm3s": 18,
+    "calculatedMaxPrintSpeedMmS": 214,
+    "requiresHardenedNozzleUpgrade": false,
+    "requiresFilamentDryer": true,
+    "enclosureWarning": false
+  },
+  "generatedAt": "2026-12-11T23:15:59.128Z",
+  "compatibilityVerdict": "Optimal Match",
+  "heroSummary": "The fully enclosed Creality K2 Plus effortlessly processes eSUN ABS+ out of the box, sustaining dependable volumetric throughput up to 18 mm³/s for safe print speeds reaching 214 mm/s at standard 0.2mm layer heights. Its active chamber management and high-temperature heated bed virtually eliminate warping without requiring aftermarket hardware upgrades.",
+  "retractionDistanceMm": 0.6,
+  "retractionSpeedMmS": 35,
+  "coolingFanMinPct": 10,
+  "coolingFanMaxPct": 25,
+  "firstLayerSpeedMmS": 30,
+  "bedSurfaceRecommendation": "Textured PEI Plate + PVP glue stick (acting as a thermal release and anti-warp bond agent)",
+  "slicerTweaks": [
+    "Set Max Volumetric Speed cap strictly to 18.0 mm³/s in OrcaSlicer to prevent high-speed underextrusion on outer walls.",
+    "Configure Chamber Temperature control to 50°C and enable a 10-minute bed soak at 98°C before printing begins.",
+    "Disable part cooling fan completely for the first 4 layers, ramping smoothly to 15% for normal perimeters and 25% for bridges.",
+    "Tune Pressure Advance to 0.038 s (direct drive standard) and calibrate smooth seam alignment via Scarf Joint Seam enabled."
+  ],
+  "troubleshootingMatrix": [
+    {
+      "issue": "Corner lifting and first-layer warping on large cross-sections",
+      "rootCause": "Chamber air temperature differential causing thermal contraction stress on the bottom layers.",
+      "exactFix": "Increase bed temperature to 102°C, close all chamber doors/top lids tightly, and add a 5mm outer brim with 0.1mm brim-object gap."
+    },
+    {
+      "issue": "Interlayer splitting and delamination along tall Z-axis walls",
+      "rootCause": "Excessive part cooling airflow or premature opening of the enclosure cooling the extruded polymer below glass transition.",
+      "exactFix": "Reduce coolingFanMaxPct down to 15%, turn off auxiliary side fans completely, and keep the chamber closed until bed cools to 45°C."
+    },
+    {
+      "issue": "Rough outer surface, micro-blobs, and stringing across open travels",
+      "rootCause": "Filament moisture absorption causing steam expansion at 250°C nozzle temps.",
+      "exactFix": "Dry eSUN ABS+ spool in a dedicated dryer at 70°C for 6-8 hours before printing, and verify retraction distance is pinned at 0.6mm."
+    }
+  ],
+  "faq": [
+    {
+      "question": "Can I print eSUN ABS+ with the stock nozzle on the Creality K2 Plus?",
+      "answer": "Yes. The K2 Plus comes standard with a high-durability hardened steel nozzle rated up to 350°C, which easily handles the 250°C target temperature for eSUN ABS+."
+    },
+    {
+      "question": "Does eSUN ABS+ require active chamber heating on the K2 Plus?",
+      "answer": "While passive heat trapped from the 98°C bed in the enclosed frame is adequate, setting active chamber heating to 50°C guarantees superior interlayer bonding and virtually eliminates dimensional shrinkage."
+    },
+    {
+      "question": "Why cap print speed at 214 mm/s when the K2 Plus can travel much faster?",
+      "answer": "The maximum volumetric flow rate of eSUN ABS+ tops out reliably at 18 mm³/s at 250°C. Exceeding 214 mm/s at 0.2mm layer height and 0.42mm line width causes severe extruder skipping and structural porosity."
+    },
+    {
+      "question": "Why should I use glue stick on the textured PEI bed for ABS+?",
+      "answer": "PVP glue acts as a critical sacrificial release agent. Raw ABS can chemically fuse to PEI surfaces at 100°C+, risking plate surface tearing during cooldown if no interface layer is used."
+    }
+  ]
+}

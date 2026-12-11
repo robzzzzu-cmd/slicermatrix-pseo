@@ -1,0 +1,88 @@
+{
+  "slug": "creality-k2-plus-sunlu-pla-plus-2-0-settings",
+  "status": "completed",
+  "printer": {
+    "name": "Creality K2 Plus",
+    "slug": "creality-k2-plus",
+    "vendor": "Creality",
+    "maxNozzleTempC": 350,
+    "maxBedTempC": 120,
+    "enclosed": true,
+    "extruderType": "Direct Drive",
+    "defaultNozzleMaterial": "Hardened Steel",
+    "maxVolumetricFlowBaseline": 32
+  },
+  "filament": {
+    "name": "Sunlu PLA+ 2.0",
+    "slug": "sunlu-pla-plus-2-0",
+    "brand": "Sunlu",
+    "materialType": "PLA+",
+    "minNozzleTempC": 205,
+    "maxNozzleTempC": 230,
+    "minBedTempC": 55,
+    "maxBedTempC": 65,
+    "volumetricFlowLimitMm3s": 24,
+    "isAbrasive": false,
+    "isHygroscopic": false,
+    "requiresEnclosure": false
+  },
+  "deterministicMath": {
+    "recommendedNozzleTempC": 218,
+    "recommendedBedTempC": 60,
+    "effectiveVolumetricFlowMm3s": 24,
+    "calculatedMaxPrintSpeedMmS": 286,
+    "requiresHardenedNozzleUpgrade": false,
+    "requiresFilamentDryer": false,
+    "enclosureWarning": false
+  },
+  "generatedAt": "2026-12-11T23:20:28.624Z",
+  "compatibilityVerdict": "Optimal Match",
+  "heroSummary": "The Creality K2 Plus natively handles Sunlu PLA+ 2.0 with excellent performance, achieving reliable print speeds up to 286 mm/s backed by a 24 mm³/s volumetric flow limit. While the stock hardened steel nozzle easily accommodates this setup, keep the chamber vented or lid propped to prevent PLA heat creep during high-speed runs.",
+  "retractionDistanceMm": 0.6,
+  "retractionSpeedMmS": 40,
+  "coolingFanMinPct": 80,
+  "coolingFanMaxPct": 100,
+  "firstLayerSpeedMmS": 35,
+  "bedSurfaceRecommendation": "Textured PEI Plate (no adhesive required; clean with warm water and dish soap)",
+  "slicerTweaks": [
+    "Set Maximum Volumetric Speed to 24 mm³/s under the Filament > Advanced tab to automatically constrain feedrates to safe limits.",
+    "Configure Retraction Distance to 0.6 mm and Retraction Speed to 40 mm/s to eliminate fine stringing on the direct drive toolhead.",
+    "Enable 'Keep fan always on' with Part Cooling set to 80% min and 100% max, and set the Auxiliary Part Cooling fan to 70% to handle rapid layer times.",
+    "Adjust Nozzle Temperature to 220°C for high-speed infill/inner walls to compensate for the thermal conductivity of the stock hardened steel nozzle."
+  ],
+  "troubleshootingMatrix": [
+    {
+      "issue": "Extruder clicking and underextrusion midway through large prints",
+      "rootCause": "Heat creep caused by printing low-glass-transition PLA inside an enclosed, sealed chamber.",
+      "exactFix": "Prop open the top glass lid or crack the front door to keep chamber ambient temperatures below 35°C."
+    },
+    {
+      "issue": "Subtle wispy stringing across travel moves",
+      "rootCause": "Slightly elevated nozzle temperature combined with insufficient direct drive retraction or disabled wipe.",
+      "exactFix": "Enable 'Wipe while retracting' with 2 mm wipe distance, reduce target temperature by 5°C, and ensure Z-hop is set to 'Spiral' or 0.2 mm."
+    },
+    {
+      "issue": "First layer peeling or corner warping on large flat models",
+      "rootCause": "Residual oils on the PEI surface or draft cooling from premature auxiliary fan engagement.",
+      "exactFix": "Wash the textured PEI sheet with dish soap and set 'No fan for the first' layers to 3 in OrcaSlicer."
+    }
+  ],
+  "faq": [
+    {
+      "question": "Do I need to leave the Creality K2 Plus door or lid open when printing Sunlu PLA+ 2.0?",
+      "answer": "Yes, it is highly recommended to crack open the top lid or front door during long PLA+ prints to prevent chamber temperatures exceeding 35°C, which can cause filament softening and heat creep clogs."
+    },
+    {
+      "question": "Can I hit 600 mm/s print speeds with Sunlu PLA+ 2.0 on the K2 Plus?",
+      "answer": "While the motion system supports high speeds, Sunlu PLA+ 2.0 caps out at an effective volumetric flow of 24 mm³/s, which restricts your maximum safe linear speed to approximately 286 mm/s at standard 0.2mm layer heights."
+    },
+    {
+      "question": "Does the stock hardened steel nozzle affect the temperature settings for PLA+?",
+      "answer": "Yes, hardened steel has lower thermal conductivity than brass, so running the nozzle at 218°C–222°C (near the top of Sunlu's recommended range) ensures complete plasticization at high volumetric rates."
+    },
+    {
+      "question": "Is glue stick necessary for printing Sunlu PLA+ 2.0 on the stock PEI plate?",
+      "answer": "No, Sunlu PLA+ 2.0 adheres reliably to a clean textured PEI plate at 60°C and releases easily once the plate cools below 35°C without needing release agents."
+    }
+  ]
+}

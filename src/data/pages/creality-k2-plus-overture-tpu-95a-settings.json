@@ -1,0 +1,88 @@
+{
+  "slug": "creality-k2-plus-overture-tpu-95a-settings",
+  "status": "completed",
+  "printer": {
+    "name": "Creality K2 Plus",
+    "slug": "creality-k2-plus",
+    "vendor": "Creality",
+    "maxNozzleTempC": 350,
+    "maxBedTempC": 120,
+    "enclosed": true,
+    "extruderType": "Direct Drive",
+    "defaultNozzleMaterial": "Hardened Steel",
+    "maxVolumetricFlowBaseline": 32
+  },
+  "filament": {
+    "name": "Overture TPU 95A",
+    "slug": "overture-tpu-95a",
+    "brand": "Overture",
+    "materialType": "TPU",
+    "minNozzleTempC": 215,
+    "maxNozzleTempC": 235,
+    "minBedTempC": 40,
+    "maxBedTempC": 60,
+    "volumetricFlowLimitMm3s": 4.5,
+    "isAbrasive": false,
+    "isHygroscopic": true,
+    "requiresEnclosure": false
+  },
+  "deterministicMath": {
+    "recommendedNozzleTempC": 225,
+    "recommendedBedTempC": 50,
+    "effectiveVolumetricFlowMm3s": 4.5,
+    "calculatedMaxPrintSpeedMmS": 54,
+    "requiresHardenedNozzleUpgrade": false,
+    "requiresFilamentDryer": true,
+    "enclosureWarning": false
+  },
+  "generatedAt": "2026-12-11T23:05:15.908Z",
+  "compatibilityVerdict": "Optimal Match",
+  "heroSummary": "The Creality K2 Plus handles Overture TPU 95A natively with its direct-drive extruder, reaching a reliable maximum print speed of 54 mm/s bounded by a 4.5 mm³/s volumetric flow limit. While the hardened nozzle easily manages the material, the chamber should remain vented to prevent heat creep and filament binding.",
+  "retractionDistanceMm": 0.8,
+  "retractionSpeedMmS": 30,
+  "coolingFanMinPct": 40,
+  "coolingFanMaxPct": 80,
+  "firstLayerSpeedMmS": 25,
+  "bedSurfaceRecommendation": "Textured PEI Plate with PVP Glue Stick (applied as a release agent to prevent permanent bonding)",
+  "slicerTweaks": [
+    "Hard-cap Filament Max Volumetric Speed at 4.5 mm³/s to automatically throttle print moves to safe velocities under 54 mm/s.",
+    "Enable 'Avoid Crossing Walls' under Seam/Quality settings to route travels within the infill and eliminate external stringing.",
+    "Disable 'Wipe While Retracting' and set retraction distance strictly between 0.6 mm and 0.8 mm at 30 mm/s to eliminate filament grinding.",
+    "Adjust Pressure Advance to between 0.04 and 0.06 s (validated via OrcaSlicer PA line/tower calibration) to control corner bulge and seam blobs."
+  ],
+  "troubleshootingMatrix": [
+    {
+      "issue": "Filament buckling and wrapping around extruder drive gears",
+      "rootCause": "Backpressure caused by exceeding 4.5 mm³/s volumetric speed, excessive retraction, or extruder tension being too tight.",
+      "exactFix": "Loosen the extruder idler tension screw by 1 to 2 turns, limit print speed to 54 mm/s, and cap retraction speed to 30 mm/s."
+    },
+    {
+      "issue": "Severe fine stringing and nozzle oozing during travel moves",
+      "rootCause": "Excess moisture absorbed by the hygroscopic TPU matrix or nozzle temperature exceeding optimal viscosity.",
+      "exactFix": "Dehydrate the spool in a filament dryer at 55°C for 6 to 8 hours, and reduce print temperature to 220°C."
+    },
+    {
+      "issue": "PEI coating tears off when removing finished print",
+      "rootCause": "TPU chemically cross-bonds with heated PEI sheets, resulting in excessive adhesion.",
+      "exactFix": "Apply a uniform layer of washable glue stick before printing to serve as a sacrificial barrier, and allow the bed to cool below 30°C before removal."
+    }
+  ],
+  "faq": [
+    {
+      "question": "Can I feed Overture TPU 95A through the Creality CFS multi-filament system on the K2 Plus?",
+      "answer": "No. Flexible filaments like TPU 95A buckle within multi-material routing paths and push-pull mechanisms; feed directly from an external spool holder or drybox through a short PTFE tube."
+    },
+    {
+      "question": "Should the K2 Plus enclosure door and lid stay closed when printing TPU?",
+      "answer": "No. Keep the top lid vented or the front door slightly open to maintain an internal chamber temperature below 35°C, preventing TPU from softening prematurely before the melt zone."
+    },
+    {
+      "question": "Why is the print speed capped at 54 mm/s despite the K2 Plus being a high-speed printer?",
+      "answer": "Overture TPU 95A has a strict maximum volumetric flow limit of 4.5 mm³/s. Exceeding 54 mm/s at standard 0.2mm layer heights forces backpressure that buckles flexible filament inside the extruder."
+    },
+    {
+      "question": "Does brand new Overture TPU 95A require pre-drying out of the vacuum package?",
+      "answer": "Yes. TPU is highly hygroscopic and regularly absorbs ambient moisture during manufacturing and packaging. Dry at 55°C for at least 6 hours before printing to prevent popping and rough surface finish."
+    }
+  ]
+}

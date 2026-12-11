@@ -1,0 +1,88 @@
+{
+  "slug": "creality-k2-plus-hatchbox-petg-settings",
+  "status": "completed",
+  "printer": {
+    "name": "Creality K2 Plus",
+    "slug": "creality-k2-plus",
+    "vendor": "Creality",
+    "maxNozzleTempC": 350,
+    "maxBedTempC": 120,
+    "enclosed": true,
+    "extruderType": "Direct Drive",
+    "defaultNozzleMaterial": "Hardened Steel",
+    "maxVolumetricFlowBaseline": 32
+  },
+  "filament": {
+    "name": "Hatchbox PETG",
+    "slug": "hatchbox-petg",
+    "brand": "Hatchbox",
+    "materialType": "PETG",
+    "minNozzleTempC": 230,
+    "maxNozzleTempC": 245,
+    "minBedTempC": 70,
+    "maxBedTempC": 85,
+    "volumetricFlowLimitMm3s": 14,
+    "isAbrasive": false,
+    "isHygroscopic": true,
+    "requiresEnclosure": false
+  },
+  "deterministicMath": {
+    "recommendedNozzleTempC": 238,
+    "recommendedBedTempC": 78,
+    "effectiveVolumetricFlowMm3s": 14,
+    "calculatedMaxPrintSpeedMmS": 167,
+    "requiresHardenedNozzleUpgrade": false,
+    "requiresFilamentDryer": true,
+    "enclosureWarning": false
+  },
+  "generatedAt": "2026-12-11T23:25:28.910Z",
+  "compatibilityVerdict": "Optimal Match",
+  "heroSummary": "The Creality K2 Plus runs Hatchbox PETG reliably right out of the box, reaching a calculated safe max print speed of 167 mm/s backed by an effective volumetric flow limit of 14 mm³/s. Its direct drive extruder and hardened steel nozzle easily sustain the target 238°C hotend temperature, though venting the enclosed chamber is advised to prevent heat creep.",
+  "retractionDistanceMm": 0.6,
+  "retractionSpeedMmS": 35,
+  "coolingFanMinPct": 25,
+  "coolingFanMaxPct": 50,
+  "firstLayerSpeedMmS": 30,
+  "bedSurfaceRecommendation": "Textured PEI Plate with thin layer of PVA glue stick or specialized bed adhesive as a release agent",
+  "slicerTweaks": [
+    "Cap Max Volumetric Speed at 14 mm³/s in OrcaSlicer Filament Settings to constrain outer perimeter and infill speeds below 167 mm/s.",
+    "Enable 'Wipe while Retracting' with a 1.5 mm wipe distance to minimize PETG nozzle oozing and corner blobs.",
+    "Turn off the high-velocity auxiliary side fan to prevent inter-layer delamination and warping.",
+    "Calibrate Pressure Advance to approximately 0.034-0.038 s using the OrcaSlicer PA Line test for the stock K2 Plus extruder."
+  ],
+  "troubleshootingMatrix": [
+    {
+      "issue": "Severe stringing and fine webbing between travel paths",
+      "rootCause": "PETG is highly hygroscopic and absorbs ambient moisture, combined with slightly excessive hotend temperature.",
+      "exactFix": "Dry the spool at 65°C for 6 to 8 hours before printing, reduce nozzle temp to 235°C, and enable 1.5mm retraction wipe."
+    },
+    {
+      "issue": "Build plate coating damage or tearing on part removal",
+      "rootCause": "Direct fusion of PETG polymer to the PEI bed surface due to intense molecular bonding.",
+      "exactFix": "Apply a uniform layer of PVA glue stick or Magigoo to act as a release interface, and wait until the bed cools under 35°C before removing parts."
+    },
+    {
+      "issue": "Extruder gear skipping and partial hotend clogs mid-print",
+      "rootCause": "Chamber ambient heat accumulation softening filament inside the direct-drive cold block (heat creep).",
+      "exactFix": "Crack open the top glass lid or front door of the K2 Plus enclosure to maintain chamber temperatures below 40°C."
+    }
+  ],
+  "faq": [
+    {
+      "question": "Should I print Hatchbox PETG with the Creality K2 Plus door and lid closed?",
+      "answer": "No, it is best to keep the top lid vented or door ajar because PETG has a lower glass transition temperature than ABS/ASA; excessive chamber heat can cause heat creep and clogging in the extruder."
+    },
+    {
+      "question": "Does the stock hardened steel nozzle require temperature compensation for PETG?",
+      "answer": "Yes, hardened steel has lower thermal conductivity than brass, so running at the target 238°C (upper-middle of Hatchbox's 230-245°C range) ensures complete plasticization at high volumetric rates."
+    },
+    {
+      "question": "Why is a release agent mandatory on a textured PEI plate for PETG?",
+      "answer": "PETG forms an aggressive chemical bond with PEI that can strip or delaminate the PEI coating upon part removal; glue stick or liquid adhesive acts as a sacrificial barrier."
+    },
+    {
+      "question": "How was the safe maximum print speed of 167 mm/s determined?",
+      "answer": "Using the formula Speed = Volumetric Flow / (Layer Height * Line Width), 14 mm³/s divided by (0.20 mm * 0.42 mm) yields approximately 166.7 mm/s."
+    }
+  ]
+}

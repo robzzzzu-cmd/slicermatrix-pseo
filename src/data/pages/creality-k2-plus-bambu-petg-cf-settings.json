@@ -1,0 +1,88 @@
+{
+  "slug": "creality-k2-plus-bambu-petg-cf-settings",
+  "status": "completed",
+  "printer": {
+    "name": "Creality K2 Plus",
+    "slug": "creality-k2-plus",
+    "vendor": "Creality",
+    "maxNozzleTempC": 350,
+    "maxBedTempC": 120,
+    "enclosed": true,
+    "extruderType": "Direct Drive",
+    "defaultNozzleMaterial": "Hardened Steel",
+    "maxVolumetricFlowBaseline": 32
+  },
+  "filament": {
+    "name": "Bambu PETG-CF",
+    "slug": "bambu-petg-cf",
+    "brand": "Bambu Lab",
+    "materialType": "PETG-CF",
+    "minNozzleTempC": 240,
+    "maxNozzleTempC": 270,
+    "minBedTempC": 65,
+    "maxBedTempC": 80,
+    "volumetricFlowLimitMm3s": 15,
+    "isAbrasive": true,
+    "isHygroscopic": true,
+    "requiresEnclosure": false
+  },
+  "deterministicMath": {
+    "recommendedNozzleTempC": 255,
+    "recommendedBedTempC": 73,
+    "effectiveVolumetricFlowMm3s": 15,
+    "calculatedMaxPrintSpeedMmS": 179,
+    "requiresHardenedNozzleUpgrade": false,
+    "requiresFilamentDryer": true,
+    "enclosureWarning": false
+  },
+  "generatedAt": "2026-12-11T23:10:08.024Z",
+  "compatibilityVerdict": "Optimal Match",
+  "heroSummary": "The Creality K2 Plus handles Bambu PETG-CF out of the box thanks to its factory-installed hardened steel nozzle and high-torque direct drive extruder. Operating at a safe volumetric limit of 15 mm³/s, the system reliably achieves travel print speeds up to 179 mm/s without risk of nozzle wear.",
+  "retractionDistanceMm": 0.6,
+  "retractionSpeedMmS": 35,
+  "coolingFanMinPct": 20,
+  "coolingFanMaxPct": 50,
+  "firstLayerSpeedMmS": 30,
+  "bedSurfaceRecommendation": "Textured PEI Plate with PVP glue stick or liquid release agent",
+  "slicerTweaks": [
+    "Set Max Volumetric Speed to 15 mm³/s in Filament Settings to prevent under-extrusion when operating near the 179 mm/s speed threshold.",
+    "Tune Pressure Advance to 0.038 s in OrcaSlicer to prevent corner bulging caused by the carbon fiber additive suspension.",
+    "Set Part Cooling Fan to 20% minimum and 50% maximum to retain excellent inter-layer adhesion while preventing thermal distortion.",
+    "Enable Wipe While Retracting (2 mm) and Avoid Crossing Walls to minimize visible carbon fiber stringing across outer surfaces."
+  ],
+  "troubleshootingMatrix": [
+    {
+      "issue": "Severe stringing and surface whiskers",
+      "rootCause": "Moisture absorption in the hygroscopic PETG base polymer causing steam pressure in the melt zone.",
+      "exactFix": "Dry the filament spool in a dedicated dryer at 65°C for 6 to 8 hours before printing and lower nozzle target to 255°C."
+    },
+    {
+      "issue": "Build plate coating tear-out upon part removal",
+      "rootCause": "Excessive chemical affinity between the molten glycol-modified PETG matrix and the textured PEI surface.",
+      "exactFix": "Apply an even layer of PVP glue stick across the build plate to act as an essential sacrificial release interface."
+    },
+    {
+      "issue": "Mid-print under-extrusion or extruder clicking",
+      "rootCause": "Heat creep in the direct drive cold zone caused by high internal chamber temperatures melting the filament prematurely.",
+      "exactFix": "Crack open the top chamber lid or enable the chamber exhaust fan if internal chamber ambient temperature exceeds 40°C."
+    }
+  ],
+  "faq": [
+    {
+      "question": "Does the Creality K2 Plus require a nozzle upgrade for Bambu PETG-CF?",
+      "answer": "No, the K2 Plus comes standard with a wear-resistant hardened steel nozzle capable of handling abrasive carbon-fiber-filled filaments out of the box."
+    },
+    {
+      "question": "Should the printer enclosure be fully closed while printing Bambu PETG-CF?",
+      "answer": "It should be vented or the chamber exhaust fan enabled if chamber temps rise past 40°C to prevent heat creep in the direct drive toolhead."
+    },
+    {
+      "question": "Why is Bambu PETG-CF snapping or under-extruding during fast infill?",
+      "answer": "The material has exceeded its 15 mm³/s volumetric melt limit; ensure your slicer max volumetric speed is capped at 15 mm³/s."
+    },
+    {
+      "question": "Can I print Bambu PETG-CF directly on a bare textured PEI sheet?",
+      "answer": "No, bare PEI will form an excessively strong bond with PETG-CF that can rip off the coating; always apply glue stick as a release agent."
+    }
+  ]
+}

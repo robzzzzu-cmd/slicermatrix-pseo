@@ -1,0 +1,88 @@
+{
+  "slug": "creality-k2-plus-polymaker-polymax-petg-settings",
+  "status": "completed",
+  "printer": {
+    "name": "Creality K2 Plus",
+    "slug": "creality-k2-plus",
+    "vendor": "Creality",
+    "maxNozzleTempC": 350,
+    "maxBedTempC": 120,
+    "enclosed": true,
+    "extruderType": "Direct Drive",
+    "defaultNozzleMaterial": "Hardened Steel",
+    "maxVolumetricFlowBaseline": 32
+  },
+  "filament": {
+    "name": "Polymaker PolyMax PETG",
+    "slug": "polymaker-polymax-petg",
+    "brand": "Polymaker",
+    "materialType": "PETG",
+    "minNozzleTempC": 235,
+    "maxNozzleTempC": 250,
+    "minBedTempC": 70,
+    "maxBedTempC": 80,
+    "volumetricFlowLimitMm3s": 14,
+    "isAbrasive": false,
+    "isHygroscopic": true,
+    "requiresEnclosure": false
+  },
+  "deterministicMath": {
+    "recommendedNozzleTempC": 243,
+    "recommendedBedTempC": 75,
+    "effectiveVolumetricFlowMm3s": 14,
+    "calculatedMaxPrintSpeedMmS": 167,
+    "requiresHardenedNozzleUpgrade": false,
+    "requiresFilamentDryer": true,
+    "enclosureWarning": false
+  },
+  "generatedAt": "2026-12-11T23:09:07.272Z",
+  "compatibilityVerdict": "Optimal Match",
+  "heroSummary": "The Creality K2 Plus natively handles Polymaker PolyMax PETG with exceptional reliability, leveraging its direct-drive extruder and hardened steel nozzle to reach a calculated safe print speed of 167 mm/s at a 14 mm³/s volumetric flow limit. While the chamber provides a draft-free environment, ensure the chamber is vented or the lid cracked to prevent heat creep during prolonged PETG prints.",
+  "retractionDistanceMm": 0.8,
+  "retractionSpeedMmS": 35,
+  "coolingFanMinPct": 30,
+  "coolingFanMaxPct": 60,
+  "firstLayerSpeedMmS": 30,
+  "bedSurfaceRecommendation": "Textured PEI Plate with PVP glue stick or liquid release agent to prevent PEI tear-out",
+  "slicerTweaks": [
+    "Set Maximum Volumetric Speed to 14 mm³/s in the filament profile to prevent underextrusion during high-speed moves.",
+    "Enable 'Wipe while retracting' with a 2 mm wipe distance and set retraction to 0.8 mm at 35 mm/s to eliminate fine PETG stringing.",
+    "Set Part Cooling Fan threshold to keep the fan at 0% for the first 3 layers, ramping to a 30-60% band to maximize inter-layer adhesion.",
+    "Configure Z-hop type to 'Spiral' or 'Normal' at 0.2 mm with travel speed at 300 mm/s to prevent nozzle scarring on cooling PETG perimeters."
+  ],
+  "troubleshootingMatrix": [
+    {
+      "issue": "Severe stringing and fine hair webbing across travel paths",
+      "rootCause": "PolyMax PETG is hygroscopic and oozes readily when ambient moisture is absorbed, compounded by insufficient wipe settings.",
+      "exactFix": "Dry the spool at 65°C for 6 hours; in OrcaSlicer, set Retraction Distance to 0.8 mm, enable 'Wipe on Loops', and set Travel Speed to 350 mm/s."
+    },
+    {
+      "issue": "Build surface damage or PETG fusing permanently to the build sheet",
+      "rootCause": "Direct bonding of PETG to clean PEI creates excessive chemical adhesion that tears PEI coating upon removal.",
+      "exactFix": "Apply a thin, uniform layer of glue stick or dedicated release agent as a separation barrier before printing, and allow the bed to cool below 35°C before part release."
+    },
+    {
+      "issue": "Extruder clicking and mid-print clogging (Heat Creep)",
+      "rootCause": "Printing PETG inside a fully sealed chamber causes internal ambient temperatures to rise, softening the low glass-transition filament in the cold block.",
+      "exactFix": "Crack the top glass cover or leave the front door ajar to maintain chamber temperatures below 40°C during PETG printing."
+    }
+  ],
+  "faq": [
+    {
+      "question": "Do I need to leave the Creality K2 Plus door open when printing PolyMax PETG?",
+      "answer": "Yes, cracking the top lid or leaving the front door slightly ajar is recommended to keep chamber temperatures under 40°C, preventing heat creep in the direct drive cold block."
+    },
+    {
+      "question": "Can I print PolyMax PETG at the K2 Plus's maximum rated 600 mm/s?",
+      "answer": "No, standard hotend flow dynamics cap this material at 14 mm³/s, which restricts your safe printing speed to approximately 167 mm/s at a 0.2 mm layer height and 0.42 mm line width."
+    },
+    {
+      "question": "Does the stock hardened steel nozzle on the K2 Plus affect PETG thermal transfer?",
+      "answer": "Hardened steel conducts heat slightly slower than brass; running the nozzle at the targeted 243°C ensures complete melting at high flow rates without thermal lag."
+    },
+    {
+      "question": "How should I store Polymaker PolyMax PETG to maintain print quality?",
+      "answer": "PolyMax PETG is hygroscopic; store it in a sealed dry box with desiccant under 20% relative humidity, and dry at 65°C for 6 hours if stringing or popping sounds occur."
+    }
+  ]
+}

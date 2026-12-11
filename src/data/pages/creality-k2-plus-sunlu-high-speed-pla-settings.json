@@ -1,0 +1,88 @@
+{
+  "slug": "creality-k2-plus-sunlu-high-speed-pla-settings",
+  "status": "completed",
+  "printer": {
+    "name": "Creality K2 Plus",
+    "slug": "creality-k2-plus",
+    "vendor": "Creality",
+    "maxNozzleTempC": 350,
+    "maxBedTempC": 120,
+    "enclosed": true,
+    "extruderType": "Direct Drive",
+    "defaultNozzleMaterial": "Hardened Steel",
+    "maxVolumetricFlowBaseline": 32
+  },
+  "filament": {
+    "name": "Sunlu High Speed PLA",
+    "slug": "sunlu-high-speed-pla",
+    "brand": "Sunlu",
+    "materialType": "HS-PLA",
+    "minNozzleTempC": 210,
+    "maxNozzleTempC": 235,
+    "minBedTempC": 55,
+    "maxBedTempC": 65,
+    "volumetricFlowLimitMm3s": 26,
+    "isAbrasive": false,
+    "isHygroscopic": false,
+    "requiresEnclosure": false
+  },
+  "deterministicMath": {
+    "recommendedNozzleTempC": 223,
+    "recommendedBedTempC": 60,
+    "effectiveVolumetricFlowMm3s": 26,
+    "calculatedMaxPrintSpeedMmS": 310,
+    "requiresHardenedNozzleUpgrade": false,
+    "requiresFilamentDryer": false,
+    "enclosureWarning": false
+  },
+  "generatedAt": "2026-12-11T23:21:20.669Z",
+  "compatibilityVerdict": "Optimal Match",
+  "heroSummary": "The Creality K2 Plus natively handles Sunlu High Speed PLA with exceptional reliability, pushing up to 310 mm/s based on a 26 mm³/s maximum volumetric flow rate. No hardware upgrades are required, though keeping the chamber vented or top lid cracked is recommended to prevent PLA heat creep during extended high-speed jobs.",
+  "retractionDistanceMm": 0.6,
+  "retractionSpeedMmS": 40,
+  "coolingFanMinPct": 80,
+  "coolingFanMaxPct": 100,
+  "firstLayerSpeedMmS": 40,
+  "bedSurfaceRecommendation": "Textured PEI Plate cleaned with isopropyl alcohol (no adhesive required)",
+  "slicerTweaks": [
+    "Set Maximum Volumetric Speed to 26 mm³/s under the Filament profile to prevent underextrusion at velocities up to 310 mm/s.",
+    "Calibrate Pressure Advance to approximately 0.024-0.028 s for the direct-drive extruder to maintain crisp corners and eliminate seam bulging.",
+    "Enable Auxiliary Part Cooling Fan at 60-80% to quickly set fast-laid PLA perimeters without inducing draft warping.",
+    "Set Chamber Exhaust Fan to 80-100% or open the top glass cover to keep ambient enclosure temperatures below 35°C."
+  ],
+  "troubleshootingMatrix": [
+    {
+      "issue": "Extruder clicking and mid-print clogging after extended run times",
+      "rootCause": "Heat creep caused by heat buildup inside the sealed K2 Plus enclosure softening low-Tg PLA in the cold zone.",
+      "exactFix": "Crack the top lid, prop open the front glass door, and verify the internal chamber exhaust fan is actively exhausting air."
+    },
+    {
+      "issue": "Corner ringing or ghosting at directional changes above 250 mm/s",
+      "rootCause": "High printer acceleration exceeding current input shaper calibration dampening limits.",
+      "exactFix": "Run the automated input shaping calibration routine via Klipper on the K2 Plus, or limit outer wall acceleration to 5000 mm/s² in OrcaSlicer."
+    },
+    {
+      "issue": "Matte, rough surface finish with poor layer adhesion on overhangs",
+      "rootCause": "Underheating relative to high linear throughput, preventing full core melting at 26 mm³/s.",
+      "exactFix": "Increase nozzle temperature toward 230°C-235°C and reduce outer wall speed to 150-200 mm/s for improved melting and aesthetics."
+    }
+  ],
+  "faq": [
+    {
+      "question": "Do I need to leave the Creality K2 Plus door open when printing Sunlu HS-PLA?",
+      "answer": "Yes, propping the door open or tilting the top glass panel is strongly advised because PLA has a low glass transition temperature (~55°C-60°C) and can easily soften in the direct drive cold zone if chamber temps exceed 35°C."
+    },
+    {
+      "question": "Can the stock hardened steel nozzle maintain sufficient heat transfer for Sunlu HS-PLA?",
+      "answer": "Yes, the K2 Plus high-flow hotend compensates for the lower thermal conductivity of hardened steel, though running temperatures around 223°C-230°C is optimal when printing at 310 mm/s."
+    },
+    {
+      "question": "What Max Volumetric Flow rate should I limit OrcaSlicer to for this material?",
+      "answer": "Cap the filament profile at 26 mm³/s, which ensures reliable extrusion without skipping on standard 0.4mm nozzle geometry up to 310 mm/s at 0.2mm layer height."
+    },
+    {
+      "question": "Does Sunlu High Speed PLA require active filament drying before printing?",
+      "answer": "While standard PLA is not excessively hygroscopic, wet filament causes micro-stringing and pops at high flow; drying at 45°C for 4 hours ensures optimal surface finish and flow consistency."
+    }
+  ]
+}

@@ -1,0 +1,88 @@
+{
+  "slug": "prusa-mk4s-polymaker-polyterra-pla-settings",
+  "status": "completed",
+  "printer": {
+    "name": "Prusa MK4S",
+    "slug": "prusa-mk4s",
+    "vendor": "Prusa Research",
+    "maxNozzleTempC": 290,
+    "maxBedTempC": 120,
+    "enclosed": false,
+    "extruderType": "Direct Drive",
+    "defaultNozzleMaterial": "Brass",
+    "maxVolumetricFlowBaseline": 27
+  },
+  "filament": {
+    "name": "Polymaker PolyTerra PLA",
+    "slug": "polymaker-polyterra-pla",
+    "brand": "Polymaker",
+    "materialType": "PLA",
+    "minNozzleTempC": 195,
+    "maxNozzleTempC": 225,
+    "minBedTempC": 50,
+    "maxBedTempC": 60,
+    "volumetricFlowLimitMm3s": 21,
+    "isAbrasive": false,
+    "isHygroscopic": false,
+    "requiresEnclosure": false
+  },
+  "deterministicMath": {
+    "recommendedNozzleTempC": 210,
+    "recommendedBedTempC": 55,
+    "effectiveVolumetricFlowMm3s": 21,
+    "calculatedMaxPrintSpeedMmS": 250,
+    "requiresHardenedNozzleUpgrade": false,
+    "requiresFilamentDryer": false,
+    "enclosureWarning": false
+  },
+  "generatedAt": "2026-12-11T23:32:43.025Z",
+  "compatibilityVerdict": "Optimal Match",
+  "heroSummary": "The Prusa MK4S handles Polymaker PolyTerra PLA straight out of the box with exceptional precision, reaching print speeds up to 250 mm/s capped by a 21 mm³/s volumetric flow limit. No hardened nozzle or enclosure upgrades are required, leveraging the Nextruder direct drive system for flawless matte surface quality.",
+  "retractionDistanceMm": 0.8,
+  "retractionSpeedMmS": 35,
+  "coolingFanMinPct": 80,
+  "coolingFanMaxPct": 100,
+  "firstLayerSpeedMmS": 30,
+  "bedSurfaceRecommendation": "Smooth PEI or Satin PEI Sheet (Clean with 99% IPA, no glue stick required)",
+  "slicerTweaks": [
+    "Set Max Volumetric Speed to 21 mm³/s in the filament profile to avoid exceeding the melting capacity of the Prusa High-Flow nozzle assembly.",
+    "Adjust Pressure Advance to 0.038 s in OrcaSlicer filament overrides to prevent corner bulging at high acceleration.",
+    "Configure Retraction Length to 0.8 mm at 35 mm/s to eliminate fine stringing inherent to matte composite PLA formulations.",
+    "Enable Scarf Joint Seam with a 15 mm length to hide the start/stop points on the chalky matte exterior finish."
+  ],
+  "troubleshootingMatrix": [
+    {
+      "issue": "Weak interlayer adhesion or brittle parts",
+      "rootCause": "PolyTerra contains organic matte fillers that lower z-strength when printed too cold or overcooled.",
+      "exactFix": "Increase nozzle temperature from 205°C to 215°C and reduce fan speed to 70% for dense structural infill."
+    },
+    {
+      "issue": "Stringing and fuzzy cobwebbing across travel paths",
+      "rootCause": "PolyTerra PLA absorbs ambient moisture faster than standard PLA despite not being heavily hygroscopic, reducing melt tension.",
+      "exactFix": "Dry filament at 50°C for 4 hours, and increase retraction speed from 30 mm/s to 35-40 mm/s with 0.8 mm distance."
+    },
+    {
+      "issue": "Excessive bed adhesion or tearing on smooth PEI",
+      "rootCause": "PolyTerra sticks aggressively to clean, warm PEI surfaces, risking sheet surface coating damage on removal.",
+      "exactFix": "Allow the Prusa MK4S bed to cool completely below 30°C before removal, or switch to the Prusa Satin powdered sheet."
+    }
+  ],
+  "faq": [
+    {
+      "question": "Can I reach the full 250 mm/s speed on the stock Prusa MK4S brass nozzle?",
+      "answer": "Yes, the MK4S stock high-flow nozzle easily accommodates the 21 mm³/s volumetric throughput required for 250 mm/s at 0.2 mm layer height and 0.42 mm line width."
+    },
+    {
+      "question": "Does Polymaker PolyTerra PLA require a hardened steel nozzle on the MK4S?",
+      "answer": "No, PolyTerra uses non-abrasive organic minerals to achieve its matte finish, making it completely safe for the stock brass Nextruder nozzle."
+    },
+    {
+      "question": "Should I print PolyTerra PLA with the Prusa Enclosure closed?",
+      "answer": "No, PolyTerra PLA prints best in an open-air environment; an enclosed chamber can cause heat creep in the Nextruder and lead to clogs."
+    },
+    {
+      "question": "What is the recommended Z-hop setting for the MK4S running PolyTerra?",
+      "answer": "Use 'Auto' or 'Normal' Z-hop set to 0.2 mm with spiral lift enabled in OrcaSlicer to prevent the nozzle from knocking over delicate matte overhangs."
+    }
+  ]
+}

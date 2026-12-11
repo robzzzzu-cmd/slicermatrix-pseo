@@ -1,0 +1,88 @@
+{
+  "slug": "creality-k2-plus-ninjatek-ninjaflex-85a-settings",
+  "status": "completed",
+  "printer": {
+    "name": "Creality K2 Plus",
+    "slug": "creality-k2-plus",
+    "vendor": "Creality",
+    "maxNozzleTempC": 350,
+    "maxBedTempC": 120,
+    "enclosed": true,
+    "extruderType": "Direct Drive",
+    "defaultNozzleMaterial": "Hardened Steel",
+    "maxVolumetricFlowBaseline": 32
+  },
+  "filament": {
+    "name": "NinjaTek NinjaFlex 85A",
+    "slug": "ninjatek-ninjaflex-85a",
+    "brand": "NinjaTek",
+    "materialType": "TPU 85A",
+    "minNozzleTempC": 225,
+    "maxNozzleTempC": 240,
+    "minBedTempC": 40,
+    "maxBedTempC": 55,
+    "volumetricFlowLimitMm3s": 2.8,
+    "isAbrasive": false,
+    "isHygroscopic": true,
+    "requiresEnclosure": false
+  },
+  "deterministicMath": {
+    "recommendedNozzleTempC": 233,
+    "recommendedBedTempC": 48,
+    "effectiveVolumetricFlowMm3s": 2.8,
+    "calculatedMaxPrintSpeedMmS": 33,
+    "requiresHardenedNozzleUpgrade": false,
+    "requiresFilamentDryer": true,
+    "enclosureWarning": false
+  },
+  "generatedAt": "2026-12-11T23:31:32.520Z",
+  "compatibilityVerdict": "Optimal Match",
+  "heroSummary": "The Creality K2 Plus easily handles NinjaTek NinjaFlex 85A out of the box using its direct drive extruder, capping safe print speeds at 33 mm/s due to an effective volumetric flow limit of 2.8 mm³/s. No hardware upgrades are required, but chamber doors should remain cracked open and the filament must be fed directly bypassing any multi-material buffers.",
+  "retractionDistanceMm": 0.6,
+  "retractionSpeedMmS": 25,
+  "coolingFanMinPct": 30,
+  "coolingFanMaxPct": 60,
+  "firstLayerSpeedMmS": 20,
+  "bedSurfaceRecommendation": "Textured PEI Plate + Glue Stick release agent",
+  "slicerTweaks": [
+    "Cap 'Max volumetric speed' strictly at 2.8 mm³/s under the filament profile to prevent the flexible filament from buckling inside the extruder gears.",
+    "Disable or drastically reduce 'Pressure Advance' (set to 0.02 or off) to prevent rapid pressure fluctuations that cause under-extrusion in high-elasticity 85A urethanes.",
+    "Set outer wall and inner wall speeds to 30 mm/s to ensure consistent extrusion flow without sudden acceleration changes.",
+    "Enable 'Avoid crossing perimeters' (detour path) and set z-hop to 0 mm to minimize stringing and prevent nozzle-tip oozing during travels."
+  ],
+  "troubleshootingMatrix": [
+    {
+      "issue": "Filament buckling and tangling around the extruder drive gears",
+      "rootCause": "Excessive backpressure caused by printing beyond 2.8 mm³/s or printing at too low of an extrusion temperature.",
+      "exactFix": "Reduce print speed to 30 mm/s or lower, raise nozzle temperature to 235°C, and loosen extruder tension screw if accessible."
+    },
+    {
+      "issue": "Extreme stringing, webbing, and nozzle oozing",
+      "rootCause": "NinjaFlex 85A is highly hygroscopic and absorbs ambient moisture rapidly, exacerbating stringing during travel moves.",
+      "exactFix": "Dry filament in a dedicated dryer at 65°C for 6 to 8 hours before printing, and print directly from a heated dry box."
+    },
+    {
+      "issue": "Severe bed adhesion tearing the PEI sheet during part removal",
+      "rootCause": "TPU bonds chemically and aggressively to smooth and textured PEI surfaces without a sacrificial barrier.",
+      "exactFix": "Apply a uniform layer of PVP glue stick or liquid release agent across the build plate prior to printing."
+    }
+  ],
+  "faq": [
+    {
+      "question": "Can I feed NinjaTek NinjaFlex 85A through the Creality CFS multi-material system?",
+      "answer": "No, flexible filaments like 85A TPU will buckle inside the long bowden paths and switches of the CFS; bypass the system and feed directly from an external spool mount."
+    },
+    {
+      "question": "Should the Creality K2 Plus enclosure door be closed or open when printing TPU?",
+      "answer": "Keep the chamber door or top lid cracked open to prevent chamber temperatures from exceeding 35°C, which can cause premature filament softening and heat creep."
+    },
+    {
+      "question": "Why is the print speed capped at 33 mm/s?",
+      "answer": "The maximum volumetric flow rate of highly flexible 85A TPU in this hotend is 2.8 mm³/s, which restricts standard extrusion line speeds to around 33 mm/s to avoid extruder jams."
+    },
+    {
+      "question": "Do I need to replace the stock hardened steel nozzle for NinjaFlex 85A?",
+      "answer": "No, the stock hardened steel nozzle on the K2 Plus works well, though you should print near the higher target temperature of 233°C to offset the lower thermal conductivity of steel."
+    }
+  ]
+}

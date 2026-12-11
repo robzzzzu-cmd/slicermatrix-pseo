@@ -1,0 +1,88 @@
+{
+  "slug": "creality-k2-plus-overture-rock-pla-settings",
+  "status": "completed",
+  "printer": {
+    "name": "Creality K2 Plus",
+    "slug": "creality-k2-plus",
+    "vendor": "Creality",
+    "maxNozzleTempC": 350,
+    "maxBedTempC": 120,
+    "enclosed": true,
+    "extruderType": "Direct Drive",
+    "defaultNozzleMaterial": "Hardened Steel",
+    "maxVolumetricFlowBaseline": 32
+  },
+  "filament": {
+    "name": "Overture Rock PLA",
+    "slug": "overture-rock-pla",
+    "brand": "Overture",
+    "materialType": "Matte PLA",
+    "minNozzleTempC": 195,
+    "maxNozzleTempC": 220,
+    "minBedTempC": 50,
+    "maxBedTempC": 60,
+    "volumetricFlowLimitMm3s": 16,
+    "isAbrasive": true,
+    "isHygroscopic": false,
+    "requiresEnclosure": false
+  },
+  "deterministicMath": {
+    "recommendedNozzleTempC": 208,
+    "recommendedBedTempC": 55,
+    "effectiveVolumetricFlowMm3s": 16,
+    "calculatedMaxPrintSpeedMmS": 190,
+    "requiresHardenedNozzleUpgrade": false,
+    "requiresFilamentDryer": false,
+    "enclosureWarning": false
+  },
+  "generatedAt": "2026-12-11T23:20:04.837Z",
+  "compatibilityVerdict": "Optimal Match",
+  "heroSummary": "The Creality K2 Plus handles Overture Rock PLA natively with its factory-installed hardened steel nozzle, allowing you to bypass typical abrasive wear concerns right out of the box. With an effective volumetric flow limit of 16 mm³/s, the machine reliably sustains print speeds up to 190 mm/s at standard 0.2mm layer heights.",
+  "retractionDistanceMm": 0.6,
+  "retractionSpeedMmS": 35,
+  "coolingFanMinPct": 80,
+  "coolingFanMaxPct": 100,
+  "firstLayerSpeedMmS": 30,
+  "bedSurfaceRecommendation": "Textured PEI Plate (no adhesive required; clean with isopropyl alcohol or warm soapy water)",
+  "slicerTweaks": [
+    "Cap Maximum Volumetric Speed at 16 mm³/s in OrcaSlicer filament settings to prevent matte texture shear variation and underextrusion.",
+    "Keep the top lid vented or front door ajar during long prints to maintain internal chamber temperatures below 35°C and prevent PLA heat creep.",
+    "Set outer wall speed to 120 mm/s and inner wall speed to 190 mm/s to ensure a uniform matte stone surface finish across all perimeter details.",
+    "Tune Pressure Advance to 0.032s via the built-in OrcaSlicer calibration to mitigate seam bulging caused by mineral particulate viscosity."
+  ],
+  "troubleshootingMatrix": [
+    {
+      "issue": "Intermittent partial clogging or extruder clicking during extended runs",
+      "rootCause": "Heat creep caused by running low-glass-transition PLA inside an enclosed chamber with high chamber temperatures.",
+      "exactFix": "Crack open the top chamber cover or front door, and verify the cold block heatsink fan is operating at 100%."
+    },
+    {
+      "issue": "Visible sheen transitions and glossy banding across outer walls",
+      "rootCause": "Inconsistent extrusion temperatures caused by dramatic speed deltas fluctuating the melt zone dwell time.",
+      "exactFix": "Constrain both outer and inner wall speeds between 100-140 mm/s and lock the print temperature consistently to 208°C."
+    },
+    {
+      "issue": "First layer perimeter lifting or slight corner warping on wide footprints",
+      "rootCause": "Contamination on the textured PEI sheet or insufficient bed temperature for the composite filler blend.",
+      "exactFix": "Wash the PEI plate thoroughly with dish soap and warm water, set the bed temperature to 55°C, and print the initial layer at 30 mm/s."
+    }
+  ],
+  "faq": [
+    {
+      "question": "Does Overture Rock PLA wear down the Creality K2 Plus stock nozzle?",
+      "answer": "No. The Creality K2 Plus comes standard with a hardened steel nozzle tip, which fully resists the abrasive mineral and rock particulate additives in this filament."
+    },
+    {
+      "question": "Should I print Overture Rock PLA with the K2 Plus enclosure fully closed?",
+      "answer": "No, keep the top lid propped open or leave the front door slightly unlatched. PLA softens at roughly 55°C-60°C, and trapping heat in the chamber can lead to heat creep clogs in the direct drive extruder."
+    },
+    {
+      "question": "Can I push the print speed past 190 mm/s on this setup?",
+      "answer": "Exceeding 190 mm/s at 0.2mm layer height and 0.42mm line width surpasses the filament's 16 mm³/s maximum volumetric flow rate, resulting in severe underextrusion and degraded layer bonding."
+    },
+    {
+      "question": "Do I need to dry Overture Rock PLA before running a print?",
+      "answer": "While not inherently hygroscopic like nylon or PETG, moisture absorption can introduce micro-stringing and pop voids that disrupt the matte finish; drying at 45°C for 4 hours is recommended if exposed to ambient humidity."
+    }
+  ]
+}

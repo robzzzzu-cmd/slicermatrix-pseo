@@ -1,0 +1,88 @@
+{
+  "slug": "creality-k2-plus-proto-pasta-high-temp-carbon-fiber-pla-settings",
+  "status": "completed",
+  "printer": {
+    "name": "Creality K2 Plus",
+    "slug": "creality-k2-plus",
+    "vendor": "Creality",
+    "maxNozzleTempC": 350,
+    "maxBedTempC": 120,
+    "enclosed": true,
+    "extruderType": "Direct Drive",
+    "defaultNozzleMaterial": "Hardened Steel",
+    "maxVolumetricFlowBaseline": 32
+  },
+  "filament": {
+    "name": "Proto-pasta High Temp Carbon Fiber PLA",
+    "slug": "proto-pasta-high-temp-carbon-fiber-pla",
+    "brand": "Proto-pasta",
+    "materialType": "PLA-CF",
+    "minNozzleTempC": 210,
+    "maxNozzleTempC": 230,
+    "minBedTempC": 55,
+    "maxBedTempC": 65,
+    "volumetricFlowLimitMm3s": 13,
+    "isAbrasive": true,
+    "isHygroscopic": true,
+    "requiresEnclosure": false
+  },
+  "deterministicMath": {
+    "recommendedNozzleTempC": 220,
+    "recommendedBedTempC": 60,
+    "effectiveVolumetricFlowMm3s": 13,
+    "calculatedMaxPrintSpeedMmS": 155,
+    "requiresHardenedNozzleUpgrade": false,
+    "requiresFilamentDryer": true,
+    "enclosureWarning": false
+  },
+  "generatedAt": "2026-12-11T23:30:05.525Z",
+  "compatibilityVerdict": "Optimal Match",
+  "heroSummary": "The Creality K2 Plus natively handles Proto-pasta High Temp Carbon Fiber PLA thanks to its factory-installed hardened steel nozzle and precise direct-drive extruder. With a volumetric flow limit of 13 mm³/s, the system achieves a reliable safe maximum printing speed of 155 mm/s while maintaining excellent surface finish and dimensional accuracy.",
+  "retractionDistanceMm": 0.6,
+  "retractionSpeedMmS": 35,
+  "coolingFanMinPct": 60,
+  "coolingFanMaxPct": 100,
+  "firstLayerSpeedMmS": 35,
+  "bedSurfaceRecommendation": "Textured PEI Plate with clean isopropyl alcohol prep (optional thin layer of PVP glue stick to assist release and prevent surface tearing)",
+  "slicerTweaks": [
+    "Set Maximum Volumetric Speed to 13 mm³/s in OrcaSlicer filament settings to cap print speeds safely at 155 mm/s and avoid nozzle backpressure jams.",
+    "Enable 'Avoid Crossing Wall' and configure a Z-hop of 0.2 mm with spiral lift to prevent abrasive carbon fibers from dragging across printed perimeters.",
+    "Increase default wall line width to 0.45 mm on a 0.4 mm nozzle to improve inter-layer fiber bonding and minimize nozzle shear stress.",
+    "Set Chamber Exhaust Fan to active venting or crack open the top glass lid slightly during long prints to keep chamber temperatures below 35°C and prevent PLA heat creep."
+  ],
+  "troubleshootingMatrix": [
+    {
+      "issue": "Extruder clicking and under-extrusion during sustained high-speed infill",
+      "rootCause": "Volumetric flow rate exceeding the 13 mm³/s melt rate limit of the high-viscosity carbon fiber blend.",
+      "exactFix": "Enforce a strict 13 mm³/s Max Volumetric Speed in OrcaSlicer filament settings and verify infill speeds do not exceed 155 mm/s."
+    },
+    {
+      "issue": "Cold-end jamming / heat creep after 45+ minutes of continuous printing",
+      "rootCause": "Enclosed chamber heat accumulation softening low-Tg PLA filament inside the direct-drive heatbreak before reaching the melt zone.",
+      "exactFix": "Crack open the top lid or unlatch the front door of the K2 Plus, and increase the chamber exhaust fan speed to keep internal chamber temperature under 35°C."
+    },
+    {
+      "issue": "Excessive stringing and brittle layer adhesion",
+      "rootCause": "Moisture absorption by the PLA base polymer compounding with suspended carbon fiber fill.",
+      "exactFix": "Dry the spool in a filament dryer at 50°C for 6 to 8 hours prior to printing, and reduce retraction distance to 0.5-0.6 mm to prevent grinding brittle filament."
+    }
+  ],
+  "faq": [
+    {
+      "question": "Does the Creality K2 Plus require a nozzle swap to run Proto-pasta CF-PLA?",
+      "answer": "No. The K2 Plus comes stock with a hardened steel nozzle assembly that safely resists the severe abrasion caused by chopped carbon fiber filaments."
+    },
+    {
+      "question": "Can I anneal Proto-pasta High Temp Carbon Fiber PLA printed on the K2 Plus?",
+      "answer": "Yes. This filament can be heat treated in an oven at 95°C-110°C for 30 to 60 minutes to transform from amorphous to crystalline state, increasing heat deflection resistance up to 140°C."
+    },
+    {
+      "question": "Should I print this material with the enclosure fully sealed?",
+      "answer": "No. While the K2 Plus is enclosed, PLA-based materials risk thermal expansion and heat creep inside sealed chambers; vent the top cover or open the front door during printing."
+    },
+    {
+      "question": "Is an abrasive-resistant extruder gear required on the K2 Plus?",
+      "answer": "The K2 Plus features hardened dual drive gears capable of driving abrasive carbon fiber filaments without rapid teeth wear, making it ready out of the box."
+    }
+  ]
+}

@@ -1,0 +1,88 @@
+{
+  "slug": "creality-k2-plus-amolen-glow-in-the-dark-pla-settings",
+  "status": "completed",
+  "printer": {
+    "name": "Creality K2 Plus",
+    "slug": "creality-k2-plus",
+    "vendor": "Creality",
+    "maxNozzleTempC": 350,
+    "maxBedTempC": 120,
+    "enclosed": true,
+    "extruderType": "Direct Drive",
+    "defaultNozzleMaterial": "Hardened Steel",
+    "maxVolumetricFlowBaseline": 32
+  },
+  "filament": {
+    "name": "Amolen Glow in the Dark PLA",
+    "slug": "amolen-glow-in-the-dark-pla",
+    "brand": "Amolen",
+    "materialType": "Glow PLA",
+    "minNozzleTempC": 205,
+    "maxNozzleTempC": 225,
+    "minBedTempC": 55,
+    "maxBedTempC": 65,
+    "volumetricFlowLimitMm3s": 14,
+    "isAbrasive": true,
+    "isHygroscopic": true,
+    "requiresEnclosure": false
+  },
+  "deterministicMath": {
+    "recommendedNozzleTempC": 215,
+    "recommendedBedTempC": 60,
+    "effectiveVolumetricFlowMm3s": 14,
+    "calculatedMaxPrintSpeedMmS": 167,
+    "requiresHardenedNozzleUpgrade": false,
+    "requiresFilamentDryer": true,
+    "enclosureWarning": false
+  },
+  "generatedAt": "2026-12-11T23:29:02.659Z",
+  "compatibilityVerdict": "Optimal Match",
+  "heroSummary": "The Creality K2 Plus handles Amolen Glow in the Dark PLA exceptionally well straight out of the box thanks to its standard factory-installed hardened steel nozzle. Tuned to an optimal volumetric flow rate of 14 mm³/s, the machine safely delivers high-precision glow prints at speeds up to 167 mm/s.",
+  "retractionDistanceMm": 0.6,
+  "retractionSpeedMmS": 35,
+  "coolingFanMinPct": 80,
+  "coolingFanMaxPct": 100,
+  "firstLayerSpeedMmS": 35,
+  "bedSurfaceRecommendation": "Textured PEI Plate cleaned with isopropyl alcohol (no adhesive required)",
+  "slicerTweaks": [
+    "Cap the 'Max volumetric speed' at 14 mm³/s under Filament Settings > Basic Information to prevent extrusion starvation at high speeds.",
+    "Increase 'Wall loops' to 4 and 'Top shell layers' to 5 to maximize phosphorescent particle density for a brighter, longer-lasting glow.",
+    "Set Chamber/Lid venting: keep top lid vented or door cracked open to keep chamber temperatures below 35°C and eliminate PLA heat creep.",
+    "Calibrate Pressure Advance using the Line Method (typically 0.024-0.030s) to eliminate corner bulging caused by the viscous particle suspension."
+  ],
+  "troubleshootingMatrix": [
+    {
+      "issue": "Extruder clicking and hotend clogging mid-print",
+      "rootCause": "Chamber heat buildup inside the enclosed K2 Plus softening the PLA before the heatbreak, compounded by high particle drag.",
+      "exactFix": "Prop the top glass lid open or crack the front door, ensure hotend fan runs at 100%, and lower printing temperature to 210°C."
+    },
+    {
+      "issue": "Weak or uneven phosphorescent glow in the dark",
+      "rootCause": "Insufficient optical mass caused by printing too few wall perimeters and low infill density.",
+      "exactFix": "In OrcaSlicer, increase Wall Loops from 2 to 4 or 5 and set Sparse Infill Density to at least 25% using Gyroid pattern."
+    },
+    {
+      "issue": "Rough surface finish, stringing, and seam popping",
+      "rootCause": "Moisture absorption by the hygroscopic PLA matrix flashing into steam during extrusion.",
+      "exactFix": "Dry the spool at 45°C to 50°C for 6 hours in an active filament dryer before printing, and enable a 1.0mm outer wall wipe distance."
+    }
+  ],
+  "faq": [
+    {
+      "question": "Will Amolen Glow PLA damage the Creality K2 Plus nozzle?",
+      "answer": "No, the Creality K2 Plus comes standard with a hardened steel-tipped nozzle that easily resists the abrasive strontium aluminate glow particles."
+    },
+    {
+      "question": "Why is the safe max speed limited to 167 mm/s instead of the printer's 600 mm/s limit?",
+      "answer": "The dense mineral phosphorescent additives raise melt viscosity, capping safe volumetric flow at 14 mm³/s, which correlates to 167 mm/s at 0.2mm layer height and 0.42mm line width."
+    },
+    {
+      "question": "Can I feed this filament through the Creality CFS multi-material system?",
+      "answer": "It can feed, but abrasive glow particles will accelerate wear on internal plastic filament guides, PTFE tubes, and selector funnels over extended use."
+    },
+    {
+      "question": "Should I keep the K2 Plus door and lid closed during printing?",
+      "answer": "No, keep the top lid or front door cracked open because PLA softens at low temperatures (~55°C) and an enclosed chamber can cause premature heat creep jams."
+    }
+  ]
+}

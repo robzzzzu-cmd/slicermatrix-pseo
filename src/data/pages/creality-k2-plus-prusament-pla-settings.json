@@ -1,0 +1,88 @@
+{
+  "slug": "creality-k2-plus-prusament-pla-settings",
+  "status": "completed",
+  "printer": {
+    "name": "Creality K2 Plus",
+    "slug": "creality-k2-plus",
+    "vendor": "Creality",
+    "maxNozzleTempC": 350,
+    "maxBedTempC": 120,
+    "enclosed": true,
+    "extruderType": "Direct Drive",
+    "defaultNozzleMaterial": "Hardened Steel",
+    "maxVolumetricFlowBaseline": 32
+  },
+  "filament": {
+    "name": "Prusament PLA",
+    "slug": "prusament-pla",
+    "brand": "Prusament",
+    "materialType": "PLA",
+    "minNozzleTempC": 205,
+    "maxNozzleTempC": 220,
+    "minBedTempC": 55,
+    "maxBedTempC": 60,
+    "volumetricFlowLimitMm3s": 20,
+    "isAbrasive": false,
+    "isHygroscopic": false,
+    "requiresEnclosure": false
+  },
+  "deterministicMath": {
+    "recommendedNozzleTempC": 213,
+    "recommendedBedTempC": 58,
+    "effectiveVolumetricFlowMm3s": 20,
+    "calculatedMaxPrintSpeedMmS": 238,
+    "requiresHardenedNozzleUpgrade": false,
+    "requiresFilamentDryer": false,
+    "enclosureWarning": false
+  },
+  "generatedAt": "2026-12-11T23:22:58.380Z",
+  "compatibilityVerdict": "Optimal Match",
+  "heroSummary": "The Creality K2 Plus easily handles Prusament PLA at up to 238 mm/s thanks to its 20 mm³/s volumetric flow limit and reliable direct drive extruder. Keep the chamber vented or the top lid propped open to avoid heat creep when printing PLA on this fully enclosed machine.",
+  "retractionDistanceMm": 0.6,
+  "retractionSpeedMmS": 35,
+  "coolingFanMinPct": 80,
+  "coolingFanMaxPct": 100,
+  "firstLayerSpeedMmS": 40,
+  "bedSurfaceRecommendation": "Textured PEI Plate (clean with Isopropyl Alcohol, no adhesive required)",
+  "slicerTweaks": [
+    "Set Maximum Volumetric Speed to 20 mm³/s under Filament Settings to prevent under-extrusion at high print speeds.",
+    "Tune Pressure Advance to approximately 0.024 s to eliminate corner bulging on high-acceleration toolpaths.",
+    "Enable Chamber Fan and set it to exhaust mode to maintain an internal chamber temperature below 35°C.",
+    "Set Nozzle Temperature to 215°C for the initial layer and 213°C for subsequent layers to maximize layer bonding without stringing."
+  ],
+  "troubleshootingMatrix": [
+    {
+      "issue": "Extruder clicking and mid-print clogging (Heat Creep)",
+      "rootCause": "Internal chamber air temperature exceeds PLA glass transition temperature (55-60°C) during long prints in an enclosed space.",
+      "exactFix": "Remove the top glass lid or vent the front door, and set the auxiliary/exhaust fan to 100% in OrcaSlicer to drop internal temperature below 35°C."
+    },
+    {
+      "issue": "Fine stringing across travel moves",
+      "rootCause": "High nozzle temp (213°C) combined with residual pressure or insufficient wipe move.",
+      "exactFix": "Increase retraction distance from 0.6mm to 0.8mm, set retraction speed to 40 mm/s, and enable 'Wipe while retracting' (2mm) in OrcaSlicer."
+    },
+    {
+      "issue": "Poor overhang cooling and curling edges on small features",
+      "rootCause": "Inadequate localized cooling at rapid travel speeds before the layer solidifies.",
+      "exactFix": "Enable the Creality side auxiliary cooling fan at 70% and enforce a minimum layer time of 4 seconds under OrcaSlicer cooling thresholds."
+    }
+  ],
+  "faq": [
+    {
+      "question": "Do I need to leave the Creality K2 Plus door open when printing Prusament PLA?",
+      "answer": "Yes, it is strongly recommended to vent the top cover or crack the door open to prevent chamber temperatures from exceeding 35°C, which causes PLA to soften prematurely in the heat break."
+    },
+    {
+      "question": "Can I utilize the stock hardened steel nozzle on the K2 Plus for Prusament PLA?",
+      "answer": "Yes, although standard PLA is non-abrasive, the stock hardened steel nozzle handles it without issue; just ensure target temperature is kept near 213°C to compensate for steel's lower thermal conductivity."
+    },
+    {
+      "question": "What is the true practical print speed limit for Prusament PLA on this machine?",
+      "answer": "With a standard 0.4mm nozzle, 0.2mm layer height, and 0.42mm line width, the 20 mm³/s volumetric flow cap restricts the reliable maximum print speed to 238 mm/s."
+    },
+    {
+      "question": "Is glue stick necessary on the K2 Plus textured PEI sheet for Prusament PLA?",
+      "answer": "No, Prusament PLA adheres exceptionally well to clean textured PEI at 58°C bed temperature and releases effortlessly once the build plate cools below 35°C."
+    }
+  ]
+}

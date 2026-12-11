@@ -1,0 +1,88 @@
+{
+  "slug": "creality-k2-plus-bambu-asa-cf-settings",
+  "status": "completed",
+  "printer": {
+    "name": "Creality K2 Plus",
+    "slug": "creality-k2-plus",
+    "vendor": "Creality",
+    "maxNozzleTempC": 350,
+    "maxBedTempC": 120,
+    "enclosed": true,
+    "extruderType": "Direct Drive",
+    "defaultNozzleMaterial": "Hardened Steel",
+    "maxVolumetricFlowBaseline": 32
+  },
+  "filament": {
+    "name": "Bambu ASA-CF",
+    "slug": "bambu-asa-cf",
+    "brand": "Bambu Lab",
+    "materialType": "ASA-CF",
+    "minNozzleTempC": 255,
+    "maxNozzleTempC": 280,
+    "minBedTempC": 90,
+    "maxBedTempC": 105,
+    "volumetricFlowLimitMm3s": 15,
+    "isAbrasive": true,
+    "isHygroscopic": true,
+    "requiresEnclosure": true
+  },
+  "deterministicMath": {
+    "recommendedNozzleTempC": 268,
+    "recommendedBedTempC": 98,
+    "effectiveVolumetricFlowMm3s": 15,
+    "calculatedMaxPrintSpeedMmS": 179,
+    "requiresHardenedNozzleUpgrade": false,
+    "requiresFilamentDryer": true,
+    "enclosureWarning": false
+  },
+  "generatedAt": "2026-12-11T23:13:30.909Z",
+  "compatibilityVerdict": "Optimal Match",
+  "heroSummary": "The Creality K2 Plus natively handles Bambu ASA-CF out of the box thanks to its standard hardened steel nozzle and fully enclosed, heated chamber architecture. With an effective volumetric limit of 15 mm³/s, the machine safely sustains printing speeds up to 179 mm/s without compromising layer adhesion.",
+  "retractionDistanceMm": 0.6,
+  "retractionSpeedMmS": 35,
+  "coolingFanMinPct": 10,
+  "coolingFanMaxPct": 25,
+  "firstLayerSpeedMmS": 30,
+  "bedSurfaceRecommendation": "Textured PEI Plate with a thin PVP glue stick layer as a release agent",
+  "slicerTweaks": [
+    "Cap Maximum Volumetric Speed at 15 mm³/s under the Filament Advanced tab to prevent under-extrusion at high travel rates.",
+    "Set Chamber Temperature target to 50°C and enable chamber pre-heating for 15 minutes before starting prints to eliminate warping.",
+    "Reduce Auxiliary Part Cooling Fan to 0% and keep main part cooling fan between 10% and 25% to preserve inter-layer bond strength.",
+    "Enable Scarf Joint Seams and set Retraction Distance to 0.6 mm with 35 mm/s Retraction Speed to eliminate carbon-fiber seam bumps."
+  ],
+  "troubleshootingMatrix": [
+    {
+      "issue": "Severe bed warping or corner lifting on large geometric parts",
+      "rootCause": "Thermal contraction stress caused by insufficient chamber temperature or premature bed cooling.",
+      "exactFix": "Preheat bed to 100°C for 20 minutes before printing to heat the enclosure to at least 50°C, apply glue stick, and keep the chamber door closed."
+    },
+    {
+      "issue": "Interlayer delamination and poor Z-axis tensile strength",
+      "rootCause": "Excessive part cooling airflow quenching the molten extruded bead before polymer chains cross-link.",
+      "exactFix": "Disable the auxiliary chassis fan entirely and lower main cooling fan speeds to a 10% min / 25% max threshold in OrcaSlicer."
+    },
+    {
+      "issue": "Extruder clicking and inconsistent extrusion during long runs",
+      "rootCause": "Heat creep in the direct drive cold side compounded by moisture-swollen carbon fiber filament.",
+      "exactFix": "Dry the filament spool at 80°C for at least 8 hours prior to printing, and verify the cold-end heatsink cooling fan is functioning properly."
+    }
+  ],
+  "faq": [
+    {
+      "question": "Do I need to swap out the stock nozzle on the Creality K2 Plus for Bambu ASA-CF?",
+      "answer": "No, the Creality K2 Plus comes equipped from the factory with a hardened steel nozzle capable of handling abrasive carbon-fiber filaments without immediate wear."
+    },
+    {
+      "question": "Why is the print speed capped at 179 mm/s if the K2 Plus can move faster?",
+      "answer": "The 179 mm/s limit is governed by the 15 mm³/s volumetric flow capacity of carbon-fiber filled ASA at standard 0.4mm nozzle geometry; exceeding this causes severe under-extrusion."
+    },
+    {
+      "question": "Is glue stick necessary when using the textured PEI plate?",
+      "answer": "Yes, but primarily as a release agent. ASA adheres aggressively to hot PEI and can tear the coating upon part removal without an interface barrier like PVP glue."
+    },
+    {
+      "question": "Should I keep the top lid on and the front door closed while printing?",
+      "answer": "Yes, always keep the K2 Plus fully closed during ASA-CF prints to maintain high ambient chamber temperatures and contain styrene emissions."
+    }
+  ]
+}

@@ -1,0 +1,88 @@
+{
+  "slug": "creality-k2-plus-polymaker-pa6-cf-settings",
+  "status": "completed",
+  "printer": {
+    "name": "Creality K2 Plus",
+    "slug": "creality-k2-plus",
+    "vendor": "Creality",
+    "maxNozzleTempC": 350,
+    "maxBedTempC": 120,
+    "enclosed": true,
+    "extruderType": "Direct Drive",
+    "defaultNozzleMaterial": "Hardened Steel",
+    "maxVolumetricFlowBaseline": 32
+  },
+  "filament": {
+    "name": "Polymaker PA6-CF",
+    "slug": "polymaker-pa6-cf",
+    "brand": "Polymaker",
+    "materialType": "PA6-CF",
+    "minNozzleTempC": 280,
+    "maxNozzleTempC": 300,
+    "minBedTempC": 40,
+    "maxBedTempC": 50,
+    "volumetricFlowLimitMm3s": 11,
+    "isAbrasive": true,
+    "isHygroscopic": true,
+    "requiresEnclosure": true
+  },
+  "deterministicMath": {
+    "recommendedNozzleTempC": 290,
+    "recommendedBedTempC": 45,
+    "effectiveVolumetricFlowMm3s": 11,
+    "calculatedMaxPrintSpeedMmS": 131,
+    "requiresHardenedNozzleUpgrade": false,
+    "requiresFilamentDryer": true,
+    "enclosureWarning": false
+  },
+  "generatedAt": "2026-12-11T23:06:05.664Z",
+  "compatibilityVerdict": "Advanced Setup",
+  "heroSummary": "The Creality K2 Plus natively handles Polymaker PA6-CF with its stock hardened steel nozzle and heated chamber, reaching safe print speeds up to 131 mm/s at an 11 mm³/s volumetric flow limit. Rigorous active filament drying prior to printing is mandatory to maintain structural integrity and prevent severe stringing.",
+  "retractionDistanceMm": 0.8,
+  "retractionSpeedMmS": 35,
+  "coolingFanMinPct": 0,
+  "coolingFanMaxPct": 20,
+  "firstLayerSpeedMmS": 30,
+  "bedSurfaceRecommendation": "Textured PEI Plate with PVP glue stick or dedicated PA adhesive coating",
+  "slicerTweaks": [
+    "Set Maximum Volumetric Speed to 11 mm3/s under Filament Settings to prevent under-extrusion at high core speeds.",
+    "Limit Part Cooling Fan to 0% threshold and only ramp up to a maximum of 20% for layer times under 12 seconds.",
+    "Enable Wipe While Retracting with a 2 mm wipe distance to minimize nozzle oozing during non-print travel moves.",
+    "Set First Layer Flow Ratio to 1.05 and First Layer Line Width to 0.5 mm to ensure optimal mechanical bonding to the build plate."
+  ],
+  "troubleshootingMatrix": [
+    {
+      "issue": "Severe stringing and rough fuzzy surface finish",
+      "rootCause": "High moisture absorption by the PA6 nylon polymer matrix turning to steam in the meltzone.",
+      "exactFix": "Dry the filament in a dedicated convection dryer at 80-100°C for 8 to 12 hours before printing, and print directly from a sealed dry box."
+    },
+    {
+      "issue": "Corner lifting and warping on dense or long parts",
+      "rootCause": "Internal thermal stresses caused by excessive cooling fan speeds or low bed adhesion on PEI.",
+      "exactFix": "Apply a generous coat of Magigoo PA or PVP glue stick, set bed temperature to 50°C, and disable the auxiliary side fan completely."
+    },
+    {
+      "issue": "Extruder clicking and localized under-extrusion",
+      "rootCause": "Exceeding the melt capacity of the hotend due to high viscosity from carbon fiber loading.",
+      "exactFix": "Enforce the 11 mm3/s volumetric flow cap in OrcaSlicer and raise nozzle temperature to 295°C to decrease melt viscosity."
+    }
+  ],
+  "faq": [
+    {
+      "question": "Can I print Polymaker PA6-CF on the Creality K2 Plus using the stock nozzle?",
+      "answer": "Yes, the Creality K2 Plus comes equipped with a stock hardened steel nozzle which readily resists the abrasive carbon fiber filler without premature wear."
+    },
+    {
+      "question": "What bed temperature should I use, since standard nylon usually needs high bed heat?",
+      "answer": "Polymaker PA6-CF uses a specialized low-warp formulation designed for a lower bed temperature between 40°C and 50°C paired with a dedicated adhesive like Magigoo PA."
+    },
+    {
+      "question": "Should I keep the K2 Plus chamber door and top lid closed?",
+      "answer": "Yes, keep the chamber enclosed to retain ambient heat and shield the print from drafts, but turn off internal exhaust fans and auxiliary part fans to avoid uneven cooling."
+    },
+    {
+      "question": "Do I need to anneal Polymaker PA6-CF parts after printing on the K2 Plus?",
+      "answer": "Yes, to achieve maximum tensile strength, stiffness, and heat deflection resistance (up to 215°C), anneal the finished part in an oven at 80-100°C for 8-16 hours."
+    }
+  ]
+}

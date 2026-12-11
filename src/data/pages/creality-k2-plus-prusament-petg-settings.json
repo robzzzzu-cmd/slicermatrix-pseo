@@ -1,0 +1,88 @@
+{
+  "slug": "creality-k2-plus-prusament-petg-settings",
+  "status": "completed",
+  "printer": {
+    "name": "Creality K2 Plus",
+    "slug": "creality-k2-plus",
+    "vendor": "Creality",
+    "maxNozzleTempC": 350,
+    "maxBedTempC": 120,
+    "enclosed": true,
+    "extruderType": "Direct Drive",
+    "defaultNozzleMaterial": "Hardened Steel",
+    "maxVolumetricFlowBaseline": 32
+  },
+  "filament": {
+    "name": "Prusament PETG",
+    "slug": "prusament-petg",
+    "brand": "Prusament",
+    "materialType": "PETG",
+    "minNozzleTempC": 240,
+    "maxNozzleTempC": 255,
+    "minBedTempC": 75,
+    "maxBedTempC": 90,
+    "volumetricFlowLimitMm3s": 15,
+    "isAbrasive": false,
+    "isHygroscopic": true,
+    "requiresEnclosure": false
+  },
+  "deterministicMath": {
+    "recommendedNozzleTempC": 248,
+    "recommendedBedTempC": 83,
+    "effectiveVolumetricFlowMm3s": 15,
+    "calculatedMaxPrintSpeedMmS": 179,
+    "requiresHardenedNozzleUpgrade": false,
+    "requiresFilamentDryer": true,
+    "enclosureWarning": false
+  },
+  "generatedAt": "2026-12-11T23:24:01.037Z",
+  "compatibilityVerdict": "Optimal Match",
+  "heroSummary": "The Creality K2 Plus easily handles Prusament PETG with its direct drive extruder and factory-installed hardened steel nozzle, reaching a safe maximum speed of 179 mm/s at 15 mm³/s volumetric flow. Because the printer features a fully enclosed chamber, keeping the top cover vented during long runs will prevent heat creep and maintain clean extrusion.",
+  "retractionDistanceMm": 0.8,
+  "retractionSpeedMmS": 40,
+  "coolingFanMinPct": 20,
+  "coolingFanMaxPct": 50,
+  "firstLayerSpeedMmS": 35,
+  "bedSurfaceRecommendation": "Textured PEI Plate with PVP glue stick or liquid release agent",
+  "slicerTweaks": [
+    "Set Max Volumetric Speed cap to 15 mm³/s under the Prusament PETG filament profile to prevent extrusion grinding at high speeds.",
+    "Configure Pressure Advance to 0.042 s for the stock direct drive extruder and hardened steel nozzle assembly.",
+    "Enable 'Wipe while retracting' set to 2 mm to mitigate fine PETG surface stringing and nozzle accumulation.",
+    "Set the chamber exhaust fan or auxiliary fan behavior to prevent chamber temperatures exceeding 45°C to avoid cold-end heat creep."
+  ],
+  "troubleshootingMatrix": [
+    {
+      "issue": "Severe stringing and fine hair webbing across open travel gaps",
+      "rootCause": "Prusament PETG is hygroscopic and oozes readily under residual nozzle pressure and elevated moisture content.",
+      "exactFix": "Dry the filament spool at 65°C for 6 hours, increase retraction speed to 40 mm/s, and enable 'Avoid Crossing Walls' in OrcaSlicer."
+    },
+    {
+      "issue": "PETG fusing permanently to the build plate and tearing the PEI coating",
+      "rootCause": "Molecular bonding affinity between PETG and smooth or textured PEI when printed without an interface layer.",
+      "exactFix": "Apply a uniform layer of PVP glue stick or specialized bed release agent to serve as a sacrificial parting barrier."
+    },
+    {
+      "issue": "Extruder clicking and under-extrusion midway through large enclosed prints",
+      "rootCause": "Heat creep caused by high ambient chamber temperatures softening PETG before the heatbreak zone.",
+      "exactFix": "Prop open the top glass lid of the Creality K2 Plus slightly or set the rear exhaust fan to maintain internal temperatures below 40°C."
+    }
+  ],
+  "faq": [
+    {
+      "question": "Should I print Prusament PETG with the Creality K2 Plus chamber closed or open?",
+      "answer": "It is recommended to vent the top lid or keep the front door cracked open, as high internal chamber temperatures can cause PETG to soften in the extruder gears and cause heat creep jams."
+    },
+    {
+      "question": "Can I use the stock hardened steel nozzle of the K2 Plus for Prusament PETG?",
+      "answer": "Yes, while Prusament PETG is non-abrasive, the stock hardened steel nozzle works exceptionally well, though it requires targeting 248°C to compensate for steel's lower thermal conductivity compared to brass."
+    },
+    {
+      "question": "Why is the safe print speed capped at 179 mm/s?",
+      "answer": "At standard 0.2mm layer height and 0.42mm extrusion width, 179 mm/s fully saturates the reliable 15 mm³/s volumetric melting capacity of standard PETG without risking layer delamination."
+    },
+    {
+      "question": "Do I need to recalibrate Pressure Advance specifically for PETG on the K2 Plus?",
+      "answer": "Yes, PETG possesses higher elasticity and viscosity than PLA, typically requiring a higher Pressure Advance value (around 0.038 to 0.045 s) to eliminate bulging at deceleration corners."
+    }
+  ]
+}

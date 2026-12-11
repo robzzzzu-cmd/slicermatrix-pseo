@@ -1,0 +1,88 @@
+{
+  "slug": "creality-k2-plus-elegoo-rapid-petg-settings",
+  "status": "completed",
+  "printer": {
+    "name": "Creality K2 Plus",
+    "slug": "creality-k2-plus",
+    "vendor": "Creality",
+    "maxNozzleTempC": 350,
+    "maxBedTempC": 120,
+    "enclosed": true,
+    "extruderType": "Direct Drive",
+    "defaultNozzleMaterial": "Hardened Steel",
+    "maxVolumetricFlowBaseline": 32
+  },
+  "filament": {
+    "name": "Elegoo Rapid PETG",
+    "slug": "elegoo-rapid-petg",
+    "brand": "Elegoo",
+    "materialType": "PETG",
+    "minNozzleTempC": 230,
+    "maxNozzleTempC": 255,
+    "minBedTempC": 70,
+    "maxBedTempC": 85,
+    "volumetricFlowLimitMm3s": 20,
+    "isAbrasive": false,
+    "isHygroscopic": true,
+    "requiresEnclosure": false
+  },
+  "deterministicMath": {
+    "recommendedNozzleTempC": 243,
+    "recommendedBedTempC": 78,
+    "effectiveVolumetricFlowMm3s": 20,
+    "calculatedMaxPrintSpeedMmS": 238,
+    "requiresHardenedNozzleUpgrade": false,
+    "requiresFilamentDryer": true,
+    "enclosureWarning": false
+  },
+  "generatedAt": "2026-12-11T23:27:46.672Z",
+  "compatibilityVerdict": "Optimal Match",
+  "heroSummary": "The Creality K2 Plus reliably prints Elegoo Rapid PETG out of the box, sustaining safe print speeds up to 238 mm/s driven by its 20 mm³/s volumetric melt limit. Because the machine features a stock hardened steel nozzle and direct-drive extruder, no hardware upgrades are required, though venting the chamber is advisable.",
+  "retractionDistanceMm": 0.6,
+  "retractionSpeedMmS": 35,
+  "coolingFanMinPct": 30,
+  "coolingFanMaxPct": 60,
+  "firstLayerSpeedMmS": 35,
+  "bedSurfaceRecommendation": "Textured PEI Plate with a thin layer of PVA glue stick or specialized release agent",
+  "slicerTweaks": [
+    "Set 'Max volumetric speed' to 20 mm³/s in the OrcaSlicer filament profile to prevent under-extrusion when pushing towards 238 mm/s.",
+    "Calibrate 'Pressure Advance' within the 0.032 to 0.038 s range to eliminate corner bulging and seam blobbing at high feed rates.",
+    "Enable 'Wipe while retracting' with a 2.0 mm distance and set Z-hop type to 'Spiral' (0.2 mm height) to mitigate PETG stringing and nozzle buildup.",
+    "Reduce or disable the auxiliary side fan to 0-20% and run part cooling between 30% and 60% to avoid inter-layer delamination."
+  ],
+  "troubleshootingMatrix": [
+    {
+      "issue": "Fine stringing and whisker-like cobwebs across non-print travel moves",
+      "rootCause": "Filament moisture absorption combined with PETG low viscosity at 243°C during rapid traversals",
+      "exactFix": "Dry the spool at 65°C for 6 hours in a filament dryer, lower nozzle temperature to 240°C, and enable 2 mm retraction wipe."
+    },
+    {
+      "issue": "Textured PEI plate surface damage or permanent bonding upon part removal",
+      "rootCause": "Chemical affinity between molten PETG and PEI coating causing excessive molecular bonding without a release barrier",
+      "exactFix": "Apply an even layer of PVA glue stick or liquid release agent prior to printing, and allow the bed to cool below 35°C before removing prints."
+    },
+    {
+      "issue": "Extruder skipping and under-extrusion during prolonged high-speed sections",
+      "rootCause": "Heat creep inside the direct-drive extruder from an enclosed chamber causing premature PETG glass-transition softening",
+      "exactFix": "Prop open the top lid or crack the front door of the Creality K2 Plus during printing to keep chamber ambient temperatures under 40°C."
+    }
+  ],
+  "faq": [
+    {
+      "question": "Should the Creality K2 Plus door and lid be kept closed during PETG prints?",
+      "answer": "No, crack the door or vent the top glass lid. PETG softens at around 75°C, and enclosed heat buildup can cause heat creep and clogging in the extruder cold block."
+    },
+    {
+      "question": "Do I need to dry Elegoo Rapid PETG right out of the vacuum bag?",
+      "answer": "Yes, Rapid PETG is hygroscopic and frequently ships with ambient moisture that causes popping, surface defects, and stringing. Pre-dry at 65°C for 4 to 6 hours."
+    },
+    {
+      "question": "Why is maximum print speed capped at 238 mm/s on a 600 mm/s printer?",
+      "answer": "At a 0.2 mm layer height and 0.42 mm line width, 238 mm/s fully saturates the filament's 20 mm³/s maximum volumetric melt capacity."
+    },
+    {
+      "question": "What support settings are best to prevent Elegoo Rapid PETG from welding to itself?",
+      "answer": "Increase the support Top Z distance to 0.24-0.28 mm and use 3 interface layers with a 0.5 mm XY separation to allow clean breakaway without bonding."
+    }
+  ]
+}

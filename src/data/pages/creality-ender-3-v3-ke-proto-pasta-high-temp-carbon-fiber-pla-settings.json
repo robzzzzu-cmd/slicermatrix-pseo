@@ -1,0 +1,88 @@
+{
+  "slug": "creality-ender-3-v3-ke-proto-pasta-high-temp-carbon-fiber-pla-settings",
+  "status": "completed",
+  "printer": {
+    "name": "Creality Ender 3 V3 KE",
+    "slug": "creality-ender-3-v3-ke",
+    "vendor": "Creality",
+    "maxNozzleTempC": 300,
+    "maxBedTempC": 100,
+    "enclosed": false,
+    "extruderType": "Direct Drive",
+    "defaultNozzleMaterial": "Brass",
+    "maxVolumetricFlowBaseline": 22
+  },
+  "filament": {
+    "name": "Proto-pasta High Temp Carbon Fiber PLA",
+    "slug": "proto-pasta-high-temp-carbon-fiber-pla",
+    "brand": "Proto-pasta",
+    "materialType": "PLA-CF",
+    "minNozzleTempC": 210,
+    "maxNozzleTempC": 230,
+    "minBedTempC": 55,
+    "maxBedTempC": 65,
+    "volumetricFlowLimitMm3s": 13,
+    "isAbrasive": true,
+    "isHygroscopic": true,
+    "requiresEnclosure": false
+  },
+  "deterministicMath": {
+    "recommendedNozzleTempC": 220,
+    "recommendedBedTempC": 60,
+    "effectiveVolumetricFlowMm3s": 13,
+    "calculatedMaxPrintSpeedMmS": 155,
+    "requiresHardenedNozzleUpgrade": true,
+    "requiresFilamentDryer": true,
+    "enclosureWarning": false
+  },
+  "generatedAt": "2026-12-11T23:04:19.492Z",
+  "compatibilityVerdict": "Requires Upgrade",
+  "heroSummary": "The Creality Ender 3 V3 KE requires a hardened steel nozzle upgrade to resist the abrasive carbon fibers in Proto-pasta High Temp CF-PLA. Once upgraded, it reliably achieves print speeds up to 155 mm/s constrained by a safe maximum volumetric flow rate of 13 mm³/s.",
+  "retractionDistanceMm": 0.8,
+  "retractionSpeedMmS": 40,
+  "coolingFanMinPct": 40,
+  "coolingFanMaxPct": 80,
+  "firstLayerSpeedMmS": 35,
+  "bedSurfaceRecommendation": "Textured PEI Plate cleaned with isopropyl alcohol or warm soapy water (no glue required)",
+  "slicerTweaks": [
+    "Set Max Volumetric Speed to 13 mm³/s in the Filament Settings to cap high-speed moves and prevent extruder grinding.",
+    "Increase extrusion width to 0.45 mm on external and internal perimeters to minimize risk of carbon fiber particle clogs.",
+    "Reduce part cooling fan to 40-70% instead of standard PLA 100% to boost layer adhesion for high-temp post-annealing applications.",
+    "Set Seam Position to 'Scarf Joint Seam' or 'Aligned' to hide the rough fibrous finish around seam transitions."
+  ],
+  "troubleshootingMatrix": [
+    {
+      "issue": "Rapid nozzle wear and severe over-extrusion / rough perimeter finishes",
+      "rootCause": "Milled carbon fibers eroded the stock brass nozzle orifice, expanding it beyond 0.4 mm.",
+      "exactFix": "Install a Creality K1/KE compatible hardened steel or bi-metal tipped nozzle before running abrasive filaments."
+    },
+    {
+      "issue": "Intermittent extrusion or heat creep jams during mid-print sections",
+      "rootCause": "High filament viscosity combined with chopped carbon fibers clogging at standard print temperatures.",
+      "exactFix": "Raise nozzle temperature from 210°C to 225°C-230°C to lower melt viscosity and reduce retraction distance to 0.6 mm."
+    },
+    {
+      "issue": "Brittle parts with weak layer bonding failing below functional strength",
+      "rootCause": "Excessive part cooling airflow cooling CF-infused melt before polymer chains interlace across layer boundaries.",
+      "exactFix": "Lower maximum cooling fan speed to 60% and ensure chamber/room ambient draft is minimized."
+    }
+  ],
+  "faq": [
+    {
+      "question": "Can I print Proto-pasta CF-PLA with the stock Creality Ender 3 V3 KE brass nozzle?",
+      "answer": "No, carbon fibers are abrasive and will degrade a factory brass nozzle within a few hundred grams of printing; install a hardened steel nozzle."
+    },
+    {
+      "question": "Does Proto-pasta High Temp CF-PLA require an enclosure on the Ender 3 V3 KE?",
+      "answer": "No enclosure is required since it is a PLA-based composite that resists warping under standard open-bed conditions."
+    },
+    {
+      "question": "How do I achieve the 'High Temp' heat resistance rating of this filament?",
+      "answer": "Bake the finished print in an oven at 95°C to 110°C for roughly 30-60 minutes to induce crystallization and raise its heat deflection temperature."
+    },
+    {
+      "question": "Do I need to dry Proto-pasta CF-PLA before printing on the KE?",
+      "answer": "Yes, carbon fiber filaments act like a sponge; dry the spool at 50°C for 4 to 6 hours if popping or stringing occurs."
+    }
+  ]
+}

@@ -1,0 +1,88 @@
+{
+  "slug": "creality-k2-plus-esun-pla-plus-settings",
+  "status": "completed",
+  "printer": {
+    "name": "Creality K2 Plus",
+    "slug": "creality-k2-plus",
+    "vendor": "Creality",
+    "maxNozzleTempC": 350,
+    "maxBedTempC": 120,
+    "enclosed": true,
+    "extruderType": "Direct Drive",
+    "defaultNozzleMaterial": "Hardened Steel",
+    "maxVolumetricFlowBaseline": 32
+  },
+  "filament": {
+    "name": "eSUN PLA+",
+    "slug": "esun-pla-plus",
+    "brand": "eSUN",
+    "materialType": "PLA+",
+    "minNozzleTempC": 205,
+    "maxNozzleTempC": 225,
+    "minBedTempC": 55,
+    "maxBedTempC": 65,
+    "volumetricFlowLimitMm3s": 22,
+    "isAbrasive": false,
+    "isHygroscopic": false,
+    "requiresEnclosure": false
+  },
+  "deterministicMath": {
+    "recommendedNozzleTempC": 215,
+    "recommendedBedTempC": 60,
+    "effectiveVolumetricFlowMm3s": 22,
+    "calculatedMaxPrintSpeedMmS": 262,
+    "requiresHardenedNozzleUpgrade": false,
+    "requiresFilamentDryer": false,
+    "enclosureWarning": false
+  },
+  "generatedAt": "2026-12-11T23:04:43.507Z",
+  "compatibilityVerdict": "Optimal Match",
+  "heroSummary": "The Creality K2 Plus natively handles eSUN PLA+ with exceptional reliability, pushing up to 262 mm/s based on an effective 22 mm³/s volumetric flow limit. While the stock hardened steel nozzle and direct drive extruder excel out of the box, keep the chamber vented or top lid cracked to avoid heat creep during prolonged prints.",
+  "retractionDistanceMm": 0.6,
+  "retractionSpeedMmS": 40,
+  "coolingFanMinPct": 80,
+  "coolingFanMaxPct": 100,
+  "firstLayerSpeedMmS": 35,
+  "bedSurfaceRecommendation": "Textured PEI Plate (clean with Isopropyl Alcohol; glue stick optional for delicate features)",
+  "slicerTweaks": [
+    "Set Maximum Volumetric Speed to 22 mm³/s under Filament Settings > Flow Ratio to cap print speeds automatically at 262 mm/s for a 0.4mm nozzle.",
+    "Tune Pressure Advance to roughly 0.024 s in OrcaSlicer to ensure sharp, clean corners without bulging at high accelerations.",
+    "Enable 'Keep fan always on' with Part Cooling set to 100% and auxiliary chamber fan at 50-70% to prevent layer softening at rapid layer times.",
+    "Increase Printing Temperature by 5°C (to 220°C) relative to standard brass profiles to compensate for the lower thermal conductivity of the stock hardened steel nozzle."
+  ],
+  "troubleshootingMatrix": [
+    {
+      "issue": "Extruder clicking and under-extrusion 30+ minutes into print",
+      "rootCause": "Heat creep in the enclosed chamber softening PLA+ prematurely in the cold zone/extruder gears.",
+      "exactFix": "Keep the top glass lid propped open or front door cracked during PLA+ printing, and ensure chamber circulation fans run below 35°C ambient."
+    },
+    {
+      "issue": "Corner lifting / edge warping on wide prints",
+      "rootCause": "Excessive cooling from the side auxiliary fan hitting lower layers or insufficient bed temperature for the textured sheet.",
+      "exactFix": "Raise initial bed temperature to 65°C and disable the auxiliary side fan for the first 5 layers in OrcaSlicer cooling settings."
+    },
+    {
+      "issue": "Stringing and rough top surface finish",
+      "rootCause": "Material running too hot without adequate retraction or slightly wet filament degrading stringing thresholds.",
+      "exactFix": "Lower printing temperature from 220°C to 210°C, set retraction to 0.6mm at 40 mm/s with 0.8mm wipe on retraction."
+    }
+  ],
+  "faq": [
+    {
+      "question": "Do I need to leave the Creality K2 Plus door or lid open when printing eSUN PLA+?",
+      "answer": "Yes, printing PLA inside a fully sealed chamber easily raises internal temperatures above 40°C, leading to heat creep and extruder clogging. Propping open the top glass cover or leaving the door slightly ajar is recommended."
+    },
+    {
+      "question": "Why is the default print temperature slightly higher than the spool label?",
+      "answer": "The K2 Plus uses a hardened steel nozzle which conducts heat less efficiently than brass. Compensating with an extra 5°C–10°C (215°C–220°C) maintains required melt rates at speeds approaching 262 mm/s."
+    },
+    {
+      "question": "Can the Creality K2 Plus print eSUN PLA+ faster than 262 mm/s?",
+      "answer": "While the motion system can exceed this, the 22 mm³/s volumetric melt limit of eSUN PLA+ with a standard 0.4mm nozzle caps safe linear speed at 262 mm/s at 0.2mm layer height without causing under-extrusion."
+    },
+    {
+      "question": "Do I need to dry eSUN PLA+ before printing?",
+      "answer": "Although PLA+ is not heavily hygroscopic, drying it at 45°C–50°C for 4 hours prior to use will eliminate fine stringing and improve seam consistency during high-speed printing."
+    }
+  ]
+}

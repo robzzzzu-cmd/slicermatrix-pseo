@@ -1,0 +1,88 @@
+{
+  "slug": "prusa-mk4s-polymaker-polylite-petg-settings",
+  "status": "completed",
+  "printer": {
+    "name": "Prusa MK4S",
+    "slug": "prusa-mk4s",
+    "vendor": "Prusa Research",
+    "maxNozzleTempC": 290,
+    "maxBedTempC": 120,
+    "enclosed": false,
+    "extruderType": "Direct Drive",
+    "defaultNozzleMaterial": "Brass",
+    "maxVolumetricFlowBaseline": 27
+  },
+  "filament": {
+    "name": "Polymaker PolyLite PETG",
+    "slug": "polymaker-polylite-petg",
+    "brand": "Polymaker",
+    "materialType": "PETG",
+    "minNozzleTempC": 230,
+    "maxNozzleTempC": 250,
+    "minBedTempC": 70,
+    "maxBedTempC": 80,
+    "volumetricFlowLimitMm3s": 14,
+    "isAbrasive": false,
+    "isHygroscopic": true,
+    "requiresEnclosure": false
+  },
+  "deterministicMath": {
+    "recommendedNozzleTempC": 240,
+    "recommendedBedTempC": 75,
+    "effectiveVolumetricFlowMm3s": 14,
+    "calculatedMaxPrintSpeedMmS": 167,
+    "requiresHardenedNozzleUpgrade": false,
+    "requiresFilamentDryer": true,
+    "enclosureWarning": false
+  },
+  "generatedAt": "2026-12-11T23:31:52.669Z",
+  "compatibilityVerdict": "Optimal Match",
+  "heroSummary": "The Prusa MK4S handles Polymaker PolyLite PETG straight out of the box with exceptional reliability on its stock brass nozzle and open-frame architecture. You can comfortably sustain print speeds up to 167 mm/s without exceeding the safe volumetric flow ceiling of 14 mm³/s.",
+  "retractionDistanceMm": 0.8,
+  "retractionSpeedMmS": 35,
+  "coolingFanMinPct": 25,
+  "coolingFanMaxPct": 50,
+  "firstLayerSpeedMmS": 30,
+  "bedSurfaceRecommendation": "Textured PEI or Satin Sheet (use PVP glue stick or Windex if printing on Smooth PEI to prevent surface tearing)",
+  "slicerTweaks": [
+    "Cap 'Max volumetric speed' at 14 mm³/s in the filament settings to eliminate under-extrusion during high-speed moves.",
+    "Set nozzle temperature to 240°C and heated bed to 75°C with first layer set identically to ensure optimal adhesion.",
+    "Enable 'Wipe while retracting' (1.5 mm wipe distance) and set retraction to 0.8 mm at 35 mm/s to curb PETG ooze.",
+    "Limit maximum part cooling fan to 50% (threshold layer time 12s) to preserve layer-to-layer weld strength."
+  ],
+  "troubleshootingMatrix": [
+    {
+      "issue": "Stringing and fine cobwebbing across travel moves",
+      "rootCause": "PETG absorbs ambient moisture quickly, decreasing viscosity and increasing nozzle drool during non-print travels.",
+      "exactFix": "Dry the spool at 65°C for 6 hours; in OrcaSlicer, enable 'Avoid Crossing Walls' and verify retraction is 0.8 mm at 35 mm/s."
+    },
+    {
+      "issue": "First layer PETG fusion tearing smooth PEI sheet",
+      "rootCause": "PETG forms an aggressive chemical bond directly to smooth PEI coatings at temperatures exceeding 70°C.",
+      "exactFix": "Switch to a Prusa Textured or Satin PEI sheet, or apply an even barrier layer of PVP glue stick onto the smooth sheet."
+    },
+    {
+      "issue": "Weak layer bonding or premature part delamination",
+      "rootCause": "Excessive part cooling airflow from the MK4S high-output radial fan cools extrudate below the glass transition too quickly.",
+      "exactFix": "Lower maximum fan speed to 40-50% in OrcaSlicer and raise nozzle print temperature from 235°C to 245°C."
+    }
+  ],
+  "faq": [
+    {
+      "question": "Can I print PolyLite PETG on the Prusa MK4S with the stock brass nozzle?",
+      "answer": "Yes, PolyLite PETG is non-abrasive, so the stock Nextruder 0.4 mm brass nozzle handles it perfectly without premature wear."
+    },
+    {
+      "question": "Do I need an enclosure to print PolyLite PETG on the MK4S?",
+      "answer": "No, PETG does not require an enclosure and prints cleanly in an open-frame environment as long as severe room drafts are avoided."
+    },
+    {
+      "question": "Why should I cap volumetric flow at 14 mm³/s?",
+      "answer": "Capping volumetric speed at 14 mm³/s guarantees that the Nextruder does not outrun the melt capacity of standard PETG, preventing clicks, skips, and infill starvation at speeds up to 167 mm/s."
+    },
+    {
+      "question": "How should I store PolyLite PETG between prints?",
+      "answer": "Store it in an airtight container with active desiccant at under 20% relative humidity, as PETG is hygroscopic and exhibits stringing after 24-48 hours of open room exposure."
+    }
+  ]
+}

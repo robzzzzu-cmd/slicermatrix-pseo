@@ -1,0 +1,88 @@
+{
+  "slug": "creality-k2-plus-elegoo-rapid-pla-plus-settings",
+  "status": "completed",
+  "printer": {
+    "name": "Creality K2 Plus",
+    "slug": "creality-k2-plus",
+    "vendor": "Creality",
+    "maxNozzleTempC": 350,
+    "maxBedTempC": 120,
+    "enclosed": true,
+    "extruderType": "Direct Drive",
+    "defaultNozzleMaterial": "Hardened Steel",
+    "maxVolumetricFlowBaseline": 32
+  },
+  "filament": {
+    "name": "Elegoo Rapid PLA+",
+    "slug": "elegoo-rapid-pla-plus",
+    "brand": "Elegoo",
+    "materialType": "HS-PLA+",
+    "minNozzleTempC": 210,
+    "maxNozzleTempC": 230,
+    "minBedTempC": 55,
+    "maxBedTempC": 65,
+    "volumetricFlowLimitMm3s": 25,
+    "isAbrasive": false,
+    "isHygroscopic": false,
+    "requiresEnclosure": false
+  },
+  "deterministicMath": {
+    "recommendedNozzleTempC": 220,
+    "recommendedBedTempC": 60,
+    "effectiveVolumetricFlowMm3s": 25,
+    "calculatedMaxPrintSpeedMmS": 298,
+    "requiresHardenedNozzleUpgrade": false,
+    "requiresFilamentDryer": false,
+    "enclosureWarning": false
+  },
+  "generatedAt": "2026-12-11T23:26:29.692Z",
+  "compatibilityVerdict": "Optimal Match",
+  "heroSummary": "The Creality K2 Plus natively handles Elegoo Rapid PLA+ with exceptional performance, reaching a calculated safe max print speed of 298 mm/s backed by a 25 mm³/s volumetric flow limit. Thanks to the integrated direct-drive extruder and standard hardened steel nozzle, high-speed printing requires no hardware modifications—though keeping the chamber vented is advised to avoid heat creep.",
+  "retractionDistanceMm": 0.6,
+  "retractionSpeedMmS": 40,
+  "coolingFanMinPct": 80,
+  "coolingFanMaxPct": 100,
+  "firstLayerSpeedMmS": 40,
+  "bedSurfaceRecommendation": "Textured PEI Plate (clean with Isopropyl Alcohol, no adhesive required)",
+  "slicerTweaks": [
+    "Set 'Max volumetric speed' to 25 mm³/s in the filament settings to automatically cap linear moves safely at 298 mm/s on 0.2mm layer heights.",
+    "Enable 'Keep fan always on' with part cooling thresholds at 80% minimum and 100% maximum, ensuring the auxiliary side fan is set to 60-80% for rapid cross-flow.",
+    "Tune Pressure Advance to 0.022 s in the printer extruder tab to eliminate seam bulges and corner swelling at high acceleration rates.",
+    "Disable chamber heating and set top glass/door ajar during long prints to maintain internal ambient temperatures strictly below 35°C."
+  ],
+  "troubleshootingMatrix": [
+    {
+      "issue": "Extruder clicking and under-extrusion during sustained high-speed infill",
+      "rootCause": "Heat creep softens low-melt PLA inside the heatbreak when printing inside a fully sealed enclosure.",
+      "exactFix": "Crack open the top glass cover or front door, and verify the cold block heatsink fan is operating at 100%."
+    },
+    {
+      "issue": "Corner swelling and blobbing at layer transitions",
+      "rootCause": "Suboptimal Pressure Advance setting failing to compensate for the high-flow melt characteristics of Rapid PLA+.",
+      "exactFix": "Run the OrcaSlicer Pressure Advance Line test and calibrate the value between 0.018 and 0.026."
+    },
+    {
+      "issue": "Poor bridging and drooping on aggressive overhangs",
+      "rootCause": "Insufficient directional cooling at speeds above 200 mm/s.",
+      "exactFix": "Increase the Creality auxiliary side fan to 80% and lower bridging speed to 50 mm/s in OrcaSlicer speed settings."
+    }
+  ],
+  "faq": [
+    {
+      "question": "Should I print Elegoo Rapid PLA+ with the Creality K2 Plus enclosure door closed?",
+      "answer": "No. PLA variants have low glass transition temperatures; printing with the chamber completely sealed can cause heat creep and severe nozzle clogs. Keep the front door or top lid cracked open."
+    },
+    {
+      "question": "Does the stock hardened steel nozzle on the K2 Plus affect print temperatures for PLA+?",
+      "answer": "Hardened steel has slightly lower thermal conductivity than brass, so maintaining a target nozzle temperature of 220°C ensures optimal melt pool viscosity at high volumetric throughput."
+    },
+    {
+      "question": "What is the maximum practical print speed for this filament on the K2 Plus?",
+      "answer": "At standard 0.2mm layer height and 0.42mm line width, the 25 mm³/s volumetric limit safely caps linear print speeds at 298 mm/s without inducing extruder grinding."
+    },
+    {
+      "question": "Do I need glue stick on the stock textured PEI sheet for Elegoo Rapid PLA+?",
+      "answer": "No glue stick is necessary. Thoroughly clean the textured PEI sheet with dish soap and warm water followed by IPA; the filament will adhere securely at 60°C and self-release upon cooling."
+    }
+  ]
+}

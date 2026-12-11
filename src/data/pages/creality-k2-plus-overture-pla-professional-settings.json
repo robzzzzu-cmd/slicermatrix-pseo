@@ -1,0 +1,88 @@
+{
+  "slug": "creality-k2-plus-overture-pla-professional-settings",
+  "status": "completed",
+  "printer": {
+    "name": "Creality K2 Plus",
+    "slug": "creality-k2-plus",
+    "vendor": "Creality",
+    "maxNozzleTempC": 350,
+    "maxBedTempC": 120,
+    "enclosed": true,
+    "extruderType": "Direct Drive",
+    "defaultNozzleMaterial": "Hardened Steel",
+    "maxVolumetricFlowBaseline": 32
+  },
+  "filament": {
+    "name": "Overture PLA Professional",
+    "slug": "overture-pla-professional",
+    "brand": "Overture",
+    "materialType": "PLA+",
+    "minNozzleTempC": 200,
+    "maxNozzleTempC": 220,
+    "minBedTempC": 50,
+    "maxBedTempC": 65,
+    "volumetricFlowLimitMm3s": 21,
+    "isAbrasive": false,
+    "isHygroscopic": false,
+    "requiresEnclosure": false
+  },
+  "deterministicMath": {
+    "recommendedNozzleTempC": 210,
+    "recommendedBedTempC": 58,
+    "effectiveVolumetricFlowMm3s": 21,
+    "calculatedMaxPrintSpeedMmS": 250,
+    "requiresHardenedNozzleUpgrade": false,
+    "requiresFilamentDryer": false,
+    "enclosureWarning": false
+  },
+  "generatedAt": "2026-12-11T23:19:07.444Z",
+  "compatibilityVerdict": "Optimal Match",
+  "heroSummary": "The Creality K2 Plus easily handles Overture PLA Professional out of the box, reaching safe real-world print speeds up to 250 mm/s capped by a 21 mm³/s volumetric flow limit. While the printer features an enclosure and hardened steel nozzle, keep the top lid vented or door ajar to prevent heat creep with this low-temp polymer.",
+  "retractionDistanceMm": 0.6,
+  "retractionSpeedMmS": 40,
+  "coolingFanMinPct": 80,
+  "coolingFanMaxPct": 100,
+  "firstLayerSpeedMmS": 35,
+  "bedSurfaceRecommendation": "Textured PEI Plate (no adhesive required; clean with isopropyl alcohol)",
+  "slicerTweaks": [
+    "Cap the Maximum Volumetric Speed at 21 mm³/s under Filament Settings > Print Speed to prevent underextrusion at high carriage speeds.",
+    "Set the target nozzle temperature to 215°C across print layers to compensate for the thermal lag of the stock hardened steel nozzle compared to standard brass.",
+    "Enable 'Keep fan always on' with 100% auxiliary part cooling fan enabled for bridges and overhangs to maintain sharp details at 250 mm/s.",
+    "Set Pressure Advance to 0.028 s in OrcaSlicer to ensure clean corners and minimal seam bulging on the direct drive toolhead."
+  ],
+  "troubleshootingMatrix": [
+    {
+      "issue": "Heat Creep Clogging inside the Extruder",
+      "rootCause": "The Creality K2 Plus enclosed chamber traps ambient heat above 35°C, causing low-softening PLA to deform before the melt zone.",
+      "exactFix": "Remove the top glass lid or prop open the front door during printing, and ensure hotend heatsink fan runs at 100%."
+    },
+    {
+      "issue": "Rough Top Surfaces and Matte Underextrusion",
+      "rootCause": "Volumetric demand exceeding 21 mm³/s when printing wide infill or outer perimeters above 250 mm/s.",
+      "exactFix": "Clamp maximum volumetric speed to 21 mm³/s in OrcaSlicer and raise nozzle temperature from 210°C to 220°C."
+    },
+    {
+      "issue": "Stringing and Wisps Across Internal Travel Moves",
+      "rootCause": "Direct drive retraction distance too short or excessive residual nozzle pressure at rapid travel acceleration.",
+      "exactFix": "Increase retraction distance from 0.4mm to 0.6mm, set travel speed to 400 mm/s, and activate 'Wipe while retracting' (1.5mm)."
+    }
+  ],
+  "faq": [
+    {
+      "question": "Can I print Overture PLA Professional with the Creality K2 Plus chamber completely sealed?",
+      "answer": "It is not recommended. Printing PLA inside a sealed high-temperature enclosure causes internal chamber temps to exceed the glass transition point of PLA (~55-60°C), leading to heat creep and extruder gear jams. Crack the door or remove the top lid."
+    },
+    {
+      "question": "Does the stock hardened steel nozzle on the K2 Plus negatively impact PLA printing?",
+      "answer": "Hardened steel has lower thermal conductivity than brass. To counteract this, bump the hotend temperature by 5°C to 10°C (print at 215°C–220°C instead of 205°C) to maintain complete melting at flow rates near 21 mm³/s."
+    },
+    {
+      "question": "Do I need glue stick on the textured PEI sheet for Overture PLA+?",
+      "answer": "No. Overture PLA Professional adheres exceptionally well to clean textured PEI at 55°C–60°C and releases naturally once the bed cools below 35°C. Clean the plate regularly with warm dish soap and water."
+    },
+    {
+      "question": "Why is the safe print speed capped at 250 mm/s instead of the printer's 600 mm/s limit?",
+      "answer": "Print speed is constrained by the melt rate of the filament. At a standard 0.4mm nozzle with 0.2mm layer height and 0.42mm line width, exceeding 250 mm/s surpasses Overture PLA Professional's maximum flow ceiling of 21 mm³/s, causing severe underextrusion."
+    }
+  ]
+}

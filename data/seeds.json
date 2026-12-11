@@ -13567,7 +13567,7 @@
   },
   {
     "slug": "creality-ender-3-v3-ke-proto-pasta-high-temp-carbon-fiber-pla-settings",
-    "status": "pending",
+    "status": "completed",
     "printer": {
       "name": "Creality Ender 3 V3 KE",
       "slug": "creality-ender-3-v3-ke",
@@ -13757,7 +13757,7 @@
   },
   {
     "slug": "creality-k2-plus-esun-pla-plus-settings",
-    "status": "pending",
+    "status": "completed",
     "printer": {
       "name": "Creality K2 Plus",
       "slug": "creality-k2-plus",
@@ -13833,7 +13833,7 @@
   },
   {
     "slug": "creality-k2-plus-overture-tpu-95a-settings",
-    "status": "pending",
+    "status": "completed",
     "printer": {
       "name": "Creality K2 Plus",
       "slug": "creality-k2-plus",
@@ -13871,7 +13871,7 @@
   },
   {
     "slug": "creality-k2-plus-sunlu-petg-settings",
-    "status": "pending",
+    "status": "completed",
     "printer": {
       "name": "Creality K2 Plus",
       "slug": "creality-k2-plus",
@@ -13947,7 +13947,7 @@
   },
   {
     "slug": "creality-k2-plus-polymaker-pa6-cf-settings",
-    "status": "pending",
+    "status": "completed",
     "printer": {
       "name": "Creality K2 Plus",
       "slug": "creality-k2-plus",
@@ -14023,7 +14023,7 @@
   },
   {
     "slug": "creality-k2-plus-sainsmart-glow-tpu-settings",
-    "status": "pending",
+    "status": "completed",
     "printer": {
       "name": "Creality K2 Plus",
       "slug": "creality-k2-plus",
@@ -14099,7 +14099,7 @@
   },
   {
     "slug": "creality-k2-plus-polymaker-polylite-asa-settings",
-    "status": "pending",
+    "status": "completed",
     "printer": {
       "name": "Creality K2 Plus",
       "slug": "creality-k2-plus",
@@ -14137,7 +14137,7 @@
   },
   {
     "slug": "creality-k2-plus-polymaker-polylite-abs-settings",
-    "status": "pending",
+    "status": "completed",
     "printer": {
       "name": "Creality K2 Plus",
       "slug": "creality-k2-plus",
@@ -14175,7 +14175,7 @@
   },
   {
     "slug": "creality-k2-plus-polymaker-polymax-petg-settings",
-    "status": "pending",
+    "status": "completed",
     "printer": {
       "name": "Creality K2 Plus",
       "slug": "creality-k2-plus",
@@ -14289,7 +14289,7 @@
   },
   {
     "slug": "creality-k2-plus-bambu-petg-cf-settings",
-    "status": "pending",
+    "status": "completed",
     "printer": {
       "name": "Creality K2 Plus",
       "slug": "creality-k2-plus",
@@ -14327,7 +14327,7 @@
   },
   {
     "slug": "creality-k2-plus-bambu-paht-cf-settings",
-    "status": "pending",
+    "status": "completed",
     "printer": {
       "name": "Creality K2 Plus",
       "slug": "creality-k2-plus",
@@ -14365,7 +14365,7 @@
   },
   {
     "slug": "creality-k2-plus-bambu-asa-cf-settings",
-    "status": "pending",
+    "status": "completed",
     "printer": {
       "name": "Creality K2 Plus",
       "slug": "creality-k2-plus",
@@ -14441,7 +14441,7 @@
   },
   {
     "slug": "creality-k2-plus-esun-abs-plus-settings",
-    "status": "pending",
+    "status": "completed",
     "printer": {
       "name": "Creality K2 Plus",
       "slug": "creality-k2-plus",
@@ -14517,7 +14517,7 @@
   },
   {
     "slug": "creality-k2-plus-esun-etpu-95a-settings",
-    "status": "pending",
+    "status": "completed",
     "printer": {
       "name": "Creality K2 Plus",
       "slug": "creality-k2-plus",
@@ -14555,7 +14555,7 @@
   },
   {
     "slug": "creality-k2-plus-overture-pla-professional-settings",
-    "status": "pending",
+    "status": "completed",
     "printer": {
       "name": "Creality K2 Plus",
       "slug": "creality-k2-plus",
@@ -14631,7 +14631,7 @@
   },
   {
     "slug": "creality-k2-plus-overture-rock-pla-settings",
-    "status": "pending",
+    "status": "completed",
     "printer": {
       "name": "Creality K2 Plus",
       "slug": "creality-k2-plus",
@@ -14669,7 +14669,7 @@
   },
   {
     "slug": "creality-k2-plus-sunlu-pla-plus-2-0-settings",
-    "status": "pending",
+    "status": "completed",
     "printer": {
       "name": "Creality K2 Plus",
       "slug": "creality-k2-plus",
@@ -14707,7 +14707,7 @@
   },
   {
     "slug": "creality-k2-plus-sunlu-high-speed-pla-settings",
-    "status": "pending",
+    "status": "completed",
     "printer": {
       "name": "Creality K2 Plus",
       "slug": "creality-k2-plus",
@@ -14745,7 +14745,7 @@
   },
   {
     "slug": "creality-k2-plus-sunlu-asa-settings",
-    "status": "pending",
+    "status": "completed",
     "printer": {
       "name": "Creality K2 Plus",
       "slug": "creality-k2-plus",
@@ -14783,7 +14783,7 @@
   },
   {
     "slug": "creality-k2-plus-prusament-pla-settings",
-    "status": "pending",
+    "status": "completed",
     "printer": {
       "name": "Creality K2 Plus",
       "slug": "creality-k2-plus",
@@ -14821,7 +14821,7 @@
   },
   {
     "slug": "creality-k2-plus-prusament-petg-settings",
-    "status": "pending",
+    "status": "completed",
     "printer": {
       "name": "Creality K2 Plus",
       "slug": "creality-k2-plus",
@@ -14859,7 +14859,7 @@
   },
   {
     "slug": "creality-k2-plus-hatchbox-pla-settings",
-    "status": "pending",
+    "status": "completed",
     "printer": {
       "name": "Creality K2 Plus",
       "slug": "creality-k2-plus",
@@ -14897,7 +14897,7 @@
   },
   {
     "slug": "creality-k2-plus-hatchbox-petg-settings",
-    "status": "pending",
+    "status": "completed",
     "printer": {
       "name": "Creality K2 Plus",
       "slug": "creality-k2-plus",
@@ -14935,7 +14935,7 @@
   },
   {
     "slug": "creality-k2-plus-hatchbox-wood-pla-settings",
-    "status": "pending",
+    "status": "completed",
     "printer": {
       "name": "Creality K2 Plus",
       "slug": "creality-k2-plus",
@@ -14973,7 +14973,7 @@
   },
   {
     "slug": "creality-k2-plus-elegoo-rapid-pla-plus-settings",
-    "status": "pending",
+    "status": "completed",
     "printer": {
       "name": "Creality K2 Plus",
       "slug": "creality-k2-plus",
@@ -15011,7 +15011,7 @@
   },
   {
     "slug": "creality-k2-plus-elegoo-rapid-petg-settings",
-    "status": "pending",
+    "status": "completed",
     "printer": {
       "name": "Creality K2 Plus",
       "slug": "creality-k2-plus",
@@ -15049,7 +15049,7 @@
   },
   {
     "slug": "creality-k2-plus-amolen-glow-in-the-dark-pla-settings",
-    "status": "pending",
+    "status": "completed",
     "printer": {
       "name": "Creality K2 Plus",
       "slug": "creality-k2-plus",
@@ -15087,7 +15087,7 @@
   },
   {
     "slug": "creality-k2-plus-proto-pasta-high-temp-carbon-fiber-pla-settings",
-    "status": "pending",
+    "status": "completed",
     "printer": {
       "name": "Creality K2 Plus",
       "slug": "creality-k2-plus",
@@ -15163,7 +15163,7 @@
   },
   {
     "slug": "creality-k2-plus-ninjatek-ninjaflex-85a-settings",
-    "status": "pending",
+    "status": "completed",
     "printer": {
       "name": "Creality K2 Plus",
       "slug": "creality-k2-plus",
@@ -15201,7 +15201,7 @@
   },
   {
     "slug": "prusa-mk4s-polymaker-polylite-petg-settings",
-    "status": "pending",
+    "status": "completed",
     "printer": {
       "name": "Prusa MK4S",
       "slug": "prusa-mk4s",
@@ -15239,7 +15239,7 @@
   },
   {
     "slug": "prusa-mk4s-polymaker-polyterra-pla-settings",
-    "status": "pending",
+    "status": "completed",
     "printer": {
       "name": "Prusa MK4S",
       "slug": "prusa-mk4s",

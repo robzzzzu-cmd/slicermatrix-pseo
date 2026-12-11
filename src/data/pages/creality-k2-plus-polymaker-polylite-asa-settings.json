@@ -1,0 +1,88 @@
+{
+  "slug": "creality-k2-plus-polymaker-polylite-asa-settings",
+  "status": "completed",
+  "printer": {
+    "name": "Creality K2 Plus",
+    "slug": "creality-k2-plus",
+    "vendor": "Creality",
+    "maxNozzleTempC": 350,
+    "maxBedTempC": 120,
+    "enclosed": true,
+    "extruderType": "Direct Drive",
+    "defaultNozzleMaterial": "Hardened Steel",
+    "maxVolumetricFlowBaseline": 32
+  },
+  "filament": {
+    "name": "Polymaker PolyLite ASA",
+    "slug": "polymaker-polylite-asa",
+    "brand": "Polymaker",
+    "materialType": "ASA",
+    "minNozzleTempC": 240,
+    "maxNozzleTempC": 260,
+    "minBedTempC": 90,
+    "maxBedTempC": 105,
+    "volumetricFlowLimitMm3s": 17,
+    "isAbrasive": false,
+    "isHygroscopic": true,
+    "requiresEnclosure": true
+  },
+  "deterministicMath": {
+    "recommendedNozzleTempC": 250,
+    "recommendedBedTempC": 98,
+    "effectiveVolumetricFlowMm3s": 17,
+    "calculatedMaxPrintSpeedMmS": 202,
+    "requiresHardenedNozzleUpgrade": false,
+    "requiresFilamentDryer": true,
+    "enclosureWarning": false
+  },
+  "generatedAt": "2026-12-11T23:07:01.295Z",
+  "compatibilityVerdict": "Optimal Match",
+  "heroSummary": "The Creality K2 Plus handles Polymaker PolyLite ASA exceptionally well out of the box thanks to its fully enclosed build volume and stock hardened steel nozzle. Tuning OrcaSlicer to a 17 mm³/s volumetric flow limit yields reliable, warp-free structural parts at print speeds up to 202 mm/s.",
+  "retractionDistanceMm": 0.6,
+  "retractionSpeedMmS": 35,
+  "coolingFanMinPct": 10,
+  "coolingFanMaxPct": 25,
+  "firstLayerSpeedMmS": 30,
+  "bedSurfaceRecommendation": "Textured PEI Plate with PVP glue stick or Magigoo as a release agent",
+  "slicerTweaks": [
+    "Set Maximum Volumetric Speed to 17 mm³/s in the filament profile to cap print speed automatically at 202 mm/s for 0.2mm layers.",
+    "Disable the auxiliary side-cooling fan completely and cap the part cooling fan between 10% and 25% to prevent inter-layer cracking.",
+    "Enable an outer brim of 6 mm to 8 mm with a 0.15 mm brim-object gap to counteract thermal contraction on corners.",
+    "Enable 'Keep fan always on' at 10% while setting 'Fan speed for overhangs' to a maximum of 30% to maintain dimensional accuracy without causing thermal shock."
+  ],
+  "troubleshootingMatrix": [
+    {
+      "issue": "Inter-layer splitting or delamination",
+      "rootCause": "Excessive part cooling or chamber temperature fluctuation causing rapid uneven shrinkage between layers.",
+      "exactFix": "Turn off the side auxiliary fan, reduce maximum part cooling to 20%, and preheat the enclosed chamber to at least 45°C prior to printing."
+    },
+    {
+      "issue": "Corner lifting and bed warping",
+      "rootCause": "High thermal shrinkage coefficient of ASA combined with insufficient initial bed adhesion.",
+      "exactFix": "Increase the heated bed temperature to 100°C, apply a fresh thin layer of glue stick, and add a 6mm mouse-ear brim at high-stress corners."
+    },
+    {
+      "issue": "Stringing and surface zits during travel",
+      "rootCause": "PolyLite ASA has absorbed ambient moisture, causing micro-boiling in the melt zone.",
+      "exactFix": "Dehydrate the spool in a filament dryer at 70°C for 6 to 8 hours and ensure OrcaSlicer wipe on retract is set to 1 mm."
+    }
+  ],
+  "faq": [
+    {
+      "question": "Do I need an air filter when printing PolyLite ASA on the K2 Plus?",
+      "answer": "Yes, ASA emits styrene fumes and volatile organic compounds during extrusion, so you should ensure the K2 Plus carbon air filtration system is active or the printer is vented externally."
+    },
+    {
+      "question": "Should I preheat the Creality K2 Plus enclosure for PolyLite ASA?",
+      "answer": "Yes, soaking the bed at 100°C for 15 to 20 minutes before starting allows the enclosed chamber to reach 45°C to 50°C, greatly reducing warping risks."
+    },
+    {
+      "question": "Can I print PolyLite ASA directly onto bare textured PEI?",
+      "answer": "No, PolyLite ASA adheres aggressively to PEI and can rip the coating off during removal; always use a PVP glue stick or dedicated release agent."
+    },
+    {
+      "question": "Is PolyLite ASA suitable for prolonged outdoor exposure?",
+      "answer": "Yes, PolyLite ASA features built-in UV stability and superior weather resistance compared to ABS or PLA, making it ideal for outdoor automotive and structural applications."
+    }
+  ]
+}
