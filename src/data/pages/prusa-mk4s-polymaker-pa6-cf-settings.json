@@ -1,0 +1,88 @@
+{
+  "slug": "prusa-mk4s-polymaker-pa6-cf-settings",
+  "status": "completed",
+  "printer": {
+    "name": "Prusa MK4S",
+    "slug": "prusa-mk4s",
+    "vendor": "Prusa Research",
+    "maxNozzleTempC": 290,
+    "maxBedTempC": 120,
+    "enclosed": false,
+    "extruderType": "Direct Drive",
+    "defaultNozzleMaterial": "Brass",
+    "maxVolumetricFlowBaseline": 27
+  },
+  "filament": {
+    "name": "Polymaker PA6-CF",
+    "slug": "polymaker-pa6-cf",
+    "brand": "Polymaker",
+    "materialType": "PA6-CF",
+    "minNozzleTempC": 280,
+    "maxNozzleTempC": 300,
+    "minBedTempC": 40,
+    "maxBedTempC": 50,
+    "volumetricFlowLimitMm3s": 11,
+    "isAbrasive": true,
+    "isHygroscopic": true,
+    "requiresEnclosure": true
+  },
+  "deterministicMath": {
+    "recommendedNozzleTempC": 290,
+    "recommendedBedTempC": 45,
+    "effectiveVolumetricFlowMm3s": 11,
+    "calculatedMaxPrintSpeedMmS": 131,
+    "requiresHardenedNozzleUpgrade": true,
+    "requiresFilamentDryer": true,
+    "enclosureWarning": true
+  },
+  "generatedAt": "2026-12-12T21:51:55.551Z",
+  "compatibilityVerdict": "Requires Upgrade",
+  "heroSummary": "The Prusa MK4S requires an upgrade to a hardened steel or Nozzle ObXidian nozzle and ideally an enclosure to reliably process Polymaker PA6-CF without rapid wear or warping. Operating at a volumetric flow limit of 11 mm³/s, the system achieves a safe maximum print speed of 131 mm/s at standard 0.2mm layer heights.",
+  "retractionDistanceMm": 0.8,
+  "retractionSpeedMmS": 35,
+  "coolingFanMinPct": 0,
+  "coolingFanMaxPct": 20,
+  "firstLayerSpeedMmS": 25,
+  "bedSurfaceRecommendation": "Textured PEI Plate + PVP Glue Stick or Magigoo PA",
+  "slicerTweaks": [
+    "Set Maximum Volumetric Speed to 11 mm³/s in OrcaSlicer filament settings to prevent extruder skipping and under-extrusion at 131 mm/s.",
+    "Cap cooling fan to 0% for standard layers and up to 20% max exclusively for overhangs shorter than 5 seconds to maximize inter-layer adhesion.",
+    "Enable a 5mm outer brim with a 0.1mm brim-object gap to counteract bed lifting on open-frame printing.",
+    "Configure Nozzle Temperature to 290°C and Bed Temperature to 45°C throughout the entire print job."
+  ],
+  "troubleshootingMatrix": [
+    {
+      "issue": "Severe layer separation and perimeter splitting",
+      "rootCause": "Excessive cooling from the MK4S high-flow 360-degree fan and open-frame ambient draft.",
+      "exactFix": "Turn off part cooling completely (0% min and max) and place the MK4S inside an enclosure or draft shield."
+    },
+    {
+      "issue": "Rough, popping extrusion with heavy stringing and blobs",
+      "rootCause": "Moisture absorption by the hygroscopic PA6 base resin.",
+      "exactFix": "Bake filament in a dedicated dryer at 80-100°C for 8 to 12 hours and print directly from a sealed dry box."
+    },
+    {
+      "issue": "Sudden under-extrusion and dimensional loss after several print hours",
+      "rootCause": "Carbon fiber abrasives rapidly eroding the stock brass nozzle bore and Nextruder drive gears.",
+      "exactFix": "Swap the stock brass nozzle for a Prusa Nextruder Hardened Steel or Nozzle ObXidian 0.4mm nozzle."
+    }
+  ],
+  "faq": [
+    {
+      "question": "Can I print Polymaker PA6-CF with the stock brass nozzle on the MK4S?",
+      "answer": "No, carbon fibers will erode a brass nozzle orifice within a few hundred grams of printing, ruining dimensional accuracy. Install a hardened steel or ObXidian Nextruder nozzle first."
+    },
+    {
+      "question": "Does the Prusa MK4S strictly require an enclosure for PA6-CF?",
+      "answer": "While small components can print on an open MK4S with a brim, medium to large structural parts will warp or delaminate without a draft-free enclosure maintaining at least 35-45°C ambient air."
+    },
+    {
+      "question": "Why is the bed temperature set to only 45°C for PA6-CF?",
+      "answer": "Polymaker formulates PA6-CF to resist crystallization warping at lower bed temperatures (40-50°C); higher bed temps can increase internal stress and cause the part to release prematurely."
+    },
+    {
+      "question": "Can I print PA6-CF straight from the vacuum bag?",
+      "answer": "No, PA6-CF must be dried at 80°C to 100°C for 8 to 12 hours before printing, as factory packaging still retains sufficient ambient moisture to cause foaming and poor layer strength."
+    }
+  ]
+}

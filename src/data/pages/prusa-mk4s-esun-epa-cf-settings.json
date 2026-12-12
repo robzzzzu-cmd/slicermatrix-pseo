@@ -1,0 +1,88 @@
+{
+  "slug": "prusa-mk4s-esun-epa-cf-settings",
+  "status": "completed",
+  "printer": {
+    "name": "Prusa MK4S",
+    "slug": "prusa-mk4s",
+    "vendor": "Prusa Research",
+    "maxNozzleTempC": 290,
+    "maxBedTempC": 120,
+    "enclosed": false,
+    "extruderType": "Direct Drive",
+    "defaultNozzleMaterial": "Brass",
+    "maxVolumetricFlowBaseline": 27
+  },
+  "filament": {
+    "name": "eSUN ePA-CF",
+    "slug": "esun-epa-cf",
+    "brand": "eSUN",
+    "materialType": "PA-CF",
+    "minNozzleTempC": 265,
+    "maxNozzleTempC": 285,
+    "minBedTempC": 75,
+    "maxBedTempC": 90,
+    "volumetricFlowLimitMm3s": 11,
+    "isAbrasive": true,
+    "isHygroscopic": true,
+    "requiresEnclosure": true
+  },
+  "deterministicMath": {
+    "recommendedNozzleTempC": 275,
+    "recommendedBedTempC": 83,
+    "effectiveVolumetricFlowMm3s": 11,
+    "calculatedMaxPrintSpeedMmS": 131,
+    "requiresHardenedNozzleUpgrade": true,
+    "requiresFilamentDryer": true,
+    "enclosureWarning": true
+  },
+  "generatedAt": "2026-12-12T21:59:49.001Z",
+  "compatibilityVerdict": "Requires Upgrade",
+  "heroSummary": "The Prusa MK4S requires an upgrade to a hardened steel or Nozzle ObXidian before printing abrasive eSUN ePA-CF, capping reliable throughput at 131 mm/s based on an 11 mm³/s volumetric flow limit. While small models can succeed on the open frame, an enclosure and active dry box feed are vital to prevent severe hygroscopic popping and warping across larger cross-sections.",
+  "retractionDistanceMm": 0.6,
+  "retractionSpeedMmS": 35,
+  "coolingFanMinPct": 0,
+  "coolingFanMaxPct": 20,
+  "firstLayerSpeedMmS": 30,
+  "bedSurfaceRecommendation": "Textured or Satin PEI Plate + PVA Glue Stick / Magigoo PA release agent",
+  "slicerTweaks": [
+    "Cap Maximum Volumetric Speed to 11.0 mm³/s in the Filament Settings to prevent cold under-extrusion at high linear velocities.",
+    "Set Part Cooling Fan to 0% for the first 4 layers and limit maximum fan speed to 20% to avoid inter-layer delamination from rapid cooling.",
+    "Enable a 6 mm outer brim with a 0.1 mm brim-to-object gap to stabilize sharp edges against thermal contraction on the open bed.",
+    "Configure Retraction length to 0.6 mm at 35 mm/s with 1 mm wipe on retract to mitigate stringing without chewing carbon fibers in the Nextruder."
+  ],
+  "troubleshootingMatrix": [
+    {
+      "issue": "Rough fuzzy surface finish and popping noises during extrusion",
+      "rootCause": "eSUN ePA-CF is extremely hygroscopic and has absorbed ambient moisture, flashing into steam within the hotend.",
+      "exactFix": "Dry the filament in an active convection dryer at 80°C for at least 8 to 12 hours before printing directly from a low-humidity dry box."
+    },
+    {
+      "issue": "Severe bed warping or corner lifting midway through the print",
+      "rootCause": "Polyamide crystallization shrinkage accelerated by ambient cross-drafts across the open Prusa MK4S frame.",
+      "exactFix": "Apply a uniform layer of Magigoo PA/PVA glue, maintain bed temperature at 85°C, and shield the printer using a draught cover or enclosure."
+    },
+    {
+      "issue": "Extruder clicking and progressive under-extrusion after several hours of printing",
+      "rootCause": "Chopped carbon fibers rapidly eroded and widened the stock brass nozzle bore or clogged due to insufficient melt zone heating.",
+      "exactFix": "Replace the stock brass nozzle with a genuine Prusa Nextruder Hardened Steel or ObXidian 0.4mm nozzle and maintain hotend temp at 275°C."
+    }
+  ],
+  "faq": [
+    {
+      "question": "Can I print eSUN ePA-CF with the factory brass nozzle that came on my Prusa MK4S?",
+      "answer": "No. The chopped carbon fibers in eSUN ePA-CF will severely wear out a stock brass nozzle within a few hundred grams of filament, causing rapid bore enlargement and extrusion failure; install an ObXidian or hardened steel nozzle first."
+    },
+    {
+      "question": "Is an enclosure mandatory for printing ePA-CF on the MK4S?",
+      "answer": "For small functional parts (under 50 mm), an open frame will work with zero fan speed and a brim, but parts with larger footprints will warp or split along layer lines without a draft-free enclosure maintaining at least 35-45°C ambient air."
+    },
+    {
+      "question": "Why is a release agent necessary on the Prusa textured PEI sheet for nylon?",
+      "answer": "Polyamide bonds aggressively to PEI coatings when heated, risking permanent surface tearing during removal; a layer of glue stick acts as a sacrificial barrier allowing safe part release once cooled."
+    },
+    {
+      "question": "What is the maximum printing speed I can configure in OrcaSlicer for this filament?",
+      "answer": "At standard 0.2 mm layer height and 0.42 mm line width, your safe maximum speed is 131 mm/s, which is strictly governed by the conservative 11 mm³/s maximum volumetric flow rate of ePA-CF."
+    }
+  ]
+}

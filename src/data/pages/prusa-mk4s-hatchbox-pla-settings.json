@@ -1,0 +1,88 @@
+{
+  "slug": "prusa-mk4s-hatchbox-pla-settings",
+  "status": "completed",
+  "printer": {
+    "name": "Prusa MK4S",
+    "slug": "prusa-mk4s",
+    "vendor": "Prusa Research",
+    "maxNozzleTempC": 290,
+    "maxBedTempC": 120,
+    "enclosed": false,
+    "extruderType": "Direct Drive",
+    "defaultNozzleMaterial": "Brass",
+    "maxVolumetricFlowBaseline": 27
+  },
+  "filament": {
+    "name": "Hatchbox PLA",
+    "slug": "hatchbox-pla",
+    "brand": "Hatchbox",
+    "materialType": "PLA",
+    "minNozzleTempC": 195,
+    "maxNozzleTempC": 215,
+    "minBedTempC": 50,
+    "maxBedTempC": 60,
+    "volumetricFlowLimitMm3s": 19,
+    "isAbrasive": false,
+    "isHygroscopic": false,
+    "requiresEnclosure": false
+  },
+  "deterministicMath": {
+    "recommendedNozzleTempC": 205,
+    "recommendedBedTempC": 55,
+    "effectiveVolumetricFlowMm3s": 19,
+    "calculatedMaxPrintSpeedMmS": 226,
+    "requiresHardenedNozzleUpgrade": false,
+    "requiresFilamentDryer": false,
+    "enclosureWarning": false
+  },
+  "generatedAt": "2026-12-12T22:05:21.744Z",
+  "compatibilityVerdict": "Optimal Match",
+  "heroSummary": "The Prusa MK4S handles Hatchbox PLA effortlessly straight out of the box using its stock brass nozzle and open-frame design. Leveraging the Nextruder's high melt capacity, you can reliably reach print speeds up to 226 mm/s backed by an effective volumetric flow limit of 19 mm³/s.",
+  "retractionDistanceMm": 0.8,
+  "retractionSpeedMmS": 35,
+  "coolingFanMinPct": 80,
+  "coolingFanMaxPct": 100,
+  "firstLayerSpeedMmS": 30,
+  "bedSurfaceRecommendation": "Smooth PEI Sheet cleaned with 99% Isopropyl Alcohol (IPA); no glue or release agent required.",
+  "slicerTweaks": [
+    "Set Max Volumetric Speed to 19 mm³/s in OrcaSlicer filament settings to automatically prevent underextrusion on high-speed moves.",
+    "Calibrate Pressure Advance to approximately 0.038 s for crisp corners without bulging at 226 mm/s.",
+    "Keep Part Cooling Fan off for layer 1, ramping smoothly to 100% by layer 3 to balance base adhesion with overhang performance.",
+    "Enable 'Wipe while retracting' with a distance of 1 mm to eliminate minor wisps during rapid non-print travels."
+  ],
+  "troubleshootingMatrix": [
+    {
+      "issue": "Fine stringing or hair-like wisps between isolated towers",
+      "rootCause": "Extrusion temperature slightly too high for rapid Nextruder travel transitions or moisture absorption.",
+      "exactFix": "Reduce nozzle temperature from 205°C to 200°C and verify retraction is set to 0.8 mm at 35 mm/s with 0.2 mm spiral Z-hop."
+    },
+    {
+      "issue": "Corner warping or lifting on wide footprints",
+      "rootCause": "Fingerprint oil contamination on the PEI sheet or excessive cooling draft on the first layers.",
+      "exactFix": "Wash the build plate with warm water and dish soap, dry thoroughly, and raise bed temperature to 60°C for the first 3 layers."
+    },
+    {
+      "issue": "Pillowing or rough, incomplete top solid surfaces",
+      "rootCause": "Insufficient top layer thickness or printing top surfaces too fast over sparse infill.",
+      "exactFix": "Increase top shell layers to at least 5 (1.0 mm total) and cap Top Surface speed at 120 mm/s in OrcaSlicer."
+    }
+  ],
+  "faq": [
+    {
+      "question": "Do I need an enclosure to print Hatchbox PLA on the Prusa MK4S?",
+      "answer": "No, PLA prints best in an open-frame setup; an enclosure can cause heat creep above 35°C ambient, leading to hotend clogs."
+    },
+    {
+      "question": "Does Hatchbox PLA require a hardened steel nozzle upgrade?",
+      "answer": "No, standard Hatchbox PLA is non-abrasive, so the stock high-conductivity brass nozzle delivers superior thermal transfer and optimal results."
+    },
+    {
+      "question": "Why is the maximum speed limited to 226 mm/s?",
+      "answer": "At standard 0.2 mm layer height and 0.42 mm extrusion width, 226 mm/s fully saturates the 19 mm³/s volumetric flow limit of the hotend."
+    },
+    {
+      "question": "Which build sheet works best for Hatchbox PLA on the MK4S?",
+      "answer": "The Prusa Smooth PEI sheet is the ideal choice, offering maximum flat adhesion when warm and easy self-release when cooled below 35°C."
+    }
+  ]
+}

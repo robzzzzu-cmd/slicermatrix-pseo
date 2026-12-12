@@ -1,0 +1,88 @@
+{
+  "slug": "prusa-mk4s-polymaker-fiberon-pa612-cf15-settings",
+  "status": "completed",
+  "printer": {
+    "name": "Prusa MK4S",
+    "slug": "prusa-mk4s",
+    "vendor": "Prusa Research",
+    "maxNozzleTempC": 290,
+    "maxBedTempC": 120,
+    "enclosed": false,
+    "extruderType": "Direct Drive",
+    "defaultNozzleMaterial": "Brass",
+    "maxVolumetricFlowBaseline": 27
+  },
+  "filament": {
+    "name": "Polymaker Fiberon PA612-CF15",
+    "slug": "polymaker-fiberon-pa612-cf15",
+    "brand": "Polymaker",
+    "materialType": "PA612-CF",
+    "minNozzleTempC": 275,
+    "maxNozzleTempC": 295,
+    "minBedTempC": 45,
+    "maxBedTempC": 55,
+    "volumetricFlowLimitMm3s": 12,
+    "isAbrasive": true,
+    "isHygroscopic": true,
+    "requiresEnclosure": true
+  },
+  "deterministicMath": {
+    "recommendedNozzleTempC": 285,
+    "recommendedBedTempC": 50,
+    "effectiveVolumetricFlowMm3s": 12,
+    "calculatedMaxPrintSpeedMmS": 143,
+    "requiresHardenedNozzleUpgrade": true,
+    "requiresFilamentDryer": true,
+    "enclosureWarning": true
+  },
+  "generatedAt": "2026-12-12T21:54:57.695Z",
+  "compatibilityVerdict": "Requires Upgrade",
+  "heroSummary": "The Prusa MK4S requires an upgrade to a hardened steel or ObXidian nozzle and ideally an enclosure to reliably process Polymaker Fiberon PA612-CF15. Once properly upgraded, the machine can comfortably sustain print speeds up to 143 mm/s capped at a 12 mm³/s volumetric flow limit.",
+  "retractionDistanceMm": 0.8,
+  "retractionSpeedMmS": 35,
+  "coolingFanMinPct": 0,
+  "coolingFanMaxPct": 20,
+  "firstLayerSpeedMmS": 25,
+  "bedSurfaceRecommendation": "Textured PEI Plate with PVA Glue Stick or Magigoo PA release agent",
+  "slicerTweaks": [
+    "Cap Maximum Volumetric Speed to 12 mm³/s in the Filament Settings to eliminate high-speed underextrusion.",
+    "Set Hotend Temperature to 285°C for all layers and Heatbed Temperature to 50°C.",
+    "Disable part cooling entirely (0%) for the first 3 layers and restrict maximum fan speed to 20% on overhangs to prevent delamination.",
+    "Enable Wipe While Retracting with a 1.0mm wipe distance and set Z-hop to 0.2mm (Normal or Spiral) to mitigate stringing and nozzle scarring."
+  ],
+  "troubleshootingMatrix": [
+    {
+      "issue": "Interlayer cracking or poor Z-strength",
+      "rootCause": "Excessive part cooling or ambient draft exposure on an open-frame printer causing rapid crystallization and weak polymer bond fusion.",
+      "exactFix": "Reduce max cooling fan speed to 0-10%, operate inside an enclosed ambient environment (or passive draft shield), and raise nozzle temperature to 285-290°C."
+    },
+    {
+      "issue": "Severe stringing, surface foaming, and popping sounds during extrusion",
+      "rootCause": "Moisture absorption in the nylon filament matrix boiling off as steam at 285°C.",
+      "exactFix": "Dry the spool in a blast filament dryer at 80-100°C for 8-12 hours and print directly from an active dry box."
+    },
+    {
+      "issue": "Nozzle clogging or sudden flow degradation mid-print",
+      "rootCause": "Abrasive carbon fibers rapidly eroding the stock brass nozzle or fiber aggregation in sub-0.4mm orifices.",
+      "exactFix": "Replace the stock brass nozzle with a Prusa Nozzle Hardened Steel or Nextruder ObXidian 0.4mm nozzle (or larger 0.6mm nozzle)."
+    }
+  ],
+  "faq": [
+    {
+      "question": "Can I print Polymaker PA612-CF15 on the stock Prusa MK4S brass nozzle?",
+      "answer": "No. The 15% chopped carbon fibers will rapidly wear out a stock brass nozzle within a single spool, blowing out the orifice diameter and ruining dimensional accuracy. Upgrade to a Nextruder ObXidian or hardened steel nozzle."
+    },
+    {
+      "question": "Is an enclosure strictly necessary for PA612-CF15 on the MK4S?",
+      "answer": "While PA612 has significantly lower shrinkage and moisture absorption than standard PA6, an enclosure or draft shield is strongly recommended for large structural parts to prevent edge warping and maintain high layer adhesion."
+    },
+    {
+      "question": "Why use glue stick on the textured PEI sheet if nylon requires heat?",
+      "answer": "Polyamide bonds aggressively to PEI coatings when heated; a thin layer of PVA glue stick or dedicated nylon bed adhesive acts as a release agent to prevent permanent bed damage upon part removal."
+    },
+    {
+      "question": "What is the maximum printing speed achievable for this profile?",
+      "answer": "At standard layer geometry (0.2mm layer height and 0.42mm line width), the safe volumetric limit of 12 mm³/s restricts maximum linear print speed to approximately 143 mm/s."
+    }
+  ]
+}

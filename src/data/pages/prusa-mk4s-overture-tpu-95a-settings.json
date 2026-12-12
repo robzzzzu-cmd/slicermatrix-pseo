@@ -1,0 +1,88 @@
+{
+  "slug": "prusa-mk4s-overture-tpu-95a-settings",
+  "status": "completed",
+  "printer": {
+    "name": "Prusa MK4S",
+    "slug": "prusa-mk4s",
+    "vendor": "Prusa Research",
+    "maxNozzleTempC": 290,
+    "maxBedTempC": 120,
+    "enclosed": false,
+    "extruderType": "Direct Drive",
+    "defaultNozzleMaterial": "Brass",
+    "maxVolumetricFlowBaseline": 27
+  },
+  "filament": {
+    "name": "Overture TPU 95A",
+    "slug": "overture-tpu-95a",
+    "brand": "Overture",
+    "materialType": "TPU",
+    "minNozzleTempC": 215,
+    "maxNozzleTempC": 235,
+    "minBedTempC": 40,
+    "maxBedTempC": 60,
+    "volumetricFlowLimitMm3s": 4.5,
+    "isAbrasive": false,
+    "isHygroscopic": true,
+    "requiresEnclosure": false
+  },
+  "deterministicMath": {
+    "recommendedNozzleTempC": 225,
+    "recommendedBedTempC": 50,
+    "effectiveVolumetricFlowMm3s": 4.5,
+    "calculatedMaxPrintSpeedMmS": 54,
+    "requiresHardenedNozzleUpgrade": false,
+    "requiresFilamentDryer": true,
+    "enclosureWarning": false
+  },
+  "generatedAt": "2026-12-12T21:51:07.368Z",
+  "compatibilityVerdict": "Optimal Match",
+  "heroSummary": "The Prusa MK4S handles Overture TPU 95A out of the box with outstanding reliability via its Nextruder direct drive system, achieving a safe maximum print speed of 54 mm/s at a 4.5 mm³/s volumetric flow limit. No heated enclosure or hardened nozzle upgrade is required, though a suitable release agent on the build plate is strictly necessary to prevent sheet damage.",
+  "retractionDistanceMm": 0.8,
+  "retractionSpeedMmS": 30,
+  "coolingFanMinPct": 40,
+  "coolingFanMaxPct": 80,
+  "firstLayerSpeedMmS": 25,
+  "bedSurfaceRecommendation": "Textured PEI or Satin Sheet with PVA Glue Stick / Window cleaner as release agent",
+  "slicerTweaks": [
+    "Set Maximum Volumetric Speed to 4.5 mm³/s in filament settings to prevent extruder backpressure and filament jamming.",
+    "Enable 'Avoid crossing perimeters' in OrcaSlicer to conceal travel oozing within infill cavities.",
+    "Reduce Retraction Length to 0.8 mm at 30 mm/s and uncheck 'Wipe while retracting' to prevent TPU filament chewing.",
+    "Set First Layer Print Speed to 25 mm/s and disable cooling completely for the first 2 layers to secure bed adhesion."
+  ],
+  "troubleshootingMatrix": [
+    {
+      "issue": "Build plate damage or fused PEI surface",
+      "rootCause": "TPU chemically fuses to bare PEI surfaces, especially smooth sheets, when printed hot without a barrier.",
+      "exactFix": "Always coat the textured or satin sheet with PVA glue stick or talc-free hairspray as a sacrificial release agent before printing."
+    },
+    {
+      "issue": "Filament tangling or buckling in Nextruder drive gears",
+      "rootCause": "Excessive drive gear idler tension squishing flexible TPU, combined with printing above the volumetric flow ceiling.",
+      "exactFix": "Loosen the Nextruder idler spring thumbscrews until just engaging tension and ensure max volumetric speed is capped at 4.5 mm³/s."
+    },
+    {
+      "issue": "Excessive stringing and branch-like whiskers",
+      "rootCause": "Wet filament due to rapid ambient moisture uptake or excessive nozzle print temperatures.",
+      "exactFix": "Dry the spool in a filament dryer at 50°C to 55°C for 6 hours and reduce nozzle temperature to 225°C."
+    }
+  ],
+  "faq": [
+    {
+      "question": "Can I print Overture TPU 95A directly onto the MK4S smooth PEI sheet?",
+      "answer": "No, TPU will chemically weld to smooth PEI and tear the coating off upon removal. Use a textured or satin sheet and always apply glue stick as a release barrier."
+    },
+    {
+      "question": "Why is the printing speed restricted to 54 mm/s?",
+      "answer": "Flexible 95A TPU stretches and compresses under backpressure; the 54 mm/s limit enforces a 4.5 mm³/s volumetric flow threshold to prevent under-extrusion and gear jams."
+    },
+    {
+      "question": "How do I adjust the MK4S Nextruder tension for TPU?",
+      "answer": "Loosen the main idler spring screws so the filament is gripped gently without flattening the flexible profile, preventing feeding deformation."
+    },
+    {
+      "question": "Is an enclosure required to print Overture TPU on the MK4S?",
+      "answer": "No, TPU does not experience significant thermal contraction warping like ABS or PC, so it prints reliably in open-air ambient environments."
+    }
+  ]
+}

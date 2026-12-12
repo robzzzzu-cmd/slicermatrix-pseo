@@ -1,0 +1,88 @@
+{
+  "slug": "prusa-mk4s-polymaker-polylite-abs-settings",
+  "status": "completed",
+  "printer": {
+    "name": "Prusa MK4S",
+    "slug": "prusa-mk4s",
+    "vendor": "Prusa Research",
+    "maxNozzleTempC": 290,
+    "maxBedTempC": 120,
+    "enclosed": false,
+    "extruderType": "Direct Drive",
+    "defaultNozzleMaterial": "Brass",
+    "maxVolumetricFlowBaseline": 27
+  },
+  "filament": {
+    "name": "Polymaker PolyLite ABS",
+    "slug": "polymaker-polylite-abs",
+    "brand": "Polymaker",
+    "materialType": "ABS",
+    "minNozzleTempC": 245,
+    "maxNozzleTempC": 265,
+    "minBedTempC": 90,
+    "maxBedTempC": 105,
+    "volumetricFlowLimitMm3s": 18,
+    "isAbrasive": false,
+    "isHygroscopic": true,
+    "requiresEnclosure": true
+  },
+  "deterministicMath": {
+    "recommendedNozzleTempC": 255,
+    "recommendedBedTempC": 98,
+    "effectiveVolumetricFlowMm3s": 18,
+    "calculatedMaxPrintSpeedMmS": 214,
+    "requiresHardenedNozzleUpgrade": false,
+    "requiresFilamentDryer": true,
+    "enclosureWarning": true
+  },
+  "generatedAt": "2026-12-12T21:53:30.517Z",
+  "compatibilityVerdict": "Advanced Setup",
+  "heroSummary": "The Prusa MK4S effortlessly achieves up to 214 mm/s at an 18 mm³/s volumetric flow limit thanks to its high-flow Nextruder nozzle geometry. However, an external enclosure or draft shield is mandatory to prevent thermal shock, corner lifting, and layer separation on this open-frame bed slinger.",
+  "retractionDistanceMm": 0.6,
+  "retractionSpeedMmS": 35,
+  "coolingFanMinPct": 0,
+  "coolingFanMaxPct": 15,
+  "firstLayerSpeedMmS": 25,
+  "bedSurfaceRecommendation": "Prusa Satin or Textured PEI Sheet with thin layer of PVA glue stick (Magigoo recommended) as a release agent",
+  "slicerTweaks": [
+    "Set Max Volumetric Speed to 18 mm³/s in the Filament Settings to automatically cap volumetric throughput to Nextruder flow limits.",
+    "Enable a 5mm outer brim with 0.1mm Brim-object gap to anchor sharp corners against thermal contraction.",
+    "Disable part cooling fan for the first 4 layers and cap standard cooling between 0% and 15% to maintain inter-layer thermal bonding.",
+    "Activate Draft Shield in the Others tab if operating the MK4S outside of a dedicated enclosure."
+  ],
+  "troubleshootingMatrix": [
+    {
+      "issue": "Corner lifting and bed detachment",
+      "rootCause": "Severe thermal shrinkage caused by ambient air currents and open-frame convective cooling.",
+      "exactFix": "Increase bed temperature to 100°C, apply Magigoo to the textured PEI sheet, and print inside an enclosure or enable a tall Draft Shield in OrcaSlicer."
+    },
+    {
+      "issue": "Inter-layer delamination / horizontal cracking",
+      "rootCause": "Excessive part cooling airflow or ambient drafts dropping plastic temperature below the glass transition threshold before fusion.",
+      "exactFix": "Reduce Cooling Fan Max to 10% (or 0% for structural geometry) and raise hotend temperature to 260°C to maximize melt pool cohesion."
+    },
+    {
+      "issue": "Extruder clicking and under-extrusion on high-speed infill",
+      "rootCause": "Print speed exceeding the 18 mm³/s volumetric melt rate limit of the stock brass nozzle core.",
+      "exactFix": "Lower infill speed to 200 mm/s or ensure Max Volumetric Speed is strictly set to 18 mm³/s under Filament settings in OrcaSlicer."
+    }
+  ],
+  "faq": [
+    {
+      "question": "Can I print Polymaker PolyLite ABS on the Prusa MK4S without an enclosure?",
+      "answer": "Only for very small parts (under 40mm). For medium to large structural prints, ambient temperature variations and drafts on an open printer will inevitably cause warping and layer cracking."
+    },
+    {
+      "question": "Will PolyLite ABS damage the Prusa stock Smooth PEI sheet?",
+      "answer": "Yes, ABS bonds too aggressively to bare smooth PEI and can rip off the coating upon part removal. Always use the Satin or Textured PEI sheet, or apply glue stick as a sacrificial release layer."
+    },
+    {
+      "question": "Does Polymaker PolyLite ABS need drying before printing?",
+      "answer": "Yes, ABS is hygroscopic; moisture absorption leads to micro-popping, stringing, and weak layer adhesion. Dry the spool in a filament dryer at 65°C to 70°C for at least 6 hours before running."
+    },
+    {
+      "question": "Do I need to upgrade to a hardened steel nozzle for PolyLite ABS?",
+      "answer": "No, standard PolyLite ABS is non-abrasive, so the stock MK4S brass Nextruder nozzle offers superior thermal conductivity and no wear concerns."
+    }
+  ]
+}

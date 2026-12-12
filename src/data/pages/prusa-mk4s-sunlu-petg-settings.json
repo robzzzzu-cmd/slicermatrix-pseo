@@ -1,0 +1,88 @@
+{
+  "slug": "prusa-mk4s-sunlu-petg-settings",
+  "status": "completed",
+  "printer": {
+    "name": "Prusa MK4S",
+    "slug": "prusa-mk4s",
+    "vendor": "Prusa Research",
+    "maxNozzleTempC": 290,
+    "maxBedTempC": 120,
+    "enclosed": false,
+    "extruderType": "Direct Drive",
+    "defaultNozzleMaterial": "Brass",
+    "maxVolumetricFlowBaseline": 27
+  },
+  "filament": {
+    "name": "Sunlu PETG",
+    "slug": "sunlu-petg",
+    "brand": "Sunlu",
+    "materialType": "PETG",
+    "minNozzleTempC": 230,
+    "maxNozzleTempC": 250,
+    "minBedTempC": 70,
+    "maxBedTempC": 85,
+    "volumetricFlowLimitMm3s": 15,
+    "isAbrasive": false,
+    "isHygroscopic": true,
+    "requiresEnclosure": false
+  },
+  "deterministicMath": {
+    "recommendedNozzleTempC": 240,
+    "recommendedBedTempC": 78,
+    "effectiveVolumetricFlowMm3s": 15,
+    "calculatedMaxPrintSpeedMmS": 179,
+    "requiresHardenedNozzleUpgrade": false,
+    "requiresFilamentDryer": true,
+    "enclosureWarning": false
+  },
+  "generatedAt": "2026-12-12T21:51:20.412Z",
+  "compatibilityVerdict": "Optimal Match",
+  "heroSummary": "The Prusa MK4S handles Sunlu PETG straight out of the box with exceptional reliability, sustaining print speeds up to 179 mm/s constrained by a 15 mm³/s max volumetric flow rate. No hardened nozzle upgrade or enclosure is required for this setup, though proper bed surface selection and filament drying are essential.",
+  "retractionDistanceMm": 0.8,
+  "retractionSpeedMmS": 35,
+  "coolingFanMinPct": 20,
+  "coolingFanMaxPct": 50,
+  "firstLayerSpeedMmS": 30,
+  "bedSurfaceRecommendation": "Textured or Satin Powder-Coated PEI Sheet (or Smooth PEI with Windex/glue stick release agent)",
+  "slicerTweaks": [
+    "Set Max Volumetric Speed to 15 mm³/s under Filament Settings to prevent under-extrusion at high print speeds.",
+    "Enable 'Wipe while retracting' (1.5 mm distance) and activate 'Avoid Crossing Walls' to mitigate PETG oozing and surface stringing.",
+    "Configure Fan Speed to 0% for the first 3 layers, ramping smoothly to a 20% minimum baseline and 50% maximum for overhangs to preserve interlayer adhesion.",
+    "Adjust Pressure Advance to 0.038 s in OrcaSlicer (or verify MK4S native Linear Advance calibration for PETG) to prevent corner bulging."
+  ],
+  "troubleshootingMatrix": [
+    {
+      "issue": "Severe stringing and fine cobwebbing across travel paths",
+      "rootCause": "Sunlu PETG is hygroscopic and tends to ooze when saturated with ambient moisture, aggravated by high nozzle temperatures.",
+      "exactFix": "Dry filament in a convective dryer at 65°C for 6 hours, lower nozzle print temperature to 235°C, and ensure retraction distance is set to 0.8 mm at 35 mm/s."
+    },
+    {
+      "issue": "First layer tearing build surface or failing to release",
+      "rootCause": "PETG bonds chemically to bare smooth PEI surfaces, causing catastrophic surface tear-out when cooled.",
+      "exactFix": "Switch to a Prusa Textured or Satin PEI sheet; if using a Smooth PEI sheet, apply a thin barrier layer of PVA glue stick or clean with glass cleaner rather than pure IPA."
+    },
+    {
+      "issue": "Brittle layer bonding and weak mechanical strength",
+      "rootCause": "Excessive part cooling fan speeds chilling the extruded track below glass transition temperature before cross-linking.",
+      "exactFix": "Cap the maximum part cooling fan speed to 40-50% in OrcaSlicer filament settings and elevate nozzle temperature to 245°C."
+    }
+  ],
+  "faq": [
+    {
+      "question": "Can I print Sunlu PETG directly on the stock Prusa MK4S smooth PEI sheet?",
+      "answer": "Not without a release agent. PETG bonds aggressively to smooth PEI and can rip chunks out of the coating upon removal; always apply a thin layer of glue stick or use a textured/satin PEI powder-coated sheet instead."
+    },
+    {
+      "question": "Do I need an enclosure to print Sunlu PETG on the MK4S?",
+      "answer": "No, an enclosure is not required. PETG has low thermal shrinkage compared to ABS/ASA, allowing large functional parts to print reliably on an open-frame printer like the MK4S at standard room temperature."
+    },
+    {
+      "question": "Why is my maximum print speed capped at 179 mm/s?",
+      "answer": "At standard layer settings (0.2 mm layer height, 0.42 mm extrusion width), 179 mm/s represents the volumetric limit corresponding to the reliable 15 mm³/s melt rate of Sunlu PETG inside the Nextruder hotend."
+    },
+    {
+      "question": "Does Sunlu PETG require a hardened steel nozzle upgrade on the MK4S?",
+      "answer": "No. Standard Sunlu PETG is non-abrasive, making the stock brass Nextruder nozzle fully compatible and optimal for thermal conductivity without needing hardened steel or ObXidian upgrades."
+    }
+  ]
+}

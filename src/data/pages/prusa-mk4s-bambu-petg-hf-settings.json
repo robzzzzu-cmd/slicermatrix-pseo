@@ -1,0 +1,88 @@
+{
+  "slug": "prusa-mk4s-bambu-petg-hf-settings",
+  "status": "completed",
+  "printer": {
+    "name": "Prusa MK4S",
+    "slug": "prusa-mk4s",
+    "vendor": "Prusa Research",
+    "maxNozzleTempC": 290,
+    "maxBedTempC": 120,
+    "enclosed": false,
+    "extruderType": "Direct Drive",
+    "defaultNozzleMaterial": "Brass",
+    "maxVolumetricFlowBaseline": 27
+  },
+  "filament": {
+    "name": "Bambu PETG HF",
+    "slug": "bambu-petg-hf",
+    "brand": "Bambu Lab",
+    "materialType": "PETG",
+    "minNozzleTempC": 230,
+    "maxNozzleTempC": 260,
+    "minBedTempC": 65,
+    "maxBedTempC": 75,
+    "volumetricFlowLimitMm3s": 21,
+    "isAbrasive": false,
+    "isHygroscopic": true,
+    "requiresEnclosure": false
+  },
+  "deterministicMath": {
+    "recommendedNozzleTempC": 245,
+    "recommendedBedTempC": 70,
+    "effectiveVolumetricFlowMm3s": 21,
+    "calculatedMaxPrintSpeedMmS": 250,
+    "requiresHardenedNozzleUpgrade": false,
+    "requiresFilamentDryer": true,
+    "enclosureWarning": false
+  },
+  "generatedAt": "2026-12-12T21:55:45.542Z",
+  "compatibilityVerdict": "Optimal Match",
+  "heroSummary": "The Prusa MK4S handles Bambu PETG HF exceptionally well right out of the box, utilizing its Nextruder high-flow hotend to reliably reach speeds up to 250 mm/s at a 21 mm³/s volumetric limit. No enclosure or hardened nozzle upgrades are required for this non-abrasive formulation, though thorough pre-drying is critical.",
+  "retractionDistanceMm": 0.8,
+  "retractionSpeedMmS": 35,
+  "coolingFanMinPct": 20,
+  "coolingFanMaxPct": 50,
+  "firstLayerSpeedMmS": 30,
+  "bedSurfaceRecommendation": "Textured PEI Sheet with clean surface (or Satin Sheet); avoid smooth PEI without a release agent to prevent surface tear-out.",
+  "slicerTweaks": [
+    "Set Maximum Volumetric Speed to 21 mm³/s in the Filament Settings to fully capitalize on Bambu PETG HF high-flow capabilities without skipping steps.",
+    "Enable 'Wipe while retracting' with a 1.0 mm wipe distance to eliminate stringing on open travel moves.",
+    "Configure Fan Speed Thresholds with 'Keep fan always on' enabled, setting min fan to 20% and max fan to 50% for overhangs to preserve interlayer bonding.",
+    "Adjust Pressure Advance to 0.038 s in OrcaSlicer to ensure crisp corners and prevent bulging at 250 mm/s print speeds."
+  ],
+  "troubleshootingMatrix": [
+    {
+      "issue": "Severe fine whisker stringing across open moves",
+      "rootCause": "Bambu PETG HF is hygroscopic and prone to oozing at high printing temperatures when moist, exacerbated by insufficient retraction wipe.",
+      "exactFix": "Dry the spool at 65°C for 6 to 8 hours prior to printing, and set retraction distance to 0.8 mm with 1.0 mm nozzle wipe enabled in OrcaSlicer."
+    },
+    {
+      "issue": "Brittle layer adhesion / part delamination along Z-axis",
+      "rootCause": "Over-aggressive part cooling from the MK4S high-performance blower dropping the melt zone temperature below optimal bonding thresholds.",
+      "exactFix": "Cap the maximum part cooling fan speed at 40-50% for standard layers and set nozzle temperature to 250°C for infill/inner walls."
+    },
+    {
+      "issue": "Print permanently fused to the build plate causing PEI damage",
+      "rootCause": "PETG chemically cross-adheres excessively to bare smooth PEI sheets under heat.",
+      "exactFix": "Switch to a Prusa Textured or Satin PEI sheet, or apply a thin layer of PVA glue stick or window cleaner as a separation agent if using smooth PEI."
+    }
+  ],
+  "faq": [
+    {
+      "question": "Can the stock brass nozzle on the MK4S print Bambu PETG HF safely?",
+      "answer": "Yes. Bambu PETG HF is a high-flow formulation without abrasive fiber additives like carbon or glass, making the stock brass Nextruder nozzle fully compatible without excessive wear."
+    },
+    {
+      "question": "Do I need an enclosure to print Bambu PETG HF on the MK4S?",
+      "answer": "No. PETG exhibits low thermal shrinkage compared to ABS or ASA, so it prints reliably in open-frame environments at standard ambient room temperatures without warping."
+    },
+    {
+      "question": "Why is Bambu PETG HF printing matte instead of glossy?",
+      "answer": "PETG HF transitions from glossy to semi-matte when printed at high volumetric speeds and cooler melt temperatures. Increase nozzle temperature towards 255°C or lower cooling to restore a gloss finish."
+    },
+    {
+      "question": "What is the recommended bed temperature to prevent edge lifting on large prints?",
+      "answer": "Set the bed temperature to 70°C for the first layer and sustain 70°C throughout the print on a clean Textured PEI sheet washed with warm soapy water."
+    }
+  ]
+}

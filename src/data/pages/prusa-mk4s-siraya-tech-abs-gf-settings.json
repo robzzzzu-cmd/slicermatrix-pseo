@@ -1,0 +1,88 @@
+{
+  "slug": "prusa-mk4s-siraya-tech-abs-gf-settings",
+  "status": "completed",
+  "printer": {
+    "name": "Prusa MK4S",
+    "slug": "prusa-mk4s",
+    "vendor": "Prusa Research",
+    "maxNozzleTempC": 290,
+    "maxBedTempC": 120,
+    "enclosed": false,
+    "extruderType": "Direct Drive",
+    "defaultNozzleMaterial": "Brass",
+    "maxVolumetricFlowBaseline": 27
+  },
+  "filament": {
+    "name": "Siraya Tech ABS-GF",
+    "slug": "siraya-tech-abs-gf",
+    "brand": "Siraya Tech",
+    "materialType": "ABS-GF",
+    "minNozzleTempC": 250,
+    "maxNozzleTempC": 270,
+    "minBedTempC": 95,
+    "maxBedTempC": 110,
+    "volumetricFlowLimitMm3s": 15,
+    "isAbrasive": true,
+    "isHygroscopic": true,
+    "requiresEnclosure": true
+  },
+  "deterministicMath": {
+    "recommendedNozzleTempC": 260,
+    "recommendedBedTempC": 103,
+    "effectiveVolumetricFlowMm3s": 15,
+    "calculatedMaxPrintSpeedMmS": 179,
+    "requiresHardenedNozzleUpgrade": true,
+    "requiresFilamentDryer": true,
+    "enclosureWarning": true
+  },
+  "generatedAt": "2026-12-12T21:52:49.421Z",
+  "compatibilityVerdict": "Requires Upgrade",
+  "heroSummary": "The Prusa MK4S can achieve reliable prints with Siraya Tech ABS-GF up to 179 mm/s capped at a 15 mm³/s volumetric flow limit. However, successful printing requires upgrading from the stock brass nozzle to a hardened steel or ObXidian nozzle and operating inside an enclosure to prevent severe warping and delamination.",
+  "retractionDistanceMm": 0.6,
+  "retractionSpeedMmS": 35,
+  "coolingFanMinPct": 0,
+  "coolingFanMaxPct": 15,
+  "firstLayerSpeedMmS": 25,
+  "bedSurfaceRecommendation": "Satin or Textured PEI Sheet with thin layer of PVA glue stick or Magigoo as an interface release agent",
+  "slicerTweaks": [
+    "Set Maximum Volumetric Speed to 15 mm³/s under Filament Settings > Advanced to prevent under-extrusion at high linear speeds.",
+    "Disable part cooling entirely for the first 4 layers and cap Maximum Fan Speed at 15% with a minimum layer time threshold of 25 seconds.",
+    "Enable a 5mm outer-only brim with a 0.1mm brim-object gap to counteract thermal contraction on sharp corners without requiring post-processing.",
+    "Adjust Extrusion Multiplier (Flow) to 0.96 and calibrate Pressure Advance to approximately 0.032 to account for glass fiber matrix stiffness."
+  ],
+  "troubleshootingMatrix": [
+    {
+      "issue": "Extruder clicking, rapid flow degradation, and loss of dimensional accuracy",
+      "rootCause": "The abrasive glass fibers have rapidly eroded the stock brass nozzle or caused a partial clog at the nozzle orifice.",
+      "exactFix": "Replace the stock brass nozzle with a hardened steel, tungsten carbide, or E3D ObXidian nozzle rated for abrasive composites."
+    },
+    {
+      "issue": "Severe corner lifting, bed detachment, or mid-print inter-layer split",
+      "rootCause": "Open-frame draft exposure and low ambient chamber temperatures causing thermal contraction stress inherent to ABS resins.",
+      "exactFix": "Place the MK4S inside an enclosure maintaining 40-50°C passive ambient temperature and turn off auxiliary part cooling."
+    },
+    {
+      "issue": "Rough fuzzy exterior finish, excessive stringing, and popping sounds during extrusion",
+      "rootCause": "Moisture absorption by the ABS-GF polymer matrix creating steam micro-explosions at 260°C.",
+      "exactFix": "Dry the filament spool in a dedicated filament dryer at 70°C for 6 to 8 hours before printing and feed from a dry box."
+    }
+  ],
+  "faq": [
+    {
+      "question": "Can I print Siraya Tech ABS-GF on the Prusa MK4S without an enclosure?",
+      "answer": "While tiny parts under 20mm may succeed with a draft shield, medium-to-large prints will warp and layer-split due to thermal stress; an enclosure is strongly advised."
+    },
+    {
+      "question": "Why must I swap the stock Prusa MK4S nozzle before loading ABS-GF?",
+      "answer": "The stock nozzle is non-hardened brass. Glass fibers act like coarse sandpaper and will ruin the nozzle diameter within a few hundred grams of printing."
+    },
+    {
+      "question": "Will Siraya Tech ABS-GF damage the Prusa PEI spring steel sheet?",
+      "answer": "Yes, ABS can bond excessively well to smooth PEI and tear off the coating. Always use a Textured/Satin PEI sheet and apply a release agent like glue stick or Magigoo."
+    },
+    {
+      "question": "How does ABS-GF compare to standard ABS in terms of warp resistance?",
+      "answer": "The chopped glass fibers restrict internal thermal expansion and contraction, meaning ABS-GF warps substantially less than neat ABS, though drafts must still be avoided."
+    }
+  ]
+}

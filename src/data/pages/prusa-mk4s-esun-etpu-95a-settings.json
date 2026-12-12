@@ -1,0 +1,88 @@
+{
+  "slug": "prusa-mk4s-esun-etpu-95a-settings",
+  "status": "completed",
+  "printer": {
+    "name": "Prusa MK4S",
+    "slug": "prusa-mk4s",
+    "vendor": "Prusa Research",
+    "maxNozzleTempC": 290,
+    "maxBedTempC": 120,
+    "enclosed": false,
+    "extruderType": "Direct Drive",
+    "defaultNozzleMaterial": "Brass",
+    "maxVolumetricFlowBaseline": 27
+  },
+  "filament": {
+    "name": "eSUN eTPU-95A",
+    "slug": "esun-etpu-95a",
+    "brand": "eSUN",
+    "materialType": "TPU",
+    "minNozzleTempC": 210,
+    "maxNozzleTempC": 230,
+    "minBedTempC": 45,
+    "maxBedTempC": 60,
+    "volumetricFlowLimitMm3s": 4.5,
+    "isAbrasive": false,
+    "isHygroscopic": true,
+    "requiresEnclosure": false
+  },
+  "deterministicMath": {
+    "recommendedNozzleTempC": 220,
+    "recommendedBedTempC": 53,
+    "effectiveVolumetricFlowMm3s": 4.5,
+    "calculatedMaxPrintSpeedMmS": 54,
+    "requiresHardenedNozzleUpgrade": false,
+    "requiresFilamentDryer": true,
+    "enclosureWarning": false
+  },
+  "generatedAt": "2026-12-12T22:00:36.341Z",
+  "compatibilityVerdict": "Optimal Match",
+  "heroSummary": "The Prusa MK4S handles eSUN eTPU-95A straight out of the box using its high-precision Nextruder direct drive system without requiring a hardened nozzle or enclosure. By capping your maximum volumetric flow rate to 4.5 mm³/s, the machine achieves a stable safe print speed of 54 mm/s for high-quality, flexible parts.",
+  "retractionDistanceMm": 0.8,
+  "retractionSpeedMmS": 35,
+  "coolingFanMinPct": 40,
+  "coolingFanMaxPct": 80,
+  "firstLayerSpeedMmS": 25,
+  "bedSurfaceRecommendation": "Textured PEI Plate with PVP glue stick or Talcum/Release agent (never print directly on smooth PEI)",
+  "slicerTweaks": [
+    "Set Maximum Volumetric Speed to 4.5 mm³/s in Filament Settings to automatically cap all outer/inner wall speeds safely around 54 mm/s.",
+    "Loosen the Nextruder idler tension screw until the spring is barely compressed, preventing flexible filament bucking and gear grinding.",
+    "Disable 'Reduce infill retraction' and enable 'Avoid crossing perimeters' to prevent stringing and nozzle oozing over exterior perimeters.",
+    "Set the Pressure Advance value to 0.04s (calibrated via OrcaSlicer PA tower) to eliminate bulging corners on flexible extrusions."
+  ],
+  "troubleshootingMatrix": [
+    {
+      "issue": "Severe stringing and fine cobwebbing across travel moves",
+      "rootCause": "eSUN eTPU-95A is highly hygroscopic and flexible, leading to steam bubbling and drool during unretracted moves.",
+      "exactFix": "Dry the filament in a dedicated spool dryer at 65°C for at least 6-8 hours before printing, and increase wipe distance to 2mm in OrcaSlicer."
+    },
+    {
+      "issue": "Filament wrapping around the Nextruder drive gear / jam above heatbreak",
+      "rootCause": "Excessive idler tension compressing the 95A elastomer or trying to print faster than the 4.5 mm³/s volumetric limit.",
+      "exactFix": "Back off the Nextruder idler tension thumb screw until it just grips the filament, and verify speed does not exceed 54 mm/s at 0.2mm layer height."
+    },
+    {
+      "issue": "Permanent bonding and destruction of the PEI bed surface upon part removal",
+      "rootCause": "Polyurethane exhibits an aggressive chemical affinity to bare PEI coating when heated.",
+      "exactFix": "Apply a uniform thin layer of PVA glue stick or window cleaner to the textured PEI sheet to serve as a separation barrier."
+    }
+  ],
+  "faq": [
+    {
+      "question": "Can I print eSUN eTPU-95A on the Prusa MK4S through the standard spool holder?",
+      "answer": "Yes, but ensure the spool rotates with minimal resistance. Any high tugging force can stretch 95A filament, resulting in under-extrusion. Feeding directly from a heated dry box with roller bearings is optimal."
+    },
+    {
+      "question": "Why must I limit the volumetric flow rate to 4.5 mm³/s on a high-flow Nextruder?",
+      "answer": "While the MK4S hotend melts standard rigid polymers quickly, flexible filaments like 95A TPU lose structural column strength inside the melt zone under high backpressure, causing buckling if pushed beyond 4.5 mm³/s."
+    },
+    {
+      "question": "Is it safe to print TPU on the Prusa MK4S Smooth PEI sheet?",
+      "answer": "No. TPU fuses permanently to smooth PEI film and will tear the coating off when removing the print. Always use a textured PEI sheet coated with glue stick as a release layer."
+    },
+    {
+      "question": "Do I need to calibrate Input Shaping for eTPU-95A prints?",
+      "answer": "Input Shaping is active by default on the MK4S, but at capped speeds of 54 mm/s for TPU, mechanical resonance is minimal. Ensure Pressure Advance is tuned separately, as TPU demands specific compensation compared to PLA."
+    }
+  ]
+}

@@ -1,0 +1,88 @@
+{
+  "slug": "prusa-mk4s-esun-pla-plus-settings",
+  "status": "completed",
+  "printer": {
+    "name": "Prusa MK4S",
+    "slug": "prusa-mk4s",
+    "vendor": "Prusa Research",
+    "maxNozzleTempC": 290,
+    "maxBedTempC": 120,
+    "enclosed": false,
+    "extruderType": "Direct Drive",
+    "defaultNozzleMaterial": "Brass",
+    "maxVolumetricFlowBaseline": 27
+  },
+  "filament": {
+    "name": "eSUN PLA+",
+    "slug": "esun-pla-plus",
+    "brand": "eSUN",
+    "materialType": "PLA+",
+    "minNozzleTempC": 205,
+    "maxNozzleTempC": 225,
+    "minBedTempC": 55,
+    "maxBedTempC": 65,
+    "volumetricFlowLimitMm3s": 22,
+    "isAbrasive": false,
+    "isHygroscopic": false,
+    "requiresEnclosure": false
+  },
+  "deterministicMath": {
+    "recommendedNozzleTempC": 215,
+    "recommendedBedTempC": 60,
+    "effectiveVolumetricFlowMm3s": 22,
+    "calculatedMaxPrintSpeedMmS": 262,
+    "requiresHardenedNozzleUpgrade": false,
+    "requiresFilamentDryer": false,
+    "enclosureWarning": false
+  },
+  "generatedAt": "2026-12-12T21:50:25.284Z",
+  "compatibilityVerdict": "Optimal Match",
+  "heroSummary": "The Prusa MK4S handles eSUN PLA+ exceptionally well out of the box with its Nextruder direct drive system, achieving real-world print speeds up to 262 mm/s based on an effective 22 mm³/s max volumetric flow. Standard brass nozzles and an open-frame layout are fully ideal without requiring an enclosure or hardware upgrades.",
+  "retractionDistanceMm": 0.8,
+  "retractionSpeedMmS": 35,
+  "coolingFanMinPct": 100,
+  "coolingFanMaxPct": 100,
+  "firstLayerSpeedMmS": 30,
+  "bedSurfaceRecommendation": "Smooth PEI sheet cleaned with 99% Isopropyl Alcohol (no adhesive required)",
+  "slicerTweaks": [
+    "Set Max Volumetric Speed cap to 22 mm³/s under the Filament Profile to prevent extrusion skipping at high travel speeds.",
+    "Tune Pressure Advance to 0.038 s in OrcaSlicer to sharpen corners and eliminate bulges on high-acceleration toolpaths.",
+    "Set outer wall speed to 150 mm/s and inner walls to 250 mm/s to balance surface finish with peak volumetric efficiency.",
+    "Enable Scarf Joint Seams under Quality settings to minimize visible Z-seam blips on circular perimeter walls."
+  ],
+  "troubleshootingMatrix": [
+    {
+      "issue": "Fine stringing and whisker formation across open travels",
+      "rootCause": "PLA+ contains modifiers that slightly increase melt viscosity and oozing compared to standard PLA when hot.",
+      "exactFix": "Increase retraction distance from 0.8mm to 0.9mm and enable 1-2mm wiping on retraction in OrcaSlicer."
+    },
+    {
+      "issue": "Under-extrusion on long straight infill runs",
+      "rootCause": "Exceeding the melt capacity of the hotend during sustained linear moves at maximum feed rates.",
+      "exactFix": "Enforce a strict 22 mm³/s Maximum Volumetric Speed limit in the filament profile and set nozzle temperature to 220°C."
+    },
+    {
+      "issue": "Corner lifting or warping on large flat prints",
+      "rootCause": "Drafts over the open bed frame or residual finger oils preventing full PEI chemical adhesion.",
+      "exactFix": "Wash the PEI sheet with warm water and dish soap, ensure bed temperature is set to 60°C, and print the first layer at 30 mm/s."
+    }
+  ],
+  "faq": [
+    {
+      "question": "Does eSUN PLA+ require a hardened steel nozzle on the Prusa MK4S?",
+      "answer": "No, eSUN PLA+ contains impact modifiers rather than abrasive fibers, making the stock brass Nextruder nozzle fully compatible without excessive wear."
+    },
+    {
+      "question": "Can I print eSUN PLA+ with the Prusa MK4S inside an enclosure?",
+      "answer": "It is best printed open-frame. If using an enclosure, keep the door or top lid open to avoid heat creep and jam risks inside the Nextruder cold side."
+    },
+    {
+      "question": "Which build plate sheet works best on the MK4S for eSUN PLA+?",
+      "answer": "The Prusa Smooth PEI sheet provides optimal adhesion and release for PLA+. The textured PEI sheet can also be used if a matte base texture is preferred."
+    },
+    {
+      "question": "What is the optimal print temperature for eSUN PLA+ on the MK4S high-flow system?",
+      "answer": "While the spool states 205°C-225°C, printing near 215°C-220°C is recommended to maintain smooth flow at high volumetric speeds up to 22 mm³/s."
+    }
+  ]
+}

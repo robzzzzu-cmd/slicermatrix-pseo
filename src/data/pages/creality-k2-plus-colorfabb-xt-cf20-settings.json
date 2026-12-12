@@ -1,0 +1,88 @@
+{
+  "slug": "creality-k2-plus-colorfabb-xt-cf20-settings",
+  "status": "completed",
+  "printer": {
+    "name": "Creality K2 Plus",
+    "slug": "creality-k2-plus",
+    "vendor": "Creality",
+    "maxNozzleTempC": 350,
+    "maxBedTempC": 120,
+    "enclosed": true,
+    "extruderType": "Direct Drive",
+    "defaultNozzleMaterial": "Hardened Steel",
+    "maxVolumetricFlowBaseline": 32
+  },
+  "filament": {
+    "name": "ColorFabb XT-CF20",
+    "slug": "colorfabb-xt-cf20",
+    "brand": "ColorFabb",
+    "materialType": "PETG-CF",
+    "minNozzleTempC": 245,
+    "maxNozzleTempC": 265,
+    "minBedTempC": 70,
+    "maxBedTempC": 80,
+    "volumetricFlowLimitMm3s": 12,
+    "isAbrasive": true,
+    "isHygroscopic": true,
+    "requiresEnclosure": false
+  },
+  "deterministicMath": {
+    "recommendedNozzleTempC": 255,
+    "recommendedBedTempC": 75,
+    "effectiveVolumetricFlowMm3s": 12,
+    "calculatedMaxPrintSpeedMmS": 143,
+    "requiresHardenedNozzleUpgrade": false,
+    "requiresFilamentDryer": true,
+    "enclosureWarning": false
+  },
+  "generatedAt": "2026-12-12T21:50:11.149Z",
+  "compatibilityVerdict": "Optimal Match",
+  "heroSummary": "The Creality K2 Plus handles ColorFabb XT-CF20 straight out of the box thanks to its factory-installed hardened steel nozzle and rigid direct-drive extruder. Printing reaches a reliable cap of 143 mm/s corresponding to the material's 12 mm³/s volumetric flow limit, benefiting from the draft-free enclosed environment.",
+  "retractionDistanceMm": 0.6,
+  "retractionSpeedMmS": 35,
+  "coolingFanMinPct": 20,
+  "coolingFanMaxPct": 50,
+  "firstLayerSpeedMmS": 30,
+  "bedSurfaceRecommendation": "Textured PEI Plate + Glue Stick release agent",
+  "slicerTweaks": [
+    "Cap the Max Volumetric Speed at 12 mm³/s in the filament settings to automatically limit print speed to 143 mm/s.",
+    "Calibrate Pressure Advance to between 0.030 and 0.036 s in OrcaSlicer to prevent bulging at sharp corners.",
+    "Enable 'Avoid crossing perimeters' with a Max detour length of 0 to stop nozzle ooze and fiber drag across exposed faces.",
+    "Set part cooling to 0% for the first 3 layers, maintaining a gentle 20-30% running speed to maximize inter-layer adhesion."
+  ],
+  "troubleshootingMatrix": [
+    {
+      "issue": "Brittle parts and poor layer adhesion",
+      "rootCause": "Excessive part cooling or printing temperature below the optimal copolyester melt window.",
+      "exactFix": "Raise nozzle temperature to 260°C and limit maximum part cooling fan speed to 35% in OrcaSlicer."
+    },
+    {
+      "issue": "Damage or chunking of PEI sheet during part removal",
+      "rootCause": "Amphora copolyester molecularly fusing directly to the PEI coating without a barrier interface.",
+      "exactFix": "Apply a thin, uniform layer of PVP glue stick or liquid bed adhesive to serve as a sacrificial release interface."
+    },
+    {
+      "issue": "Partial clog or extruder grinding during fine features",
+      "rootCause": "Excessive retraction pulling carbon-fiber clusters into the cold zone or micro-moisture boiling.",
+      "exactFix": "Limit retraction distance to 0.6 mm, keep retraction speed at 35 mm/s, and dry the filament spool at 65°C for 6 hours."
+    }
+  ],
+  "faq": [
+    {
+      "question": "Does ColorFabb XT-CF20 require drying before printing on the K2 Plus?",
+      "answer": "Yes, copolyesters are hygroscopic and absorb atmospheric moisture, resulting in stringing, foaming, and poor layer bonding if not dried at 65°C for 4 to 6 hours before printing."
+    },
+    {
+      "question": "Should I keep the K2 Plus chamber closed when printing XT-CF20?",
+      "answer": "Keep the chamber closed to shield the print from ambient room drafts and maintain a stable internal temperature, but do not turn on active chamber heating since XT-CF20 prefers ambient chamber temperatures around 35-45°C."
+    },
+    {
+      "question": "Will ColorFabb XT-CF20 wear down the stock K2 Plus nozzle?",
+      "answer": "No, the Creality K2 Plus comes standard with a hardened steel-tipped nozzle that is fully rated to resist the 20% micro-carbon fiber loading of XT-CF20."
+    },
+    {
+      "question": "Can I print XT-CF20 with a 0.4mm nozzle or is 0.6mm mandatory?",
+      "answer": "A 0.4mm hardened nozzle works reliably with ColorFabb XT-CF20 because the fibers are finely milled; however, you should avoid 0.2mm nozzles to prevent fiber bridging clogs."
+    }
+  ]
+}

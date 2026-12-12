@@ -1,0 +1,88 @@
+{
+  "slug": "prusa-mk4s-esun-petg-settings",
+  "status": "completed",
+  "printer": {
+    "name": "Prusa MK4S",
+    "slug": "prusa-mk4s",
+    "vendor": "Prusa Research",
+    "maxNozzleTempC": 290,
+    "maxBedTempC": 120,
+    "enclosed": false,
+    "extruderType": "Direct Drive",
+    "defaultNozzleMaterial": "Brass",
+    "maxVolumetricFlowBaseline": 27
+  },
+  "filament": {
+    "name": "eSUN PETG",
+    "slug": "esun-petg",
+    "brand": "eSUN",
+    "materialType": "PETG",
+    "minNozzleTempC": 230,
+    "maxNozzleTempC": 250,
+    "minBedTempC": 70,
+    "maxBedTempC": 85,
+    "volumetricFlowLimitMm3s": 14,
+    "isAbrasive": false,
+    "isHygroscopic": true,
+    "requiresEnclosure": false
+  },
+  "deterministicMath": {
+    "recommendedNozzleTempC": 240,
+    "recommendedBedTempC": 78,
+    "effectiveVolumetricFlowMm3s": 14,
+    "calculatedMaxPrintSpeedMmS": 167,
+    "requiresHardenedNozzleUpgrade": false,
+    "requiresFilamentDryer": true,
+    "enclosureWarning": false
+  },
+  "generatedAt": "2026-12-12T21:58:07.982Z",
+  "compatibilityVerdict": "Optimal Match",
+  "heroSummary": "The Prusa MK4S handles eSUN PETG flawlessly out of the box with its Nextruder direct drive system and open-frame design. Running at a safe volumetric limit of 14 mm³/s enables reliable, high-detail printing speeds up to 167 mm/s without requiring an enclosure or nozzle upgrade.",
+  "retractionDistanceMm": 0.8,
+  "retractionSpeedMmS": 35,
+  "coolingFanMinPct": 20,
+  "coolingFanMaxPct": 50,
+  "firstLayerSpeedMmS": 30,
+  "bedSurfaceRecommendation": "Textured PEI or Satin Sheet (avoid smooth PEI without a glue stick release agent)",
+  "slicerTweaks": [
+    "Set Maximum Volumetric Speed to 14 mm³/s in the Filament Settings to cap speeds safely at 167 mm/s for a 0.4mm nozzle.",
+    "Enable Wipe while Retracting with a 1.0 mm wipe distance and 0.4 mm Z-hop to minimize PETG stringing and nozzle buildup.",
+    "Set Fan Speed threshold to keep part cooling at 20% for regular layers, ramping up to 50% only for overhangs and bridges over 50%.",
+    "Calibrate Pressure Advance to approximately 0.038 s in OrcaSlicer to ensure sharp, non-bulging corners on the Nextruder."
+  ],
+  "troubleshootingMatrix": [
+    {
+      "issue": "Fine wispy stringing and branching across travel moves",
+      "rootCause": "PETG is hygroscopic and exhibits low melt viscosity, exacerbated by ambient moisture absorption or lack of retraction wipe.",
+      "exactFix": "Dry filament at 65°C for 6 hours; in OrcaSlicer, increase retraction distance to 0.8 mm, enable retraction wipe (1.0 mm), and drop printing temp from 245°C to 238°C."
+    },
+    {
+      "issue": "Severe bed adhesion causing PEI sheet damage (tear-out)",
+      "rootCause": "PETG bonds molecularly to smooth PEI surfaces when applied without an adequate interface barrier.",
+      "exactFix": "Switch to a Prusa Textured Powder-Coated or Satin PEI sheet, or apply a thin layer of PVA glue stick on smooth PEI as a release agent."
+    },
+    {
+      "issue": "Nozzle build-up and burnt brown blobs dropped into print",
+      "rootCause": "Slight over-extrusion on infill or solid surfaces causes the brass nozzle to plow through sticky molten PETG.",
+      "exactFix": "Reduce Extrusion Multiplier (Flow) to 0.95-0.96 and ensure Z-offset/Loadcell initial layer height is not squishing the first layer excessively."
+    }
+  ],
+  "faq": [
+    {
+      "question": "Can I print eSUN PETG on the Prusa MK4S smooth PEI sheet directly?",
+      "answer": "No. Never print PETG directly on a bare smooth PEI sheet because it will fuse to the coating and tear the PEI off when removed; always use a Textured/Satin sheet or apply glue stick as a release agent."
+    },
+    {
+      "question": "Do I need an enclosure to print eSUN PETG on the Prusa MK4S?",
+      "answer": "No, eSUN PETG prints exceptionally well in open-air environments and does not suffer from the extreme thermal contraction or warping typical of ABS or ASA."
+    },
+    {
+      "question": "What is the optimal drying protocol for eSUN PETG?",
+      "answer": "Dry the spool in a dedicated filament dryer at 65°C for 6 to 8 hours before printing to eliminate micro-popping, stringing, and weak layer adhesion."
+    },
+    {
+      "question": "Why is the maximum volumetric speed capped at 14 mm³/s?",
+      "answer": "While the Prusa MK4S Nextruder can reach higher flows, eSUN PETG requires sufficient melt dwell time to preserve layer bonding strength and prevent matte under-extruded surface finishes."
+    }
+  ]
+}

@@ -1,0 +1,88 @@
+{
+  "slug": "prusa-mk4s-overture-pla-professional-settings",
+  "status": "completed",
+  "printer": {
+    "name": "Prusa MK4S",
+    "slug": "prusa-mk4s",
+    "vendor": "Prusa Research",
+    "maxNozzleTempC": 290,
+    "maxBedTempC": 120,
+    "enclosed": false,
+    "extruderType": "Direct Drive",
+    "defaultNozzleMaterial": "Brass",
+    "maxVolumetricFlowBaseline": 27
+  },
+  "filament": {
+    "name": "Overture PLA Professional",
+    "slug": "overture-pla-professional",
+    "brand": "Overture",
+    "materialType": "PLA+",
+    "minNozzleTempC": 200,
+    "maxNozzleTempC": 220,
+    "minBedTempC": 50,
+    "maxBedTempC": 65,
+    "volumetricFlowLimitMm3s": 21,
+    "isAbrasive": false,
+    "isHygroscopic": false,
+    "requiresEnclosure": false
+  },
+  "deterministicMath": {
+    "recommendedNozzleTempC": 210,
+    "recommendedBedTempC": 58,
+    "effectiveVolumetricFlowMm3s": 21,
+    "calculatedMaxPrintSpeedMmS": 250,
+    "requiresHardenedNozzleUpgrade": false,
+    "requiresFilamentDryer": false,
+    "enclosureWarning": false
+  },
+  "generatedAt": "2026-12-12T22:01:13.161Z",
+  "compatibilityVerdict": "Optimal Match",
+  "heroSummary": "The Prusa MK4S is an optimal match out of the box for Overture PLA Professional, delivering high-speed output up to 250 mm/s backed by a 21 mm³/s volumetric flow limit. Thanks to the stock high-flow brass Nextruder nozzle and open-frame design, no enclosure or hardware upgrades are required.",
+  "retractionDistanceMm": 0.6,
+  "retractionSpeedMmS": 35,
+  "coolingFanMinPct": 70,
+  "coolingFanMaxPct": 100,
+  "firstLayerSpeedMmS": 30,
+  "bedSurfaceRecommendation": "Smooth PEI Sheet cleaned with 99% Isopropyl Alcohol (no glue stick required)",
+  "slicerTweaks": [
+    "Set Max Volumetric Speed to 21 mm³/s under Filament Settings to prevent under-extrusion at high print speeds.",
+    "Calibrate Pressure Advance in OrcaSlicer to approximately 0.038 s for crisp corners with the direct-drive Nextruder.",
+    "Set Part Cooling Fan threshold to 70% minimum and 100% maximum, keeping the fan off for the first 2 layers.",
+    "Adjust outer wall speed to 150 mm/s and inner walls to 250 mm/s to ensure optimal surface finish while maximizing throughput."
+  ],
+  "troubleshootingMatrix": [
+    {
+      "issue": "Fine Stringing and Hairing",
+      "rootCause": "Slight nozzle oozing during non-print travel moves due to PLA+ impact-modifier additives retaining melt temperature.",
+      "exactFix": "Enable Wipe While Retracting (1.5 mm distance), increase retraction speed to 40 mm/s, and lower printing temperature to 205°C."
+    },
+    {
+      "issue": "Corner Warping on Large Footprints",
+      "rootCause": "Uneven thermal contraction pulling prints away from smooth PEI due to bed drafts or low first-layer adhesion.",
+      "exactFix": "Wash the PEI sheet with warm dish soap and water, raise bed temperature to 60°C, and enable a 5 mm outer brim."
+    },
+    {
+      "issue": "Matte Inconsistent Surface Finish",
+      "rootCause": "Volumetric flow exceeding hotend melt rate during high-acceleration travel between infill and perimeter transitions.",
+      "exactFix": "Enforce a strict 21 mm³/s Max Volumetric Speed in OrcaSlicer and increase print temperature to 215°C for sustained speeds over 200 mm/s."
+    }
+  ],
+  "faq": [
+    {
+      "question": "Do I need an enclosure to print Overture PLA Professional on the MK4S?",
+      "answer": "No, PLA Professional prints best in an open-frame setup. Using an enclosure can elevate chamber ambient temperatures above 35°C, risking heat creep and extruder clogs."
+    },
+    {
+      "question": "Does Overture PLA Professional require a hardened steel nozzle on the MK4S?",
+      "answer": "No, PLA Professional is non-abrasive. The stock MK4S brass Nextruder nozzle provides superior thermal transfer and will not suffer premature wear from this material."
+    },
+    {
+      "question": "Why is the retraction distance set so low (0.6 mm) on this profile?",
+      "answer": "The MK4S Nextruder features a direct-drive planetary gear system with an ultra-short filament path, requiring only 0.4 to 0.8 mm of retraction to clear pressure without jamming."
+    },
+    {
+      "question": "Can I use the stock Generic PLA profile instead of tuning for PLA Professional?",
+      "answer": "While standard PLA profiles will run, setting the volumetric limit to 21 mm³/s and the nozzle to 210°C maximizes layer bond strength and prevents under-extrusion at top speeds."
+    }
+  ]
+}

@@ -1,0 +1,88 @@
+{
+  "slug": "prusa-mk4s-eryone-silk-pla-settings",
+  "status": "completed",
+  "printer": {
+    "name": "Prusa MK4S",
+    "slug": "prusa-mk4s",
+    "vendor": "Prusa Research",
+    "maxNozzleTempC": 290,
+    "maxBedTempC": 120,
+    "enclosed": false,
+    "extruderType": "Direct Drive",
+    "defaultNozzleMaterial": "Brass",
+    "maxVolumetricFlowBaseline": 27
+  },
+  "filament": {
+    "name": "Eryone Silk PLA",
+    "slug": "eryone-silk-pla",
+    "brand": "Eryone",
+    "materialType": "Silk PLA",
+    "minNozzleTempC": 205,
+    "maxNozzleTempC": 225,
+    "minBedTempC": 55,
+    "maxBedTempC": 65,
+    "volumetricFlowLimitMm3s": 12,
+    "isAbrasive": false,
+    "isHygroscopic": false,
+    "requiresEnclosure": false
+  },
+  "deterministicMath": {
+    "recommendedNozzleTempC": 215,
+    "recommendedBedTempC": 60,
+    "effectiveVolumetricFlowMm3s": 12,
+    "calculatedMaxPrintSpeedMmS": 143,
+    "requiresHardenedNozzleUpgrade": false,
+    "requiresFilamentDryer": false,
+    "enclosureWarning": false
+  },
+  "generatedAt": "2026-12-12T21:51:34.040Z",
+  "compatibilityVerdict": "Optimal Match",
+  "heroSummary": "The Prusa MK4S handles Eryone Silk PLA exceptionally well straight out of the box using its Nextruder direct drive setup and stock high-flow brass nozzle without requiring an enclosure. To maintain consistent silk sheen and avoid inter-layer delamination, cap the maximum volumetric flow rate at 12 mm³/s, corresponding to a reliable maximum print speed of 143 mm/s at standard layer heights.",
+  "retractionDistanceMm": 0.8,
+  "retractionSpeedMmS": 35,
+  "coolingFanMinPct": 80,
+  "coolingFanMaxPct": 100,
+  "firstLayerSpeedMmS": 30,
+  "bedSurfaceRecommendation": "Smooth PEI Sheet or Satin Sheet cleaned with 99% Isopropanol (no adhesive needed)",
+  "slicerTweaks": [
+    "Set 'Max volumetric speed' in OrcaSlicer to 12 mm³/s to ensure consistent silk gloss and prevent underextrusion at high speeds.",
+    "Maintain an outer wall speed identical to inner walls (around 50-70 mm/s) to prevent banding caused by differential shear rate and cooling.",
+    "Set printing temperature to 215°C for all layers; dropping temperature dulls the silk effect and reduces layer adhesion.",
+    "Set Seam Alignment to 'Aligned' or 'Rear' with 'Scarf Joint Seam' enabled to hide the natural expansion of silk PLA blends along layer transitions."
+  ],
+  "troubleshootingMatrix": [
+    {
+      "issue": "Dull or matte patches on surface instead of uniform silk shine",
+      "rootCause": "Varying print speeds or localized temperature drops altering the crystalline structure and additive alignment during extrusion.",
+      "exactFix": "Lock outer wall speeds to a fixed rate between 50-60 mm/s and increase nozzle temperature to 220°C to maintain uniform melt viscosity."
+    },
+    {
+      "issue": "Brittle parts splitting easily along layer lines (poor Z-adhesion)",
+      "rootCause": "Elastomeric sheen additives weaken molecular cross-linking between layers when printed too cold or overcooled.",
+      "exactFix": "Increase nozzle temperature by 5°C to 220°C, reduce cooling fan minimum threshold to 70%, and lower print speed to improve layer fusion."
+    },
+    {
+      "issue": "Stringing and light whisps across travel paths",
+      "rootCause": "Silk PLA has lower melt viscosity and higher thermal expansion, causing nozzle oozing during unretracted rapid travels.",
+      "exactFix": "Enable 'Wipe while retracting' (1-2 mm), set Z-hop to 0.2 mm (Spiral Z-hop), and tune retraction distance to 0.8 mm at 35 mm/s in Nextruder settings."
+    }
+  ],
+  "faq": [
+    {
+      "question": "Can I use the standard Prusa MK4S input shaping speed profiles with Eryone Silk PLA?",
+      "answer": "Yes, but you must constrain the maximum volumetric speed in OrcaSlicer to 12 mm³/s (approx. 143 mm/s print speed). Exceeding this limit causes underextrusion and leads to a matte, rough finish rather than a metallic sheen."
+    },
+    {
+      "question": "Does Eryone Silk PLA wear down the stock brass nozzle on the Prusa MK4S?",
+      "answer": "No. The metallic sheen is produced using elastomeric modifiers and light-scattering polyester additives, not metal powders, making it completely non-abrasive and safe for brass nozzles."
+    },
+    {
+      "question": "Which build sheet is best for Eryone Silk PLA on the MK4S?",
+      "answer": "The Prusa Smooth PEI sheet provides maximum contact area for superior bed adhesion and leaves a mirror-smooth bottom finish that complements the silk look. The Satin sheet is also an excellent alternative."
+    },
+    {
+      "question": "Why are my silk PLA parts significantly weaker than standard PLA prints?",
+      "answer": "Silk additives reduce polymer chain entanglement across layer boundaries. To regain strength, print at the upper thermal limit (220°C-225°C), lower your cooling fan slightly, and increase wall count rather than relying heavily on infill."
+    }
+  ]
+}

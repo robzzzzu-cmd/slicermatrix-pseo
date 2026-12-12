@@ -1,0 +1,88 @@
+{
+  "slug": "prusa-mk4s-esun-abs-plus-settings",
+  "status": "completed",
+  "printer": {
+    "name": "Prusa MK4S",
+    "slug": "prusa-mk4s",
+    "vendor": "Prusa Research",
+    "maxNozzleTempC": 290,
+    "maxBedTempC": 120,
+    "enclosed": false,
+    "extruderType": "Direct Drive",
+    "defaultNozzleMaterial": "Brass",
+    "maxVolumetricFlowBaseline": 27
+  },
+  "filament": {
+    "name": "eSUN ABS+",
+    "slug": "esun-abs-plus",
+    "brand": "eSUN",
+    "materialType": "ABS+",
+    "minNozzleTempC": 240,
+    "maxNozzleTempC": 260,
+    "minBedTempC": 90,
+    "maxBedTempC": 105,
+    "volumetricFlowLimitMm3s": 18,
+    "isAbrasive": false,
+    "isHygroscopic": true,
+    "requiresEnclosure": true
+  },
+  "deterministicMath": {
+    "recommendedNozzleTempC": 250,
+    "recommendedBedTempC": 98,
+    "effectiveVolumetricFlowMm3s": 18,
+    "calculatedMaxPrintSpeedMmS": 214,
+    "requiresHardenedNozzleUpgrade": false,
+    "requiresFilamentDryer": true,
+    "enclosureWarning": true
+  },
+  "generatedAt": "2026-12-12T21:59:05.321Z",
+  "compatibilityVerdict": "Advanced Setup",
+  "heroSummary": "The Prusa MK4S processes eSUN ABS+ reliably up to its safe limit of 214 mm/s at 18 mm³/s volumetric flow. Because the MK4S is an open-frame printer, an enclosure or draft shield is strongly required to prevent warping despite the stock brass nozzle handling this non-abrasive filament with ease.",
+  "retractionDistanceMm": 0.6,
+  "retractionSpeedMmS": 35,
+  "coolingFanMinPct": 10,
+  "coolingFanMaxPct": 25,
+  "firstLayerSpeedMmS": 30,
+  "bedSurfaceRecommendation": "Textured PEI Plate with glue stick or Magigoo release agent",
+  "slicerTweaks": [
+    "Set Filament Max Volumetric Speed to 18 mm³/s to automatically prevent extruder skipping at high speeds.",
+    "Program Nozzle Temperature to 250°C and Bed Temperature to 98°C (bump first layer bed to 100°C for optimal initial layer bond).",
+    "Enable a 6-8mm Outer Brim and activate the Draft Shield option in OrcaSlicer to protect prints from open-frame room currents.",
+    "Limit Part Cooling Fan to 0% for the first 4 layers and cap standard layer cooling between 10% and 20% to preserve inter-layer bond strength."
+  ],
+  "troubleshootingMatrix": [
+    {
+      "issue": "Corner lifting and base warping",
+      "rootCause": "Thermal shrinkage induced by room drafts on the open-frame chassis and inadequate bed adhesion.",
+      "exactFix": "Increase bed temperature to 100°C, apply Magigoo or PVA glue to the textured sheet, and add an 8mm brim."
+    },
+    {
+      "issue": "Layer separation and perimeter splitting",
+      "rootCause": "Excessive part cooling or rapid ambient temperature drop weakening interlayer polymer fusion.",
+      "exactFix": "Cap maximum fan speed to 15% in OrcaSlicer filament cooling settings and enclose the printer to retain ambient heat."
+    },
+    {
+      "issue": "Fine stringing and surface whiskers",
+      "rootCause": "Moisture absorption in hygroscopic ABS+ resin causing micro-steam bursts during extrusion.",
+      "exactFix": "Bake the spool at 70°C for 4 to 6 hours in a filament dryer and verify retraction is set to 0.6mm with wipe enabled."
+    }
+  ],
+  "faq": [
+    {
+      "question": "Can I safely print eSUN ABS+ on the Prusa MK4S without an enclosure?",
+      "answer": "Small parts under 50mm can print successfully with a draft shield, but medium to large functional parts will warp or delaminate without a dedicated ambient enclosure."
+    },
+    {
+      "question": "Do I need a hardened nozzle to print eSUN ABS+ on the MK4S?",
+      "answer": "No, eSUN ABS+ is an unmodified, non-abrasive polymer alloy that prints cleanly through the factory brass Prusa Nextruder nozzle."
+    },
+    {
+      "question": "Which build sheet is best for eSUN ABS+ on the MK4S?",
+      "answer": "Use the Textured or Satin PEI sheet; never print on Smooth PEI without a dedicated release agent, as ABS+ can bond permanently and tear the PEI film."
+    },
+    {
+      "question": "What is the primary difference between standard ABS and eSUN ABS+ on this printer?",
+      "answer": "ABS+ incorporates modifier additives that reduce shrinkage stress and odor compared to standard ABS, enabling slightly faster cooling recovery and marginally better bed hold."
+    }
+  ]
+}

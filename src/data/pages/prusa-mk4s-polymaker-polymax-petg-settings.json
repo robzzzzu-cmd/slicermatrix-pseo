@@ -1,0 +1,88 @@
+{
+  "slug": "prusa-mk4s-polymaker-polymax-petg-settings",
+  "status": "completed",
+  "printer": {
+    "name": "Prusa MK4S",
+    "slug": "prusa-mk4s",
+    "vendor": "Prusa Research",
+    "maxNozzleTempC": 290,
+    "maxBedTempC": 120,
+    "enclosed": false,
+    "extruderType": "Direct Drive",
+    "defaultNozzleMaterial": "Brass",
+    "maxVolumetricFlowBaseline": 27
+  },
+  "filament": {
+    "name": "Polymaker PolyMax PETG",
+    "slug": "polymaker-polymax-petg",
+    "brand": "Polymaker",
+    "materialType": "PETG",
+    "minNozzleTempC": 235,
+    "maxNozzleTempC": 250,
+    "minBedTempC": 70,
+    "maxBedTempC": 80,
+    "volumetricFlowLimitMm3s": 14,
+    "isAbrasive": false,
+    "isHygroscopic": true,
+    "requiresEnclosure": false
+  },
+  "deterministicMath": {
+    "recommendedNozzleTempC": 243,
+    "recommendedBedTempC": 75,
+    "effectiveVolumetricFlowMm3s": 14,
+    "calculatedMaxPrintSpeedMmS": 167,
+    "requiresHardenedNozzleUpgrade": false,
+    "requiresFilamentDryer": true,
+    "enclosureWarning": false
+  },
+  "generatedAt": "2026-12-12T21:54:02.765Z",
+  "compatibilityVerdict": "Optimal Match",
+  "heroSummary": "The Prusa MK4S handles Polymaker PolyMax PETG seamlessly out of the box using its stock Nextruder brass nozzle and open-frame design. With a maximum volumetric speed of 14 mm³/s, it reliably achieves print speeds up to 167 mm/s without requiring an enclosure or hardware upgrades.",
+  "retractionDistanceMm": 0.8,
+  "retractionSpeedMmS": 35,
+  "coolingFanMinPct": 20,
+  "coolingFanMaxPct": 50,
+  "firstLayerSpeedMmS": 30,
+  "bedSurfaceRecommendation": "Textured PEI Spring Steel Sheet or Satin Sheet (Use Windex or Glue Stick as a release agent on Smooth PEI to prevent surface damage)",
+  "slicerTweaks": [
+    "Set Max Volumetric Speed to 14 mm³/s under Filament Settings to clamp top speeds accurately at 167 mm/s for standard 0.2mm layer heights.",
+    "Enable 'Wipe while retracting' (1.5mm distance) and add 0.2mm Z-hop on retraction to eliminate PETG nozzle accumulation and surface whisker defects.",
+    "Configure Part Cooling Fan threshold: keep at 0% for the first 3 layers, ramp to 20% minimum for general layers, and peak at 50% for overhangs exceeding 45 degrees.",
+    "Set Pressure Advance to 0.038 s in OrcaSlicer Filament Overrides to compensate for PolyMax's modified high-ductility polymer chain dynamics."
+  ],
+  "troubleshootingMatrix": [
+    {
+      "issue": "Severe stringing and fine cobwebs between travel moves",
+      "rootCause": "PETG is inherently hygroscopic and draws moisture quickly, combined with excessive nozzle temperature or insufficient retraction wipe.",
+      "exactFix": "Dry the filament at 65°C for 6 hours; in OrcaSlicer, verify retraction distance is 0.8mm at 35 mm/s and enable 'Avoid Crossing Walls' to keep travels inside infill."
+    },
+    {
+      "issue": "PETG fusing excessively to the bed and ripping the PEI coating",
+      "rootCause": "PETG creates molecular chemical bonds with smooth PEI coatings when printed at 75°C under high first-layer squish.",
+      "exactFix": "Switch to Prusa's Double-Sided Textured PEI or Satin sheet; if using Smooth PEI, apply a thin layer of PVA glue stick or clean with window cleaner to serve as a sacrificial release barrier."
+    },
+    {
+      "issue": "Corner lifting and warping on large footprints",
+      "rootCause": "Draft cooling from the open-frame MK4S ambient environment causing uneven contraction across thick bottom solid layers.",
+      "exactFix": "Set bed temperature to 80°C for the first layer and 75°C thereafter, turn off part cooling fans completely for the first 4 layers, and add a 5mm brim."
+    }
+  ],
+  "faq": [
+    {
+      "question": "Can I print Polymaker PolyMax PETG on the Prusa MK4S without an enclosure?",
+      "answer": "Yes. PolyMax PETG features specialized impact modifiers that mitigate thermal shrinkage, allowing it to print reliably on an open-frame printer like the MK4S without delamination."
+    },
+    {
+      "question": "Does PolyMax PETG require a hardened steel nozzle on the MK4S?",
+      "answer": "No. PolyMax PETG is an unreinforced copolymer and is completely non-abrasive, making the stock brass Nextruder nozzle fully compatible and thermally ideal."
+    },
+    {
+      "question": "Why is the maximum printing speed capped at 167 mm/s?",
+      "answer": "At standard 0.2mm layer height and 0.42mm line width, a volumetric flow cap of 14 mm³/s corresponds to an engineering ceiling of 167 mm/s (14 / (0.2 * 0.42)), ensuring complete melting without extruder skipping."
+    },
+    {
+      "question": "Should I adjust the Z-offset on the MK4S for PETG compared to PLA?",
+      "answer": "The MK4S loadcell sensor automatically measures the true nozzle-to-bed distance dynamically, eliminating the manual Z-offset raise traditionally required for PETG on older printers."
+    }
+  ]
+}

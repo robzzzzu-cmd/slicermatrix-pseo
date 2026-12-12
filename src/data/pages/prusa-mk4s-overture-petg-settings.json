@@ -1,0 +1,88 @@
+{
+  "slug": "prusa-mk4s-overture-petg-settings",
+  "status": "completed",
+  "printer": {
+    "name": "Prusa MK4S",
+    "slug": "prusa-mk4s",
+    "vendor": "Prusa Research",
+    "maxNozzleTempC": 290,
+    "maxBedTempC": 120,
+    "enclosed": false,
+    "extruderType": "Direct Drive",
+    "defaultNozzleMaterial": "Brass",
+    "maxVolumetricFlowBaseline": 27
+  },
+  "filament": {
+    "name": "Overture PETG",
+    "slug": "overture-petg",
+    "brand": "Overture",
+    "materialType": "PETG",
+    "minNozzleTempC": 230,
+    "maxNozzleTempC": 250,
+    "minBedTempC": 75,
+    "maxBedTempC": 85,
+    "volumetricFlowLimitMm3s": 14,
+    "isAbrasive": false,
+    "isHygroscopic": true,
+    "requiresEnclosure": false
+  },
+  "deterministicMath": {
+    "recommendedNozzleTempC": 240,
+    "recommendedBedTempC": 80,
+    "effectiveVolumetricFlowMm3s": 14,
+    "calculatedMaxPrintSpeedMmS": 167,
+    "requiresHardenedNozzleUpgrade": false,
+    "requiresFilamentDryer": true,
+    "enclosureWarning": false
+  },
+  "generatedAt": "2026-12-12T22:01:42.919Z",
+  "compatibilityVerdict": "Optimal Match",
+  "heroSummary": "The Prusa MK4S handles Overture PETG straight out of the box with exceptional reliability, requiring no enclosure or hardened nozzle upgrades. Based on its 14 mm³/s volumetric flow limit, you can reliably reach up to 167 mm/s print speeds at a 0.2mm layer height.",
+  "retractionDistanceMm": 0.6,
+  "retractionSpeedMmS": 35,
+  "coolingFanMinPct": 20,
+  "coolingFanMaxPct": 50,
+  "firstLayerSpeedMmS": 30,
+  "bedSurfaceRecommendation": "Textured or Satin Powder-Coated PEI Sheet (Clean with IPA; do not use smooth PEI without a glue stick release barrier)",
+  "slicerTweaks": [
+    "Set Max Volumetric Speed to 14 mm³/s in OrcaSlicer filament settings to automatically cap linear moves under 167 mm/s.",
+    "Enable 'Wipe while retracting' (2mm) and 'Retract amount before wipe' (70%) to mitigate standard PETG nozzle ooze on the Nextruder.",
+    "Configure Z-hop type to 'Spiral' or 'Normal' at 0.2mm to prevent the nozzle from knocking over standing PETG infill patterns.",
+    "Lower internal solid infill and sparse infill speeds to 120-140 mm/s to prevent matte finish variation and maintain high layer strength."
+  ],
+  "troubleshootingMatrix": [
+    {
+      "issue": "Severe fine-hair stringing across open gaps",
+      "rootCause": "PETG is hygroscopic and tends to drool when moisture boils in the melt zone, exacerbated by excessive nozzle temperature.",
+      "exactFix": "Dry the filament spool at 65°C for 6 hours and reduce nozzle temperature from 245°C/250°C down to 235°C-240°C."
+    },
+    {
+      "issue": "Chunks of PEI coating ripped off during part removal",
+      "rootCause": "PETG creates an overly aggressive chemical bond with smooth PEI sheets, tearing the surface coating upon contraction.",
+      "exactFix": "Switch to Prusa's textured or satin PEI sheet, or apply a thin layer of PVA glue stick as a sacrificial release agent on smooth sheets."
+    },
+    {
+      "issue": "Nozzle build-up and burnt brown blobs deposited onto prints",
+      "rootCause": "PETG tends to curl upward and cling to the brass nozzle exterior when over-extruded or printed with too close of a first-layer offset.",
+      "exactFix": "Reduce extrusion multiplier to 0.96-0.97, install a silicone nozzle sock on the Nextruder block, and ensure the loadcell first layer does not over-squish."
+    }
+  ],
+  "faq": [
+    {
+      "question": "Can I print Overture PETG on the Prusa MK4S smooth PEI sheet?",
+      "answer": "Yes, but only if you apply a dedicated release agent such as PVA glue stick or Windex; otherwise, PETG will permanently fuse to and damage the smooth PEI surface."
+    },
+    {
+      "question": "Do I need an enclosure to print Overture PETG on the MK4S?",
+      "answer": "No, an enclosure is not needed. PETG exhibits low thermal shrinkage compared to ABS or ASA, making it ideal for the open-frame MK4S."
+    },
+    {
+      "question": "Why is my PETG print brittle between layers?",
+      "answer": "Brittle layer bonding is usually caused by excessive part cooling fan speeds (keep under 50%) or printing below the 230°C melt threshold for the given speed."
+    },
+    {
+      "question": "Does the Nextruder require special retraction tuning for PETG?",
+      "answer": "Due to the Nextruder's short drive-to-melt path, direct drive retraction should stay compact between 0.5mm and 0.8mm at 35 mm/s to prevent internal clogs."
+    }
+  ]
+}

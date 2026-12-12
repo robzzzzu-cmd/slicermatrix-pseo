@@ -1,0 +1,88 @@
+{
+  "slug": "prusa-mk4s-sunlu-asa-settings",
+  "status": "completed",
+  "printer": {
+    "name": "Prusa MK4S",
+    "slug": "prusa-mk4s",
+    "vendor": "Prusa Research",
+    "maxNozzleTempC": 290,
+    "maxBedTempC": 120,
+    "enclosed": false,
+    "extruderType": "Direct Drive",
+    "defaultNozzleMaterial": "Brass",
+    "maxVolumetricFlowBaseline": 27
+  },
+  "filament": {
+    "name": "Sunlu ASA",
+    "slug": "sunlu-asa",
+    "brand": "Sunlu",
+    "materialType": "ASA",
+    "minNozzleTempC": 245,
+    "maxNozzleTempC": 265,
+    "minBedTempC": 90,
+    "maxBedTempC": 105,
+    "volumetricFlowLimitMm3s": 17,
+    "isAbrasive": false,
+    "isHygroscopic": true,
+    "requiresEnclosure": true
+  },
+  "deterministicMath": {
+    "recommendedNozzleTempC": 255,
+    "recommendedBedTempC": 98,
+    "effectiveVolumetricFlowMm3s": 17,
+    "calculatedMaxPrintSpeedMmS": 202,
+    "requiresHardenedNozzleUpgrade": false,
+    "requiresFilamentDryer": true,
+    "enclosureWarning": true
+  },
+  "generatedAt": "2026-12-12T22:03:27.680Z",
+  "compatibilityVerdict": "Advanced Setup",
+  "heroSummary": "The Prusa MK4S handles Sunlu ASA smoothly at speeds up to 202 mm/s (backed by a 17 mm³/s volumetric flow cap) using its stock brass nozzle. However, because the MK4S is an open-frame printer, achieving structural integrity and warp-free geometry requires a dedicated enclosure and controlled thermal environment.",
+  "retractionDistanceMm": 0.8,
+  "retractionSpeedMmS": 35,
+  "coolingFanMinPct": 0,
+  "coolingFanMaxPct": 20,
+  "firstLayerSpeedMmS": 30,
+  "bedSurfaceRecommendation": "Satin or Textured PEI Sheet with clean surface (or thin layer of glue stick / Magigoo as a release agent to prevent sheet damage)",
+  "slicerTweaks": [
+    "Set Max Volumetric Speed to 17 mm³/s in the filament profile to cap print speed automatically at safe limits (around 202 mm/s at 0.2mm layer height).",
+    "Keep part cooling fan disabled for the first 4 layers, then set cooling thresholds to 0% minimum and 20% maximum to prevent inter-layer delamination.",
+    "Enable a 5mm to 8mm outer brim with zero brim-object gap to counteract thermal contraction on corners.",
+    "Configure nozzle temperature to 255°C and bed temperature to 100°C for initial and subsequent layers to maximize bed adhesion."
+  ],
+  "troubleshootingMatrix": [
+    {
+      "issue": "Corner lifting and print warping from bed",
+      "rootCause": "Thermal contraction caused by ambient drafts on an open-frame MK4S combined with insufficient bed adhesion.",
+      "exactFix": "Place the printer in an enclosure, increase bed temperature to 100°C, and apply a 6mm mouse-ear or full outer brim with 0mm offset in OrcaSlicer."
+    },
+    {
+      "issue": "Layer separation and weak Z-axis strength",
+      "rootCause": "Excessive part cooling or low ambient air temperature causing poor molecular inter-layer diffusion.",
+      "exactFix": "Lower maximum fan speed to 10-15% (or 0% for pure mechanical prints), increase nozzle temperature to 260°C, and ensure chamber/enclosure is preheated."
+    },
+    {
+      "issue": "Fine stringing and rough surface finish",
+      "rootCause": "Sunlu ASA absorbing atmospheric moisture, leading to micro-steam explosions during extrusion.",
+      "exactFix": "Dry the filament spool in an active filament dryer at 70°C for at least 6 hours before printing, and verify retraction is set to 0.8mm at 35 mm/s."
+    }
+  ],
+  "faq": [
+    {
+      "question": "Can I print Sunlu ASA on the Prusa MK4S without an enclosure?",
+      "answer": "Small, low-profile models can print with a draft shield and brim, but medium to large functional parts will warp or delaminate without a draft-free enclosure maintaining at least 35-45°C ambient air."
+    },
+    {
+      "question": "Do I need to upgrade the Prusa MK4S brass nozzle for Sunlu ASA?",
+      "answer": "No. Sunlu ASA is non-abrasive, so the stock Nextruder brass nozzle on the MK4S is fully compatible and provides excellent thermal conductivity."
+    },
+    {
+      "question": "Can I print Sunlu ASA on the Smooth PEI sheet?",
+      "answer": "Avoid using bare Smooth PEI, as ASA bonds aggressively to smooth PEI and will tear the coating upon removal. Use the Satin or Textured PEI sheet, or apply glue stick as a release barrier."
+    },
+    {
+      "question": "Why cap the print speed at 202 mm/s when the MK4S can move faster?",
+      "answer": "At standard 0.4mm nozzle geometry (0.42mm line width and 0.2mm layer height), 202 mm/s matches the 17 mm³/s maximum flow limit of the hotend to prevent underextrusion and core shear thinning."
+    }
+  ]
+}

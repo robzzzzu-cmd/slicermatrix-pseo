@@ -1,0 +1,88 @@
+{
+  "slug": "prusa-mk4s-prusament-pc-blend-settings",
+  "status": "completed",
+  "printer": {
+    "name": "Prusa MK4S",
+    "slug": "prusa-mk4s",
+    "vendor": "Prusa Research",
+    "maxNozzleTempC": 290,
+    "maxBedTempC": 120,
+    "enclosed": false,
+    "extruderType": "Direct Drive",
+    "defaultNozzleMaterial": "Brass",
+    "maxVolumetricFlowBaseline": 27
+  },
+  "filament": {
+    "name": "Prusament PC Blend",
+    "slug": "prusament-pc-blend",
+    "brand": "Prusament",
+    "materialType": "PC",
+    "minNozzleTempC": 265,
+    "maxNozzleTempC": 285,
+    "minBedTempC": 105,
+    "maxBedTempC": 115,
+    "volumetricFlowLimitMm3s": 12,
+    "isAbrasive": false,
+    "isHygroscopic": true,
+    "requiresEnclosure": true
+  },
+  "deterministicMath": {
+    "recommendedNozzleTempC": 275,
+    "recommendedBedTempC": 110,
+    "effectiveVolumetricFlowMm3s": 12,
+    "calculatedMaxPrintSpeedMmS": 143,
+    "requiresHardenedNozzleUpgrade": false,
+    "requiresFilamentDryer": true,
+    "enclosureWarning": true
+  },
+  "generatedAt": "2026-12-12T21:52:17.323Z",
+  "compatibilityVerdict": "Advanced Setup",
+  "heroSummary": "The Prusa MK4S handles Prusament PC Blend reliably up to a safe maximum print speed of 143 mm/s driven by its 12 mm³/s volumetric flow limit. While the stock brass nozzle is fully capable, an enclosure or passive draft shield is required to prevent ambient thermal shock and severe part warping on this open-frame printer.",
+  "retractionDistanceMm": 0.6,
+  "retractionSpeedMmS": 35,
+  "coolingFanMinPct": 0,
+  "coolingFanMaxPct": 20,
+  "firstLayerSpeedMmS": 25,
+  "bedSurfaceRecommendation": "Prusa Textured or Satin PEI Sheet with a glue stick separation layer (mandatory release agent).",
+  "slicerTweaks": [
+    "Cap the Maximum Volumetric Speed at 12 mm³/s in the Filament settings to prevent Nextruder grinding at high flow demands.",
+    "Set Part Cooling Fan to 0% for base layers and cap maximum fan speed at 20% for overhangs to maintain interlaminar cohesion.",
+    "Enable a 8-10 mm Outer Brim with a 0.0 mm brim-object gap to aggressively anchor corner geometries against warping forces.",
+    "Activate the Draft Shield feature under OrcaSlicer Others tab to surround the model and retain heat when operating outside a physical enclosure."
+  ],
+  "troubleshootingMatrix": [
+    {
+      "issue": "Corner lifting and bed detachment",
+      "rootCause": "Severe thermal contraction caused by cool ambient drafts circulating around the open-frame chassis.",
+      "exactFix": "Preheat the bed to 110°C for 15 minutes before printing, apply glue stick as an adhesion promoter/release layer, and enable the multi-layer draft shield."
+    },
+    {
+      "issue": "Layer delamination and cracking",
+      "rootCause": "Excessive part cooling or insufficient hotend temperature preventing proper molecular entanglement between layers.",
+      "exactFix": "Increase nozzle temperature to 280°C, set part cooling fan to 0%, and lower external perimeter speed to 60-80 mm/s."
+    },
+    {
+      "issue": "PEI sheet surface damage upon removal",
+      "rootCause": "Polycarbonate chemically bonds and fuses directly to bare PEI surfaces when printed at 110°C.",
+      "exactFix": "Never print directly onto bare PEI; apply a thin, uniform film of PVA glue stick or Magigoo PC as a sacrificial barrier, and wait until the bed cools below 30°C before removing the print."
+    }
+  ],
+  "faq": [
+    {
+      "question": "Can I reliably print Prusament PC Blend on a stock MK4S without an enclosure?",
+      "answer": "Small parts under 50 mm print successfully using a slicer draft shield, but medium-to-large functional parts will warp or delaminate without an enclosure to stabilize ambient temperatures above 40°C."
+    },
+    {
+      "question": "Does Prusament PC Blend require a hardened nozzle upgrade on the MK4S?",
+      "answer": "No. Standard Prusament PC Blend does not contain abrasive carbon or glass fibers, making the stock brass Nextruder nozzle fully suitable."
+    },
+    {
+      "question": "Why is glue stick required if polycarbonate suffers from bed lifting?",
+      "answer": "PC Blend adheres so aggressively to clean PEI that it will tear the coating off the spring steel sheet upon cooling; glue stick serves primarily as a release agent while preventing edge detachment."
+    },
+    {
+      "question": "How should Prusament PC Blend be dried prior to printing?",
+      "answer": "Dry the spool in a dedicated filament dryer or convection oven at 75°C to 80°C for at least 6 to 8 hours before feeding it to the printer."
+    }
+  ]
+}

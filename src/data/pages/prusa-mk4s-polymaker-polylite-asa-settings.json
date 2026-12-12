@@ -1,0 +1,88 @@
+{
+  "slug": "prusa-mk4s-polymaker-polylite-asa-settings",
+  "status": "completed",
+  "printer": {
+    "name": "Prusa MK4S",
+    "slug": "prusa-mk4s",
+    "vendor": "Prusa Research",
+    "maxNozzleTempC": 290,
+    "maxBedTempC": 120,
+    "enclosed": false,
+    "extruderType": "Direct Drive",
+    "defaultNozzleMaterial": "Brass",
+    "maxVolumetricFlowBaseline": 27
+  },
+  "filament": {
+    "name": "Polymaker PolyLite ASA",
+    "slug": "polymaker-polylite-asa",
+    "brand": "Polymaker",
+    "materialType": "ASA",
+    "minNozzleTempC": 240,
+    "maxNozzleTempC": 260,
+    "minBedTempC": 90,
+    "maxBedTempC": 105,
+    "volumetricFlowLimitMm3s": 17,
+    "isAbrasive": false,
+    "isHygroscopic": true,
+    "requiresEnclosure": true
+  },
+  "deterministicMath": {
+    "recommendedNozzleTempC": 250,
+    "recommendedBedTempC": 98,
+    "effectiveVolumetricFlowMm3s": 17,
+    "calculatedMaxPrintSpeedMmS": 202,
+    "requiresHardenedNozzleUpgrade": false,
+    "requiresFilamentDryer": true,
+    "enclosureWarning": true
+  },
+  "generatedAt": "2026-12-12T21:53:07.688Z",
+  "compatibilityVerdict": "Advanced Setup",
+  "heroSummary": "The Prusa MK4S has the thermal capability and Nextruder direct drive to push Polymaker PolyLite ASA at speeds up to 202 mm/s (17 mm³/s volumetric flow limit). However, because the MK4S is an open-frame machine, an enclosure is strongly advised to prevent warping, delamination, and draft-induced print failures.",
+  "retractionDistanceMm": 0.8,
+  "retractionSpeedMmS": 35,
+  "coolingFanMinPct": 0,
+  "coolingFanMaxPct": 15,
+  "firstLayerSpeedMmS": 25,
+  "bedSurfaceRecommendation": "Textured or Satin Powder-coated PEI Sheet with thin layer of PVA glue stick or Dimafix as a release agent",
+  "slicerTweaks": [
+    "Set Max Volumetric Speed to 17 mm³/s in the Filament Settings to ensure extrusion stays within thermal melt limits.",
+    "Configure Part Cooling Fan to 0% for base layers and cap maximum fan speed at 15% with a 30s layer time threshold to minimize warping.",
+    "Enable a 5mm outer brim with 0.1mm brim-object gap to improve bed adhesion and counter thermal shrinkage stresses.",
+    "Set Pressure Advance to 0.038s and verify retraction is set to 0.8mm at 35 mm/s to eliminate stringing on the Nextruder direct drive."
+  ],
+  "troubleshootingMatrix": [
+    {
+      "issue": "Corner lifting and severe warping from the build plate",
+      "rootCause": "High thermal shrinkage gradient caused by ambient room drafts on the open-frame MK4S.",
+      "exactFix": "Place the printer in an enclosure or tent, preheat the bed to 100°C for 15 minutes before printing, and apply a 6mm mouse-ear brim."
+    },
+    {
+      "issue": "Interlayer splitting (delamination) along Z-axis",
+      "rootCause": "Excessive part cooling or low ambient temperature preventing proper molecular bonding between ASA layers.",
+      "exactFix": "Drop maximum cooling fan speed to 10% (or 0% for structural parts) and raise nozzle temperature to 255°C."
+    },
+    {
+      "issue": "Fine stringing and whisker formation across open travels",
+      "rootCause": "Moisture absorption in hygroscopic ASA filament or insufficient retraction speed.",
+      "exactFix": "Dry the filament spool at 70°C for 6-8 hours, set retraction distance to 0.8mm at 35 mm/s, and enable wipe on retract."
+    }
+  ],
+  "faq": [
+    {
+      "question": "Can I print Polymaker PolyLite ASA on the Prusa MK4S without an enclosure?",
+      "answer": "Small parts under 40mm wide can be printed without an enclosure if ambient room drafts are eliminated, but large structural parts will warp or delaminate without a draft shield or dedicated enclosure."
+    },
+    {
+      "question": "Do I need to upgrade to a hardened steel nozzle for PolyLite ASA?",
+      "answer": "No, standard PolyLite ASA is non-abrasive, so the stock brass Nextruder nozzle is completely safe and delivers optimal thermal conductivity."
+    },
+    {
+      "question": "Why is a release agent recommended on the textured PEI sheet?",
+      "answer": "ASA forms an extremely strong bond with hot PEI; using a thin layer of glue stick acts as a release agent to prevent tearing or damaging the PEI coating upon part removal."
+    },
+    {
+      "question": "What is the maximum practical volumetric flow rate for PolyLite ASA on the MK4S?",
+      "answer": "The Nextruder high-flow internal geometry safely supports up to 17 mm³/s at 250°C, equating to roughly 202 mm/s print speed at a 0.2mm layer height and 0.42mm line width."
+    }
+  ]
+}

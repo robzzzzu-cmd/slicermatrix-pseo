@@ -1,0 +1,88 @@
+{
+  "slug": "prusa-mk4s-bambu-petg-cf-settings",
+  "status": "completed",
+  "printer": {
+    "name": "Prusa MK4S",
+    "slug": "prusa-mk4s",
+    "vendor": "Prusa Research",
+    "maxNozzleTempC": 290,
+    "maxBedTempC": 120,
+    "enclosed": false,
+    "extruderType": "Direct Drive",
+    "defaultNozzleMaterial": "Brass",
+    "maxVolumetricFlowBaseline": 27
+  },
+  "filament": {
+    "name": "Bambu PETG-CF",
+    "slug": "bambu-petg-cf",
+    "brand": "Bambu Lab",
+    "materialType": "PETG-CF",
+    "minNozzleTempC": 240,
+    "maxNozzleTempC": 270,
+    "minBedTempC": 65,
+    "maxBedTempC": 80,
+    "volumetricFlowLimitMm3s": 15,
+    "isAbrasive": true,
+    "isHygroscopic": true,
+    "requiresEnclosure": false
+  },
+  "deterministicMath": {
+    "recommendedNozzleTempC": 255,
+    "recommendedBedTempC": 73,
+    "effectiveVolumetricFlowMm3s": 15,
+    "calculatedMaxPrintSpeedMmS": 179,
+    "requiresHardenedNozzleUpgrade": true,
+    "requiresFilamentDryer": true,
+    "enclosureWarning": false
+  },
+  "generatedAt": "2026-12-12T21:56:14.427Z",
+  "compatibilityVerdict": "Requires Upgrade",
+  "heroSummary": "The Prusa MK4S delivers excellent dimensional accuracy with Bambu PETG-CF, achieving print speeds up to 179 mm/s constrained by a safe 15 mm³/s volumetric flow limit. However, you must upgrade the stock brass nozzle to a hardened steel or Prusa Nozzle ObXidian before printing to prevent rapid abrasive wear.",
+  "retractionDistanceMm": 0.8,
+  "retractionSpeedMmS": 35,
+  "coolingFanMinPct": 20,
+  "coolingFanMaxPct": 50,
+  "firstLayerSpeedMmS": 30,
+  "bedSurfaceRecommendation": "Textured PEI Plate with thin layer of glue stick or PVP release agent",
+  "slicerTweaks": [
+    "Set Max Volumetric Speed to 15 mm³/s under the Bambu PETG-CF filament profile to avoid exceeding the melt capacity at high feedrates.",
+    "Enable Wipe While Retracting with a 2 mm wipe distance to minimize CF-induced oozing and seam blobs on outer perimeters.",
+    "Configure Part Cooling Fan thresholds to 20% minimum and 50% maximum, keeping the fan off for the first 3 layers to secure robust bed adhesion.",
+    "Set Seam Placement to 'Aligned' or 'Rear' and enable Scarf Joint Seam to hide the carbon fiber surface transition cleanly."
+  ],
+  "troubleshootingMatrix": [
+    {
+      "issue": "Rapid nozzle bore enlargement and inconsistent extrusion lines",
+      "rootCause": "Abrasive carbon fibers eroding the factory brass nozzle orifice during printing.",
+      "exactFix": "Install a hardened steel nozzle or Prusa Nozzle ObXidian (0.4 mm) and recalibrate first layer offset."
+    },
+    {
+      "issue": "Stringing and fuzzy surface hair along travel paths",
+      "rootCause": "PETG-CF has absorbed ambient moisture, generating internal steam and premature oozing in the hotend.",
+      "exactFix": "Dry the spool in a dedicated filament dryer at 65°C for 8 hours before printing, and verify retraction is set to 0.8 mm at 35 mm/s."
+    },
+    {
+      "issue": "PETG-CF ripping up chunks of PEI coating upon part removal",
+      "rootCause": "Direct chemical bonding of PETG to smooth or bare PEI without a separating interface.",
+      "exactFix": "Use a powder-coated textured PEI sheet and apply a light layer of glue stick or specialized release agent to act as a barrier."
+    }
+  ],
+  "faq": [
+    {
+      "question": "Can I print Bambu PETG-CF on the MK4S with the stock brass nozzle?",
+      "answer": "No, carbon fiber filaments are extremely abrasive and will erode a stock brass nozzle within a few hundred grams of printing, ruining print tolerances. Upgrade to a hardened steel or ObXidian nozzle first."
+    },
+    {
+      "question": "Does the Prusa MK4S require an enclosure to print Bambu PETG-CF?",
+      "answer": "No enclosure is required; PETG-CF has minimal shrinkage compared to ABS or Nylon and prints reliably in open-air ambient environments."
+    },
+    {
+      "question": "Why is the print speed capped at 179 mm/s?",
+      "answer": "At standard extrusion widths (0.42 mm) and layer heights (0.2 mm), 179 mm/s fully saturates the 15 mm³/s volumetric flow ceiling of Bambu PETG-CF to maintain structural layer bonding."
+    },
+    {
+      "question": "What is the recommended drying procedure for Bambu PETG-CF?",
+      "answer": "Dry the filament in a convection filament dryer or blast oven at 65°C for 6 to 8 hours before use, and store it in a dry box with desiccant during multi-day prints."
+    }
+  ]
+}

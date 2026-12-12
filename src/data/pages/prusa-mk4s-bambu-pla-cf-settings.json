@@ -1,0 +1,88 @@
+{
+  "slug": "prusa-mk4s-bambu-pla-cf-settings",
+  "status": "completed",
+  "printer": {
+    "name": "Prusa MK4S",
+    "slug": "prusa-mk4s",
+    "vendor": "Prusa Research",
+    "maxNozzleTempC": 290,
+    "maxBedTempC": 120,
+    "enclosed": false,
+    "extruderType": "Direct Drive",
+    "defaultNozzleMaterial": "Brass",
+    "maxVolumetricFlowBaseline": 27
+  },
+  "filament": {
+    "name": "Bambu PLA-CF",
+    "slug": "bambu-pla-cf",
+    "brand": "Bambu Lab",
+    "materialType": "PLA-CF",
+    "minNozzleTempC": 210,
+    "maxNozzleTempC": 240,
+    "minBedTempC": 45,
+    "maxBedTempC": 65,
+    "volumetricFlowLimitMm3s": 16,
+    "isAbrasive": true,
+    "isHygroscopic": true,
+    "requiresEnclosure": false
+  },
+  "deterministicMath": {
+    "recommendedNozzleTempC": 225,
+    "recommendedBedTempC": 55,
+    "effectiveVolumetricFlowMm3s": 16,
+    "calculatedMaxPrintSpeedMmS": 190,
+    "requiresHardenedNozzleUpgrade": true,
+    "requiresFilamentDryer": true,
+    "enclosureWarning": false
+  },
+  "generatedAt": "2026-12-12T21:50:49.712Z",
+  "compatibilityVerdict": "Requires Upgrade",
+  "heroSummary": "The Prusa MK4S achieves excellent dimensional stability and matte surface finish with Bambu PLA-CF at speeds up to 190 mm/s governed by a 16 mm³/s volumetric flow limit. However, the stock brass nozzle must be upgraded to a Prusa Nextruder ObXidian or hardened steel nozzle to prevent instant bore erosion from abrasive carbon fibers.",
+  "retractionDistanceMm": 0.6,
+  "retractionSpeedMmS": 35,
+  "coolingFanMinPct": 40,
+  "coolingFanMaxPct": 80,
+  "firstLayerSpeedMmS": 30,
+  "bedSurfaceRecommendation": "Textured PEI Spring Steel Sheet (clean with 99% Isopropyl Alcohol, no release agent required)",
+  "slicerTweaks": [
+    "Set Max Volumetric Speed cap to 16 mm³/s in the Filament Settings to automatically safeguard the calculated 190 mm/s limit.",
+    "Adjust Pressure Advance to between 0.036 and 0.042 to compensate for the higher stiffness and reduced elasticity of carbon-filled PLA.",
+    "Select the Arachne wall generator with 'Inner/Outer' wall printing order to minimize carbon fiber seam bumps and improve external dimensional tolerance.",
+    "Enable Wipe While Retracting with a 1.0 mm wipe distance to prevent nozzle oozing and whisker formation on travel moves."
+  ],
+  "troubleshootingMatrix": [
+    {
+      "issue": "Bore degradation and sudden severe over-extrusion",
+      "rootCause": "The abrasive milled carbon fibers rapidly wear out the soft factory brass nozzle within a few hundred grams of printing.",
+      "exactFix": "Install an official Prusa Nextruder ObXidian hardened nozzle or Nextruder hardened steel nozzle assembly."
+    },
+    {
+      "issue": "Intermittent extrusion or heat creep clogs on long prints",
+      "rootCause": "Carbon fibers agglomerating at low extrusion temperatures or excessive heat retention in the melt zone during slow feature transitions.",
+      "exactFix": "Raise hotend printing temperature to 230°C and maintain minimum volumetric flow above 4 mm³/s to keep material moving through the melt zone."
+    },
+    {
+      "issue": "Weak interlayer bonding and perimeter delamination",
+      "rootCause": "Excessive part cooling from the redesigned MK4S high-performance fan cooling the composite layer too quickly.",
+      "exactFix": "Cap the Maximum Fan Speed threshold at 75-80% and raise nozzle temperature to 230°C-235°C for enhanced fiber-to-matrix fusion."
+    }
+  ],
+  "faq": [
+    {
+      "question": "Can I test print Bambu PLA-CF with the stock MK4S brass nozzle for just one small model?",
+      "answer": "It is strongly discouraged; carbon fibers act like miniature files and will visibly widen and misshape a 0.4mm brass aperture in under 50 grams of extrusion, ruining your nozzle for subsequent prints."
+    },
+    {
+      "question": "Do I need to enclose the Prusa MK4S when running PLA-CF?",
+      "answer": "No, PLA-CF experiences minimal thermal contraction and does not require an enclosure; printing inside a closed chamber may actually raise ambient temps above PLA glass transition (55°C) and cause heat creep."
+    },
+    {
+      "question": "Can I reliably print Bambu PLA-CF through a 0.4mm nozzle or should I upgrade to 0.6mm?",
+      "answer": "Bambu uses finely milled chopped carbon fibers designed to pass through 0.4mm hardened nozzles without clogging, though a 0.6mm hardened nozzle allows higher volumetric throughput and zero clog risk."
+    },
+    {
+      "question": "Why is Bambu PLA-CF stringing despite aggressive retraction settings?",
+      "answer": "PLA-CF is hygroscopic and absorbs moisture into the fiber-polymer matrix within 24-48 hours; dry the spool in a filament dryer at 50°C for 6 to 8 hours before printing."
+    }
+  ]
+}

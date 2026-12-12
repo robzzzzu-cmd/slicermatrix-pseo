@@ -1,0 +1,88 @@
+{
+  "slug": "prusa-mk4s-overture-rock-pla-settings",
+  "status": "completed",
+  "printer": {
+    "name": "Prusa MK4S",
+    "slug": "prusa-mk4s",
+    "vendor": "Prusa Research",
+    "maxNozzleTempC": 290,
+    "maxBedTempC": 120,
+    "enclosed": false,
+    "extruderType": "Direct Drive",
+    "defaultNozzleMaterial": "Brass",
+    "maxVolumetricFlowBaseline": 27
+  },
+  "filament": {
+    "name": "Overture Rock PLA",
+    "slug": "overture-rock-pla",
+    "brand": "Overture",
+    "materialType": "Matte PLA",
+    "minNozzleTempC": 195,
+    "maxNozzleTempC": 220,
+    "minBedTempC": 50,
+    "maxBedTempC": 60,
+    "volumetricFlowLimitMm3s": 16,
+    "isAbrasive": true,
+    "isHygroscopic": false,
+    "requiresEnclosure": false
+  },
+  "deterministicMath": {
+    "recommendedNozzleTempC": 208,
+    "recommendedBedTempC": 55,
+    "effectiveVolumetricFlowMm3s": 16,
+    "calculatedMaxPrintSpeedMmS": 190,
+    "requiresHardenedNozzleUpgrade": true,
+    "requiresFilamentDryer": false,
+    "enclosureWarning": false
+  },
+  "generatedAt": "2026-12-12T22:01:55.805Z",
+  "compatibilityVerdict": "Requires Upgrade",
+  "heroSummary": "The Prusa MK4S delivers outstanding results with Overture Rock PLA up to a calculated safe speed of 190 mm/s supported by an effective volumetric flow rate of 16 mm³/s. However, because the mineral rock particulates are abrasive, you must upgrade the stock brass Nextruder nozzle to a hardened steel or ObXidian nozzle to prevent rapid bore erosion.",
+  "retractionDistanceMm": 0.8,
+  "retractionSpeedMmS": 35,
+  "coolingFanMinPct": 80,
+  "coolingFanMaxPct": 100,
+  "firstLayerSpeedMmS": 30,
+  "bedSurfaceRecommendation": "Textured PEI Sheet (Clean with 99% IPA, no adhesive required)",
+  "slicerTweaks": [
+    "Cap Max Volumetric Speed at 16 mm³/s in the Filament settings to prevent under-extrusion at top MK4S printing speeds.",
+    "Set Pressure Advance to 0.038 s in OrcaSlicer to sharpen corners and prevent material bulges characteristic of particle-filled PLA blends.",
+    "Increase default nozzle temperature by 5°C to 213°C if installing a standard hardened steel nozzle to compensate for lower thermal conductivity relative to brass.",
+    "Enable Scarf Joint Seam or set Seam Position to Aligned with a 0.2mm wipe distance to cleanly conceal seams within the matte textured finish."
+  ],
+  "troubleshootingMatrix": [
+    {
+      "issue": "Gradual over-extrusion and blown-out line widths over extended printing",
+      "rootCause": "The abrasive mineral additives in Rock PLA have worn down the stock brass Nextruder nozzle orifice.",
+      "exactFix": "Install a 0.4mm Prusa Nextruder Hardened Steel or ObXidian nozzle and re-run Loadcell first layer calibration."
+    },
+    {
+      "issue": "Intermittent partial clogs and clicking extruder during rapid infill sections",
+      "rootCause": "Particulate accumulation in the nozzle orifice when exceeding the melt capacity of filled PLA at high speeds.",
+      "exactFix": "Lower maximum volumetric flow to 14 mm³/s and raise nozzle temperature to 215°C to decrease melt viscosity."
+    },
+    {
+      "issue": "Brittle layer bonding or parts shearing easily along layer lines",
+      "rootCause": "Excessive part cooling or printing below the effective melting threshold for mineral-filled PLA.",
+      "exactFix": "Reduce maximum part cooling fan from 100% to 70% and increase hotend temperature to 215°C."
+    }
+  ],
+  "faq": [
+    {
+      "question": "Can I print Overture Rock PLA using the stock brass nozzle on my MK4S?",
+      "answer": "You can print short test pieces, but the mineral fillers act as abrasives that will enlarge and deform a brass nozzle within 200–500 grams of printing. Upgrading to a hardened steel or Nextruder ObXidian nozzle is required for production."
+    },
+    {
+      "question": "Does Overture Rock PLA require an enclosure on the Prusa MK4S?",
+      "answer": "No, Overture Rock PLA is a PLA-based composite that does not warp easily, so printing on an open-frame MK4S at standard room temperature is ideal."
+    },
+    {
+      "question": "Will a 0.4mm nozzle clog frequently with Rock PLA?",
+      "answer": "A standard 0.4mm hardened nozzle works reliably if proper flow temperatures are maintained, but for zero-risk high-throughput printing, a 0.6mm hardened nozzle offers superior reliability with particle-filled filaments."
+    },
+    {
+      "question": "Which build sheet works best for Overture Rock PLA on the MK4S?",
+      "answer": "The Prusa Textured PEI sheet provides optimal mechanical adhesion and naturally complements the stone-like matte texture without requiring glue stick or release agents."
+    }
+  ]
+}
