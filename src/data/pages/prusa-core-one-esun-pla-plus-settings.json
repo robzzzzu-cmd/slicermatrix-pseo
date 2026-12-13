@@ -1,0 +1,88 @@
+{
+  "slug": "prusa-core-one-esun-pla-plus-settings",
+  "status": "completed",
+  "printer": {
+    "name": "Prusa CORE One",
+    "slug": "prusa-core-one",
+    "vendor": "Prusa Research",
+    "maxNozzleTempC": 290,
+    "maxBedTempC": 120,
+    "enclosed": true,
+    "extruderType": "Direct Drive",
+    "defaultNozzleMaterial": "Brass",
+    "maxVolumetricFlowBaseline": 28
+  },
+  "filament": {
+    "name": "eSUN PLA+",
+    "slug": "esun-pla-plus",
+    "brand": "eSUN",
+    "materialType": "PLA+",
+    "minNozzleTempC": 205,
+    "maxNozzleTempC": 225,
+    "minBedTempC": 55,
+    "maxBedTempC": 65,
+    "volumetricFlowLimitMm3s": 22,
+    "isAbrasive": false,
+    "isHygroscopic": false,
+    "requiresEnclosure": false
+  },
+  "deterministicMath": {
+    "recommendedNozzleTempC": 215,
+    "recommendedBedTempC": 60,
+    "effectiveVolumetricFlowMm3s": 22,
+    "calculatedMaxPrintSpeedMmS": 262,
+    "requiresHardenedNozzleUpgrade": false,
+    "requiresFilamentDryer": false,
+    "enclosureWarning": false
+  },
+  "generatedAt": "2026-12-13T21:13:11.810Z",
+  "compatibilityVerdict": "Optimal Match",
+  "heroSummary": "The Prusa CORE One handles eSUN PLA+ exceptionally well straight out of the box, reaching safe speeds up to 262 mm/s backed by a 22 mm³/s max volumetric flow rate. As an enclosed CoreXY printer running non-abrasive PLA+, it requires no nozzle upgrades, but the chamber door or top vents should remain cracked to avoid heat creep.",
+  "retractionDistanceMm": 0.5,
+  "retractionSpeedMmS": 35,
+  "coolingFanMinPct": 80,
+  "coolingFanMaxPct": 100,
+  "firstLayerSpeedMmS": 40,
+  "bedSurfaceRecommendation": "Smooth PEI Sheet or Textured PEI Sheet (Clean with 99% IPA, no glue stick required)",
+  "slicerTweaks": [
+    "Set Maximum Volumetric Speed to 22 mm³/s under Filament Settings > Basic Information to prevent underextrusion at high speeds.",
+    "Configure Retraction Length to 0.5 mm and Retraction Speed to 35 mm/s in Extruder settings to leverage the Nextruder direct drive system without stringing.",
+    "Enable Chamber Temperature limit or set exhaust fan override to keep internal ambient below 35°C to eliminate heat creep in the enclosed frame.",
+    "Set Pressure Advance to 0.038 s in OrcaSlicer filament overrides as an optimal baseline for eSUN PLA+ on the Nextruder."
+  ],
+  "troubleshootingMatrix": [
+    {
+      "issue": "Extruder clicking and heat creep clogging during long prints",
+      "rootCause": "Enclosed chamber traps ambient heat, softening PLA+ in the cold side of the Nextruder break before reaching the heater block.",
+      "exactFix": "Open the front door slightly or crack open the top cover vents, and ensure the chamber circulation fan is running."
+    },
+    {
+      "issue": "Corner lifting and warping on large footprint prints",
+      "rootCause": "Overcooling the first few layers or insufficient bed temperature preventing proper molecular bonding with the PEI surface.",
+      "exactFix": "Increase bed temperature to 65°C for the first layer, drop cooling fan to 0% for the first 3 layers, and thoroughly wash the PEI sheet with dish soap and warm water."
+    },
+    {
+      "issue": "Fine wispy stringing across travel moves",
+      "rootCause": "Excess nozzle temperature combined with travel moves crossing open perimeters without retraction wipe.",
+      "exactFix": "Reduce nozzle printing temperature from 225°C to 210-215°C and enable 'Wipe while retracting' with a 2 mm wipe distance in OrcaSlicer."
+    }
+  ],
+  "faq": [
+    {
+      "question": "Should I print eSUN PLA+ with the Prusa CORE One door fully closed?",
+      "answer": "No. While the Prusa CORE One has active ventilation features, keeping the door ajar or top vents open is strongly recommended for PLA+ to avoid heat creep jams caused by elevated chamber temperatures."
+    },
+    {
+      "question": "Does eSUN PLA+ require a hardened steel nozzle on the Prusa CORE One?",
+      "answer": "No. eSUN PLA+ contains impact modifiers rather than abrasive particles (like carbon fiber or glow pigments), making the stock brass Nextruder nozzle fully compatible without excessive wear."
+    },
+    {
+      "question": "What is the maximum reliable volumetric flow rate for eSUN PLA+ on this machine?",
+      "answer": "A safe ceiling is 22 mm³/s with the standard Nextruder heater block at 215°C-220°C, which permits print speeds up to approximately 262 mm/s at 0.2mm layer height and 0.42mm line width."
+    },
+    {
+      "question": "Is glue stick necessary on the Prusa CORE One PEI sheet for PLA+?",
+      "answer": "No, glue stick is unnecessary. Clean the smooth or textured PEI sheet with warm dish soap water followed by 99% Isopropyl Alcohol for maximum adhesion and easy part release once cooled."
+    }
+  ]
+}

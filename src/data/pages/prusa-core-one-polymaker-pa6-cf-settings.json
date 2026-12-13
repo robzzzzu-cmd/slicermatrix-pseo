@@ -1,0 +1,88 @@
+{
+  "slug": "prusa-core-one-polymaker-pa6-cf-settings",
+  "status": "completed",
+  "printer": {
+    "name": "Prusa CORE One",
+    "slug": "prusa-core-one",
+    "vendor": "Prusa Research",
+    "maxNozzleTempC": 290,
+    "maxBedTempC": 120,
+    "enclosed": true,
+    "extruderType": "Direct Drive",
+    "defaultNozzleMaterial": "Brass",
+    "maxVolumetricFlowBaseline": 28
+  },
+  "filament": {
+    "name": "Polymaker PA6-CF",
+    "slug": "polymaker-pa6-cf",
+    "brand": "Polymaker",
+    "materialType": "PA6-CF",
+    "minNozzleTempC": 280,
+    "maxNozzleTempC": 300,
+    "minBedTempC": 40,
+    "maxBedTempC": 50,
+    "volumetricFlowLimitMm3s": 11,
+    "isAbrasive": true,
+    "isHygroscopic": true,
+    "requiresEnclosure": true
+  },
+  "deterministicMath": {
+    "recommendedNozzleTempC": 290,
+    "recommendedBedTempC": 45,
+    "effectiveVolumetricFlowMm3s": 11,
+    "calculatedMaxPrintSpeedMmS": 131,
+    "requiresHardenedNozzleUpgrade": true,
+    "requiresFilamentDryer": true,
+    "enclosureWarning": false
+  },
+  "generatedAt": "2026-12-13T21:15:49.296Z",
+  "compatibilityVerdict": "Requires Upgrade",
+  "heroSummary": "The Prusa CORE One requires a hardened steel or ObXidian nozzle upgrade to prevent immediate wear from abrasive Polymaker PA6-CF, which caps at 131 mm/s based on an 11 mm³/s maximum volumetric flow rate. Thanks to the integrated CORE One enclosure, ambient thermal stability is easily maintained while running the hotend at its 290°C limit.",
+  "retractionDistanceMm": 0.8,
+  "retractionSpeedMmS": 35,
+  "coolingFanMinPct": 0,
+  "coolingFanMaxPct": 20,
+  "firstLayerSpeedMmS": 30,
+  "bedSurfaceRecommendation": "Prusa Satin or Textured PEI Sheet with PVA glue stick or Magigoo PA release agent",
+  "slicerTweaks": [
+    "Cap the Max Volumetric Speed at 11 mm³/s within the Filament Profile to prevent extrusion failure at higher travel speeds.",
+    "Set Hotend Temperature to 290°C and Bed Temperature to 45°C across all layers to ensure complete melting and avoid crystallization warpage.",
+    "Reduce Part Cooling Fan to 0% for standard features and limit peak cooling to 20% exclusively for overhangs to preserve interlayer bonding.",
+    "Enable 'Avoid Crossing Walls' and configure a 0.2 mm spiral Z-hop in the Extruder tab to prevent abrasive nozzle dragging against internal perimeters."
+  ],
+  "troubleshootingMatrix": [
+    {
+      "issue": "Extrusion sputtering, oozing, and fuzzy wall surface finish",
+      "rootCause": "Polymaker PA6-CF has absorbed ambient moisture, converting water to steam within the 290°C melt zone.",
+      "exactFix": "Dry the filament spool in a forced-air desiccant dryer at 80°C for 8 to 12 hours and print directly from an active drybox."
+    },
+    {
+      "issue": "Progressive under-extrusion and loss of dimensional accuracy over time",
+      "rootCause": "Carbon fiber abrasive wear has expanded and deformed the stock brass nozzle internal geometry.",
+      "exactFix": "Upgrade the toolhead with a 0.4mm or 0.6mm Prusa Nextruder Hardened Steel or ObXidian nozzle."
+    },
+    {
+      "issue": "Corner lift and base warpage, or PEI surface tearing during part extraction",
+      "rootCause": "Thermal contraction shear forces or direct adhesion fusion between nylon polymer and bare PEI coating.",
+      "exactFix": "Apply a uniform coating of Magigoo PA or PVA glue stick as an interface layer, and allow the bed to cool below 30°C before removal."
+    }
+  ],
+  "faq": [
+    {
+      "question": "Can I print Polymaker PA6-CF with the stock brass nozzle on the Prusa CORE One?",
+      "answer": "No. The carbon fibers will erode the stock brass nozzle orifice within a few hundred grams of printing; an ObXidian or hardened steel Nextruder nozzle upgrade is required."
+    },
+    {
+      "question": "Why is the recommended bed temperature set to only 45°C for a nylon material?",
+      "answer": "Polymaker engineered PA6-CF with specific crystallization modifiers that maximize adhesion and minimize thermal warping at lower temperatures between 40°C and 50°C."
+    },
+    {
+      "question": "Does the Prusa CORE One enclosure need to be preheated for PA6-CF?",
+      "answer": "While active chamber heating is not mandatory, keeping the enclosure door and top lid sealed during the entire print prevents drafts that induce interlayer cracking."
+    },
+    {
+      "question": "Can I print PA6-CF using the internal CORE One spool holder without a drybox?",
+      "answer": "No. PA6 nylon absorbs atmospheric moisture within 1 to 2 hours, so the filament must be fed via reverse-Bowden from an active heated drybox below 15% RH."
+    }
+  ]
+}

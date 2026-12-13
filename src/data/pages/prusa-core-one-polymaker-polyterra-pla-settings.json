@@ -1,0 +1,88 @@
+{
+  "slug": "prusa-core-one-polymaker-polyterra-pla-settings",
+  "status": "completed",
+  "printer": {
+    "name": "Prusa CORE One",
+    "slug": "prusa-core-one",
+    "vendor": "Prusa Research",
+    "maxNozzleTempC": 290,
+    "maxBedTempC": 120,
+    "enclosed": true,
+    "extruderType": "Direct Drive",
+    "defaultNozzleMaterial": "Brass",
+    "maxVolumetricFlowBaseline": 28
+  },
+  "filament": {
+    "name": "Polymaker PolyTerra PLA",
+    "slug": "polymaker-polyterra-pla",
+    "brand": "Polymaker",
+    "materialType": "PLA",
+    "minNozzleTempC": 195,
+    "maxNozzleTempC": 225,
+    "minBedTempC": 50,
+    "maxBedTempC": 60,
+    "volumetricFlowLimitMm3s": 21,
+    "isAbrasive": false,
+    "isHygroscopic": false,
+    "requiresEnclosure": false
+  },
+  "deterministicMath": {
+    "recommendedNozzleTempC": 210,
+    "recommendedBedTempC": 55,
+    "effectiveVolumetricFlowMm3s": 21,
+    "calculatedMaxPrintSpeedMmS": 250,
+    "requiresHardenedNozzleUpgrade": false,
+    "requiresFilamentDryer": false,
+    "enclosureWarning": false
+  },
+  "generatedAt": "2026-12-13T21:12:59.002Z",
+  "compatibilityVerdict": "Optimal Match",
+  "heroSummary": "The Prusa CORE One handles Polymaker PolyTerra PLA exceptionally well out of the box, achieving print speeds up to 250 mm/s at its safe maximum volumetric flow limit of 21 mm³/s. Standard brass nozzles are fully compatible, but keeping the top door or chamber vented during long prints is recommended to avoid heat creep with PLA.",
+  "retractionDistanceMm": 0.6,
+  "retractionSpeedMmS": 35,
+  "coolingFanMinPct": 80,
+  "coolingFanMaxPct": 100,
+  "firstLayerSpeedMmS": 40,
+  "bedSurfaceRecommendation": "Smooth PEI or Satin PEI Sheet (Clean with Isopropyl Alcohol, no adhesive required)",
+  "slicerTweaks": [
+    "Cap the Max Volumetric Speed at 21 mm³/s in the Filament settings to prevent under-extrusion at high print speeds.",
+    "Set Chamber Fan to 100% or open top lid vent to maintain chamber temperatures below 35°C and prevent PLA heat creep in the enclosed CoreXY frame.",
+    "Set outer wall speed to 150 mm/s and inner wall speed to 250 mm/s to preserve PolyTerra's uniform matte surface finish.",
+    "Tune Pressure Advance to 0.032s to minimize seam bulging and corner over-extrusion on the Nextruder direct drive system."
+  ],
+  "troubleshootingMatrix": [
+    {
+      "issue": "Extruder clicking and clogs during extended print jobs",
+      "rootCause": "Heat creep caused by heat buildup inside the enclosed CORE One chamber softening low-Tg PLA in the heatbreak.",
+      "exactFix": "Keep the chamber door cracked open or vent the top cover, and ensure the chamber exhaust fan runs at 100%."
+    },
+    {
+      "issue": "Stringing and fuzzy wisps across travel paths",
+      "rootCause": "PolyTerra PLA has high bio-filler content, which absorbs ambient moisture readily and leads to oozing under standard retraction.",
+      "exactFix": "Dry spool at 45°C for 4 hours, reduce nozzle temperature to 205°C, and enable Wipe on Loop with 1mm wipe distance."
+    },
+    {
+      "issue": "Rough or inconsistent matte sheen on perimeter walls",
+      "rootCause": "Varying printing speeds causing localized cooling and thermal variations on the matte polymer matrix.",
+      "exactFix": "Standardize Outer Wall Speed to a fixed 120 mm/s in OrcaSlicer to ensure uniform thermal laydown and homogenous surface sheen."
+    }
+  ],
+  "faq": [
+    {
+      "question": "Does Polymaker PolyTerra PLA require a hardened steel nozzle on the Prusa CORE One?",
+      "answer": "No. Despite having organic mineral fillers, PolyTerra PLA is non-abrasive and can safely be extruded through the stock brass Nextruder nozzle indefinitely."
+    },
+    {
+      "question": "Should I print with the Prusa CORE One chamber door fully closed?",
+      "answer": "No. Printing PLA inside a sealed enclosure often pushes ambient temperatures above 35-40°C, risking heat creep jams. Keep the door vented or top lid cracked."
+    },
+    {
+      "question": "What max volumetric flow rate can I safely sustain with this filament?",
+      "answer": "Set OrcaSlicer's Max Volumetric Speed to 21 mm³/s, which supports safe linear speeds of up to 250 mm/s at a 0.2mm layer height and 0.42mm extrusion width."
+    },
+    {
+      "question": "Do I need glue stick on the Prusa Smooth PEI sheet for PolyTerra PLA?",
+      "answer": "No. PolyTerra releases cleanly from smooth and satin PEI once the bed cools below 35°C. Clean the bed surface with 99% IPA before starting the print."
+    }
+  ]
+}

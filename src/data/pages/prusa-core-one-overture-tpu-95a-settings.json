@@ -1,0 +1,88 @@
+{
+  "slug": "prusa-core-one-overture-tpu-95a-settings",
+  "status": "completed",
+  "printer": {
+    "name": "Prusa CORE One",
+    "slug": "prusa-core-one",
+    "vendor": "Prusa Research",
+    "maxNozzleTempC": 290,
+    "maxBedTempC": 120,
+    "enclosed": true,
+    "extruderType": "Direct Drive",
+    "defaultNozzleMaterial": "Brass",
+    "maxVolumetricFlowBaseline": 28
+  },
+  "filament": {
+    "name": "Overture TPU 95A",
+    "slug": "overture-tpu-95a",
+    "brand": "Overture",
+    "materialType": "TPU",
+    "minNozzleTempC": 215,
+    "maxNozzleTempC": 235,
+    "minBedTempC": 40,
+    "maxBedTempC": 60,
+    "volumetricFlowLimitMm3s": 4.5,
+    "isAbrasive": false,
+    "isHygroscopic": true,
+    "requiresEnclosure": false
+  },
+  "deterministicMath": {
+    "recommendedNozzleTempC": 225,
+    "recommendedBedTempC": 50,
+    "effectiveVolumetricFlowMm3s": 4.5,
+    "calculatedMaxPrintSpeedMmS": 54,
+    "requiresHardenedNozzleUpgrade": false,
+    "requiresFilamentDryer": true,
+    "enclosureWarning": false
+  },
+  "generatedAt": "2026-12-13T21:14:20.144Z",
+  "compatibilityVerdict": "Optimal Match",
+  "heroSummary": "The Prusa CORE One handles Overture TPU 95A reliably out of the box using its stock brass nozzle at a calculated safe max print speed of 54 mm/s constrained by a 4.5 mm³/s volumetric limit. Ensure active enclosure ventilation or crack the top door to avoid heat creep and over-softening the flexible filament before it reaches the melt zone.",
+  "retractionDistanceMm": 0.8,
+  "retractionSpeedMmS": 30,
+  "coolingFanMinPct": 40,
+  "coolingFanMaxPct": 80,
+  "firstLayerSpeedMmS": 25,
+  "bedSurfaceRecommendation": "Textured PEI Sheet with a thin layer of PVA glue stick as a release agent",
+  "slicerTweaks": [
+    "Cap Maximum Volumetric Speed at 4.5 mm³/s in the Filament Settings to automatically restrict high-speed linear moves and avoid extruder buckle.",
+    "Enable 'Wipe while retracting' and set 'Wipe distance' to 2.0 mm to clean the nozzle tip and reduce TPU oozing during travel moves.",
+    "Set 'Avoid crossing walls' (combing) to Max detour length 0 (always active) to keep ooze travels inside the infill boundary.",
+    "Disable 'Reduce infill retraction' and enforce retractions on all layer changes to prevent stringy surface zits."
+  ],
+  "troubleshootingMatrix": [
+    {
+      "issue": "Filament wrapping around Nextruder drive gears / Jamming above heatbreak",
+      "rootCause": "Excessive backpressure from printing beyond the 4.5 mm³/s volumetric limit or excessive idler tension compressing flexible TPU out of round.",
+      "exactFix": "Loosen the Nextruder idler tension screw so it gently grips the filament without deforming it, and enforce a 50 mm/s outer perimeter cap."
+    },
+    {
+      "issue": "Severe stringing and fine cobwebbing across open travels",
+      "rootCause": "Moisture absorption causing explosive steam micro-bubbles, combined with lack of direct-drive retraction tuning.",
+      "exactFix": "Dry Overture TPU at 55°C for 6 to 8 hours prior to printing, and set retraction distance to 0.8 mm at 30 mm/s."
+    },
+    {
+      "issue": "Bed adhesion is too strong, risking tearing the PEI sheet coating",
+      "rootCause": "Polyurethane chemically fuses to bare hot PEI surfaces when heated above 50°C.",
+      "exactFix": "Apply a uniform coat of PVA glue stick or window cleaner to serve as a sacrificial release interface, and let the bed cool to 25°C before part removal."
+    }
+  ],
+  "faq": [
+    {
+      "question": "Can I print Overture TPU 95A with the chamber fully closed on the CORE One?",
+      "answer": "It is recommended to vent the top cover or leave the front door slightly open. TPU softens at low temperatures, and prolonged enclosed ambient heat can induce heat creep along the Nextruder path."
+    },
+    {
+      "question": "Why is the print speed capped at 54 mm/s instead of CoreXY standard speeds?",
+      "answer": "TPU 95A has high melt viscosity and elastic compression; pushing past 4.5 mm³/s causes the filament to buckle sideways rather than flow through the nozzle orifice."
+    },
+    {
+      "question": "Do I need to upgrade to an ObXidian or hardened nozzle for Overture TPU 95A?",
+      "answer": "No, non-filled Overture TPU 95A is completely non-abrasive, making the stock brass Nextruder nozzle ideal due to its superior thermal conductivity."
+    },
+    {
+      "question": "How do I safely remove TPU prints from the Prusa textured PEI sheet without damage?",
+      "answer": "Never pull directly when warm. Allow the sheet to cool completely to room temperature, flex the spring steel plate slightly, and if stuck, apply drops of 99% isopropyl alcohol around the edges to break surface tension."
+    }
+  ]
+}

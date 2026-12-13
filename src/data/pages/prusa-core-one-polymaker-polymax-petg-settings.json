@@ -1,0 +1,88 @@
+{
+  "slug": "prusa-core-one-polymaker-polymax-petg-settings",
+  "status": "completed",
+  "printer": {
+    "name": "Prusa CORE One",
+    "slug": "prusa-core-one",
+    "vendor": "Prusa Research",
+    "maxNozzleTempC": 290,
+    "maxBedTempC": 120,
+    "enclosed": true,
+    "extruderType": "Direct Drive",
+    "defaultNozzleMaterial": "Brass",
+    "maxVolumetricFlowBaseline": 28
+  },
+  "filament": {
+    "name": "Polymaker PolyMax PETG",
+    "slug": "polymaker-polymax-petg",
+    "brand": "Polymaker",
+    "materialType": "PETG",
+    "minNozzleTempC": 235,
+    "maxNozzleTempC": 250,
+    "minBedTempC": 70,
+    "maxBedTempC": 80,
+    "volumetricFlowLimitMm3s": 14,
+    "isAbrasive": false,
+    "isHygroscopic": true,
+    "requiresEnclosure": false
+  },
+  "deterministicMath": {
+    "recommendedNozzleTempC": 243,
+    "recommendedBedTempC": 75,
+    "effectiveVolumetricFlowMm3s": 14,
+    "calculatedMaxPrintSpeedMmS": 167,
+    "requiresHardenedNozzleUpgrade": false,
+    "requiresFilamentDryer": true,
+    "enclosureWarning": false
+  },
+  "generatedAt": "2026-12-13T21:19:30.549Z",
+  "compatibilityVerdict": "Optimal Match",
+  "heroSummary": "The Prusa CORE One handles Polymaker PolyMax PETG out of the box with exceptional layer bonding and dimensional accuracy, achieving safe maximum speeds of up to 167 mm/s capped at a 14 mm³/s volumetric flow limit. Thanks to the fully enclosed chamber and direct-drive Nextruder architecture, no hardware modifications or hardened nozzles are required for this non-abrasive setup.",
+  "retractionDistanceMm": 0.6,
+  "retractionSpeedMmS": 35,
+  "coolingFanMinPct": 30,
+  "coolingFanMaxPct": 60,
+  "firstLayerSpeedMmS": 30,
+  "bedSurfaceRecommendation": "Textured PEI Plate or Satin Powder-Coated Plate (use PVA glue stick if printing on Smooth PEI as a release agent)",
+  "slicerTweaks": [
+    "Set Max Volumetric Speed to 14 mm³/s in OrcaSlicer filament settings to prevent under-extrusion when printing at top feedrates.",
+    "Enable Wipe While Retracting (1.0 mm) and set Retraction Length to 0.6 mm at 35 mm/s to eliminate PETG oozing and stringing on the Nextruder.",
+    "Configure Part Cooling Fan to 0% for the first 3 layers, ramping up to 30% baseline and 60% for overhangs shorter than 20 seconds.",
+    "Adjust Pressure Advance to approximately 0.042 s (fine-tune via built-in OrcaSlicer PA tower) to ensure crisp corners without corner bulging."
+  ],
+  "troubleshootingMatrix": [
+    {
+      "issue": "Stringing and fine cobwebs across open travels",
+      "rootCause": "PolyMax PETG is hygroscopic and retains moisture, combined with heat creep inside the chamber or unoptimized travel z-hop.",
+      "exactFix": "Dry the spool at 65°C for 6 hours; in OrcaSlicer, enable 'Avoid Crossing Walls' and verify retraction is 0.6 mm with 1.0 mm wipe."
+    },
+    {
+      "issue": "First layer tearing or PEI surface damage upon removal",
+      "rootCause": "PETG bonds aggressively to smooth PEI surfaces, causing micro-welding when pulled cold.",
+      "exactFix": "Switch to a textured or satin PEI sheet, or apply a thin layer of PVA glue stick as a sacrificial release agent, and let the bed cool below 35°C before removing parts."
+    },
+    {
+      "issue": "Brittle layer adhesion or matte surface transitions at high speeds",
+      "rootCause": "Extruder exceeded the 14 mm³/s volumetric melt capacity or the chamber fan overcooled the extruded plastic.",
+      "exactFix": "Enforce the 14 mm³/s max volumetric limit in OrcaSlicer, keep the chamber doors closed, and increase nozzle temperature to 245°C."
+    }
+  ],
+  "faq": [
+    {
+      "question": "Do I need to keep the Prusa CORE One door open when printing PolyMax PETG?",
+      "answer": "No, you can keep the door closed. PolyMax PETG benefits from stable ambient temperatures around 35-45°C to minimize internal stress, but ensure chamber fans maintain appropriate circulation to avoid heat creep."
+    },
+    {
+      "question": "Can I use the stock brass nozzle on the Prusa CORE One for PolyMax PETG?",
+      "answer": "Yes, Polymaker PolyMax PETG contains impact modifiers rather than abrasive fibers (like carbon or glass), making it 100% safe to print on standard brass nozzles without premature wear."
+    },
+    {
+      "question": "Why is my print speed capped at 167 mm/s if the CORE One can move faster?",
+      "answer": "At a standard 0.4 mm line width and 0.2 mm layer height, 167 mm/s corresponds exactly to the 14 mm³/s maximum volumetric flow rate that the hotend can reliably melt while maintaining structural ductility."
+    },
+    {
+      "question": "Does PolyMax PETG require active drying before printing?",
+      "answer": "Yes, PolyMax PETG is moderately hygroscopic. Even when new, moisture can cause severe stringing and reduced impact resistance; dry the filament at 65°C for 4 to 6 hours before critical prints."
+    }
+  ]
+}

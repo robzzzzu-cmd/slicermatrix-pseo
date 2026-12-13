@@ -1,0 +1,88 @@
+{
+  "slug": "prusa-mk4s-bambu-asa-cf-settings",
+  "status": "completed",
+  "printer": {
+    "name": "Prusa MK4S",
+    "slug": "prusa-mk4s",
+    "vendor": "Prusa Research",
+    "maxNozzleTempC": 290,
+    "maxBedTempC": 120,
+    "enclosed": false,
+    "extruderType": "Direct Drive",
+    "defaultNozzleMaterial": "Brass",
+    "maxVolumetricFlowBaseline": 27
+  },
+  "filament": {
+    "name": "Bambu ASA-CF",
+    "slug": "bambu-asa-cf",
+    "brand": "Bambu Lab",
+    "materialType": "ASA-CF",
+    "minNozzleTempC": 255,
+    "maxNozzleTempC": 280,
+    "minBedTempC": 90,
+    "maxBedTempC": 105,
+    "volumetricFlowLimitMm3s": 15,
+    "isAbrasive": true,
+    "isHygroscopic": true,
+    "requiresEnclosure": true
+  },
+  "deterministicMath": {
+    "recommendedNozzleTempC": 268,
+    "recommendedBedTempC": 98,
+    "effectiveVolumetricFlowMm3s": 15,
+    "calculatedMaxPrintSpeedMmS": 179,
+    "requiresHardenedNozzleUpgrade": true,
+    "requiresFilamentDryer": true,
+    "enclosureWarning": true
+  },
+  "generatedAt": "2026-12-13T21:07:33.206Z",
+  "compatibilityVerdict": "Requires Upgrade",
+  "heroSummary": "The Prusa MK4S can achieve reliable Bambu ASA-CF printing at speeds up to 179 mm/s capped at a 15 mm³/s volumetric flow limit. However, successful printing requires swapping the stock brass nozzle for a hardened steel Nextruder nozzle to combat abrasive wear, alongside an enclosure to prevent warping.",
+  "retractionDistanceMm": 0.6,
+  "retractionSpeedMmS": 35,
+  "coolingFanMinPct": 0,
+  "coolingFanMaxPct": 20,
+  "firstLayerSpeedMmS": 30,
+  "bedSurfaceRecommendation": "Satin or Textured Powder-Coated PEI Sheet with PVA glue stick or Magigoo release agent",
+  "slicerTweaks": [
+    "Cap Maximum Volumetric Speed at 15 mm³/s under Filament Settings to prevent extruder skipping and severe underextrusion at high feedrates.",
+    "Configure Part Cooling Fan threshold to 0% minimum and 20% maximum, disabling fan completely for the first 4 layers to maximize layer welding.",
+    "Increase Extrusion Width for perimeters to 0.45 mm to ensure proper carbon fiber matrix packing and improved tensile strength.",
+    "Enable a 6 mm outer brim and turn on Draft Shield mode in OrcaSlicer to buffer against drafts on the open-frame chassis."
+  ],
+  "troubleshootingMatrix": [
+    {
+      "issue": "Corner warping and bed detachment",
+      "rootCause": "High thermal contraction of ASA combined with cold ambient drafts on the open-frame MK4S bed.",
+      "exactFix": "Apply Magigoo or PVA glue to the textured sheet, raise bed temperature to 100°C, and enclose the printer or enable a multi-layer tall brim."
+    },
+    {
+      "issue": "Bore erosion and inconsistent extrusion width",
+      "rootCause": "Abrasive carbon fiber fragments eroding the factory-installed brass Nextruder nozzle within 200-500g of printing.",
+      "exactFix": "Install an authentic Prusa Nextruder Hardened Steel or E3D ObXidian nozzle and re-run First Layer Calibration."
+    },
+    {
+      "issue": "Layer splitting (delamination) along the Z-axis",
+      "rootCause": "Excessive part cooling or insufficient hotend temperature causing inadequate polymer chain interdiffusion.",
+      "exactFix": "Increase hotend temperature to 270°C, lower max fan speed to 10%, and reduce outer wall speed to 120 mm/s."
+    }
+  ],
+  "faq": [
+    {
+      "question": "Can I print Bambu ASA-CF on a stock Prusa MK4S out of the box?",
+      "answer": "No, printing with the stock brass nozzle will rapidly erode the orifice, ruining dimensional accuracy. You must upgrade to a hardened steel or ObXidian Nextruder nozzle first."
+    },
+    {
+      "question": "Is an enclosure strictly necessary for Bambu ASA-CF on the MK4S?",
+      "answer": "While very small functional parts can print using an OrcaSlicer draft shield, larger structural parts require an enclosed chamber (approx. 40-50°C) to prevent severe warping and layer separation."
+    },
+    {
+      "question": "What drying parameters should I use for Bambu ASA-CF?",
+      "answer": "Dry the spool in a dedicated filament dryer at 75°C to 80°C for 8 to 12 hours prior to printing to prevent voids and steam-induced brittleness."
+    },
+    {
+      "question": "Which Prusa build sheet offers the best release for ASA-CF?",
+      "answer": "The Prusa Textured or Satin powder-coated PEI sheet is recommended. Always apply a thin interface layer like glue stick to prevent aggressive chemical bonding that can tear the PEI film."
+    }
+  ]
+}

@@ -1,0 +1,88 @@
+{
+  "slug": "prusa-core-one-polymaker-polylite-petg-settings",
+  "status": "completed",
+  "printer": {
+    "name": "Prusa CORE One",
+    "slug": "prusa-core-one",
+    "vendor": "Prusa Research",
+    "maxNozzleTempC": 290,
+    "maxBedTempC": 120,
+    "enclosed": true,
+    "extruderType": "Direct Drive",
+    "defaultNozzleMaterial": "Brass",
+    "maxVolumetricFlowBaseline": 28
+  },
+  "filament": {
+    "name": "Polymaker PolyLite PETG",
+    "slug": "polymaker-polylite-petg",
+    "brand": "Polymaker",
+    "materialType": "PETG",
+    "minNozzleTempC": 230,
+    "maxNozzleTempC": 250,
+    "minBedTempC": 70,
+    "maxBedTempC": 80,
+    "volumetricFlowLimitMm3s": 14,
+    "isAbrasive": false,
+    "isHygroscopic": true,
+    "requiresEnclosure": false
+  },
+  "deterministicMath": {
+    "recommendedNozzleTempC": 240,
+    "recommendedBedTempC": 75,
+    "effectiveVolumetricFlowMm3s": 14,
+    "calculatedMaxPrintSpeedMmS": 167,
+    "requiresHardenedNozzleUpgrade": false,
+    "requiresFilamentDryer": true,
+    "enclosureWarning": false
+  },
+  "generatedAt": "2026-12-13T21:12:44.217Z",
+  "compatibilityVerdict": "Optimal Match",
+  "heroSummary": "The Prusa CORE One handles Polymaker PolyLite PETG flawlessly out of the box with its stock brass nozzle and direct drive Nextruder system. It achieves reliable print speeds up to 167 mm/s capped at a 14 mm³/s volumetric flow rate without requiring specialized hardware upgrades.",
+  "retractionDistanceMm": 0.6,
+  "retractionSpeedMmS": 35,
+  "coolingFanMinPct": 25,
+  "coolingFanMaxPct": 50,
+  "firstLayerSpeedMmS": 30,
+  "bedSurfaceRecommendation": "Textured PEI Plate (no adhesive required; ensure surface is degreased with warm water and dish soap)",
+  "slicerTweaks": [
+    "Set Maximum Volumetric Speed to 14 mm³/s in the Filament Settings to prevent under-extrusion at high travel velocities.",
+    "Configure Z-hop type to 'Spiral' or 'Normal' with 0.2 mm lift on travel moves to prevent the nozzle from clipping slightly raised PETG infill ridges.",
+    "Limit maximum part cooling fan speed to 50% (min 25%) to maintain maximum interlayer adhesion while preserving crisp overhangs.",
+    "Enable 'Wipe while retracting' set to 2 mm with 0.6 mm retraction distance to eliminate oozing and micro-stringing typical of molten PETG."
+  ],
+  "troubleshootingMatrix": [
+    {
+      "issue": "Fine hair-like stringing across internal voids and perimeter walls",
+      "rootCause": "PolyLite PETG absorbs ambient moisture quickly, increasing melt pool fluidity and pressure buildup during non-print travel.",
+      "exactFix": "Dry the filament spool at 65°C for 6 hours in a dedicated dry box and decrease nozzle printing temperature from 245°C to 235°C."
+    },
+    {
+      "issue": "Brittle layer-to-layer bonding or premature splitting under lateral mechanical load",
+      "rootCause": "Excessive part cooling fan speed quenching the extruded PETG bead before it can molecularly fuse to the layer beneath.",
+      "exactFix": "Reduce cooling fan speed ceiling to 35-40% in OrcaSlicer cooling overrides and ensure chamber exhaust fan does not create a strong direct draft across the build plate."
+    },
+    {
+      "issue": "Extruder clicking and rough surface finish during infill passes at top speed",
+      "rootCause": "Volumetric flow bottleneck where commanded line speed exceeds the hotend's thermal melt capacity (14 mm³/s limit).",
+      "exactFix": "Lower infill speed to match outer perimeter speeds or explicitly clamp 'Max volumetric speed' to 14 mm³/s in OrcaSlicer filament settings."
+    }
+  ],
+  "faq": [
+    {
+      "question": "Can I print Polymaker PolyLite PETG directly onto the Prusa CORE One Smooth PEI sheet?",
+      "answer": "No. PETG bonds excessively to smooth PEI surfaces and can tear the PEI coating off upon removal. Always use the Prusa Textured or Satin powder-coated PEI sheet, or apply a layer of glue stick / liquid release agent if using smooth PEI."
+    },
+    {
+      "question": "Should the Prusa CORE One enclosure door be kept open or closed for PolyLite PETG?",
+      "answer": "Keep the door closed or slightly ajar depending on ambient temperature. While PETG does not require high chamber heat, keeping the chamber draft-free stabilizes thermal gradients; however, chamber temperatures must not exceed 45°C to prevent heat creep in the Nextruder."
+    },
+    {
+      "question": "Does printing PolyLite PETG on the CORE One require a hardened steel or ObXidian nozzle?",
+      "answer": "No. Standard PolyLite PETG is an unfilled polymer and is completely non-abrasive, making the stock brass Nextruder nozzle fully compatible and wear-resistant for this material."
+    },
+    {
+      "question": "What is the optimal drying cycle for Polymaker PolyLite PETG before running production prints?",
+      "answer": "Bake the spool at 65°C for 6 to 8 hours using an active filament dryer. PETG is hygroscopic and even moderate moisture levels will lead to surface pitting, stringing, and reduced tensile strength."
+    }
+  ]
+}

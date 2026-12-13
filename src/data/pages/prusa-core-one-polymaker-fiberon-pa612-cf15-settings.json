@@ -1,0 +1,88 @@
+{
+  "slug": "prusa-core-one-polymaker-fiberon-pa612-cf15-settings",
+  "status": "completed",
+  "printer": {
+    "name": "Prusa CORE One",
+    "slug": "prusa-core-one",
+    "vendor": "Prusa Research",
+    "maxNozzleTempC": 290,
+    "maxBedTempC": 120,
+    "enclosed": true,
+    "extruderType": "Direct Drive",
+    "defaultNozzleMaterial": "Brass",
+    "maxVolumetricFlowBaseline": 28
+  },
+  "filament": {
+    "name": "Polymaker Fiberon PA612-CF15",
+    "slug": "polymaker-fiberon-pa612-cf15",
+    "brand": "Polymaker",
+    "materialType": "PA612-CF",
+    "minNozzleTempC": 275,
+    "maxNozzleTempC": 295,
+    "minBedTempC": 45,
+    "maxBedTempC": 55,
+    "volumetricFlowLimitMm3s": 12,
+    "isAbrasive": true,
+    "isHygroscopic": true,
+    "requiresEnclosure": true
+  },
+  "deterministicMath": {
+    "recommendedNozzleTempC": 285,
+    "recommendedBedTempC": 50,
+    "effectiveVolumetricFlowMm3s": 12,
+    "calculatedMaxPrintSpeedMmS": 143,
+    "requiresHardenedNozzleUpgrade": true,
+    "requiresFilamentDryer": true,
+    "enclosureWarning": false
+  },
+  "generatedAt": "2026-12-13T21:19:57.979Z",
+  "compatibilityVerdict": "Requires Upgrade",
+  "heroSummary": "The Prusa CORE One handles Polymaker Fiberon PA612-CF15 with exceptional dimensional stability inside its enclosed chamber, achieving reliable print speeds up to 143 mm/s bounded by the 12 mm³/s volumetric flow limit. However, the stock brass nozzle must be upgraded to a hardened steel or ObXidian Nextruder nozzle to withstand the abrasive 15% chopped carbon fiber loading.",
+  "retractionDistanceMm": 0.6,
+  "retractionSpeedMmS": 35,
+  "coolingFanMinPct": 10,
+  "coolingFanMaxPct": 25,
+  "firstLayerSpeedMmS": 30,
+  "bedSurfaceRecommendation": "Satin or Textured PEI Sheet with Magigoo PA or PVA glue stick release agent",
+  "slicerTweaks": [
+    "Set 'Max volumetric speed' to 12 mm³/s under Filament settings to automatically cap linear moves to safe extrusion limits (143 mm/s at 0.2mm layer height).",
+    "Set Nozzle Temperature to 285°C for all layers and Bed Temperature to 50°C, remaining safely within the 290°C hotend limit.",
+    "Tune Pressure Advance to ~0.040s and set Retraction Distance to 0.6 mm at 35 mm/s to prevent CF oozing and seam pitting.",
+    "Disable part cooling fan for the first 3 layers, then maintain fan speed between 10% and 25% to maximize inter-layer bonding without warping."
+  ],
+  "troubleshootingMatrix": [
+    {
+      "issue": "Severe stringing, surface popping, and weak layer adhesion",
+      "rootCause": "Moisture absorption in the hygroscopic PA612 polymer matrix prior to printing.",
+      "exactFix": "Dry filament in an active convection dryer at 80°C for 8 to 12 hours and feed directly from a sealed dry box."
+    },
+    {
+      "issue": "Bore erosion, rapid overextrusion, and loss of dimensional accuracy",
+      "rootCause": "Abrasive carbon fibers quickly widening the internal geometry of the stock brass nozzle.",
+      "exactFix": "Swap the stock nozzle for a genuine Prusa Nextruder Hardened Steel or E3D ObXidian nozzle."
+    },
+    {
+      "issue": "Warping or edge peeling on large-footprint structural parts",
+      "rootCause": "Thermal contraction and inadequate chemical bonding to the PEI bed surface.",
+      "exactFix": "Apply a thin, even coat of Magigoo PA or PVA glue stick to the build plate and keep the CORE One chamber closed to retain passive heat."
+    }
+  ],
+  "faq": [
+    {
+      "question": "Can I print Polymaker PA612-CF15 using the stock brass nozzle on the CORE One?",
+      "answer": "No. Chopped carbon fibers are highly abrasive and will erode the stock brass orifice within a few hundred grams of printing; an upgrade to a hardened steel or ObXidian nozzle is strictly required."
+    },
+    {
+      "question": "Why is the maximum recommended speed capped at 143 mm/s?",
+      "answer": "Given the 12 mm³/s maximum volumetric flow rate of PA612-CF15 through a standard 0.4mm nozzle at a 0.2mm layer height and 0.42mm line width, 143 mm/s is the calculated physical extrusion ceiling."
+    },
+    {
+      "question": "Does PA612-CF15 require an active heated chamber on the Prusa CORE One?",
+      "answer": "No. PA612 exhibits significantly lower crystallization shrinkage and moisture uptake than PA6, meaning the passive enclosed chamber of the CORE One combined with a 50°C bed is sufficient to prevent warping."
+    },
+    {
+      "question": "Can I print this filament directly from the factory vacuum bag without drying?",
+      "answer": "While sealed at the factory, PA612-CF15 often retains residual moisture. Baking it at 80°C for at least 8 hours before printing ensures optimal tensile strength and zero stringing."
+    }
+  ]
+}

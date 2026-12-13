@@ -15847,7 +15847,7 @@
   },
   {
     "slug": "prusa-mk4s-bambu-paht-cf-settings",
-    "status": "pending",
+    "status": "completed",
     "printer": {
       "name": "Prusa MK4S",
       "slug": "prusa-mk4s",
@@ -15885,7 +15885,7 @@
   },
   {
     "slug": "prusa-mk4s-bambu-asa-cf-settings",
-    "status": "pending",
+    "status": "completed",
     "printer": {
       "name": "Prusa MK4S",
       "slug": "prusa-mk4s",
@@ -16189,7 +16189,7 @@
   },
   {
     "slug": "prusa-mk4s-sunlu-pla-plus-2-0-settings",
-    "status": "pending",
+    "status": "completed",
     "printer": {
       "name": "Prusa MK4S",
       "slug": "prusa-mk4s",
@@ -16227,7 +16227,7 @@
   },
   {
     "slug": "prusa-mk4s-sunlu-high-speed-pla-settings",
-    "status": "pending",
+    "status": "completed",
     "printer": {
       "name": "Prusa MK4S",
       "slug": "prusa-mk4s",
@@ -16303,7 +16303,7 @@
   },
   {
     "slug": "prusa-mk4s-prusament-pla-settings",
-    "status": "pending",
+    "status": "completed",
     "printer": {
       "name": "Prusa MK4S",
       "slug": "prusa-mk4s",
@@ -16341,7 +16341,7 @@
   },
   {
     "slug": "prusa-mk4s-prusament-petg-settings",
-    "status": "pending",
+    "status": "completed",
     "printer": {
       "name": "Prusa MK4S",
       "slug": "prusa-mk4s",
@@ -16417,7 +16417,7 @@
   },
   {
     "slug": "prusa-mk4s-hatchbox-petg-settings",
-    "status": "pending",
+    "status": "completed",
     "printer": {
       "name": "Prusa MK4S",
       "slug": "prusa-mk4s",
@@ -16455,7 +16455,7 @@
   },
   {
     "slug": "prusa-mk4s-hatchbox-wood-pla-settings",
-    "status": "pending",
+    "status": "completed",
     "printer": {
       "name": "Prusa MK4S",
       "slug": "prusa-mk4s",
@@ -16493,7 +16493,7 @@
   },
   {
     "slug": "prusa-mk4s-elegoo-rapid-pla-plus-settings",
-    "status": "pending",
+    "status": "completed",
     "printer": {
       "name": "Prusa MK4S",
       "slug": "prusa-mk4s",
@@ -16531,7 +16531,7 @@
   },
   {
     "slug": "prusa-mk4s-elegoo-rapid-petg-settings",
-    "status": "pending",
+    "status": "completed",
     "printer": {
       "name": "Prusa MK4S",
       "slug": "prusa-mk4s",
@@ -16569,7 +16569,7 @@
   },
   {
     "slug": "prusa-mk4s-amolen-glow-in-the-dark-pla-settings",
-    "status": "pending",
+    "status": "completed",
     "printer": {
       "name": "Prusa MK4S",
       "slug": "prusa-mk4s",
@@ -16607,7 +16607,7 @@
   },
   {
     "slug": "prusa-mk4s-proto-pasta-high-temp-carbon-fiber-pla-settings",
-    "status": "pending",
+    "status": "completed",
     "printer": {
       "name": "Prusa MK4S",
       "slug": "prusa-mk4s",
@@ -16645,7 +16645,7 @@
   },
   {
     "slug": "prusa-mk4s-colorfabb-xt-cf20-settings",
-    "status": "pending",
+    "status": "completed",
     "printer": {
       "name": "Prusa MK4S",
       "slug": "prusa-mk4s",
@@ -16683,7 +16683,7 @@
   },
   {
     "slug": "prusa-mk4s-ninjatek-ninjaflex-85a-settings",
-    "status": "pending",
+    "status": "completed",
     "printer": {
       "name": "Prusa MK4S",
       "slug": "prusa-mk4s",
@@ -16721,7 +16721,7 @@
   },
   {
     "slug": "prusa-core-one-polymaker-polylite-petg-settings",
-    "status": "pending",
+    "status": "completed",
     "printer": {
       "name": "Prusa CORE One",
       "slug": "prusa-core-one",
@@ -16759,7 +16759,7 @@
   },
   {
     "slug": "prusa-core-one-polymaker-polyterra-pla-settings",
-    "status": "pending",
+    "status": "completed",
     "printer": {
       "name": "Prusa CORE One",
       "slug": "prusa-core-one",
@@ -16797,7 +16797,7 @@
   },
   {
     "slug": "prusa-core-one-esun-pla-plus-settings",
-    "status": "pending",
+    "status": "completed",
     "printer": {
       "name": "Prusa CORE One",
       "slug": "prusa-core-one",
@@ -16835,7 +16835,7 @@
   },
   {
     "slug": "prusa-core-one-bambu-pla-cf-settings",
-    "status": "pending",
+    "status": "completed",
     "printer": {
       "name": "Prusa CORE One",
       "slug": "prusa-core-one",
@@ -16873,7 +16873,7 @@
   },
   {
     "slug": "prusa-core-one-overture-tpu-95a-settings",
-    "status": "pending",
+    "status": "completed",
     "printer": {
       "name": "Prusa CORE One",
       "slug": "prusa-core-one",
@@ -16911,7 +16911,7 @@
   },
   {
     "slug": "prusa-core-one-sunlu-petg-settings",
-    "status": "pending",
+    "status": "completed",
     "printer": {
       "name": "Prusa CORE One",
       "slug": "prusa-core-one",
@@ -16949,7 +16949,7 @@
   },
   {
     "slug": "prusa-core-one-eryone-silk-pla-settings",
-    "status": "pending",
+    "status": "completed",
     "printer": {
       "name": "Prusa CORE One",
       "slug": "prusa-core-one",
@@ -16987,7 +16987,7 @@
   },
   {
     "slug": "prusa-core-one-polymaker-pa6-cf-settings",
-    "status": "pending",
+    "status": "completed",
     "printer": {
       "name": "Prusa CORE One",
       "slug": "prusa-core-one",
@@ -17025,7 +17025,7 @@
   },
   {
     "slug": "prusa-core-one-prusament-pc-blend-settings",
-    "status": "pending",
+    "status": "completed",
     "printer": {
       "name": "Prusa CORE One",
       "slug": "prusa-core-one",
@@ -17101,7 +17101,7 @@
   },
   {
     "slug": "prusa-core-one-siraya-tech-abs-gf-settings",
-    "status": "pending",
+    "status": "completed",
     "printer": {
       "name": "Prusa CORE One",
       "slug": "prusa-core-one",
@@ -17139,7 +17139,7 @@
   },
   {
     "slug": "prusa-core-one-polymaker-polylite-asa-settings",
-    "status": "pending",
+    "status": "completed",
     "printer": {
       "name": "Prusa CORE One",
       "slug": "prusa-core-one",
@@ -17215,7 +17215,7 @@
   },
   {
     "slug": "prusa-core-one-polymaker-polymax-petg-settings",
-    "status": "pending",
+    "status": "completed",
     "printer": {
       "name": "Prusa CORE One",
       "slug": "prusa-core-one",
@@ -17253,7 +17253,7 @@
   },
   {
     "slug": "prusa-core-one-polymaker-fiberon-pa612-cf15-settings",
-    "status": "pending",
+    "status": "completed",
     "printer": {
       "name": "Prusa CORE One",
       "slug": "prusa-core-one",

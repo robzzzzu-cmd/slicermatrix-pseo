@@ -1,0 +1,88 @@
+{
+  "slug": "prusa-mk4s-prusament-pla-settings",
+  "status": "completed",
+  "printer": {
+    "name": "Prusa MK4S",
+    "slug": "prusa-mk4s",
+    "vendor": "Prusa Research",
+    "maxNozzleTempC": 290,
+    "maxBedTempC": 120,
+    "enclosed": false,
+    "extruderType": "Direct Drive",
+    "defaultNozzleMaterial": "Brass",
+    "maxVolumetricFlowBaseline": 27
+  },
+  "filament": {
+    "name": "Prusament PLA",
+    "slug": "prusament-pla",
+    "brand": "Prusament",
+    "materialType": "PLA",
+    "minNozzleTempC": 205,
+    "maxNozzleTempC": 220,
+    "minBedTempC": 55,
+    "maxBedTempC": 60,
+    "volumetricFlowLimitMm3s": 20,
+    "isAbrasive": false,
+    "isHygroscopic": false,
+    "requiresEnclosure": false
+  },
+  "deterministicMath": {
+    "recommendedNozzleTempC": 213,
+    "recommendedBedTempC": 58,
+    "effectiveVolumetricFlowMm3s": 20,
+    "calculatedMaxPrintSpeedMmS": 238,
+    "requiresHardenedNozzleUpgrade": false,
+    "requiresFilamentDryer": false,
+    "enclosureWarning": false
+  },
+  "generatedAt": "2026-12-13T21:08:28.851Z",
+  "compatibilityVerdict": "Optimal Match",
+  "heroSummary": "The Prusa MK4S handles Prusament PLA flawlessly out of the box, utilizing its Nextruder and 360-degree cooling to hit speeds up to 238 mm/s at a 20 mm³/s volumetric flow limit. Standard brass nozzles and an open-frame setup are ideal, requiring no specialized hardware or enclosure upgrades.",
+  "retractionDistanceMm": 0.8,
+  "retractionSpeedMmS": 35,
+  "coolingFanMinPct": 100,
+  "coolingFanMaxPct": 100,
+  "firstLayerSpeedMmS": 35,
+  "bedSurfaceRecommendation": "Smooth PEI Sheet cleaned with 90%+ Isopropyl Alcohol (IPA); no adhesive required",
+  "slicerTweaks": [
+    "Set Max Volumetric Speed to 20 mm³/s under Filament Settings to cap travel rates at the safe limit for high-speed printing.",
+    "Tune Pressure Advance to 0.038 s in OrcaSlicer filament overrides to maintain sharp, consistent corners without bulging.",
+    "Lock Part Cooling Fan at 100% starting from layer 2 onward to take full advantage of the MK4S 360-degree blower shroud.",
+    "Enable Wipe While Retracting (1.0 mm) and Outer Wall Wipe Distance (0.2 mm) to eliminate visible seams on outer perimeters."
+  ],
+  "troubleshootingMatrix": [
+    {
+      "issue": "Corner lifting and first-layer warping",
+      "rootCause": "Fingerprint oil contamination on the PEI surface or draft exposure on early layers.",
+      "exactFix": "Wash the smooth PEI plate with warm water and degreasing dish soap, wipe down with 99% IPA, and maintain bed temperature at 58°C."
+    },
+    {
+      "issue": "Fine wispy stringing across travel moves",
+      "rootCause": "Extruder printing slightly too hot or insufficient travel velocity across open cavities.",
+      "exactFix": "Drop nozzle temperature from 215°C to 208°C, set travel speed to 300 mm/s, and verify retraction is 0.8 mm at 35 mm/s."
+    },
+    {
+      "issue": "Inconsistent gloss and banding across vertical walls",
+      "rootCause": "Varying volumetric flow rates between inner and outer perimeters causing differential cooling.",
+      "exactFix": "Normalize Outer Wall speed to 150 mm/s and Inner Wall to 200 mm/s to maintain uniform melt pool temperature."
+    }
+  ],
+  "faq": [
+    {
+      "question": "Does Prusament PLA require an enclosure on the Prusa MK4S?",
+      "answer": "No, PLA requires maximum ambient airflow to solidify quickly. Printing in an enclosure can cause heat creep and extruder clogging."
+    },
+    {
+      "question": "Which Prusa print sheet works best for Prusament PLA?",
+      "answer": "The Smooth PEI sheet provides optimal bed adhesion and a glossy base layer finish. The Satin sheet is also fully compatible."
+    },
+    {
+      "question": "Do I need a hardened nozzle to print standard Prusament PLA?",
+      "answer": "No, standard Prusament PLA is non-abrasive, making the stock brass Nextruder nozzle ideal for superior thermal conductivity."
+    },
+    {
+      "question": "What is the maximum safe speed for Prusament PLA on the MK4S?",
+      "answer": "At a standard 0.20 mm layer height and 0.42 mm extrusion width, the 20 mm³/s volumetric flow ceiling translates to a max print speed of 238 mm/s."
+    }
+  ]
+}

@@ -1,0 +1,88 @@
+{
+  "slug": "prusa-mk4s-colorfabb-xt-cf20-settings",
+  "status": "completed",
+  "printer": {
+    "name": "Prusa MK4S",
+    "slug": "prusa-mk4s",
+    "vendor": "Prusa Research",
+    "maxNozzleTempC": 290,
+    "maxBedTempC": 120,
+    "enclosed": false,
+    "extruderType": "Direct Drive",
+    "defaultNozzleMaterial": "Brass",
+    "maxVolumetricFlowBaseline": 27
+  },
+  "filament": {
+    "name": "ColorFabb XT-CF20",
+    "slug": "colorfabb-xt-cf20",
+    "brand": "ColorFabb",
+    "materialType": "PETG-CF",
+    "minNozzleTempC": 245,
+    "maxNozzleTempC": 265,
+    "minBedTempC": 70,
+    "maxBedTempC": 80,
+    "volumetricFlowLimitMm3s": 12,
+    "isAbrasive": true,
+    "isHygroscopic": true,
+    "requiresEnclosure": false
+  },
+  "deterministicMath": {
+    "recommendedNozzleTempC": 255,
+    "recommendedBedTempC": 75,
+    "effectiveVolumetricFlowMm3s": 12,
+    "calculatedMaxPrintSpeedMmS": 143,
+    "requiresHardenedNozzleUpgrade": true,
+    "requiresFilamentDryer": true,
+    "enclosureWarning": false
+  },
+  "generatedAt": "2026-12-13T21:11:22.589Z",
+  "compatibilityVerdict": "Requires Upgrade",
+  "heroSummary": "The Prusa MK4S handles ColorFabb XT-CF20 exceptionally well up to a safe print speed of 143 mm/s constrained by its 12 mm³/s volumetric flow limit. However, printing requires replacing the stock brass nozzle with a hardened steel or ObXidian nozzle to prevent severe abrasive wear from the 20% carbon fiber load.",
+  "retractionDistanceMm": 0.8,
+  "retractionSpeedMmS": 35,
+  "coolingFanMinPct": 20,
+  "coolingFanMaxPct": 45,
+  "firstLayerSpeedMmS": 30,
+  "bedSurfaceRecommendation": "Textured or Satin Powder-Coated PEI Sheet with clean surface, or Smooth PEI with a dedicated glue stick release barrier.",
+  "slicerTweaks": [
+    "Cap the Max Volumetric Speed at 12 mm³/s in the Filament Settings tab to eliminate extruder skipping and under-extrusion at high speeds.",
+    "Set Retraction Distance to 0.8 mm at 35 mm/s and enable 'Wipe While Retracting' (1.5 mm wipe distance) to mitigate PETG stringing without pulling carbon fiber strands out of the melt zone.",
+    "Adjust Part Cooling Fan between 20% minimum and 45% maximum to maximize inter-layer adhesion while preventing thermal curl on overhangs.",
+    "Set the First Layer Line Width to 0.5 mm with a First Layer Speed of 30 mm/s to ensure a stable, well-adhered foundation on the textured PEI sheet."
+  ],
+  "troubleshootingMatrix": [
+    {
+      "issue": "Rapid nozzle wear and line width inconsistency",
+      "rootCause": "ColorFabb XT-CF20 contains 20% chopped carbon fibers, which act as an aggressive abrasive against the stock Prusa brass nozzle.",
+      "exactFix": "Install a 0.4 mm or 0.6 mm Hardened Steel or E3D/Prusa ObXidian nozzle before running this material."
+    },
+    {
+      "issue": "Excessive oozing and fuzzy stringing across travel moves",
+      "rootCause": "PETG-based copolyester matrix readily absorbs atmospheric moisture, creating steam pressure in the melt zone that causes uncontrolled oozing.",
+      "exactFix": "Dry the filament spool in a forced-air filament dryer at 65°C for 6 to 8 hours before printing, and store it below 20% relative humidity."
+    },
+    {
+      "issue": "Layer separation or brittle perimeter splitting under structural load",
+      "rootCause": "Over-cooling from the MK4S 360-degree fan duct rapidly quenches the copolyester, preventing proper fusion between successive layers.",
+      "exactFix": "Reduce Maximum Fan Speed to 40-45% and raise printing temperature to 255°C-260°C to facilitate polymer chain inter-diffusion."
+    }
+  ],
+  "faq": [
+    {
+      "question": "Can I print ColorFabb XT-CF20 using the stock Prusa MK4S brass nozzle?",
+      "answer": "No. The 20% carbon fiber content will erode a standard brass nozzle within a few hundred grams of printing, degrading dimensional accuracy and surface finish. A hardened steel or ObXidian nozzle is mandatory."
+    },
+    {
+      "question": "Does the Prusa MK4S require an enclosure to print ColorFabb XT-CF20?",
+      "answer": "No. ColorFabb XT is an Amphora-based PETG copolyester that exhibits minimal thermal shrinkage, making it safe and dimensionally stable to print on an open-frame printer without warping."
+    },
+    {
+      "question": "Will ColorFabb XT-CF20 damage the MK4S smooth PEI spring steel sheet?",
+      "answer": "Yes, PETG-based materials bond aggressively to smooth PEI and can tear the coating upon removal. Always use a textured powder-coated PEI sheet, a satin sheet, or apply glue stick as a release agent on smooth sheets."
+    },
+    {
+      "question": "Should I use a 0.6 mm nozzle instead of a 0.4 mm nozzle for XT-CF20?",
+      "answer": "While ColorFabb XT-CF20 prints reliably through a high-quality 0.4 mm hardened nozzle, switching to a 0.6 mm nozzle significantly reduces the risk of fiber-clumping clogs and produces superior layer-to-layer mechanical strength."
+    }
+  ]
+}

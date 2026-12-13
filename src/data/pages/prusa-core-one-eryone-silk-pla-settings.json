@@ -1,0 +1,88 @@
+{
+  "slug": "prusa-core-one-eryone-silk-pla-settings",
+  "status": "completed",
+  "printer": {
+    "name": "Prusa CORE One",
+    "slug": "prusa-core-one",
+    "vendor": "Prusa Research",
+    "maxNozzleTempC": 290,
+    "maxBedTempC": 120,
+    "enclosed": true,
+    "extruderType": "Direct Drive",
+    "defaultNozzleMaterial": "Brass",
+    "maxVolumetricFlowBaseline": 28
+  },
+  "filament": {
+    "name": "Eryone Silk PLA",
+    "slug": "eryone-silk-pla",
+    "brand": "Eryone",
+    "materialType": "Silk PLA",
+    "minNozzleTempC": 205,
+    "maxNozzleTempC": 225,
+    "minBedTempC": 55,
+    "maxBedTempC": 65,
+    "volumetricFlowLimitMm3s": 12,
+    "isAbrasive": false,
+    "isHygroscopic": false,
+    "requiresEnclosure": false
+  },
+  "deterministicMath": {
+    "recommendedNozzleTempC": 215,
+    "recommendedBedTempC": 60,
+    "effectiveVolumetricFlowMm3s": 12,
+    "calculatedMaxPrintSpeedMmS": 143,
+    "requiresHardenedNozzleUpgrade": false,
+    "requiresFilamentDryer": false,
+    "enclosureWarning": false
+  },
+  "generatedAt": "2026-12-13T21:15:16.045Z",
+  "compatibilityVerdict": "Optimal Match",
+  "heroSummary": "The Prusa CORE One prints Eryone Silk PLA exceptionally well out of the box using its stock brass nozzle, topping out at a safe speed of 143 mm/s constrained by the 12 mm³/s volumetric flow limit. Because the CORE One features an enclosed chamber, printing with the front door cracked open or top cover vented is recommended to prevent heat creep with low-Tg PLA.",
+  "retractionDistanceMm": 0.6,
+  "retractionSpeedMmS": 35,
+  "coolingFanMinPct": 80,
+  "coolingFanMaxPct": 100,
+  "firstLayerSpeedMmS": 30,
+  "bedSurfaceRecommendation": "Smooth PEI or Satin PEI sheet cleaned with 99% IPA (no adhesive needed)",
+  "slicerTweaks": [
+    "Cap Max Volumetric Speed at 12 mm³/s in the filament profile to prevent underextrusion and patchy dulling.",
+    "Lock Outer Wall speed to a constant 60 mm/s to eliminate sheen banding caused by velocity fluctuations.",
+    "Set Pressure Advance to 0.032 to maintain crisp corners without dragging silk polymer blobs.",
+    "Configure Chamber Fan or vent the CORE One door to keep internal chamber temperature below 35°C."
+  ],
+  "troubleshootingMatrix": [
+    {
+      "issue": "Uneven glossiness or alternating matte and shiny bands",
+      "rootCause": "Varying extrusion speeds or volumetric rates across layer features cause differential cooling of the silk elastomeric additives.",
+      "exactFix": "Enforce a uniform Outer Wall speed of 50-60 mm/s and raise nozzle temperature to 220°C."
+    },
+    {
+      "issue": "Extruder clicking and clogs after 30+ minutes of printing",
+      "rootCause": "Heat creep in the Nextruder caused by the CORE One enclosed chamber exceeding PLA glass transition temperature (55°C).",
+      "exactFix": "Crack open the CORE One door or remove the top cover inserts during long PLA print jobs."
+    },
+    {
+      "issue": "Delamination or poor interlayer adhesion on mechanical walls",
+      "rootCause": "Silk elastomers compromise tensile and shear strength, particularly under excessive cooling fan speeds.",
+      "exactFix": "Increase nozzle temperature to 225°C and reduce maximum part cooling fan from 100% to 75%."
+    }
+  ],
+  "faq": [
+    {
+      "question": "Do I need a hardened steel nozzle to print Eryone Silk PLA on the Prusa CORE One?",
+      "answer": "No, Eryone Silk PLA is non-abrasive and works perfectly with the stock brass Nextruder nozzle."
+    },
+    {
+      "question": "Why does my Eryone Silk PLA print look matte instead of glossy?",
+      "answer": "Silk PLA requires slower speeds (around 40-60 mm/s) and slightly hotter temperatures (215°C-225°C) to allow the gloss-inducing additives to properly melt and surface-crystallize."
+    },
+    {
+      "question": "Can I leave the Prusa CORE One door fully closed when printing this filament?",
+      "answer": "It is not recommended; closed chambers can exceed 40°C, causing low-softening-point PLA to soften prematurely in the extruder gears and cause jams."
+    },
+    {
+      "question": "What is the maximum flow rate I should use for Eryone Silk PLA in OrcaSlicer?",
+      "answer": "Set the Max Volumetric Flow to 12 mm³/s to prevent extrusion failure while maintaining the material's signature sheen."
+    }
+  ]
+}

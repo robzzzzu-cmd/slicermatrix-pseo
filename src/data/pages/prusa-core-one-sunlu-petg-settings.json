@@ -1,0 +1,88 @@
+{
+  "slug": "prusa-core-one-sunlu-petg-settings",
+  "status": "completed",
+  "printer": {
+    "name": "Prusa CORE One",
+    "slug": "prusa-core-one",
+    "vendor": "Prusa Research",
+    "maxNozzleTempC": 290,
+    "maxBedTempC": 120,
+    "enclosed": true,
+    "extruderType": "Direct Drive",
+    "defaultNozzleMaterial": "Brass",
+    "maxVolumetricFlowBaseline": 28
+  },
+  "filament": {
+    "name": "Sunlu PETG",
+    "slug": "sunlu-petg",
+    "brand": "Sunlu",
+    "materialType": "PETG",
+    "minNozzleTempC": 230,
+    "maxNozzleTempC": 250,
+    "minBedTempC": 70,
+    "maxBedTempC": 85,
+    "volumetricFlowLimitMm3s": 15,
+    "isAbrasive": false,
+    "isHygroscopic": true,
+    "requiresEnclosure": false
+  },
+  "deterministicMath": {
+    "recommendedNozzleTempC": 240,
+    "recommendedBedTempC": 78,
+    "effectiveVolumetricFlowMm3s": 15,
+    "calculatedMaxPrintSpeedMmS": 179,
+    "requiresHardenedNozzleUpgrade": false,
+    "requiresFilamentDryer": true,
+    "enclosureWarning": false
+  },
+  "generatedAt": "2026-12-13T21:14:45.227Z",
+  "compatibilityVerdict": "Optimal Match",
+  "heroSummary": "The Prusa CORE One handles Sunlu PETG as an optimal out-of-the-box match, achieving clean and reliable prints up to a calculated safe speed of 179 mm/s within its 15 mm³/s flow envelope. The stock brass nozzle and enclosed direct-drive Nextruder system require no hardware upgrades for this non-abrasive material.",
+  "retractionDistanceMm": 0.6,
+  "retractionSpeedMmS": 35,
+  "coolingFanMinPct": 20,
+  "coolingFanMaxPct": 50,
+  "firstLayerSpeedMmS": 35,
+  "bedSurfaceRecommendation": "Textured PEI Plate (no release agent required) or Satin Powder-Coated Sheet; use glue stick on Smooth PEI to prevent sheet damage",
+  "slicerTweaks": [
+    "Cap Maximum Volumetric Speed to 15 mm³/s under Filament Settings > Advanced to prevent high-speed under-extrusion.",
+    "Calibrate Pressure Advance to approximately 0.040-0.045 s using OrcaSlicer line calibration to prevent corner bulging.",
+    "Enable Spiral Z-Hop at 0.2 mm and set Wipe on Retract to 1.5 mm to minimize PETG whisker stringing and nozzle accumulation.",
+    "Set top surface flow ratio to 0.96 and calibrate filament flow ratio to roughly 0.97 to prevent scarring on flat top layers."
+  ],
+  "troubleshootingMatrix": [
+    {
+      "issue": "Fine whisker stringing and nozzle blob accumulation",
+      "rootCause": "PETG moisture absorption combined with high melt elasticity causing oozing during non-print travel moves.",
+      "exactFix": "Dehydrate filament at 65°C for 6 hours, reduce nozzle temperature to 240°C, and enable Avoid Crossing Perimeters in OrcaSlicer."
+    },
+    {
+      "issue": "First layer warping or corner lifting",
+      "rootCause": "Insufficient bed temperature or grease contamination on the textured PEI sheet surface.",
+      "exactFix": "Wash sheet thoroughly with hot water and grease-cutting dish soap, then raise bed temperature to 80°C for the first layer."
+    },
+    {
+      "issue": "Rough top surfaces and nozzle dragging scars",
+      "rootCause": "Slight over-extrusion causing excess viscous PETG to build up and snag against the nozzle tip.",
+      "exactFix": "Run OrcaSlicer Flow Calibration to dial overall flow multiplier, and set Top Surface Flow Ratio to 0.95-0.96."
+    }
+  ],
+  "faq": [
+    {
+      "question": "Should I print Sunlu PETG with the Prusa CORE One chamber door closed?",
+      "answer": "You can keep it closed for draft prevention, but ensure chamber temperatures stay below 40°C to avoid soft-filament feeding issues and heat creep."
+    },
+    {
+      "question": "Can I print Sunlu PETG directly on the stock Prusa smooth PEI sheet?",
+      "answer": "No, PETG can permanently fuse to smooth PEI and tear the coating; always use a textured/satin powder-coated sheet or apply glue stick as a release barrier."
+    },
+    {
+      "question": "How do I tune retraction for Sunlu PETG on the Prusa CORE One?",
+      "answer": "Because the CORE One uses a Nextruder direct-drive extruder, set retraction between 0.5 mm and 0.8 mm at 35 mm/s; higher values risk clogging the heatbreak."
+    },
+    {
+      "question": "Why is safe print speed capped at 179 mm/s?",
+      "answer": "At a 0.2 mm layer height and 0.42 mm line width, 179 mm/s fully saturates the 15 mm³/s volumetric melting capacity of Sunlu PETG on the stock hotend."
+    }
+  ]
+}

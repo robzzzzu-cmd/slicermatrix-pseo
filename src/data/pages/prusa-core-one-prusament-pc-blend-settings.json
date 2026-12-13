@@ -1,0 +1,88 @@
+{
+  "slug": "prusa-core-one-prusament-pc-blend-settings",
+  "status": "completed",
+  "printer": {
+    "name": "Prusa CORE One",
+    "slug": "prusa-core-one",
+    "vendor": "Prusa Research",
+    "maxNozzleTempC": 290,
+    "maxBedTempC": 120,
+    "enclosed": true,
+    "extruderType": "Direct Drive",
+    "defaultNozzleMaterial": "Brass",
+    "maxVolumetricFlowBaseline": 28
+  },
+  "filament": {
+    "name": "Prusament PC Blend",
+    "slug": "prusament-pc-blend",
+    "brand": "Prusament",
+    "materialType": "PC",
+    "minNozzleTempC": 265,
+    "maxNozzleTempC": 285,
+    "minBedTempC": 105,
+    "maxBedTempC": 115,
+    "volumetricFlowLimitMm3s": 12,
+    "isAbrasive": false,
+    "isHygroscopic": true,
+    "requiresEnclosure": true
+  },
+  "deterministicMath": {
+    "recommendedNozzleTempC": 275,
+    "recommendedBedTempC": 110,
+    "effectiveVolumetricFlowMm3s": 12,
+    "calculatedMaxPrintSpeedMmS": 143,
+    "requiresHardenedNozzleUpgrade": false,
+    "requiresFilamentDryer": true,
+    "enclosureWarning": false
+  },
+  "generatedAt": "2026-12-13T21:16:28.014Z",
+  "compatibilityVerdict": "Advanced Setup",
+  "heroSummary": "The enclosed Prusa CORE One reliably handles Prusament PC Blend up to a calculated safe print speed of 143 mm/s constrained by its 12 mm³/s volumetric flow limit. While the stock brass nozzle and heated chamber meet thermal thresholds, strict temperature regulation and bed adhesion techniques are mandatory for this warp-prone material.",
+  "retractionDistanceMm": 0.6,
+  "retractionSpeedMmS": 35,
+  "coolingFanMinPct": 0,
+  "coolingFanMaxPct": 20,
+  "firstLayerSpeedMmS": 25,
+  "bedSurfaceRecommendation": "Textured or Satin Powder-coated PEI sheet with PVP glue stick applied as a mandatory release agent",
+  "slicerTweaks": [
+    "Cap the Max Volumetric Speed at 12 mm³/s in OrcaSlicer to prevent high-speed under-extrusion on the stock Nextruder hotend.",
+    "Disable cooling fan for the first 4 layers and limit maximum part cooling fan to 20% only for bridging and overhangs below 25 seconds layer time.",
+    "Set outer wall speed to 80 mm/s and inner walls to 140 mm/s while maintaining 0.2mm layer height and 0.42mm line width to balance layer adhesion and throughput.",
+    "Add an outer brim of at least 8mm to 10mm with a 0.1mm brim-object gap to combat thermal shrinkage forces at sharp corners."
+  ],
+  "troubleshootingMatrix": [
+    {
+      "issue": "Severe bed lifting and corner warping",
+      "rootCause": "High thermal shrinkage coefficient of polycarbonate combined with rapid heat dissipation into cooler chamber ambient air.",
+      "exactFix": "Preheat the enclosed chamber by soaking the heatbed at 110°C for 15 minutes before printing, apply PVP glue stick to the textured PEI sheet, and increase the brim width to 10mm."
+    },
+    {
+      "issue": "Interlayer delamination or cracking under mechanical load",
+      "rootCause": "Excessive part cooling or printing below the optimal glass transition bonding temperature.",
+      "exactFix": "Raise nozzle temperature to 280°C, decrease max part cooling fan speed to 0-10%, and ensure chamber doors and top lid remain fully sealed during the run."
+    },
+    {
+      "issue": "Rough outer walls, bubbling, and heavy stringing",
+      "rootCause": "Prusament PC Blend is hygroscopic and absorbed ambient moisture from room exposure.",
+      "exactFix": "Dry the filament spool in a dedicated active filament dryer at 80°C for 8 to 12 hours prior to printing and feed it directly from a sealed dry box."
+    }
+  ],
+  "faq": [
+    {
+      "question": "Can I print Prusament PC Blend with the stock brass nozzle on the Prusa CORE One?",
+      "answer": "Yes, Prusament PC Blend is an unfilled polycarbonate blend and does not contain abrasive fibers, meaning the stock Nextruder brass nozzle is fully suitable."
+    },
+    {
+      "question": "Why is glue stick required on the textured PEI build plate?",
+      "answer": "PC Blend exhibits aggressive molecular adhesion to PEI; without a PVA/PVP glue layer acting as a release agent, the part can permanently fuse to the sheet and tear away the PEI coating."
+    },
+    {
+      "question": "What is the maximum printing speed for Prusament PC Blend on this printer?",
+      "answer": "Based on a maximum volumetric flow limit of 12 mm³/s at a 0.2mm layer height and 0.42mm line width, the maximum reliable print speed is 143 mm/s."
+    },
+    {
+      "question": "Does the Prusa CORE One need the chamber heater running for PC Blend?",
+      "answer": "The Prusa CORE One naturally traps ambient bed heat; keeping the enclosure sealed while running the bed at 110°C is sufficient to prevent warping without active chamber heating."
+    }
+  ]
+}

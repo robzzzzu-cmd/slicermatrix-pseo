@@ -1,0 +1,88 @@
+{
+  "slug": "prusa-mk4s-hatchbox-wood-pla-settings",
+  "status": "completed",
+  "printer": {
+    "name": "Prusa MK4S",
+    "slug": "prusa-mk4s",
+    "vendor": "Prusa Research",
+    "maxNozzleTempC": 290,
+    "maxBedTempC": 120,
+    "enclosed": false,
+    "extruderType": "Direct Drive",
+    "defaultNozzleMaterial": "Brass",
+    "maxVolumetricFlowBaseline": 27
+  },
+  "filament": {
+    "name": "Hatchbox Wood PLA",
+    "slug": "hatchbox-wood-pla",
+    "brand": "Hatchbox",
+    "materialType": "Wood PLA",
+    "minNozzleTempC": 195,
+    "maxNozzleTempC": 220,
+    "minBedTempC": 50,
+    "maxBedTempC": 60,
+    "volumetricFlowLimitMm3s": 11,
+    "isAbrasive": true,
+    "isHygroscopic": true,
+    "requiresEnclosure": false
+  },
+  "deterministicMath": {
+    "recommendedNozzleTempC": 208,
+    "recommendedBedTempC": 55,
+    "effectiveVolumetricFlowMm3s": 11,
+    "calculatedMaxPrintSpeedMmS": 131,
+    "requiresHardenedNozzleUpgrade": true,
+    "requiresFilamentDryer": true,
+    "enclosureWarning": false
+  },
+  "generatedAt": "2026-12-13T21:09:27.541Z",
+  "compatibilityVerdict": "Requires Upgrade",
+  "heroSummary": "The Prusa MK4S handles Hatchbox Wood PLA reliably at a calculated safe speed cap of 131 mm/s supported by an 11 mm³/s maximum volumetric flow rate. However, a hardened steel or ObXidian nozzle upgrade is strictly required because organic wood fibers quickly erode the stock brass nozzle and can cause clogs.",
+  "retractionDistanceMm": 0.6,
+  "retractionSpeedMmS": 35,
+  "coolingFanMinPct": 60,
+  "coolingFanMaxPct": 100,
+  "firstLayerSpeedMmS": 30,
+  "bedSurfaceRecommendation": "Smooth or Satin PEI Sheet cleaned thoroughly with 99% Isopropyl Alcohol (no adhesive required)",
+  "slicerTweaks": [
+    "Set Maximum Volumetric Speed to 11 mm³/s in the filament settings to eliminate underextrusion during high-speed segments.",
+    "Increase Seam Gap to 15% and enable Wipe on Loop with 1 mm wipe distance to avoid visible stringy knots at retraction points.",
+    "Set the First Layer Nozzle Temperature to 215°C and Other Layers to 208°C with bed maintained at 55°C throughout.",
+    "Adjust Extrusion Width for Outer Walls to 0.45 mm to ensure continuous fiber passage and reduce backpressure."
+  ],
+  "troubleshootingMatrix": [
+    {
+      "issue": "Intermittent nozzle clogging and extruder clicking",
+      "rootCause": "Wood particulate agglomeration in the 0.4 mm orifice combined with excessive retractions or too low a nozzle temperature.",
+      "exactFix": "Increase nozzle temperature to 212°C, reduce retraction length to 0.5 mm, and upgrade to a 0.6 mm hardened nozzle if clogs persist."
+    },
+    {
+      "issue": "Excessive fine stringing and furry bridging artifacts",
+      "rootCause": "Hygroscopic moisture absorption by organic wood fibers and slightly high printing temperature.",
+      "exactFix": "Dry the filament in a dedicated dryer at 50°C for 6 hours before printing and drop printing temperature from 208°C to 200°C."
+    },
+    {
+      "issue": "Darkened, scorched brown banding on slow print features",
+      "rootCause": "Excessive dwell time in the heater block causing natural wood particles to burn and discolor.",
+      "exactFix": "Maintain consistent volumetric speeds across all features and set minimum print speed to 40 mm/s."
+    }
+  ],
+  "faq": [
+    {
+      "question": "Can I print Hatchbox Wood PLA with the Prusa MK4S stock brass nozzle?",
+      "answer": "You can print short diagnostic tests, but prolonged use will quickly wear out the stock brass orifice due to abrasive wood fibers; install a Prusa Nextruder ObXidian or hardened nozzle to prevent aperture degradation."
+    },
+    {
+      "question": "Is a 0.6 mm nozzle mandatory for this filament on the MK4S?",
+      "answer": "Hatchbox Wood PLA uses finely ground wood dust compatible with a 0.4 mm nozzle, but moving to a 0.6 mm nozzle significantly reduces clogging risk and enhances natural wood-grain texture."
+    },
+    {
+      "question": "Does Hatchbox Wood PLA require an enclosure on the open-frame MK4S?",
+      "answer": "No, Wood PLA is a modified PLA base that prefers an open-frame environment with active part cooling to prevent heat creep and stringing."
+    },
+    {
+      "question": "Can prints made from Hatchbox Wood PLA be sanded and stained?",
+      "answer": "Yes, parts printed with this material contain real wood fibers that accept standard woodworking sandpaper, acrylic paints, and oil-based wood stains readily."
+    }
+  ]
+}

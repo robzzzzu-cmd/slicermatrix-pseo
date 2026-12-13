@@ -1,0 +1,88 @@
+{
+  "slug": "prusa-mk4s-prusament-petg-settings",
+  "status": "completed",
+  "printer": {
+    "name": "Prusa MK4S",
+    "slug": "prusa-mk4s",
+    "vendor": "Prusa Research",
+    "maxNozzleTempC": 290,
+    "maxBedTempC": 120,
+    "enclosed": false,
+    "extruderType": "Direct Drive",
+    "defaultNozzleMaterial": "Brass",
+    "maxVolumetricFlowBaseline": 27
+  },
+  "filament": {
+    "name": "Prusament PETG",
+    "slug": "prusament-petg",
+    "brand": "Prusament",
+    "materialType": "PETG",
+    "minNozzleTempC": 240,
+    "maxNozzleTempC": 255,
+    "minBedTempC": 75,
+    "maxBedTempC": 90,
+    "volumetricFlowLimitMm3s": 15,
+    "isAbrasive": false,
+    "isHygroscopic": true,
+    "requiresEnclosure": false
+  },
+  "deterministicMath": {
+    "recommendedNozzleTempC": 248,
+    "recommendedBedTempC": 83,
+    "effectiveVolumetricFlowMm3s": 15,
+    "calculatedMaxPrintSpeedMmS": 179,
+    "requiresHardenedNozzleUpgrade": false,
+    "requiresFilamentDryer": true,
+    "enclosureWarning": false
+  },
+  "generatedAt": "2026-12-13T21:08:50.827Z",
+  "compatibilityVerdict": "Optimal Match",
+  "heroSummary": "The Prusa MK4S handles Prusament PETG natively out of the box with its stock brass nozzle and open-frame design. Running at an optimal volumetric flow rate of 15 mm³/s enables sustained printing speeds up to 179 mm/s without compromising layer strength or reliability.",
+  "retractionDistanceMm": 0.8,
+  "retractionSpeedMmS": 35,
+  "coolingFanMinPct": 25,
+  "coolingFanMaxPct": 50,
+  "firstLayerSpeedMmS": 30,
+  "bedSurfaceRecommendation": "Textured or Satin Powder-Coated PEI Sheet (use PVA glue stick as a release agent if printing on Smooth PEI)",
+  "slicerTweaks": [
+    "Cap Maximum Volumetric Speed to 15 mm³/s in the Filament settings to prevent high-speed underextrusion.",
+    "Tune Pressure Advance to 0.042s in OrcaSlicer to ensure crisp seam transitions and eliminate corner bulging.",
+    "Enable Wipe While Retracting with a 1.5mm wipe distance to minimize PETG nozzle accumulation and stringing.",
+    "Keep part cooling fan at 0% for the first 3 layers, ramping to a 25% minimum and 50% maximum for structural layer bonding."
+  ],
+  "troubleshootingMatrix": [
+    {
+      "issue": "Excessive Fine Stringing and Hairy Cobwebs",
+      "rootCause": "PETG is hygroscopic and quickly absorbs ambient moisture, combined with excessive idle heat.",
+      "exactFix": "Dry the spool at 65°C for 6 hours in a filament dryer and increase travel speed to 300 mm/s in OrcaSlicer."
+    },
+    {
+      "issue": "Damaged PEI Coating on Part Removal",
+      "rootCause": "Molecular bonding between molten PETG and smooth PEI causes chunks of the sheet to tear out upon cooling.",
+      "exactFix": "Switch to a textured or satin PEI sheet, or apply a thin layer of PVA glue stick as a sacrificial interface layer."
+    },
+    {
+      "issue": "Brittle Parts with Weak Z-Axis Layer Separation",
+      "rootCause": "High-output MK4S 360-degree fan cools PETG too rapidly, preventing polymer chain cross-linking.",
+      "exactFix": "Limit OrcaSlicer maximum part cooling fan speed to 45% and maintain printing temperature at 248°C."
+    }
+  ],
+  "faq": [
+    {
+      "question": "Can I print Prusament PETG directly on the Prusa Smooth PEI sheet?",
+      "answer": "No, PETG adheres too aggressively to smooth PEI and can permanently rip the coating off; always use a textured/satin sheet or apply glue stick as a release barrier."
+    },
+    {
+      "question": "Does the Prusa MK4S require an enclosure to print Prusament PETG successfully?",
+      "answer": "No, PETG does not warp like ABS or ASA and prints reliably in open-air environments without ambient draft exposure."
+    },
+    {
+      "question": "What Input Shaper profile should I select in OrcaSlicer for Prusament PETG?",
+      "answer": "Use the standard MK4S Input Shaper profile with accelerations capped around 3000 to 4000 mm/s² to prevent surface ringing and corner lifting."
+    },
+    {
+      "question": "Why is my first layer rough or collecting around the nozzle tip?",
+      "answer": "PETG requires slightly less squish than PLA; ensure your nozzle is clean and adjust your first layer flow ratio down by 2-3% if plastic plows into the nozzle."
+    }
+  ]
+}

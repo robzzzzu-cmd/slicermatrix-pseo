@@ -1,0 +1,88 @@
+{
+  "slug": "prusa-mk4s-proto-pasta-high-temp-carbon-fiber-pla-settings",
+  "status": "completed",
+  "printer": {
+    "name": "Prusa MK4S",
+    "slug": "prusa-mk4s",
+    "vendor": "Prusa Research",
+    "maxNozzleTempC": 290,
+    "maxBedTempC": 120,
+    "enclosed": false,
+    "extruderType": "Direct Drive",
+    "defaultNozzleMaterial": "Brass",
+    "maxVolumetricFlowBaseline": 27
+  },
+  "filament": {
+    "name": "Proto-pasta High Temp Carbon Fiber PLA",
+    "slug": "proto-pasta-high-temp-carbon-fiber-pla",
+    "brand": "Proto-pasta",
+    "materialType": "PLA-CF",
+    "minNozzleTempC": 210,
+    "maxNozzleTempC": 230,
+    "minBedTempC": 55,
+    "maxBedTempC": 65,
+    "volumetricFlowLimitMm3s": 13,
+    "isAbrasive": true,
+    "isHygroscopic": true,
+    "requiresEnclosure": false
+  },
+  "deterministicMath": {
+    "recommendedNozzleTempC": 220,
+    "recommendedBedTempC": 60,
+    "effectiveVolumetricFlowMm3s": 13,
+    "calculatedMaxPrintSpeedMmS": 155,
+    "requiresHardenedNozzleUpgrade": true,
+    "requiresFilamentDryer": true,
+    "enclosureWarning": false
+  },
+  "generatedAt": "2026-12-13T21:11:02.879Z",
+  "compatibilityVerdict": "Requires Upgrade",
+  "heroSummary": "The Prusa MK4S handles Proto-pasta High Temp Carbon Fiber PLA exceptionally well at speeds up to 155 mm/s constrained by a 13 mm³/s volumetric limit, but it strictly requires swapping the stock brass nozzle for a hardened steel or ObXidian nozzle to prevent rapid bore erosion. The open-frame architecture is ideal for this PLA composite, delivering crisp dimensional stability without heat creep risks.",
+  "retractionDistanceMm": 0.8,
+  "retractionSpeedMmS": 35,
+  "coolingFanMinPct": 40,
+  "coolingFanMaxPct": 80,
+  "firstLayerSpeedMmS": 30,
+  "bedSurfaceRecommendation": "Satin or Textured PEI Sheet (Clean with 99% IPA, no glue required)",
+  "slicerTweaks": [
+    "Set Maximum Volumetric Speed to 13.0 mm³/s under the Filament profile to enforce the 155 mm/s safe linear ceiling across all feature types.",
+    "Enable 'Avoid Crossing Walls' with a Max Detour Distance of 0 mm to prevent the abrasive carbon fiber whiskers from catching on travel moves.",
+    "Increase extrusion width to 0.45 mm for inner and outer perimeters to improve fiber bundle alignment and layer shear strength.",
+    "Set Nozzle Temperature to 220°C with Bed Temperature at 60°C; reduce Part Cooling Fan to 60% for structural parts to maximize interlayer bonding."
+  ],
+  "troubleshootingMatrix": [
+    {
+      "issue": "Extruder grinding and nozzle clogs during prolonged prints",
+      "rootCause": "Carbon fiber fragments agglomerating in a worn 0.4mm brass nozzle or heat creep from excessive enclosure/ambient heat.",
+      "exactFix": "Install a genuine Prusa Nextruder ObXidian or hardened steel nozzle, maintain open-frame operation, and bump printing temperature to 225°C."
+    },
+    {
+      "issue": "Excessive stringing and fuzzy outer surface finish",
+      "rootCause": "Moisture absorption by the PLA base polymer causing explosive steam vaporization at the hotend boundary.",
+      "exactFix": "Dry the spool in a filament dryer at 50°C for 6 hours before printing, and increase retraction distance from 0.8mm to 1.0mm."
+    },
+    {
+      "issue": "Weak interlayer adhesion and brittle Z-axis breaks",
+      "rootCause": "High-intensity part cooling fan chilling the carbon-fiber-filled extrusion before polymer chain interdiffusion completes.",
+      "exactFix": "Limit max part cooling fan to 60% in OrcaSlicer and raise print temperature by 5°C to 225°C."
+    }
+  ],
+  "faq": [
+    {
+      "question": "Can I print Proto-pasta CF-PLA using the MK4S stock brass nozzle?",
+      "answer": "No. The chopped carbon fibers are extremely abrasive and will ruin the internal geometry and diameter of a brass nozzle in under 250 grams of extrusion. Upgrade to an ObXidian or hardened steel Nextruder nozzle first."
+    },
+    {
+      "question": "Do I need an enclosure on my Prusa MK4S for High Temp CF-PLA?",
+      "answer": "No, an enclosure is not recommended. Printing PLA-CF inside a closed chamber can cause ambient temperatures to exceed 35°C, resulting in premature filament softening and clogging in the Nextruder cold side."
+    },
+    {
+      "question": "What is the post-print annealing process for this specific material?",
+      "answer": "To unlock the 'High Temp' properties, heat the printed part in a laboratory or convection oven at 110°C for 30 to 60 minutes to induce crystallization, which raises its heat deflection temperature up to 140°C."
+    },
+    {
+      "question": "Why cap the print speed at 155 mm/s on a high-speed printer like the MK4S?",
+      "answer": "Proto-pasta CF-PLA has higher melt viscosity due to fiber loading, capping reliable volumetric flow at 13 mm³/s on a standard 0.4mm nozzle. At 0.2mm layer height and 0.42mm extrusion width, 155 mm/s fully utilizes this flow ceiling without under-extruding."
+    }
+  ]
+}

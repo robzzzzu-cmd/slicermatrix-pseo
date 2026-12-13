@@ -1,0 +1,88 @@
+{
+  "slug": "prusa-mk4s-hatchbox-petg-settings",
+  "status": "completed",
+  "printer": {
+    "name": "Prusa MK4S",
+    "slug": "prusa-mk4s",
+    "vendor": "Prusa Research",
+    "maxNozzleTempC": 290,
+    "maxBedTempC": 120,
+    "enclosed": false,
+    "extruderType": "Direct Drive",
+    "defaultNozzleMaterial": "Brass",
+    "maxVolumetricFlowBaseline": 27
+  },
+  "filament": {
+    "name": "Hatchbox PETG",
+    "slug": "hatchbox-petg",
+    "brand": "Hatchbox",
+    "materialType": "PETG",
+    "minNozzleTempC": 230,
+    "maxNozzleTempC": 245,
+    "minBedTempC": 70,
+    "maxBedTempC": 85,
+    "volumetricFlowLimitMm3s": 14,
+    "isAbrasive": false,
+    "isHygroscopic": true,
+    "requiresEnclosure": false
+  },
+  "deterministicMath": {
+    "recommendedNozzleTempC": 238,
+    "recommendedBedTempC": 78,
+    "effectiveVolumetricFlowMm3s": 14,
+    "calculatedMaxPrintSpeedMmS": 167,
+    "requiresHardenedNozzleUpgrade": false,
+    "requiresFilamentDryer": true,
+    "enclosureWarning": false
+  },
+  "generatedAt": "2026-12-13T21:09:05.575Z",
+  "compatibilityVerdict": "Optimal Match",
+  "heroSummary": "The Prusa MK4S handles Hatchbox PETG effortlessly straight out of the box using its stock brass nozzle and open-frame architecture. With an effective volumetric flow limit of 14 mm³/s, it reliably achieves safe print speeds up to 167 mm/s while maintaining excellent layer adhesion.",
+  "retractionDistanceMm": 0.8,
+  "retractionSpeedMmS": 35,
+  "coolingFanMinPct": 25,
+  "coolingFanMaxPct": 50,
+  "firstLayerSpeedMmS": 30,
+  "bedSurfaceRecommendation": "Textured or Satin PEI Sheet (Avoid bare Smooth PEI to prevent surface bonding damage; apply glue stick if smooth PEI is used)",
+  "slicerTweaks": [
+    "Cap 'Max volumetric speed' at 14 mm³/s in OrcaSlicer filament settings to avoid underextrusion at high speeds.",
+    "Set nozzle temperature to 240°C for the first layer and 238°C for subsequent layers, paired with a consistent 78°C bed temperature.",
+    "Enable 'Wipe while retracting' (1 mm) and set 'Z hop when retracting' to 0.2 mm to eliminate stringing and nozzle buildup.",
+    "Lower part cooling to 0% for the first 3 layers, ramping up to 25% minimum and 50% maximum for overhangs to preserve interlayer strength."
+  ],
+  "troubleshootingMatrix": [
+    {
+      "issue": "Stringing and fine cobwebbing across travel gaps",
+      "rootCause": "PETG is hygroscopic and tends to ooze when moisture is present, aggravated by insufficient travel speed or unoptimized retraction.",
+      "exactFix": "Dry filament in a dry box at 65°C for 6 hours, increase travel speed to 300 mm/s, and enable 'Avoid Crossing Walls' in OrcaSlicer."
+    },
+    {
+      "issue": "Print over-adhering and tearing PEI coating upon removal",
+      "rootCause": "PETG chemically welds to smooth PEI coatings under printing temperatures without a release barrier.",
+      "exactFix": "Switch to a Prusa Textured or Satin PEI powder-coated sheet, or apply an even layer of PVA glue stick as a sacrificial barrier on smooth sheets."
+    },
+    {
+      "issue": "Corner warping and lifting off the build plate",
+      "rootCause": "Excessive cooling fan speed combined with drafty open-frame environmental currents causing thermal contraction.",
+      "exactFix": "Reduce cooling fan maximum to 40%, verify bed temperature is at 78°C, and add a 5 mm outer brim in OrcaSlicer."
+    }
+  ],
+  "faq": [
+    {
+      "question": "Can I print Hatchbox PETG on the Prusa MK4S without an enclosure?",
+      "answer": "Yes, PETG prints reliably in open-frame environments as long as ambient room drafts are minimized."
+    },
+    {
+      "question": "Do I need to upgrade to a hardened steel or ObXidian nozzle for this filament?",
+      "answer": "No, standard Hatchbox PETG is non-abrasive, making the stock brass Nextruder nozzle fully compatible."
+    },
+    {
+      "question": "Why does Hatchbox PETG leave small blobs on the perimeter walls?",
+      "answer": "PETG accumulates on the nozzle tip if overextruding or wet; tune the flow ratio to roughly 0.95 and enable wipe on loop in OrcaSlicer."
+    },
+    {
+      "question": "How should I store Hatchbox PETG between printing sessions?",
+      "answer": "Store the spool in an airtight container with desiccant at below 20% relative humidity, as wet PETG causes immediate stringing and brittle layers."
+    }
+  ]
+}

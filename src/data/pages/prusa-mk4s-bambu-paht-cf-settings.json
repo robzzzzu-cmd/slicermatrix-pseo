@@ -1,0 +1,88 @@
+{
+  "slug": "prusa-mk4s-bambu-paht-cf-settings",
+  "status": "completed",
+  "printer": {
+    "name": "Prusa MK4S",
+    "slug": "prusa-mk4s",
+    "vendor": "Prusa Research",
+    "maxNozzleTempC": 290,
+    "maxBedTempC": 120,
+    "enclosed": false,
+    "extruderType": "Direct Drive",
+    "defaultNozzleMaterial": "Brass",
+    "maxVolumetricFlowBaseline": 27
+  },
+  "filament": {
+    "name": "Bambu PAHT-CF",
+    "slug": "bambu-paht-cf",
+    "brand": "Bambu Lab",
+    "materialType": "PAHT-CF",
+    "minNozzleTempC": 275,
+    "maxNozzleTempC": 295,
+    "minBedTempC": 90,
+    "maxBedTempC": 105,
+    "volumetricFlowLimitMm3s": 11,
+    "isAbrasive": true,
+    "isHygroscopic": true,
+    "requiresEnclosure": true
+  },
+  "deterministicMath": {
+    "recommendedNozzleTempC": 285,
+    "recommendedBedTempC": 98,
+    "effectiveVolumetricFlowMm3s": 11,
+    "calculatedMaxPrintSpeedMmS": 131,
+    "requiresHardenedNozzleUpgrade": true,
+    "requiresFilamentDryer": true,
+    "enclosureWarning": true
+  },
+  "generatedAt": "2026-12-13T21:06:56.381Z",
+  "compatibilityVerdict": "Requires Upgrade",
+  "heroSummary": "The Prusa MK4S can print Bambu PAHT-CF up to a calculated safe speed of 131 mm/s at an 11 mm³/s volumetric limit, but it strictly requires upgrading the stock brass nozzle to a hardened steel or Prusa ObXidian nozzle. While the Nextruder and 290°C hotend handle the thermal and feeding demands well, an external enclosure is strongly recommended to eliminate warp-inducing drafts on this open-frame printer.",
+  "retractionDistanceMm": 0.6,
+  "retractionSpeedMmS": 35,
+  "coolingFanMinPct": 0,
+  "coolingFanMaxPct": 20,
+  "firstLayerSpeedMmS": 25,
+  "bedSurfaceRecommendation": "Prusa Satin or Textured PEI sheet coated with Magigoo PA or PVA glue stick as a release and adhesion agent",
+  "slicerTweaks": [
+    "Set 'Max volumetric speed' to 11 mm³/s under Filament Settings > Basic Information to automatically cap print speeds at the safe limit of 131 mm/s.",
+    "Enable a 5mm outer-only brim and activate a 'Draft Shield' under Others > Special Modes if operating without an enclosed printer tent.",
+    "Tune Pressure Advance to approximately 0.035 s in Filament Settings to prevent CF bulges on sharp corners while maintaining clean extrusion transitions.",
+    "Set Cooling > Fan Speed to Min 0% and Max 20%, keeping the fan entirely disabled for the first 4 layers to maximize layer welding strength."
+  ],
+  "troubleshootingMatrix": [
+    {
+      "issue": "Severe Corner Lifting and Delamination",
+      "rootCause": "High thermal shrinkage of the polyamide matrix compounded by ambient drafts on the open-frame MK4S.",
+      "exactFix": "Place the MK4S in an enclosure or activate OrcaSlicer's multi-layer Draft Shield, bump bed temperature to 100°C, and apply a fresh layer of Magigoo PA adhesive."
+    },
+    {
+      "issue": "Bumpy Surface Finish and Brittleness",
+      "rootCause": "PAHT-CF is aggressively hygroscopic and absorbs moisture within hours, boiling during extrusion to create steam voids.",
+      "exactFix": "Dry the spool in a filament dryer at 80°C for 8 to 12 hours before printing, and feed it directly from a sealed dry box."
+    },
+    {
+      "issue": "Sudden Underextrusion or Loss of Dimensional Accuracy",
+      "rootCause": "Abrasive carbon fibers rapidly bore out and destroy the factory-installed brass Nextruder nozzle.",
+      "exactFix": "Replace the stock brass nozzle with a 0.4mm Nextruder Hardened Steel or Prusa Nozzle ObXidian before printing CF filaments."
+    }
+  ],
+  "faq": [
+    {
+      "question": "Can I safely print Bambu PAHT-CF on the MK4S with the stock brass nozzle?",
+      "answer": "No. The carbon fiber reinforcement is extremely abrasive and will erode a stock brass nozzle within a few hundred grams of printing, ruining print tolerances and extrusion control."
+    },
+    {
+      "question": "Is an enclosure mandatory for printing PAHT-CF on the MK4S?",
+      "answer": "While small, low-aspect-ratio parts can succeed on an open bed using a brim and draft shield, large or structural parts require an enclosure to maintain high ambient temperatures and prevent warping."
+    },
+    {
+      "question": "What drying procedure is recommended for Bambu PAHT-CF?",
+      "answer": "Bambu PAHT-CF must be dried at 80°C for at least 8 to 12 hours in a dedicated blast oven or active filament dryer prior to printing, as factory vacuum seals rarely guarantee zero moisture."
+    },
+    {
+      "question": "Why does Bambu PAHT-CF require glue on PEI if it needs high adhesion?",
+      "answer": "Polyamide can bond excessively to bare PEI coatings and tear off the PEI film upon part removal; the glue stick or Magigoo PA acts both as a thermal stabilizer and a necessary release interface."
+    }
+  ]
+}

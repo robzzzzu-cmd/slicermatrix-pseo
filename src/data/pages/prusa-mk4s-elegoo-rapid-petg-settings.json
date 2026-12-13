@@ -1,0 +1,88 @@
+{
+  "slug": "prusa-mk4s-elegoo-rapid-petg-settings",
+  "status": "completed",
+  "printer": {
+    "name": "Prusa MK4S",
+    "slug": "prusa-mk4s",
+    "vendor": "Prusa Research",
+    "maxNozzleTempC": 290,
+    "maxBedTempC": 120,
+    "enclosed": false,
+    "extruderType": "Direct Drive",
+    "defaultNozzleMaterial": "Brass",
+    "maxVolumetricFlowBaseline": 27
+  },
+  "filament": {
+    "name": "Elegoo Rapid PETG",
+    "slug": "elegoo-rapid-petg",
+    "brand": "Elegoo",
+    "materialType": "PETG",
+    "minNozzleTempC": 230,
+    "maxNozzleTempC": 255,
+    "minBedTempC": 70,
+    "maxBedTempC": 85,
+    "volumetricFlowLimitMm3s": 20,
+    "isAbrasive": false,
+    "isHygroscopic": true,
+    "requiresEnclosure": false
+  },
+  "deterministicMath": {
+    "recommendedNozzleTempC": 243,
+    "recommendedBedTempC": 78,
+    "effectiveVolumetricFlowMm3s": 20,
+    "calculatedMaxPrintSpeedMmS": 238,
+    "requiresHardenedNozzleUpgrade": false,
+    "requiresFilamentDryer": true,
+    "enclosureWarning": false
+  },
+  "generatedAt": "2026-12-13T21:10:15.485Z",
+  "compatibilityVerdict": "Optimal Match",
+  "heroSummary": "The Prusa MK4S handles Elegoo Rapid PETG right out of the box with exceptional consistency, reliably sustaining volumetric flows up to 20 mm³/s and a calculated safe print speed of 238 mm/s. Its stock Nextruder direct drive and brass nozzle excel without requiring an enclosure, though utilizing a textured PEI sheet is critical to prevent aggressive bed adhesion.",
+  "retractionDistanceMm": 0.8,
+  "retractionSpeedMmS": 35,
+  "coolingFanMinPct": 30,
+  "coolingFanMaxPct": 60,
+  "firstLayerSpeedMmS": 30,
+  "bedSurfaceRecommendation": "Textured PEI Plate (or Satin Powder-Coated Sheet) with clean surface or optional glue stick as a release agent",
+  "slicerTweaks": [
+    "Set Maximum Volumetric Speed to 20 mm³/s under Filament Settings > Advanced to ensure the Nextruder stays within the melt capacity limit at 238 mm/s.",
+    "Enable Wipe While Retracting (set to 1.5 mm) and enable Retract on Layer Change to minimize PETG oozing and stringing across open travels.",
+    "Adjust Pressure Advance to roughly 0.038 s under Extruder/Filament settings to avoid bulging corners caused by high flow rate changes.",
+    "Configure Part Cooling Fan with 0% for the first 3 layers, ramping up to 30% baseline and dynamically hitting 60% on overhangs over 50 degrees."
+  ],
+  "troubleshootingMatrix": [
+    {
+      "issue": "Stringing and fine whisker buildup during travel moves",
+      "rootCause": "PETG is inherently hygroscopic and has lower melt viscosity, leading to nozzle droop when moisture is present or retraction is improperly tuned.",
+      "exactFix": "Dry the filament in a dedicated dryer at 65°C for 6 hours, lower nozzle temperature from 243°C to 238°C, and ensure retraction distance is set to 0.8 mm with travel speeds above 250 mm/s."
+    },
+    {
+      "issue": "Damage or chunk removal on smooth PEI build plate",
+      "rootCause": "PETG bonds chemically to raw smooth PEI sheets, forming a bond stronger than the sheet's surface coating during thermal contraction.",
+      "exactFix": "Switch to a Prusa Textured or Satin PEI sheet immediately; if printing on smooth PEI, apply a thorough layer of PVA glue stick or Windex as a release barrier."
+    },
+    {
+      "issue": "Layer separation and weak perimeter adhesion at high speeds",
+      "rootCause": "Cooling fan running too high at 238 mm/s or hotend temperature falling below the rapid melt threshold, preventing thermal fusion between layers.",
+      "exactFix": "Increase nozzle temperature to 245-250°C, cap the part cooling fan at a maximum of 40-50% for standard perimeters, and verify the maximum volumetric flow rate does not exceed 20 mm³/s."
+    }
+  ],
+  "faq": [
+    {
+      "question": "Can the stock Prusa MK4S brass nozzle handle Elegoo Rapid PETG without wear?",
+      "answer": "Yes, Elegoo Rapid PETG is completely non-abrasive and safe for the stock brass Nextruder nozzle without requiring a hardened steel or ObXidian nozzle upgrade."
+    },
+    {
+      "question": "Do I need an enclosure to print Elegoo Rapid PETG on the MK4S?",
+      "answer": "No, an enclosure is not required. Elegoo Rapid PETG prints reliably in open-air environments without excessive warping, provided ambient drafts are kept to a minimum."
+    },
+    {
+      "question": "How do I avoid tearing my print bed when removing PETG prints?",
+      "answer": "Always use a textured or satin powder-coated sheet and allow the heatbed to cool completely below 35°C before flexing the plate to automatically release the part."
+    },
+    {
+      "question": "What is the optimal drying procedure for Elegoo Rapid PETG?",
+      "answer": "Dry the spool at 65°C for 6 to 8 hours in a forced-air filament dryer before printing, as saturated PETG causes severe foaming, stringing, and brittle layer bonds."
+    }
+  ]
+}

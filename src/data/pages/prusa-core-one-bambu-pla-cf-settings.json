@@ -1,0 +1,88 @@
+{
+  "slug": "prusa-core-one-bambu-pla-cf-settings",
+  "status": "completed",
+  "printer": {
+    "name": "Prusa CORE One",
+    "slug": "prusa-core-one",
+    "vendor": "Prusa Research",
+    "maxNozzleTempC": 290,
+    "maxBedTempC": 120,
+    "enclosed": true,
+    "extruderType": "Direct Drive",
+    "defaultNozzleMaterial": "Brass",
+    "maxVolumetricFlowBaseline": 28
+  },
+  "filament": {
+    "name": "Bambu PLA-CF",
+    "slug": "bambu-pla-cf",
+    "brand": "Bambu Lab",
+    "materialType": "PLA-CF",
+    "minNozzleTempC": 210,
+    "maxNozzleTempC": 240,
+    "minBedTempC": 45,
+    "maxBedTempC": 65,
+    "volumetricFlowLimitMm3s": 16,
+    "isAbrasive": true,
+    "isHygroscopic": true,
+    "requiresEnclosure": false
+  },
+  "deterministicMath": {
+    "recommendedNozzleTempC": 225,
+    "recommendedBedTempC": 55,
+    "effectiveVolumetricFlowMm3s": 16,
+    "calculatedMaxPrintSpeedMmS": 190,
+    "requiresHardenedNozzleUpgrade": true,
+    "requiresFilamentDryer": true,
+    "enclosureWarning": false
+  },
+  "generatedAt": "2026-12-13T21:13:35.458Z",
+  "compatibilityVerdict": "Requires Upgrade",
+  "heroSummary": "The Prusa CORE One handles Bambu PLA-CF with high precision up to 190 mm/s based on its 16 mm³/s maximum volumetric flow rate limit. However, the stock brass Nextruder nozzle must be upgraded to a hardened steel or ObXidian nozzle before printing to prevent rapid abrasive wear from the carbon fibers.",
+  "retractionDistanceMm": 0.6,
+  "retractionSpeedMmS": 35,
+  "coolingFanMinPct": 40,
+  "coolingFanMaxPct": 80,
+  "firstLayerSpeedMmS": 40,
+  "bedSurfaceRecommendation": "Textured PEI Sheet or Satin Sheet without glue stick (clean with isopropyl alcohol)",
+  "slicerTweaks": [
+    "Set Maximum Volumetric Speed to 16 mm³/s in the filament profile to cap continuous flow and avoid under-extrusion at top speeds.",
+    "Adjust Nozzle Temperature to 225°C for standard printing and bump to 230°C if utilizing a hardened steel nozzle to offset lower thermal conductivity.",
+    "Configure Retraction Length to 0.6 mm and Retraction Speed to 35 mm/s to reduce stringing while preventing carbon fiber clogging in the heatbreak.",
+    "Enable chamber ventilation or prop the top lid slightly during long prints to maintain internal ambient temperatures below 35°C and prevent heat creep PLA jamming."
+  ],
+  "troubleshootingMatrix": [
+    {
+      "issue": "Extruder clicking and severe under-extrusion mid-print",
+      "rootCause": "Heat creep caused by high chamber temperatures inside the enclosed Core One causing PLA-CF to soften prematurely in the cold zone.",
+      "exactFix": "Keep the top cover cracked or front door slightly ajar to lower internal chamber temperature below 35°C, and ensure cold block fan operates at 100%."
+    },
+    {
+      "issue": "Nozzle clogging or partial extrusion failure",
+      "rootCause": "Carbon fiber agglomeration in a 0.4 mm nozzle orifice or excessive retraction distance pulling fibers into the transition zone.",
+      "exactFix": "Perform a cold pull at 90°C using nylon or plain PLA, cap retraction distance at 0.6 mm, and consider switching to a 0.6 mm hardened nozzle."
+    },
+    {
+      "issue": "Poor layer adhesion and brittle structural parts",
+      "rootCause": "Excessive part cooling or printing below the optimal melt temperature of carbon-fiber filled matrix.",
+      "exactFix": "Increase nozzle temperature to 230°C-235°C, lower maximum part cooling fan speed to 60%, and ensure volumetric flow stays under 16 mm³/s."
+    }
+  ],
+  "faq": [
+    {
+      "question": "Can I print Bambu PLA-CF with the stock nozzle on the Prusa CORE One?",
+      "answer": "No, the stock Prusa CORE One ships with a brass nozzle which will erode within a few hundred grams of carbon fiber filament. You must install a genuine Prusa Nextruder Hardened Steel or Nozzle ObXidian before printing."
+    },
+    {
+      "question": "Should I keep the Prusa CORE One enclosure fully sealed when printing PLA-CF?",
+      "answer": "No, PLA has a low glass transition temperature (~55-60°C). In a tightly sealed enclosure, ambient heat can induce heat creep in the Nextruder; crack the top lid or front door to maintain chamber temperatures under 35°C."
+    },
+    {
+      "question": "Do I need to dry Bambu PLA-CF prior to loading it into the CORE One?",
+      "answer": "Yes, carbon fibers act as wicks that draw moisture into the PLA matrix rapidly. Dry the spool in a filament dryer at 50°C-55°C for 6 to 8 hours to eliminate stringing and surface bubbling."
+    },
+    {
+      "question": "What print surface should I use for Bambu PLA-CF on the CORE One?",
+      "answer": "The Prusa Textured PEI or Satin powder-coated spring steel sheet works ideally without any adhesives or release agents. Ensure the bed is cleaned with >99% IPA prior to printing at 55°C."
+    }
+  ]
+}

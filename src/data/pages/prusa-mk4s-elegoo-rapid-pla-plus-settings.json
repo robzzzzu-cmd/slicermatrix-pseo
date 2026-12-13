@@ -1,0 +1,88 @@
+{
+  "slug": "prusa-mk4s-elegoo-rapid-pla-plus-settings",
+  "status": "completed",
+  "printer": {
+    "name": "Prusa MK4S",
+    "slug": "prusa-mk4s",
+    "vendor": "Prusa Research",
+    "maxNozzleTempC": 290,
+    "maxBedTempC": 120,
+    "enclosed": false,
+    "extruderType": "Direct Drive",
+    "defaultNozzleMaterial": "Brass",
+    "maxVolumetricFlowBaseline": 27
+  },
+  "filament": {
+    "name": "Elegoo Rapid PLA+",
+    "slug": "elegoo-rapid-pla-plus",
+    "brand": "Elegoo",
+    "materialType": "HS-PLA+",
+    "minNozzleTempC": 210,
+    "maxNozzleTempC": 230,
+    "minBedTempC": 55,
+    "maxBedTempC": 65,
+    "volumetricFlowLimitMm3s": 25,
+    "isAbrasive": false,
+    "isHygroscopic": false,
+    "requiresEnclosure": false
+  },
+  "deterministicMath": {
+    "recommendedNozzleTempC": 220,
+    "recommendedBedTempC": 60,
+    "effectiveVolumetricFlowMm3s": 25,
+    "calculatedMaxPrintSpeedMmS": 298,
+    "requiresHardenedNozzleUpgrade": false,
+    "requiresFilamentDryer": false,
+    "enclosureWarning": false
+  },
+  "generatedAt": "2026-12-13T21:09:55.951Z",
+  "compatibilityVerdict": "Optimal Match",
+  "heroSummary": "The Prusa MK4S handles Elegoo Rapid PLA+ straight out of the box with exceptional precision using the stock high-flow brass Nextruder nozzle in an open-frame setup. Thanks to its enhanced cooling turbine and high-flow melt zone, the MK4S effortlessly sustains volumetric flow rates up to 25 mm³/s, unlocking dependable print speeds up to 298 mm/s at a 0.2mm layer height.",
+  "retractionDistanceMm": 0.6,
+  "retractionSpeedMmS": 35,
+  "coolingFanMinPct": 80,
+  "coolingFanMaxPct": 100,
+  "firstLayerSpeedMmS": 40,
+  "bedSurfaceRecommendation": "Smooth or Textured PEI Sheet cleaned thoroughly with 90%+ Isopropyl Alcohol (no glue required).",
+  "slicerTweaks": [
+    "Set Max Volumetric Speed cap to 25 mm³/s under the Filament > Advanced tab to dynamically govern toolhead velocity without inducing under-extrusion.",
+    "Calibrate Pressure Advance (OrcaSlicer PA Line/Pattern test) to roughly 0.022-0.028 s to prevent bulging corners at acceleration peaks exceeding 4000 mm/s².",
+    "Enable 'Wipe while Retracting' with a 1.0mm wipe distance and 0.6mm retraction length to mitigate fine stringing characteristic of low-viscosity high-speed PLA blends.",
+    "Configure Part Cooling Fan threshold to engage 100% cooling from Layer 3 onwards, utilizing the MK4S 360-degree radial fan shroud to maintain overhang fidelity at high traverse speeds."
+  ],
+  "troubleshootingMatrix": [
+    {
+      "issue": "Corner bulging and outer wall seam swelling at high traversal speeds",
+      "rootCause": "Improper Pressure Advance tuning for the low-viscosity high-flow formulation resulting in late pressure relief at path decelerations.",
+      "exactFix": "Perform OrcaSlicer Pressure Advance calibration in 0.002 increments; decrease PA from default PLA values down to approximately 0.024 s in printer filament overrides."
+    },
+    {
+      "issue": "Subtle matte bands or uneven surface sheen across varying feature geometries",
+      "rootCause": "Fluctuating melt temperatures caused by wide variations in local volumetric flow rates between short perimeters and long infill runs.",
+      "exactFix": "Normalize inner/outer wall speeds closer to a uniform 200-250 mm/s, or bump nozzle temperature by 5°C (to 225°C) to maintain consistent core melt polymer crystallinity."
+    },
+    {
+      "issue": "Stringing and wispy filament hair accumulation across open travel moves",
+      "rootCause": "Elegoo Rapid PLA+ has additive-enhanced melt fluidity which oozes readily if travel moves are too slow or unretracted.",
+      "exactFix": "Increase travel speed to 300 mm/s, set Z-hop type to 'Auto' or 0.15mm, and ensure OrcaSlicer's 'Reduce infill retraction' is disabled for detailed geometric prints."
+    }
+  ],
+  "faq": [
+    {
+      "question": "Can I reach the theoretical 298 mm/s print speed on the Prusa MK4S with stock hardware?",
+      "answer": "Yes. The stock 0.4mm high-flow Nextruder nozzle and 360-degree cooling fan on the MK4S easily melt and solidify Elegoo Rapid PLA+ at 25 mm³/s, allowing continuous perimeter and infill speeds up to 298 mm/s at 0.2mm layer height."
+    },
+    {
+      "question": "Do I need an enclosure or hardened nozzle to print Elegoo Rapid PLA+ on the MK4S?",
+      "answer": "No. Elegoo Rapid PLA+ is non-abrasive and prints best in an open-frame environment where unrestricted ambient airflow prevents heat creep and provides optimal part cooling."
+    },
+    {
+      "question": "What build plate delivers the best first-layer adhesion for this setup?",
+      "answer": "The Prusa Smooth PEI sheet provides flawless adhesion and a mirror finish at 60°C bed temperature, while the Textured PEI sheet provides a durable matte finish. Both release easily once cooled below 35°C."
+    },
+    {
+      "question": "Why is my surface finish glossier at slow speeds and matte at 250+ mm/s?",
+      "answer": "High extrusion rates drastically reduce polymer dwell time inside the heater block, resulting in a slightly lower actual extrusion temperature and a satin-matte appearance; increase nozzle temperature to 225-230°C to restore uniform gloss."
+    }
+  ]
+}

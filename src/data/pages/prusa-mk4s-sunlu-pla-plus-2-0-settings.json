@@ -1,0 +1,88 @@
+{
+  "slug": "prusa-mk4s-sunlu-pla-plus-2-0-settings",
+  "status": "completed",
+  "printer": {
+    "name": "Prusa MK4S",
+    "slug": "prusa-mk4s",
+    "vendor": "Prusa Research",
+    "maxNozzleTempC": 290,
+    "maxBedTempC": 120,
+    "enclosed": false,
+    "extruderType": "Direct Drive",
+    "defaultNozzleMaterial": "Brass",
+    "maxVolumetricFlowBaseline": 27
+  },
+  "filament": {
+    "name": "Sunlu PLA+ 2.0",
+    "slug": "sunlu-pla-plus-2-0",
+    "brand": "Sunlu",
+    "materialType": "PLA+",
+    "minNozzleTempC": 205,
+    "maxNozzleTempC": 230,
+    "minBedTempC": 55,
+    "maxBedTempC": 65,
+    "volumetricFlowLimitMm3s": 24,
+    "isAbrasive": false,
+    "isHygroscopic": false,
+    "requiresEnclosure": false
+  },
+  "deterministicMath": {
+    "recommendedNozzleTempC": 218,
+    "recommendedBedTempC": 60,
+    "effectiveVolumetricFlowMm3s": 24,
+    "calculatedMaxPrintSpeedMmS": 286,
+    "requiresHardenedNozzleUpgrade": false,
+    "requiresFilamentDryer": false,
+    "enclosureWarning": false
+  },
+  "generatedAt": "2026-12-13T21:07:50.232Z",
+  "compatibilityVerdict": "Optimal Match",
+  "heroSummary": "The Prusa MK4S handles Sunlu PLA+ 2.0 straight out of the box with exceptional precision, achieving print speeds up to 286 mm/s at a maximum volumetric flow rate of 24 mm³/s. Because this material is non-abrasive, standard stock brass nozzles and an open-frame layout are fully sufficient for peak performance.",
+  "retractionDistanceMm": 0.6,
+  "retractionSpeedMmS": 35,
+  "coolingFanMinPct": 80,
+  "coolingFanMaxPct": 100,
+  "firstLayerSpeedMmS": 30,
+  "bedSurfaceRecommendation": "Smooth or Textured PEI Sheet (Clean with 99% IPA, no adhesive or release agent required)",
+  "slicerTweaks": [
+    "Set Maximum Volumetric Speed to 24 mm³/s in OrcaSlicer to leverage the high-flow Nextruder hotend safely.",
+    "Configure Pressure Advance to 0.038 s (testable via OrcaSlicer PA tower) to prevent corner bulging at high acceleration.",
+    "Set printing temperature to 218°C for inner/outer walls and infill, with first layer at 220°C and bed at 60°C.",
+    "Enable Scarf Joint Seams under Quality settings with a 20mm start distance to eliminate outer wall seam artifacts."
+  ],
+  "troubleshootingMatrix": [
+    {
+      "issue": "Corner bulging and uneven extrusion on sharp direction changes",
+      "rootCause": "Default pressure advance mismatch with Sunlu PLA+ 2.0 polymer rheology at speeds approaching 286 mm/s.",
+      "exactFix": "Calibrate and set the Linear Advance / Pressure Advance value to 0.038 s within the OrcaSlicer filament profile."
+    },
+    {
+      "issue": "Stringing and fine wisps across open travel moves",
+      "rootCause": "Slightly excessive nozzle temp or insufficient retraction speed on the Nextruder direct drive system.",
+      "exactFix": "Drop nozzle temperature to 212-215°C and ensure retraction is set to 0.6mm at 35 mm/s with wipe on retract enabled."
+    },
+    {
+      "issue": "First layer peeling or warping at extreme corners",
+      "rootCause": "Contaminants/oils on the PEI spring sheet or bed temperature below glass transition.",
+      "exactFix": "Wash the PEI sheet with warm dish soap and water, wipe with 99% IPA, and maintain a constant 60°C bed temperature."
+    }
+  ],
+  "faq": [
+    {
+      "question": "Can I print Sunlu PLA+ 2.0 on the Prusa MK4S with the stock brass nozzle?",
+      "answer": "Yes. Sunlu PLA+ 2.0 contains no abrasive additives such as carbon fiber or glow pigments, making the stock brass Nextruder nozzle fully compatible and wear-resistant."
+    },
+    {
+      "question": "Do I need an enclosure to print Sunlu PLA+ 2.0 on the MK4S?",
+      "answer": "No, an enclosure is not required and is actually discouraged, as PLA+ requires active ambient cooling to avoid heat creep and achieve crisp overhangs."
+    },
+    {
+      "question": "What max volumetric flow rate should I set in OrcaSlicer?",
+      "answer": "Set the maximum volumetric flow rate to 24 mm³/s, which supports the calculated safe print speed limit of 286 mm/s at 0.2mm layer height."
+    },
+    {
+      "question": "Should I use textured or smooth PEI for Sunlu PLA+ 2.0?",
+      "answer": "Both work excellently. Smooth PEI offers maximum surface contact and a glossy bottom finish, while textured PEI delivers a clean matte texture and effortless part release when cooled."
+    }
+  ]
+}

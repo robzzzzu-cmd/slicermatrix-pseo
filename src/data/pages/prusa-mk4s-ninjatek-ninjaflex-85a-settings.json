@@ -1,0 +1,88 @@
+{
+  "slug": "prusa-mk4s-ninjatek-ninjaflex-85a-settings",
+  "status": "completed",
+  "printer": {
+    "name": "Prusa MK4S",
+    "slug": "prusa-mk4s",
+    "vendor": "Prusa Research",
+    "maxNozzleTempC": 290,
+    "maxBedTempC": 120,
+    "enclosed": false,
+    "extruderType": "Direct Drive",
+    "defaultNozzleMaterial": "Brass",
+    "maxVolumetricFlowBaseline": 27
+  },
+  "filament": {
+    "name": "NinjaTek NinjaFlex 85A",
+    "slug": "ninjatek-ninjaflex-85a",
+    "brand": "NinjaTek",
+    "materialType": "TPU 85A",
+    "minNozzleTempC": 225,
+    "maxNozzleTempC": 240,
+    "minBedTempC": 40,
+    "maxBedTempC": 55,
+    "volumetricFlowLimitMm3s": 2.8,
+    "isAbrasive": false,
+    "isHygroscopic": true,
+    "requiresEnclosure": false
+  },
+  "deterministicMath": {
+    "recommendedNozzleTempC": 233,
+    "recommendedBedTempC": 48,
+    "effectiveVolumetricFlowMm3s": 2.8,
+    "calculatedMaxPrintSpeedMmS": 33,
+    "requiresHardenedNozzleUpgrade": false,
+    "requiresFilamentDryer": true,
+    "enclosureWarning": false
+  },
+  "generatedAt": "2026-12-13T21:12:03.251Z",
+  "compatibilityVerdict": "Optimal Match",
+  "heroSummary": "The Prusa MK4S handles flexible NinjaTek NinjaFlex 85A exceptionally well straight out of the box using its precision direct-drive Nextruder without requiring an enclosure or nozzle upgrade. Production prints achieve flawless extrusion when capped strictly at 33 mm/s, staying within the safe 2.8 mm³/s volumetric flow limit to prevent gear wrapping.",
+  "retractionDistanceMm": 0.6,
+  "retractionSpeedMmS": 25,
+  "coolingFanMinPct": 30,
+  "coolingFanMaxPct": 70,
+  "firstLayerSpeedMmS": 18,
+  "bedSurfaceRecommendation": "Textured PEI Sheet with glue stick applied as a release agent",
+  "slicerTweaks": [
+    "Cap 'Max volumetric speed' strictly at 2.8 mm³/s in OrcaSlicer Filament Settings to prevent filament buckling.",
+    "Enable 'Avoid crossing perimeters' to keep stringing travels internal to the model infill.",
+    "Disable 'Wipe while retracting' to prevent pulling stretched, molten elastomeric filament into the heatbreak.",
+    "Set external perimeters, infill, and solid fill speeds uniformly to 30-33 mm/s to maintain constant extruder backpressure."
+  ],
+  "troubleshootingMatrix": [
+    {
+      "issue": "Filament wrapping around Nextruder gears or jamming before the heatbreak",
+      "rootCause": "Extruder idler tension set too tight for 85A shore hardness, deforming the filament path, or excessive backpressure from overspeeding.",
+      "exactFix": "Loosen the Nextruder idler thumb screws until the spring tension is very light, and verify volumetric speed is capped at 2.8 mm³/s."
+    },
+    {
+      "issue": "Severe stringing, branch-like oozing, and surface popping",
+      "rootCause": "Filament has absorbed ambient moisture due to NinjaFlex being highly hygroscopic.",
+      "exactFix": "Bake the spool in an active filament dryer at 65°C for 6 to 8 hours before printing, and feed directly from a drybox."
+    },
+    {
+      "issue": "Model permanently fused to the build plate, tearing the coating on removal",
+      "rootCause": "Direct bonding between molten TPU and PEI without an intermediate barrier layer.",
+      "exactFix": "Apply an even layer of washable PVA glue stick or use a dedicated release agent on the Textured PEI sheet before starting the print."
+    }
+  ],
+  "faq": [
+    {
+      "question": "Can I feed NinjaFlex 85A through the Prusa MMU3 system?",
+      "answer": "No, 85A TPU is too flexible for multi-material selector systems and long PTFE reverse-Bowden tubes; feed it directly from an overhead spool holder or drybox into the Nextruder."
+    },
+    {
+      "question": "How much should I loosen the Nextruder tension idler on the MK4S?",
+      "answer": "Loosen the idler screw until the idler spring has almost no compression, engaging just enough to push the filament without flattening the flexible 85A profile."
+    },
+    {
+      "question": "Is an enclosure required to print NinjaTek NinjaFlex on the MK4S?",
+      "answer": "No, NinjaFlex prints reliably on an open-frame printer; heated chambers can cause premature filament softening and drive-gear wrapping."
+    },
+    {
+      "question": "Can I use standard Prusa input shaping with NinjaFlex 85A?",
+      "answer": "Yes, but input shaping acceleration must be scaled down to 1000-1500 mm/s² because dynamic pressure changes cause erratic flow in highly elastic filaments."
+    }
+  ]
+}
