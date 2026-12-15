@@ -1,0 +1,88 @@
+{
+  "slug": "prusa-core-one-sainsmart-glow-tpu-settings",
+  "status": "completed",
+  "printer": {
+    "name": "Prusa CORE One",
+    "slug": "prusa-core-one",
+    "vendor": "Prusa Research",
+    "maxNozzleTempC": 290,
+    "maxBedTempC": 120,
+    "enclosed": true,
+    "extruderType": "Direct Drive",
+    "defaultNozzleMaterial": "Brass",
+    "maxVolumetricFlowBaseline": 28
+  },
+  "filament": {
+    "name": "Sainsmart Glow TPU",
+    "slug": "sainsmart-glow-tpu",
+    "brand": "SainSmart",
+    "materialType": "Glow TPU",
+    "minNozzleTempC": 215,
+    "maxNozzleTempC": 230,
+    "minBedTempC": 45,
+    "maxBedTempC": 60,
+    "volumetricFlowLimitMm3s": 4,
+    "isAbrasive": true,
+    "isHygroscopic": true,
+    "requiresEnclosure": false
+  },
+  "deterministicMath": {
+    "recommendedNozzleTempC": 223,
+    "recommendedBedTempC": 53,
+    "effectiveVolumetricFlowMm3s": 4,
+    "calculatedMaxPrintSpeedMmS": 48,
+    "requiresHardenedNozzleUpgrade": true,
+    "requiresFilamentDryer": true,
+    "enclosureWarning": false
+  },
+  "generatedAt": "2026-12-15T01:02:20.052Z",
+  "compatibilityVerdict": "Requires Upgrade",
+  "heroSummary": "The Prusa CORE One easily manages flexible filaments with its Nextruder direct drive system, but the abrasive phosphorescent additives in Sainsmart Glow TPU require swapping the stock brass nozzle for a hardened steel or ObXidian nozzle. Safe throughput is capped at a volumetric limit of 4 mm³/s, corresponding to a maximum print speed of 48 mm/s at standard 0.2mm layer geometry.",
+  "retractionDistanceMm": 0.8,
+  "retractionSpeedMmS": 30,
+  "coolingFanMinPct": 30,
+  "coolingFanMaxPct": 60,
+  "firstLayerSpeedMmS": 25,
+  "bedSurfaceRecommendation": "Textured PEI Plate with PVP Glue Stick (or hairspray) applied as a required sacrificial release agent.",
+  "slicerTweaks": [
+    "Set Maximum Volumetric Speed to 4.0 mm³/s in the filament profile to prevent extruder motor grinding and filament buckle in the drive gears.",
+    "Enable Avoid Crossing Walls (OrcaSlicer Travel settings) with a Max Detour Length of 0 to minimize visible stringing and oozing across travel paths.",
+    "Disable Retract on Layer Change and adjust Pressure Advance to 0.045 s to maintain consistent extrusion pressure without excessive mechanical cycling.",
+    "Configure Chamber Temperature control to passive vent or open the front door slightly during extended printing to prevent heat creep in the enclosed toolhead."
+  ],
+  "troubleshootingMatrix": [
+    {
+      "issue": "Severe nozzle bore wear leading to inconsistent extrusion, bulging perimeters, and rough surface finish.",
+      "rootCause": "The strontium aluminate glow-in-the-dark crystals are highly abrasive and rapidly erode the factory brass nozzle.",
+      "exactFix": "Install a Prusa Nozzle Hardened Steel or E3D ObXidian high-durability nozzle before printing."
+    },
+    {
+      "issue": "Extruder clicking, filament jamming, or wrapping around the drive gears above the heatbreak.",
+      "rootCause": "Printing faster than the 4 mm³/s volumetric flow limit or chamber heat buildup softening the flexible filament before the meltzone.",
+      "exactFix": "Cap print speed to 48 mm/s, loosen Nextruder idler tension slightly, and crack open the CORE One door."
+    },
+    {
+      "issue": "Permanent fusion of the TPU print to the build surface, ripping chunks of PEI coating on removal.",
+      "rootCause": "Direct chemical compatibility and extreme molecular adhesion between molten TPU and bare PEI.",
+      "exactFix": "Apply a uniform layer of glue stick or liquid release agent as an interface barrier before heating the bed."
+    }
+  ],
+  "faq": [
+    {
+      "question": "Can I print Sainsmart Glow TPU on the stock Prusa CORE One nozzle?",
+      "answer": "No. The glow-in-the-dark particles are extremely abrasive ceramic compounds (strontium aluminate) that will degrade the stock brass nozzle in less than one spool. Upgrade to a hardened steel or ObXidian nozzle."
+    },
+    {
+      "question": "Why does my print stick too well to the Prusa CORE One textured sheet?",
+      "answer": "TPU bonds aggressively to PEI. Always apply a thin layer of PVA glue stick or talc-free release spray to act as a separation boundary, and let the bed cool completely to 25°C before part removal."
+    },
+    {
+      "question": "Should I print Sainsmart Glow TPU with the Prusa CORE One chamber door closed?",
+      "answer": "It is recommended to crack the door or keep top filtration active without heating the chamber. TPU has a low glass transition temperature; elevated chamber heat inside an enclosed printer can cause heat creep and gear jamming."
+    },
+    {
+      "question": "What drying parameters should I use for Sainsmart Glow TPU?",
+      "answer": "Dry the spool in an active filament dryer at 55°C for 6 to 8 hours before printing, and feed it directly from a sealed dry box to eliminate popping, bubbling, and heavy stringing."
+    }
+  ]
+}

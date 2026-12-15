@@ -1,0 +1,88 @@
+{
+  "slug": "prusa-core-one-bambu-paht-cf-settings",
+  "status": "completed",
+  "printer": {
+    "name": "Prusa CORE One",
+    "slug": "prusa-core-one",
+    "vendor": "Prusa Research",
+    "maxNozzleTempC": 290,
+    "maxBedTempC": 120,
+    "enclosed": true,
+    "extruderType": "Direct Drive",
+    "defaultNozzleMaterial": "Brass",
+    "maxVolumetricFlowBaseline": 28
+  },
+  "filament": {
+    "name": "Bambu PAHT-CF",
+    "slug": "bambu-paht-cf",
+    "brand": "Bambu Lab",
+    "materialType": "PAHT-CF",
+    "minNozzleTempC": 275,
+    "maxNozzleTempC": 295,
+    "minBedTempC": 90,
+    "maxBedTempC": 105,
+    "volumetricFlowLimitMm3s": 11,
+    "isAbrasive": true,
+    "isHygroscopic": true,
+    "requiresEnclosure": true
+  },
+  "deterministicMath": {
+    "recommendedNozzleTempC": 285,
+    "recommendedBedTempC": 98,
+    "effectiveVolumetricFlowMm3s": 11,
+    "calculatedMaxPrintSpeedMmS": 131,
+    "requiresHardenedNozzleUpgrade": true,
+    "requiresFilamentDryer": true,
+    "enclosureWarning": false
+  },
+  "generatedAt": "2026-12-15T01:04:49.160Z",
+  "compatibilityVerdict": "Requires Upgrade",
+  "heroSummary": "The Prusa CORE One's fully enclosed chamber reliably sustains the thermal envelope for Bambu PAHT-CF, reaching a calculated safe max print speed of 131 mm/s at an 11 mm³/s volumetric limit. However, you must upgrade the stock brass Nextruder nozzle to a hardened steel or ObXidian variant to prevent immediate abrasive degradation.",
+  "retractionDistanceMm": 0.6,
+  "retractionSpeedMmS": 35,
+  "coolingFanMinPct": 0,
+  "coolingFanMaxPct": 20,
+  "firstLayerSpeedMmS": 25,
+  "bedSurfaceRecommendation": "Textured PEI Plate or Satin Sheet with a thin layer of PVP glue stick as a release agent",
+  "slicerTweaks": [
+    "Cap Maximum Volumetric Speed to 11.0 mm³/s in the filament settings to eliminate under-extrusion at speeds near 131 mm/s.",
+    "Set Hotend Temperature to 285°C for all layers and Bed Temperature to 98°C, preheating the enclosed chamber to at least 45°C prior to printing.",
+    "Lower Part Cooling Fan to 0% baseline with a maximum threshold of 20% reserved strictly for bridge geometries and layer times under 15 seconds.",
+    "Enable Pressure Advance and set it to 0.035 s (Nextruder baseline) with Retraction set to 0.6 mm to eradicate carbon fiber oozing."
+  ],
+  "troubleshootingMatrix": [
+    {
+      "issue": "Severe nozzle bore enlargement and erratic extrusion",
+      "rootCause": "Abrasive carbon fibers rapidly eroding the factory stock brass Nextruder nozzle.",
+      "exactFix": "Install a genuine Prusa Nextruder Hardened Steel or E3D ObXidian nozzle before running this material."
+    },
+    {
+      "issue": "Extruder clicking, stringing, and brittle interlayer voids",
+      "rootCause": "Moisture absorption by the hygroscopic polyamide matrix causing steam cavitation in the melt zone.",
+      "exactFix": "Dry the spool in an active blast filament dryer at 80°C for 8-12 hours and feed directly from a drybox."
+    },
+    {
+      "issue": "Corner lifting or permanent damage to PEI coating",
+      "rootCause": "Differential cooling shrinkage pulling corners up, or nylon chemically fusing to bare PEI without a barrier.",
+      "exactFix": "Apply a uniform layer of glue stick release agent, keep the CORE One front door closed, and raise bed temperature to 98-100°C."
+    }
+  ],
+  "faq": [
+    {
+      "question": "Can I print Bambu PAHT-CF on the Prusa CORE One with the stock brass nozzle?",
+      "answer": "No. The chopped carbon fibers in Bambu PAHT-CF will erode a brass nozzle within a few hundred grams, ruining dimensional accuracy. Upgrade to a hardened steel or ObXidian nozzle."
+    },
+    {
+      "question": "What is the maximum practical print speed for PAHT-CF on the Prusa CORE One?",
+      "answer": "At a standard 0.20 mm layer height and 0.42 mm line width, the material's 11 mm³/s volumetric flow cap restricts safe maximum printing speed to 131 mm/s."
+    },
+    {
+      "question": "Does printing PAHT-CF require active chamber heating on the Prusa CORE One?",
+      "answer": "Active chamber heating is not strictly required; the CORE One's passive enclosure absorbs sufficient heat from the 98°C bed to prevent severe nylon warping if preheated for 15 minutes."
+    },
+    {
+      "question": "Why is a glue stick required on the Textured PEI sheet?",
+      "answer": "Polyamide adheres aggressively to hot PEI and can rip the coating off during removal. Glue stick acts primarily as a sacrificial release interface rather than an adhesion booster."
+    }
+  ]
+}

@@ -1,0 +1,88 @@
+{
+  "slug": "prusa-core-one-overture-rock-pla-settings",
+  "status": "completed",
+  "printer": {
+    "name": "Prusa CORE One",
+    "slug": "prusa-core-one",
+    "vendor": "Prusa Research",
+    "maxNozzleTempC": 290,
+    "maxBedTempC": 120,
+    "enclosed": true,
+    "extruderType": "Direct Drive",
+    "defaultNozzleMaterial": "Brass",
+    "maxVolumetricFlowBaseline": 28
+  },
+  "filament": {
+    "name": "Overture Rock PLA",
+    "slug": "overture-rock-pla",
+    "brand": "Overture",
+    "materialType": "Matte PLA",
+    "minNozzleTempC": 195,
+    "maxNozzleTempC": 220,
+    "minBedTempC": 50,
+    "maxBedTempC": 60,
+    "volumetricFlowLimitMm3s": 16,
+    "isAbrasive": true,
+    "isHygroscopic": false,
+    "requiresEnclosure": false
+  },
+  "deterministicMath": {
+    "recommendedNozzleTempC": 208,
+    "recommendedBedTempC": 55,
+    "effectiveVolumetricFlowMm3s": 16,
+    "calculatedMaxPrintSpeedMmS": 190,
+    "requiresHardenedNozzleUpgrade": true,
+    "requiresFilamentDryer": false,
+    "enclosureWarning": false
+  },
+  "generatedAt": "2026-12-15T01:09:16.950Z",
+  "compatibilityVerdict": "Requires Upgrade",
+  "heroSummary": "The Prusa CORE One can easily push Overture Rock PLA up to a safe volumetric limit of 190 mm/s at 16 mm³/s flow, but running it on the stock brass nozzle will quickly lead to severe bore erosion. You must swap to a hardened steel or ObXidian nozzle on the Nextruder before printing this abrasive particulate-filled material.",
+  "retractionDistanceMm": 0.6,
+  "retractionSpeedMmS": 35,
+  "coolingFanMinPct": 80,
+  "coolingFanMaxPct": 100,
+  "firstLayerSpeedMmS": 35,
+  "bedSurfaceRecommendation": "Textured PEI Plate cleaned thoroughly with isopropyl alcohol (no adhesive required)",
+  "slicerTweaks": [
+    "Set Maximum Volumetric Speed to 16.0 mm³/s in Filament Settings to avoid extruder clicking on high-speed infill runs.",
+    "Increase extrusion multiplier from 1.0 to 1.03 to compensate for the matte mineral filler density and prevent micro-gaps.",
+    "Set Print Temperature to 210°C (slightly above standard 208°C) when using a hardened steel nozzle to offset lower thermal conductivity.",
+    "Enable Wipe While Retracting with a distance of 1.0 mm to cleanly shear particulate-filled strings at perimeter seams."
+  ],
+  "troubleshootingMatrix": [
+    {
+      "issue": "Gradual severe overextrusion and rough surface finish over print hours",
+      "rootCause": "Abrasive rock particles have eroded the stock brass nozzle orifice beyond 0.4mm.",
+      "exactFix": "Replace the brass nozzle with a hardened steel or Prusa Nozzle ObXidian and recalibrate the Z-offset."
+    },
+    {
+      "issue": "Intermittent layer under-extrusion or extruder skipping at high speeds",
+      "rootCause": "Volumetric flow demand exceeds the melt rate of the heavily filled composite at speeds over 190 mm/s.",
+      "exactFix": "Cap the filament profile Maximum Volumetric Speed to 16 mm³/s and lower inner/outer wall speeds to 150 mm/s."
+    },
+    {
+      "issue": "Stringing and fuzzy webbing on small travel moves",
+      "rootCause": "Mineral additives reduce filament melt elasticity, causing oozing at typical PLA temperatures.",
+      "exactFix": "Reduce nozzle temperature by 5°C to 205°C, enable retraction wipe at 1.0 mm, and increase travel speed to 400 mm/s."
+    }
+  ],
+  "faq": [
+    {
+      "question": "Can I print Overture Rock PLA using the stock Prusa CORE One nozzle?",
+      "answer": "No, the rock/mineral additives that provide the stone texture are abrasive and will rapidly enlarge a standard brass nozzle within a few hundred grams. A hardened steel or ObXidian nozzle is required."
+    },
+    {
+      "question": "Should the Prusa CORE One chamber door be closed during this print?",
+      "answer": "Keep the door closed or slightly ajar depending on ambient temperature, but ensure chamber temperatures stay below 35°C to prevent heat creep with PLA inside the enclosed direct-drive Nextruder."
+    },
+    {
+      "question": "What is the maximum volumetric flow rate to use in OrcaSlicer for this material?",
+      "answer": "Set the maximum volumetric speed to 16 mm³/s, which ensures reliable extrusion and matches the safe calculated top speed of approximately 190 mm/s at 0.2mm layer height."
+    },
+    {
+      "question": "Does Overture Rock PLA require active drying prior to printing?",
+      "answer": "No, Overture Rock PLA is not inherently hygroscopic and prints cleanly straight out of the vacuum bag, provided it is stored in normal ambient conditions."
+    }
+  ]
+}

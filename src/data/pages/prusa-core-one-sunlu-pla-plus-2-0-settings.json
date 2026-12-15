@@ -1,0 +1,88 @@
+{
+  "slug": "prusa-core-one-sunlu-pla-plus-2-0-settings",
+  "status": "completed",
+  "printer": {
+    "name": "Prusa CORE One",
+    "slug": "prusa-core-one",
+    "vendor": "Prusa Research",
+    "maxNozzleTempC": 290,
+    "maxBedTempC": 120,
+    "enclosed": true,
+    "extruderType": "Direct Drive",
+    "defaultNozzleMaterial": "Brass",
+    "maxVolumetricFlowBaseline": 28
+  },
+  "filament": {
+    "name": "Sunlu PLA+ 2.0",
+    "slug": "sunlu-pla-plus-2-0",
+    "brand": "Sunlu",
+    "materialType": "PLA+",
+    "minNozzleTempC": 205,
+    "maxNozzleTempC": 230,
+    "minBedTempC": 55,
+    "maxBedTempC": 65,
+    "volumetricFlowLimitMm3s": 24,
+    "isAbrasive": false,
+    "isHygroscopic": false,
+    "requiresEnclosure": false
+  },
+  "deterministicMath": {
+    "recommendedNozzleTempC": 218,
+    "recommendedBedTempC": 60,
+    "effectiveVolumetricFlowMm3s": 24,
+    "calculatedMaxPrintSpeedMmS": 286,
+    "requiresHardenedNozzleUpgrade": false,
+    "requiresFilamentDryer": false,
+    "enclosureWarning": false
+  },
+  "generatedAt": "2026-12-15T01:09:40.310Z",
+  "compatibilityVerdict": "Optimal Match",
+  "heroSummary": "The Prusa CORE One handles Sunlu PLA+ 2.0 straight out of the box using its stock brass nozzle, achieving real-world print speeds up to 286 mm/s at a 24 mm³/s volumetric flow limit. While the printer is enclosed, keep the front door cracked open or the active chamber fan running to prevent heat creep with this high-speed PLA formulation.",
+  "retractionDistanceMm": 0.5,
+  "retractionSpeedMmS": 35,
+  "coolingFanMinPct": 80,
+  "coolingFanMaxPct": 100,
+  "firstLayerSpeedMmS": 40,
+  "bedSurfaceRecommendation": "Smooth PEI or Satin Sheet cleaned with 99% IPA (no adhesive needed)",
+  "slicerTweaks": [
+    "Set Max Volumetric Speed to 24 mm³/s in the filament settings to safely cap throughput without inducing under-extrusion at 286 mm/s.",
+    "Adjust Pressure Advance to 0.024 s in OrcaSlicer to sharpen corners and prevent bulging at CoreXY acceleration rates.",
+    "Enable Chamber Fan / Exhaust to 100% or open top lid slightly to keep internal chamber temperature below 35°C during prolonged prints.",
+    "Set outer wall speed to 150 mm/s and inner wall speed to 250 mm/s to balance surface finish with peak volumetric efficiency."
+  ],
+  "troubleshootingMatrix": [
+    {
+      "issue": "Extruder clicking and mid-print heat creep jams",
+      "rootCause": "Enclosed CoreXY chamber trapping excess heat above the 55°C glass transition temperature of PLA+.",
+      "exactFix": "Crack open the front enclosure door or set the exhaust/chamber circulation fan to maintain an internal temperature under 35°C."
+    },
+    {
+      "issue": "Corner curling on steep overhangs",
+      "rootCause": "Insufficient directional cooling at high print speeds or high hotend extrusion temperatures.",
+      "exactFix": "Force part cooling fan to 100%, lower nozzle temp to 215°C, and enable overhang speed slowdown down to 30 mm/s for angles above 60 degrees."
+    },
+    {
+      "issue": "Fine stringing between non-printing travel moves",
+      "rootCause": "Sunlu PLA+ 2.0 flow additives combined with hotend residual pressure and direct drive ooze.",
+      "exactFix": "Increase retraction distance from 0.5 mm to 0.65 mm, set retraction speed to 40 mm/s, and enable 1.5 mm wipe on retract."
+    }
+  ],
+  "faq": [
+    {
+      "question": "Do I need to leave the Prusa CORE One door open when printing Sunlu PLA+ 2.0?",
+      "answer": "Yes, cracking the front door or removing the top panel is recommended during long prints to keep chamber temperatures below 35°C and avoid heat creep jams in the Nextruder."
+    },
+    {
+      "question": "Can I hit the full 286 mm/s print speed using the stock 0.4mm brass nozzle?",
+      "answer": "Yes, with Sunlu PLA+ 2.0 running at 218°C, the high-flow Nextruder block effortlessly supports 24 mm³/s, allowing standard 0.2mm layer heights to reach 286 mm/s."
+    },
+    {
+      "question": "Does Sunlu PLA+ 2.0 require a hardened steel nozzle upgrade on the Prusa CORE One?",
+      "answer": "No, Sunlu PLA+ 2.0 is non-abrasive and perfectly compatible with the standard brass Prusa Nextruder nozzle without premature wear."
+    },
+    {
+      "question": "Which build plate should I use on the Prusa CORE One for this filament?",
+      "answer": "The Prusa Smooth PEI or Satin Powder-Coated sheet cleaned with 99% Isopropyl Alcohol provides ideal adhesion and natural release once cooled."
+    }
+  ]
+}

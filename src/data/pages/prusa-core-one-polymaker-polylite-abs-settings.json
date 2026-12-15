@@ -1,0 +1,88 @@
+{
+  "slug": "prusa-core-one-polymaker-polylite-abs-settings",
+  "status": "completed",
+  "printer": {
+    "name": "Prusa CORE One",
+    "slug": "prusa-core-one",
+    "vendor": "Prusa Research",
+    "maxNozzleTempC": 290,
+    "maxBedTempC": 120,
+    "enclosed": true,
+    "extruderType": "Direct Drive",
+    "defaultNozzleMaterial": "Brass",
+    "maxVolumetricFlowBaseline": 28
+  },
+  "filament": {
+    "name": "Polymaker PolyLite ABS",
+    "slug": "polymaker-polylite-abs",
+    "brand": "Polymaker",
+    "materialType": "ABS",
+    "minNozzleTempC": 245,
+    "maxNozzleTempC": 265,
+    "minBedTempC": 90,
+    "maxBedTempC": 105,
+    "volumetricFlowLimitMm3s": 18,
+    "isAbrasive": false,
+    "isHygroscopic": true,
+    "requiresEnclosure": true
+  },
+  "deterministicMath": {
+    "recommendedNozzleTempC": 255,
+    "recommendedBedTempC": 98,
+    "effectiveVolumetricFlowMm3s": 18,
+    "calculatedMaxPrintSpeedMmS": 214,
+    "requiresHardenedNozzleUpgrade": false,
+    "requiresFilamentDryer": true,
+    "enclosureWarning": false
+  },
+  "generatedAt": "2026-12-15T01:02:50.556Z",
+  "compatibilityVerdict": "Optimal Match",
+  "heroSummary": "The Prusa CORE One handles Polymaker PolyLite ABS natively thanks to its fully enclosed build chamber and high-temperature thermal capabilities, achieving safe speeds up to 214 mm/s at an 18 mm³/s volumetric flow limit. With a stock brass nozzle and active chamber heat retention, the printer delivers warp-free industrial ABS parts straight out of the box.",
+  "retractionDistanceMm": 0.5,
+  "retractionSpeedMmS": 35,
+  "coolingFanMinPct": 10,
+  "coolingFanMaxPct": 25,
+  "firstLayerSpeedMmS": 30,
+  "bedSurfaceRecommendation": "Textured PEI Plate with a thin PVA glue stick or Magigoo layer as an interface release agent",
+  "slicerTweaks": [
+    "Cap Max Volumetric Speed at 18 mm³/s in OrcaSlicer Filament Settings to prevent extruder under-extrusion at top motion speeds.",
+    "Set Chamber Temperature target to 50°C and enable chamber preheating before beginning the first layer to prevent early thermal shock.",
+    "Adjust part cooling fan threshold to 0% for layers taking over 30s, scaling linearly to 25% for fast layers under 10s to ensure layer welding.",
+    "Enable a 5mm outer-only brim with 0.1mm brim-object gap to guarantee reliable corner hold-down without difficult cleanup."
+  ],
+  "troubleshootingMatrix": [
+    {
+      "issue": "Corner lifting and print warping off the build plate",
+      "rootCause": "Chamber temperature too low or draft infiltration causing uneven thermal contraction across lower layers.",
+      "exactFix": "Preheat the bed at 105°C with the door closed for 15 minutes before printing to reach a steady chamber temp >45°C, and ensure the chamber fan is off."
+    },
+    {
+      "issue": "Layer separation / delamination under mechanical stress",
+      "rootCause": "Excessive part cooling fan airflow freezing extruded ABS strands before molecular chain entanglement occurs.",
+      "exactFix": "Reduce cooling fan speed to 0-10% and bump nozzle printing temperature from 250°C to 260°C to improve inter-layer fusion."
+    },
+    {
+      "issue": "Rough outer walls with micro-voids and popping noises",
+      "rootCause": "Moisture absorption in the hygroscopic PolyLite ABS vaporizing rapidly inside the 255°C melt zone.",
+      "exactFix": "Dry the filament spool in a dedicated filament dryer at 70°C for 6 to 8 hours before printing, keeping relative humidity below 15%."
+    }
+  ],
+  "faq": [
+    {
+      "question": "Can I print Polymaker PolyLite ABS on the Prusa CORE One using the stock brass nozzle?",
+      "answer": "Yes. PolyLite ABS is non-abrasive, so the factory-installed brass nozzle has excellent thermal conductivity and will not experience premature wear."
+    },
+    {
+      "question": "Is glue stick required when printing ABS on the Prusa Textured PEI sheet?",
+      "answer": "Yes, but primarily as a release agent rather than an adhesive; hot ABS can bond permanently to PEI and tear the coating upon part removal without an interface layer."
+    },
+    {
+      "question": "What is the maximum printing speed I can achieve on the Prusa CORE One with this filament?",
+      "answer": "At a standard 0.2mm layer height and 0.42mm extrusion width, you can safely print up to 214 mm/s while staying within the reliable 18 mm³/s volumetric flow ceiling."
+    },
+    {
+      "question": "Do I need to run an external exhaust or filter when printing PolyLite ABS?",
+      "answer": "PolyLite ABS emits styrene fumes and ultrafine particles (UFPs) during extrusion; you should ensure the Prusa CORE One filtration system is running or position the printer in a well-ventilated space."
+    }
+  ]
+}

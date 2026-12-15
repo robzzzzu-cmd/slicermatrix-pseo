@@ -1,0 +1,88 @@
+{
+  "slug": "prusa-core-one-elegoo-rapid-pla-plus-settings",
+  "status": "completed",
+  "printer": {
+    "name": "Prusa CORE One",
+    "slug": "prusa-core-one",
+    "vendor": "Prusa Research",
+    "maxNozzleTempC": 290,
+    "maxBedTempC": 120,
+    "enclosed": true,
+    "extruderType": "Direct Drive",
+    "defaultNozzleMaterial": "Brass",
+    "maxVolumetricFlowBaseline": 28
+  },
+  "filament": {
+    "name": "Elegoo Rapid PLA+",
+    "slug": "elegoo-rapid-pla-plus",
+    "brand": "Elegoo",
+    "materialType": "HS-PLA+",
+    "minNozzleTempC": 210,
+    "maxNozzleTempC": 230,
+    "minBedTempC": 55,
+    "maxBedTempC": 65,
+    "volumetricFlowLimitMm3s": 25,
+    "isAbrasive": false,
+    "isHygroscopic": false,
+    "requiresEnclosure": false
+  },
+  "deterministicMath": {
+    "recommendedNozzleTempC": 220,
+    "recommendedBedTempC": 60,
+    "effectiveVolumetricFlowMm3s": 25,
+    "calculatedMaxPrintSpeedMmS": 298,
+    "requiresHardenedNozzleUpgrade": false,
+    "requiresFilamentDryer": false,
+    "enclosureWarning": false
+  },
+  "generatedAt": "2026-12-15T01:14:10.932Z",
+  "compatibilityVerdict": "Optimal Match",
+  "heroSummary": "The Prusa CORE One pairs seamlessly out of the box with Elegoo Rapid PLA+, safely reaching print speeds up to 298 mm/s supported by a robust 25 mm³/s volumetric flow limit. No nozzle upgrades are necessary since the stock brass nozzle handles this non-abrasive material effortlessly, though chamber temperatures should remain moderate.",
+  "retractionDistanceMm": 0.6,
+  "retractionSpeedMmS": 35,
+  "coolingFanMinPct": 80,
+  "coolingFanMaxPct": 100,
+  "firstLayerSpeedMmS": 35,
+  "bedSurfaceRecommendation": "Smooth or Satin PEI Sheet cleaned with 99% IPA (no adhesive required)",
+  "slicerTweaks": [
+    "Set Filament Max Volumetric Speed to 25 mm³/s in OrcaSlicer to prevent under-extrusion at high feed rates.",
+    "Calibrate Pressure Advance specifically for high-speed PLA, setting the value to approximately 0.024 for the direct drive extruder.",
+    "Configure the chamber ventilation fan or crack the top lid to maintain chamber temperatures below 35°C to avoid heat creep.",
+    "Tune Outer Wall speed to 150 mm/s while running Inner Walls and Infill up to the 298 mm/s limit for optimal exterior surface finish."
+  ],
+  "troubleshootingMatrix": [
+    {
+      "issue": "Extruder clicking and mid-print heat creep jamming",
+      "rootCause": "Chamber ambient temperature exceeding 35-40°C during prolonged prints, softening PLA in the cold zone.",
+      "exactFix": "Open the front door slightly or set the enclosure exhaust fan to run continuously during PLA prints."
+    },
+    {
+      "issue": "Corner bulging and visible seam artifacts at high speed",
+      "rootCause": "Under-damped pressure advance or acceleration exceeding volumetric deceleration thresholds.",
+      "exactFix": "Run OrcaSlicer Pressure Advance Line calibration at 220°C and lower corner jerk/junction deviation slightly."
+    },
+    {
+      "issue": "First layer warping or corner lifting",
+      "rootCause": "Fingerprint grease contamination or bed temperature set below the glass transition point.",
+      "exactFix": "Wash the PEI sheet with warm water and dish soap, wipe with 99% IPA, and raise bed temperature to 60°C."
+    }
+  ],
+  "faq": [
+    {
+      "question": "Should I print Elegoo Rapid PLA+ with the Prusa CORE One door closed?",
+      "answer": "It is recommended to vent the top lid or crack the door open during prolonged prints to prevent the enclosure from heating past 35°C, which causes PLA clogging."
+    },
+    {
+      "question": "Do I need a hardened nozzle to print Elegoo Rapid PLA+?",
+      "answer": "No, Elegoo Rapid PLA+ is a non-abrasive standard formulation, making the stock brass Nextruder nozzle fully compatible without excessive wear."
+    },
+    {
+      "question": "What volumetric flow limit should I set in OrcaSlicer?",
+      "answer": "Cap the filament profile at 25 mm³/s, which allows the printer to safely achieve linear print speeds up to 298 mm/s at 0.2mm layer height."
+    },
+    {
+      "question": "Does Elegoo Rapid PLA+ require drying prior to printing?",
+      "answer": "While standard PLA is not intensely hygroscopic, drying at 45°C for 4 hours ensures optimal stringing resistance and consistent melt flow at extreme printing speeds."
+    }
+  ]
+}

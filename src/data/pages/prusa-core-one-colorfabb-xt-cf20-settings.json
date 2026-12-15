@@ -1,0 +1,88 @@
+{
+  "slug": "prusa-core-one-colorfabb-xt-cf20-settings",
+  "status": "completed",
+  "printer": {
+    "name": "Prusa CORE One",
+    "slug": "prusa-core-one",
+    "vendor": "Prusa Research",
+    "maxNozzleTempC": 290,
+    "maxBedTempC": 120,
+    "enclosed": true,
+    "extruderType": "Direct Drive",
+    "defaultNozzleMaterial": "Brass",
+    "maxVolumetricFlowBaseline": 28
+  },
+  "filament": {
+    "name": "ColorFabb XT-CF20",
+    "slug": "colorfabb-xt-cf20",
+    "brand": "ColorFabb",
+    "materialType": "PETG-CF",
+    "minNozzleTempC": 245,
+    "maxNozzleTempC": 265,
+    "minBedTempC": 70,
+    "maxBedTempC": 80,
+    "volumetricFlowLimitMm3s": 12,
+    "isAbrasive": true,
+    "isHygroscopic": true,
+    "requiresEnclosure": false
+  },
+  "deterministicMath": {
+    "recommendedNozzleTempC": 255,
+    "recommendedBedTempC": 75,
+    "effectiveVolumetricFlowMm3s": 12,
+    "calculatedMaxPrintSpeedMmS": 143,
+    "requiresHardenedNozzleUpgrade": true,
+    "requiresFilamentDryer": true,
+    "enclosureWarning": false
+  },
+  "generatedAt": "2026-12-15T01:17:20.171Z",
+  "compatibilityVerdict": "Requires Upgrade",
+  "heroSummary": "The Prusa CORE One achieves high-precision structural prints with ColorFabb XT-CF20 up to a safe maximum print speed of 143 mm/s at a 12 mm³/s volumetric flow limit. However, printing requires upgrading the stock brass nozzle to a hardened steel or ObXidian variant to prevent immediate abrasive wear from the 20% carbon fiber load.",
+  "retractionDistanceMm": 0.6,
+  "retractionSpeedMmS": 35,
+  "coolingFanMinPct": 20,
+  "coolingFanMaxPct": 40,
+  "firstLayerSpeedMmS": 30,
+  "bedSurfaceRecommendation": "Textured or Satin Powder-Coated PEI Sheet with PVA glue stick release agent",
+  "slicerTweaks": [
+    "Cap Maximum Volumetric Speed at 12 mm³/s in the filament profile to prevent high-speed under-extrusion and core starvation.",
+    "Configure Part Cooling fan speed to 0% for the first 3 layers, ramping between 20% and 40% to preserve interlayer tensile bonding.",
+    "Enable Scarf Joint Seam with a 0.8 mm wipe distance in OrcaSlicer to prevent rough surface seams caused by carbon fiber agglomeration.",
+    "Set Pressure Advance to 0.035 s and enable 0.2 mm spiral Z-hop to prevent the abrasive nozzle tip from scraping dense infill lines."
+  ],
+  "troubleshootingMatrix": [
+    {
+      "issue": "Nozzle orifice degradation and unpredictable line widths",
+      "rootCause": "Abrasive micro-carbon fibers eroding the factory brass nozzle bore during high-volume extrusion.",
+      "exactFix": "Upgrade to a 0.4mm or 0.6mm Prusa Nextruder Hardened Steel or E3D ObXidian nozzle and re-run load cell calibration."
+    },
+    {
+      "issue": "Delamination and brittle Z-axis layer separation",
+      "rootCause": "Excessive auxiliary cooling or low hotend temperature chilling the Amphora/PETG melt pool prematurely.",
+      "exactFix": "Increase nozzle temperature to 255°C-260°C, cap the part cooling fan at 35%, and keep the chamber door fully closed."
+    },
+    {
+      "issue": "PEI sheet coating delamination on part removal",
+      "rootCause": "Aggressive chemical adhesion of Amphora copolymer directly bonding with smooth or textured PEI.",
+      "exactFix": "Apply a uniform layer of PVA glue stick or Magigoo as a separation barrier and allow bed to cool below 30°C before removal."
+    }
+  ],
+  "faq": [
+    {
+      "question": "Can I print ColorFabb XT-CF20 using the stock Prusa CORE One nozzle?",
+      "answer": "No. The factory brass nozzle will degrade rapidly from the 20% carbon fibers. You must install a hardened steel or ObXidian Nextruder nozzle."
+    },
+    {
+      "question": "Does ColorFabb XT-CF20 require active filament drying before use?",
+      "answer": "Yes. It is hygroscopic and should be dried at 65°C to 70°C for 6 to 8 hours to eliminate micro-foaming, stringing, and weak layer fusion."
+    },
+    {
+      "question": "Should the Prusa CORE One chamber doors remain open or closed?",
+      "answer": "Keep the chamber closed to maintain stable passive ambient warmth (35°C to 45°C), which reduces warping and improves structural layer strength."
+    },
+    {
+      "question": "What volumetric flow and speed limits are safe for this combination?",
+      "answer": "Keep the maximum volumetric flow rate at or below 12 mm³/s, corresponding to a maximum linear speed of 143 mm/s at 0.2mm layer height."
+    }
+  ]
+}

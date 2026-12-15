@@ -1,0 +1,88 @@
+{
+  "slug": "prusa-core-one-bambu-petg-hf-settings",
+  "status": "completed",
+  "printer": {
+    "name": "Prusa CORE One",
+    "slug": "prusa-core-one",
+    "vendor": "Prusa Research",
+    "maxNozzleTempC": 290,
+    "maxBedTempC": 120,
+    "enclosed": true,
+    "extruderType": "Direct Drive",
+    "defaultNozzleMaterial": "Brass",
+    "maxVolumetricFlowBaseline": 28
+  },
+  "filament": {
+    "name": "Bambu PETG HF",
+    "slug": "bambu-petg-hf",
+    "brand": "Bambu Lab",
+    "materialType": "PETG",
+    "minNozzleTempC": 230,
+    "maxNozzleTempC": 260,
+    "minBedTempC": 65,
+    "maxBedTempC": 75,
+    "volumetricFlowLimitMm3s": 21,
+    "isAbrasive": false,
+    "isHygroscopic": true,
+    "requiresEnclosure": false
+  },
+  "deterministicMath": {
+    "recommendedNozzleTempC": 245,
+    "recommendedBedTempC": 70,
+    "effectiveVolumetricFlowMm3s": 21,
+    "calculatedMaxPrintSpeedMmS": 250,
+    "requiresHardenedNozzleUpgrade": false,
+    "requiresFilamentDryer": true,
+    "enclosureWarning": false
+  },
+  "generatedAt": "2026-12-15T01:03:28.573Z",
+  "compatibilityVerdict": "Optimal Match",
+  "heroSummary": "The Prusa CORE One handles Bambu PETG HF exceptionally well right out of the box, reaching safe speeds up to 250 mm/s supported by a robust 21 mm³/s maximum volumetric flow rate. No hardware upgrades are necessary, though keeping the chamber moderately ventilated ensures optimal cooling performance on high-speed runs.",
+  "retractionDistanceMm": 0.6,
+  "retractionSpeedMmS": 35,
+  "coolingFanMinPct": 30,
+  "coolingFanMaxPct": 60,
+  "firstLayerSpeedMmS": 40,
+  "bedSurfaceRecommendation": "Textured PEI Sheet without adhesive or Smooth PEI Sheet with glue stick as a release agent",
+  "slicerTweaks": [
+    "Cap the Max Volumetric Speed at 21 mm³/s in the Bambu PETG HF filament profile to prevent underextrusion at high carriage velocities.",
+    "Set Pressure Advance to 0.035 s in OrcaSlicer to prevent bulging at corners and reduce seam blobs on high-speed direct-drive extrusions.",
+    "Configure Z Hop Type to Spiral Lift at 0.2 mm with Wipe on Loop enabled to avoid nozzle string dragging across finished perimeters.",
+    "Keep chamber fan running or vent the top lid slightly during long prints to maintain internal ambient temps below 40°C and prevent PETG heat creep."
+  ],
+  "troubleshootingMatrix": [
+    {
+      "issue": "Severe fine whisker stringing and oozing across travel moves",
+      "rootCause": "Bambu PETG HF is highly hygroscopic and absorbs moisture rapidly, causing internal steam expansion in the melt zone.",
+      "exactFix": "Dry the filament in a dedicated dryer at 65°C for 6 to 8 hours before printing, and increase travel speed to 300 mm/s in OrcaSlicer."
+    },
+    {
+      "issue": "PETG fusing excessively to Smooth PEI and tearing the coating upon removal",
+      "rootCause": "PETG chemically cross-adheres aggressively to bare smooth PEI surfaces under heat and pressure.",
+      "exactFix": "Apply a uniform layer of PVA glue stick as a sacrificial release agent, or switch directly to the Prusa Double-sided Textured PEI Satin/Powder-coated sheet."
+    },
+    {
+      "issue": "Corner lifting or warping on large flat surface prints",
+      "rootCause": "Excessive part cooling or chamber drafts causing thermal contraction of the bottom PETG layers.",
+      "exactFix": "Disable cooling fan for the first 3 layers, fix bed temperature to 70°C, and keep the Prusa CORE One front door closed during printing."
+    }
+  ],
+  "faq": [
+    {
+      "question": "Can I print Bambu PETG HF with the stock brass nozzle on the Prusa CORE One?",
+      "answer": "Yes. Bambu PETG HF is a high-flow unmodified copolymer without abrasive fibers like carbon or glass, making the stock brass nozzle completely safe from accelerated wear."
+    },
+    {
+      "question": "Should the Prusa CORE One enclosure door be open or closed when printing PETG HF?",
+      "answer": "Keep the door closed to avoid localized drafts, but ensure the internal chamber temperature remains below 40°C to avoid premature softening in the heatbreak and stringing."
+    },
+    {
+      "question": "What max volumetric flow rate should I set in OrcaSlicer for this setup?",
+      "answer": "Set OrcaSlicer's Max Volumetric Speed to 21 mm³/s, which allows speeds up to 250 mm/s at standard 0.2mm layer heights without skipping steps."
+    },
+    {
+      "question": "Why does Bambu PETG HF require lower fan speeds than standard PLA?",
+      "answer": "PETG requires higher heat retention between extruded tracks for optimal molecular cross-linking; excessive cooling reduces layer adhesion and leaves parts brittle."
+    }
+  ]
+}

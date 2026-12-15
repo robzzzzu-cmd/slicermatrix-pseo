@@ -1,0 +1,88 @@
+{
+  "slug": "prusa-core-one-prusament-petg-settings",
+  "status": "completed",
+  "printer": {
+    "name": "Prusa CORE One",
+    "slug": "prusa-core-one",
+    "vendor": "Prusa Research",
+    "maxNozzleTempC": 290,
+    "maxBedTempC": 120,
+    "enclosed": true,
+    "extruderType": "Direct Drive",
+    "defaultNozzleMaterial": "Brass",
+    "maxVolumetricFlowBaseline": 28
+  },
+  "filament": {
+    "name": "Prusament PETG",
+    "slug": "prusament-petg",
+    "brand": "Prusament",
+    "materialType": "PETG",
+    "minNozzleTempC": 240,
+    "maxNozzleTempC": 255,
+    "minBedTempC": 75,
+    "maxBedTempC": 90,
+    "volumetricFlowLimitMm3s": 15,
+    "isAbrasive": false,
+    "isHygroscopic": true,
+    "requiresEnclosure": false
+  },
+  "deterministicMath": {
+    "recommendedNozzleTempC": 248,
+    "recommendedBedTempC": 83,
+    "effectiveVolumetricFlowMm3s": 15,
+    "calculatedMaxPrintSpeedMmS": 179,
+    "requiresHardenedNozzleUpgrade": false,
+    "requiresFilamentDryer": true,
+    "enclosureWarning": false
+  },
+  "generatedAt": "2026-12-15T01:11:44.390Z",
+  "compatibilityVerdict": "Optimal Match",
+  "heroSummary": "The Prusa CORE One is an optimal match for Prusament PETG, achieving reliable prints up to 179 mm/s constrained by a 15 mm³/s volumetric flow limit. Its direct-drive extruder and active chamber temperature regulation allow for strong layer adhesion and minimal stringing right out of the box.",
+  "retractionDistanceMm": 0.6,
+  "retractionSpeedMmS": 35,
+  "coolingFanMinPct": 25,
+  "coolingFanMaxPct": 50,
+  "firstLayerSpeedMmS": 30,
+  "bedSurfaceRecommendation": "Textured PEI Plate or Satin Powder-Coated Sheet (no adhesive needed; use Windex or glue stick as release agent if using smooth PEI)",
+  "slicerTweaks": [
+    "Set Maximum Volumetric Speed to 15 mm³/s under Filament Settings to ensure the extrusion rate does not exceed the hotend melt capacity.",
+    "Enable 'Wipe while retracting' with a 1.0 mm wipe distance to minimize fine PETG stringing and nozzle oozing during non-print travels.",
+    "Configure Part Cooling Fan threshold: keep at 0% for the first 3 layers, then scale between 25% min and 50% max to balance optical clarity and interlayer strength.",
+    "Set Chamber Fan/Exhaust ventilation target to maintain internal temperature below 45°C to avoid premature filament softening in the extruder drive gears."
+  ],
+  "troubleshootingMatrix": [
+    {
+      "issue": "Severe stringing and thin web-like wisps between distinct print islands",
+      "rootCause": "PETG is hygroscopic and tends to ooze rapidly when moisture turns into micro-bubbles inside the melt zone.",
+      "exactFix": "Dry the filament at 65°C for 6 hours; in OrcaSlicer, set Retraction Distance to 0.6 mm, Retraction Speed to 35 mm/s, and enable 'Avoid Crossing Walls'."
+    },
+    {
+      "issue": "Rough top surface with nozzle dragging and plastic buildup on the heater block",
+      "rootCause": "Over-extrusion combined with PETG's high surface tension causing accumulated material to curl upwards onto the nozzle.",
+      "exactFix": "Calibrate Flow Ratio down to 0.96-0.98 in OrcaSlicer filament settings and enable Z-hop (0.2 mm spiral or auto lift) on retraction."
+    },
+    {
+      "issue": "Part pulled off chunks of PEI coating upon print removal (over-adhesion)",
+      "rootCause": "PETG chemically bonds aggressively to smooth PEI surfaces without an adequate sacrificial barrier layer.",
+      "exactFix": "Switch to a textured powder-coated PEI sheet, or apply a thin, even layer of PVP glue stick as a release agent prior to heating the bed."
+    }
+  ],
+  "faq": [
+    {
+      "question": "Should I print Prusament PETG with the Prusa CORE One enclosure door fully closed?",
+      "answer": "Yes, but ensure chamber ventilation is operating so the internal air temp remains under 45°C to prevent heat creep in the Nextruder assembly."
+    },
+    {
+      "question": "Can I use the stock brass nozzle on the Prusa CORE One for Prusament PETG?",
+      "answer": "Yes, standard Prusament PETG contains no abrasive fillers (such as carbon fiber or glow pigments), making the stock brass nozzle fully suitable."
+    },
+    {
+      "question": "What is the maximum reliable print speed for Prusament PETG on the CORE One?",
+      "answer": "With a standard 0.4mm nozzle at 0.2mm layer height and 0.42mm line width, the safe maximum speed is 179 mm/s, capped by the 15 mm³/s volumetric limit."
+    },
+    {
+      "question": "Why is my first layer tearing or peeling up in corners?",
+      "answer": "PETG requires slightly less squish than PLA. Ensure the bed temperature is set to at least 80-85°C and reduce the first layer print speed to 30 mm/s."
+    }
+  ]
+}

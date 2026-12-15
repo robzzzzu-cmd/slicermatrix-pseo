@@ -1,0 +1,88 @@
+{
+  "slug": "prusa-core-one-esun-petg-settings",
+  "status": "completed",
+  "printer": {
+    "name": "Prusa CORE One",
+    "slug": "prusa-core-one",
+    "vendor": "Prusa Research",
+    "maxNozzleTempC": 290,
+    "maxBedTempC": 120,
+    "enclosed": true,
+    "extruderType": "Direct Drive",
+    "defaultNozzleMaterial": "Brass",
+    "maxVolumetricFlowBaseline": 28
+  },
+  "filament": {
+    "name": "eSUN PETG",
+    "slug": "esun-petg",
+    "brand": "eSUN",
+    "materialType": "PETG",
+    "minNozzleTempC": 230,
+    "maxNozzleTempC": 250,
+    "minBedTempC": 70,
+    "maxBedTempC": 85,
+    "volumetricFlowLimitMm3s": 14,
+    "isAbrasive": false,
+    "isHygroscopic": true,
+    "requiresEnclosure": false
+  },
+  "deterministicMath": {
+    "recommendedNozzleTempC": 240,
+    "recommendedBedTempC": 78,
+    "effectiveVolumetricFlowMm3s": 14,
+    "calculatedMaxPrintSpeedMmS": 167,
+    "requiresHardenedNozzleUpgrade": false,
+    "requiresFilamentDryer": true,
+    "enclosureWarning": false
+  },
+  "generatedAt": "2026-12-15T01:06:00.945Z",
+  "compatibilityVerdict": "Optimal Match",
+  "heroSummary": "The Prusa CORE One handles eSUN PETG exceptionally well straight out of the box using its Nextruder direct drive system up to a calculated safe print speed of 167 mm/s (14 mm³/s volumetric flow limit). No hardware upgrades are necessary, though cracking the chamber door or running the active chamber exhaust is recommended to prevent excessive internal heat buildup.",
+  "retractionDistanceMm": 0.6,
+  "retractionSpeedMmS": 35,
+  "coolingFanMinPct": 20,
+  "coolingFanMaxPct": 50,
+  "firstLayerSpeedMmS": 35,
+  "bedSurfaceRecommendation": "Textured PEI Spring Steel Sheet (clean with IPA; glue stick recommended on smooth sheets as a release agent)",
+  "slicerTweaks": [
+    "Cap Maximum Volumetric Speed to 14.0 mm³/s in OrcaSlicer filament settings to avoid under-extrusion at high CoreXY travel rates.",
+    "Set Chamber Temperature management or exhaust fan threshold to ensure internal air temp stays below 40°C to prevent heat creep in the Nextruder cold block.",
+    "Enable Wipe While Retracting (1.0 mm) and Retract Amount Before Wipe (50%) to counteract eSUN PETG's natural ooze tendency.",
+    "Increase First Layer Flow Ratio to 1.03 and set First Layer Line Width to 0.5 mm for enhanced mechanical bed adhesion without squishing too aggressively."
+  ],
+  "troubleshootingMatrix": [
+    {
+      "issue": "Stringing and Fine Cobwebbing",
+      "rootCause": "PETG is hygroscopic and draws atmospheric moisture quickly, causing boiling steam micro-explosions and nozzle drool.",
+      "exactFix": "Dry the filament spool in an active dryer at 65°C for 6 to 8 hours, then verify OrcaSlicer retraction distance is set between 0.5 mm and 0.7 mm."
+    },
+    {
+      "issue": "Print Surface Tearing or Sheet Damage",
+      "rootCause": "PETG fuses aggressively to smooth PEI coatings via molecular adhesion, ripping the film on part removal.",
+      "exactFix": "Switch to a Prusa Textured or Satin PEI sheet; if using a Smooth PEI sheet, apply a uniform layer of PVP glue stick or liquid release agent."
+    },
+    {
+      "issue": "Weak Layer Adhesion / Delamination",
+      "rootCause": "Excessive part cooling fan speeds exceeding 50% quenching extruded plastic before polymer chains cross-link.",
+      "exactFix": "Lower maximum fan cooling threshold to 40-50% in OrcaSlicer, ensure the enclosure door is shut, and raise nozzle temperature to 245°C."
+    }
+  ],
+  "faq": [
+    {
+      "question": "Should the Prusa CORE One chamber door be closed when printing eSUN PETG?",
+      "answer": "Yes, but monitor internal temps. Keep the chamber closed to prevent drafts, but run the filtration/exhaust fan or vent slightly if chamber temps rise above 40°C to eliminate heat creep risks."
+    },
+    {
+      "question": "Can I use the stock brass nozzle for eSUN PETG?",
+      "answer": "Yes. Standard eSUN PETG is entirely non-abrasive, so the factory-installed brass Nextruder nozzle will experience zero premature wear."
+    },
+    {
+      "question": "Why is the top print speed capped at 167 mm/s?",
+      "answer": "With a standard 0.4mm nozzle, 0.2mm layer height, and 0.42mm extrusion width, 167 mm/s matches the 14 mm³/s safe continuous melt-rate ceiling of eSUN PETG in standard hotends."
+    },
+    {
+      "question": "Does eSUN PETG require drying straight out of the vacuum-sealed pouch?",
+      "answer": "Yes, eSUN PETG often retains factory water-bath moisture; drying it for 6 hours at 65°C prior to printing drastically reduces stringing and nozzle blobbing."
+    }
+  ]
+}

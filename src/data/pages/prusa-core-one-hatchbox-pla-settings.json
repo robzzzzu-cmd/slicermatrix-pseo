@@ -1,0 +1,88 @@
+{
+  "slug": "prusa-core-one-hatchbox-pla-settings",
+  "status": "completed",
+  "printer": {
+    "name": "Prusa CORE One",
+    "slug": "prusa-core-one",
+    "vendor": "Prusa Research",
+    "maxNozzleTempC": 290,
+    "maxBedTempC": 120,
+    "enclosed": true,
+    "extruderType": "Direct Drive",
+    "defaultNozzleMaterial": "Brass",
+    "maxVolumetricFlowBaseline": 28
+  },
+  "filament": {
+    "name": "Hatchbox PLA",
+    "slug": "hatchbox-pla",
+    "brand": "Hatchbox",
+    "materialType": "PLA",
+    "minNozzleTempC": 195,
+    "maxNozzleTempC": 215,
+    "minBedTempC": 50,
+    "maxBedTempC": 60,
+    "volumetricFlowLimitMm3s": 19,
+    "isAbrasive": false,
+    "isHygroscopic": false,
+    "requiresEnclosure": false
+  },
+  "deterministicMath": {
+    "recommendedNozzleTempC": 205,
+    "recommendedBedTempC": 55,
+    "effectiveVolumetricFlowMm3s": 19,
+    "calculatedMaxPrintSpeedMmS": 226,
+    "requiresHardenedNozzleUpgrade": false,
+    "requiresFilamentDryer": false,
+    "enclosureWarning": false
+  },
+  "generatedAt": "2026-12-15T01:12:10.815Z",
+  "compatibilityVerdict": "Optimal Match",
+  "heroSummary": "The Prusa CORE One handles Hatchbox PLA effortlessly out of the box using its standard brass nozzle, achieving speeds up to 226 mm/s at a 19 mm³/s max volumetric flow rate. Keep the front door cracked open or ensure active chamber venting is enabled to prevent premature heat creep during sustained high-speed printing.",
+  "retractionDistanceMm": 0.5,
+  "retractionSpeedMmS": 35,
+  "coolingFanMinPct": 80,
+  "coolingFanMaxPct": 100,
+  "firstLayerSpeedMmS": 30,
+  "bedSurfaceRecommendation": "Smooth PEI Sheet or Satin Sheet cleaned with 99% IPA (no adhesive required)",
+  "slicerTweaks": [
+    "Set Max Volumetric Speed cap to 19 mm³/s in the Filament Settings to eliminate under-extrusion at high linear speeds.",
+    "Configure Pressure Advance to 0.032 s for standard Nextruder 0.4mm brass nozzle setups to maintain crisp corner geometry.",
+    "Enable 'Keep fan always on' and enforce 100% Part Cooling Fan after layer 2 to preserve dimensional stability and overhangs.",
+    "Adjust Chamber Exhaust Fan speed or activate chamber venting to prevent internal air temperature from exceeding 35°C during long runs."
+  ],
+  "troubleshootingMatrix": [
+    {
+      "issue": "Extruder clicking and mid-print clogging (Heat Creep)",
+      "rootCause": "Internal chamber air temperature rises above the low glass transition temperature of PLA (55-60°C) inside the fully sealed enclosure.",
+      "exactFix": "Crack the top lid or front door a few centimeters, or set the chamber circulation/exhaust fan to maintain chamber ambient below 35°C."
+    },
+    {
+      "issue": "Stringing and fine wisps across open travel moves",
+      "rootCause": "Nozzle temperature slightly high for PLA melt viscosity or insufficient retraction acceleration on the Nextruder direct drive.",
+      "exactFix": "Reduce nozzle printing temperature from 215°C down to 200-205°C and ensure retraction distance is tuned precisely to 0.5 mm at 35 mm/s."
+    },
+    {
+      "issue": "Corner curling on steep overhangs and fine details",
+      "rootCause": "Insufficient local layer cooling caused by rapid consecutive layer times in the warm enclosure environment.",
+      "exactFix": "Increase auxiliary/part cooling fan speed to 100%, lower minimum layer print speed, and set OrcaSlicer minimum layer time to 5 seconds."
+    }
+  ],
+  "faq": [
+    {
+      "question": "Should I print Hatchbox PLA with the Prusa CORE One door fully closed?",
+      "answer": "It is recommended to crack the door or ensure active chamber exhaust is running, as standard PLA has a low glass transition point and can soften prematurely inside a warm, fully sealed chamber."
+    },
+    {
+      "question": "Can the stock brass nozzle on the CORE One withstand Hatchbox PLA?",
+      "answer": "Yes, standard Hatchbox PLA is non-abrasive and works optimally with the stock brass Nextruder nozzle without requiring a hardened steel upgrade."
+    },
+    {
+      "question": "What is the true maximum print speed for Hatchbox PLA on this setup?",
+      "answer": "Given the 19 mm³/s maximum volumetric flow rate, the calculated safe ceiling is 226 mm/s using a 0.4mm nozzle at standard 0.2mm layer height and 0.42mm line width."
+    },
+    {
+      "question": "Do I need glue stick on the Prusa PEI sheet for Hatchbox PLA?",
+      "answer": "No, Hatchbox PLA adheres reliably to a clean Smooth or Satin PEI sheet wiped down with 99% isopropyl alcohol; glue stick is not required."
+    }
+  ]
+}

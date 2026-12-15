@@ -1,0 +1,88 @@
+{
+  "slug": "prusa-core-one-elegoo-rapid-petg-settings",
+  "status": "completed",
+  "printer": {
+    "name": "Prusa CORE One",
+    "slug": "prusa-core-one",
+    "vendor": "Prusa Research",
+    "maxNozzleTempC": 290,
+    "maxBedTempC": 120,
+    "enclosed": true,
+    "extruderType": "Direct Drive",
+    "defaultNozzleMaterial": "Brass",
+    "maxVolumetricFlowBaseline": 28
+  },
+  "filament": {
+    "name": "Elegoo Rapid PETG",
+    "slug": "elegoo-rapid-petg",
+    "brand": "Elegoo",
+    "materialType": "PETG",
+    "minNozzleTempC": 230,
+    "maxNozzleTempC": 255,
+    "minBedTempC": 70,
+    "maxBedTempC": 85,
+    "volumetricFlowLimitMm3s": 20,
+    "isAbrasive": false,
+    "isHygroscopic": true,
+    "requiresEnclosure": false
+  },
+  "deterministicMath": {
+    "recommendedNozzleTempC": 243,
+    "recommendedBedTempC": 78,
+    "effectiveVolumetricFlowMm3s": 20,
+    "calculatedMaxPrintSpeedMmS": 238,
+    "requiresHardenedNozzleUpgrade": false,
+    "requiresFilamentDryer": true,
+    "enclosureWarning": false
+  },
+  "generatedAt": "2026-12-15T01:14:51.584Z",
+  "compatibilityVerdict": "Optimal Match",
+  "heroSummary": "The Prusa CORE One handles Elegoo Rapid PETG right out of the box, reaching safe print speeds up to 238 mm/s backed by a 20 mm³/s maximum volumetric flow rate. The stock brass nozzle and enclosed CoreXY motion system provide ideal thermal control and precision without any hardware modifications.",
+  "retractionDistanceMm": 0.6,
+  "retractionSpeedMmS": 35,
+  "coolingFanMinPct": 20,
+  "coolingFanMaxPct": 50,
+  "firstLayerSpeedMmS": 35,
+  "bedSurfaceRecommendation": "Textured or Satin Powder-Coated PEI Sheet (no glue required; do not use bare smooth PEI)",
+  "slicerTweaks": [
+    "Cap Max Volumetric Speed at 20 mm³/s in OrcaSlicer filament settings to prevent flow starvation during high-speed moves.",
+    "Tune Pressure Advance to ~0.038 s and enable a 1.0 mm Wipe on Retract to prevent filament oozing and nozzle boogers.",
+    "Enable active chamber ventilation control to keep internal enclosure temperatures under 45°C to avoid cold-side heat creep.",
+    "Increase First Layer Line Width to 0.5 mm with zero cooling for the first 3 layers to secure robust bed adhesion without over-squishing."
+  ],
+  "troubleshootingMatrix": [
+    {
+      "issue": "Stringing, oozing, and whisker formation across travel paths",
+      "rootCause": "PETG is hygroscopic and builds up nozzle pressure easily during travel moves.",
+      "exactFix": "Dry the spool at 65°C for 6 hours, set retraction to 0.6 mm at 35 mm/s, and enable 'Avoid Crossing Walls'."
+    },
+    {
+      "issue": "Build plate surface damage or permanent adhesion tearing PEI",
+      "rootCause": "PETG chemically fuses to smooth PEI coatings when printed with standard squish.",
+      "exactFix": "Switch to a Prusa Textured or Satin PEI sheet, or apply PVA glue stick as a sacrificial release interface."
+    },
+    {
+      "issue": "Poor layer adhesion and brittle structural walls",
+      "rootCause": "Excessive part cooling fan speeds chilling the extruded track before molecular bonding occurs.",
+      "exactFix": "Restrict maximum part cooling fan speed to 50% and raise nozzle printing temperature to 245°C."
+    }
+  ],
+  "faq": [
+    {
+      "question": "Can I keep the Prusa CORE One door closed while printing Elegoo Rapid PETG?",
+      "answer": "Yes, but ensure the CORE One active filtration and exhaust maintain chamber temperatures below 45°C to prevent premature filament softening in the drive gears."
+    },
+    {
+      "question": "Does Elegoo Rapid PETG require a hardened steel nozzle upgrade?",
+      "answer": "No. Rapid PETG is non-abrasive, so the stock brass nozzle offers superior thermal conductivity for maintaining high volumetric flow rates."
+    },
+    {
+      "question": "Why is PETG accumulating around the heater block and nozzle tip?",
+      "answer": "PETG naturally adheres to exterior brass surfaces if the first layer is slightly over-squished. Ensure adequate Z-offset and install a silicone nozzle sock."
+    },
+    {
+      "question": "How long can I leave Elegoo Rapid PETG inside the printer before moisture degrades quality?",
+      "answer": "In ambient air, PETG absorbs moisture within 24 to 48 hours. Keep it in a dry box or dry it at 65°C for 6 hours if popping sounds or stringing occur."
+    }
+  ]
+}

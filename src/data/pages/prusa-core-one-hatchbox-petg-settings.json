@@ -1,0 +1,88 @@
+{
+  "slug": "prusa-core-one-hatchbox-petg-settings",
+  "status": "completed",
+  "printer": {
+    "name": "Prusa CORE One",
+    "slug": "prusa-core-one",
+    "vendor": "Prusa Research",
+    "maxNozzleTempC": 290,
+    "maxBedTempC": 120,
+    "enclosed": true,
+    "extruderType": "Direct Drive",
+    "defaultNozzleMaterial": "Brass",
+    "maxVolumetricFlowBaseline": 28
+  },
+  "filament": {
+    "name": "Hatchbox PETG",
+    "slug": "hatchbox-petg",
+    "brand": "Hatchbox",
+    "materialType": "PETG",
+    "minNozzleTempC": 230,
+    "maxNozzleTempC": 245,
+    "minBedTempC": 70,
+    "maxBedTempC": 85,
+    "volumetricFlowLimitMm3s": 14,
+    "isAbrasive": false,
+    "isHygroscopic": true,
+    "requiresEnclosure": false
+  },
+  "deterministicMath": {
+    "recommendedNozzleTempC": 238,
+    "recommendedBedTempC": 78,
+    "effectiveVolumetricFlowMm3s": 14,
+    "calculatedMaxPrintSpeedMmS": 167,
+    "requiresHardenedNozzleUpgrade": false,
+    "requiresFilamentDryer": true,
+    "enclosureWarning": false
+  },
+  "generatedAt": "2026-12-15T01:12:49.455Z",
+  "compatibilityVerdict": "Optimal Match",
+  "heroSummary": "The Prusa CORE One handles Hatchbox PETG effortlessly out of the box, achieving dependable printing speeds up to 167 mm/s constrained by a 14 mm³/s max volumetric flow limit. The stock brass nozzle and Nextruder direct drive require zero hardware upgrades, though chamber temperatures should be regulated to avoid heat creep.",
+  "retractionDistanceMm": 0.6,
+  "retractionSpeedMmS": 35,
+  "coolingFanMinPct": 20,
+  "coolingFanMaxPct": 50,
+  "firstLayerSpeedMmS": 35,
+  "bedSurfaceRecommendation": "Textured PEI Sheet (no adhesive required) or Smooth PEI Sheet with PVA glue stick release agent",
+  "slicerTweaks": [
+    "Set Filament Max Volumetric Speed to 14 mm³/s to prevent underextrusion at higher feedrates.",
+    "Enable Spiral Z-Hop with a 0.2 mm lift to eliminate PETG nozzle dragging and scarring on solid top layers.",
+    "Configure Pressure Advance to 0.038 s with a 1.2 mm retract wipe distance to suppress oozing and seam bumps.",
+    "Set the internal chamber circulation / exhaust fan to maintain ambient chamber temperatures below 40°C."
+  ],
+  "troubleshootingMatrix": [
+    {
+      "issue": "Stringing and whispy cobwebs across travel moves",
+      "rootCause": "PETG is highly hygroscopic and oozes easily when saturated or printed slightly too hot.",
+      "exactFix": "Dehydrate filament at 65°C for 6 hours, lower nozzle target temperature to 238°C, and set OrcaSlicer travel speed to 300 mm/s."
+    },
+    {
+      "issue": "PEI sheet damage or permanent adhesion on print removal",
+      "rootCause": "PETG chemically fuses to bare smooth PEI sheets when applied with excessive squish.",
+      "exactFix": "Switch to a Prusa Textured or Satin PEI sheet; if using smooth PEI, apply a thin layer of PVA glue stick as a release interface."
+    },
+    {
+      "issue": "Extruder clicking and heat creep jamming during long runs",
+      "rootCause": "Enclosed ambient chamber temperatures exceed PETG glass transition temperature (approx 75°C-80°C), softening filament prematurely in the drive gears.",
+      "exactFix": "Open the CORE One top chamber venting louvers and ensure the rear chamber exhaust fan runs at 40-50% duty cycle."
+    }
+  ],
+  "faq": [
+    {
+      "question": "Does the Prusa CORE One require an enclosure door adjustment for Hatchbox PETG?",
+      "answer": "Yes, while the printer is enclosed, PETG does not require a heated chamber; cracking the top vent or setting the exhaust fan to keep chamber ambient under 40°C prevents heat creep."
+    },
+    {
+      "question": "Can I safely print Hatchbox PETG with the stock brass nozzle?",
+      "answer": "Yes, standard Hatchbox PETG is non-abrasive and fully compatible with the stock brass nozzle without causing premature wear."
+    },
+    {
+      "question": "What is the recommended bed temperature to avoid corner warping?",
+      "answer": "Set the heated bed to 78°C for the initial layer and throughout the print, ensuring the textured sheet is thoroughly cleaned with isopropyl alcohol or warm dish soap."
+    },
+    {
+      "question": "Why is the maximum printing speed capped at 167 mm/s?",
+      "answer": "At standard 0.2 mm layer height and 0.42 mm extrusion width, 167 mm/s corresponds exactly to the 14 mm³/s volumetric melt capacity of Hatchbox PETG in the Nextruder hotend."
+    }
+  ]
+}

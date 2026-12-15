@@ -1,0 +1,88 @@
+{
+  "slug": "prusa-core-one-sunlu-high-speed-pla-settings",
+  "status": "completed",
+  "printer": {
+    "name": "Prusa CORE One",
+    "slug": "prusa-core-one",
+    "vendor": "Prusa Research",
+    "maxNozzleTempC": 290,
+    "maxBedTempC": 120,
+    "enclosed": true,
+    "extruderType": "Direct Drive",
+    "defaultNozzleMaterial": "Brass",
+    "maxVolumetricFlowBaseline": 28
+  },
+  "filament": {
+    "name": "Sunlu High Speed PLA",
+    "slug": "sunlu-high-speed-pla",
+    "brand": "Sunlu",
+    "materialType": "HS-PLA",
+    "minNozzleTempC": 210,
+    "maxNozzleTempC": 235,
+    "minBedTempC": 55,
+    "maxBedTempC": 65,
+    "volumetricFlowLimitMm3s": 26,
+    "isAbrasive": false,
+    "isHygroscopic": false,
+    "requiresEnclosure": false
+  },
+  "deterministicMath": {
+    "recommendedNozzleTempC": 223,
+    "recommendedBedTempC": 60,
+    "effectiveVolumetricFlowMm3s": 26,
+    "calculatedMaxPrintSpeedMmS": 310,
+    "requiresHardenedNozzleUpgrade": false,
+    "requiresFilamentDryer": false,
+    "enclosureWarning": false
+  },
+  "generatedAt": "2026-12-15T01:10:06.778Z",
+  "compatibilityVerdict": "Optimal Match",
+  "heroSummary": "The Prusa CORE One handles Sunlu High Speed PLA natively out of the box with its stock brass nozzle, reaching print speeds up to 310 mm/s at a maximum volumetric flow rate of 26 mm³/s. Because the CORE One features an enclosed chamber, printing PLA at these flow rates requires maintaining adequate chamber exhaust or cracking the door to avoid heat creep.",
+  "retractionDistanceMm": 0.5,
+  "retractionSpeedMmS": 35,
+  "coolingFanMinPct": 80,
+  "coolingFanMaxPct": 100,
+  "firstLayerSpeedMmS": 35,
+  "bedSurfaceRecommendation": "Smooth PEI Steel Sheet cleaned with 99% Isopropyl Alcohol (no glue required)",
+  "slicerTweaks": [
+    "Set Maximum Volumetric Speed to 26 mm³/s in the Filament Settings to unlock consistent 310 mm/s infill and perimeter execution.",
+    "Enable Chamber Fan or Vent Control in OrcaSlicer to cap internal chamber temperature below 35°C to avoid Nextruder heat creep.",
+    "Calibrate Pressure Advance to approximately 0.022-0.028 s using the built-in OrcaSlicer PA Line method for clean high-speed corner transitions.",
+    "Configure Bridge Fan Speed to 100% with a minimum layer time threshold of 3.5 seconds to prevent thermal sagging on rapid overhang passes."
+  ],
+  "troubleshootingMatrix": [
+    {
+      "issue": "Extruder clicking and cold end clogging after prolonged high-speed printing",
+      "rootCause": "Heat creep caused by the closed CORE One chamber elevating ambient temperature above the glass transition temperature of PLA.",
+      "exactFix": "Keep the CORE One front door ajar or activate the chamber exhaust fan at 80% to keep chamber ambient temperatures under 35°C."
+    },
+    {
+      "issue": "Corner bulging and line overshoot at high print speeds (300+ mm/s)",
+      "rootCause": "Mismatched Pressure Advance value failing to compensate for the high fluid melt dynamics of high-speed PLA at 26 mm³/s.",
+      "exactFix": "Run the OrcaSlicer PA Tower calibration pattern and reduce Nextruder PA from default down to ~0.024 s."
+    },
+    {
+      "issue": "Dull surface finish or matte-to-gloss banding on external perimeters",
+      "rootCause": "Severe velocity changes causing perimeter speed transitions between slow detailed sections and rapid straight runs.",
+      "exactFix": "Normalize outer wall speed to a fixed 150-180 mm/s and maintain nozzle temperature at a stable 223°C."
+    }
+  ],
+  "faq": [
+    {
+      "question": "Can the stock brass nozzle on the Prusa CORE One sustain 26 mm³/s flow?",
+      "answer": "Yes, Sunlu High Speed PLA features low-melt-viscosity additives that easily achieve 26 mm³/s in the extended melt zone of the Prusa CORE One Nextruder without requiring a CHT nozzle."
+    },
+    {
+      "question": "Do I need to leave the Prusa CORE One door open when printing Sunlu HS-PLA?",
+      "answer": "It is strongly recommended to crack the front door or run the chamber exhaust fan on high because enclosed ambient heat can soften PLA inside the drive gears, leading to jams."
+    },
+    {
+      "question": "Is Sunlu High Speed PLA abrasive to the stock brass nozzle?",
+      "answer": "No, standard Sunlu HS-PLA contains no carbon fiber, glass, or glow-in-the-dark particles, making it completely non-abrasive and safe for standard brass nozzles."
+    },
+    {
+      "question": "What is the optimal bed temperature for this combination?",
+      "answer": "A bed temperature of 60°C on the Prusa Smooth PEI sheet provides optimal first-layer adhesion while allowing parts to release effortlessly once cooled below 35°C."
+    }
+  ]
+}

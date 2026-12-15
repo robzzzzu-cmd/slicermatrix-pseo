@@ -1,0 +1,88 @@
+{
+  "slug": "prusa-core-one-sunlu-asa-settings",
+  "status": "completed",
+  "printer": {
+    "name": "Prusa CORE One",
+    "slug": "prusa-core-one",
+    "vendor": "Prusa Research",
+    "maxNozzleTempC": 290,
+    "maxBedTempC": 120,
+    "enclosed": true,
+    "extruderType": "Direct Drive",
+    "defaultNozzleMaterial": "Brass",
+    "maxVolumetricFlowBaseline": 28
+  },
+  "filament": {
+    "name": "Sunlu ASA",
+    "slug": "sunlu-asa",
+    "brand": "Sunlu",
+    "materialType": "ASA",
+    "minNozzleTempC": 245,
+    "maxNozzleTempC": 265,
+    "minBedTempC": 90,
+    "maxBedTempC": 105,
+    "volumetricFlowLimitMm3s": 17,
+    "isAbrasive": false,
+    "isHygroscopic": true,
+    "requiresEnclosure": true
+  },
+  "deterministicMath": {
+    "recommendedNozzleTempC": 255,
+    "recommendedBedTempC": 98,
+    "effectiveVolumetricFlowMm3s": 17,
+    "calculatedMaxPrintSpeedMmS": 202,
+    "requiresHardenedNozzleUpgrade": false,
+    "requiresFilamentDryer": true,
+    "enclosureWarning": false
+  },
+  "generatedAt": "2026-12-15T01:10:47.551Z",
+  "compatibilityVerdict": "Optimal Match",
+  "heroSummary": "The fully enclosed Prusa CORE One handles Sunlu ASA seamlessly out of the box using its stock brass nozzle and active thermal management. You can reliably achieve real-world printing speeds up to 202 mm/s guided by a calibrated volumetric flow cap of 17 mm³/s.",
+  "retractionDistanceMm": 0.6,
+  "retractionSpeedMmS": 35,
+  "coolingFanMinPct": 10,
+  "coolingFanMaxPct": 25,
+  "firstLayerSpeedMmS": 30,
+  "bedSurfaceRecommendation": "Satin or Textured PEI sheet (use a thin layer of PVA glue stick or Magigoo as a release agent to protect PEI from over-adhesion)",
+  "slicerTweaks": [
+    "Set 'Max volumetric speed' under Filament Settings to 17 mm³/s to prevent underextrusion during high-speed moves.",
+    "Configure 'No cooling for the first' to 4 layers and keep regular part cooling fan between 10% and 25% to maximize layer bonding.",
+    "Enable a 5mm outer-only brim with 0.1mm brim-object gap to eliminate corner lifting on wide-footprint structural parts.",
+    "Implement a 10-minute bed preheat at 100°C before printing to allow the CORE One passive chamber to stabilize above 40°C."
+  ],
+  "troubleshootingMatrix": [
+    {
+      "issue": "Corner lifting and base warping",
+      "rootCause": "Thermal shock and high differential shrinkage between cooled outer layers and the heated build plate.",
+      "exactFix": "Increase bed temperature to 100°C, keep the printer door and top lid strictly closed, and enable a 6mm outer brim."
+    },
+    {
+      "issue": "Layer separation and delamination under load",
+      "rootCause": "Excessive part cooling or insufficient chamber heat weakening polymer inter-layer fusion.",
+      "exactFix": "Cap maximum part cooling fan speed to 20% and bump nozzle printing temperature from 250°C to 260°C."
+    },
+    {
+      "issue": "Fine whisker stringing across non-print travels",
+      "rootCause": "Moisture absorption in raw filament coupled with thermal expansion inside the melt zone.",
+      "exactFix": "Dry filament spool at 70°C for 6 hours in an active dryer, set retraction distance to 0.6mm, and enable wipe on retract."
+    }
+  ],
+  "faq": [
+    {
+      "question": "Does Sunlu ASA require drying before printing on the Prusa CORE One?",
+      "answer": "Yes, ASA is moderately hygroscopic and will cause foaming, stringing, and weak layer lines if printed saturated; dry at 70°C for 4 to 6 hours."
+    },
+    {
+      "question": "Do I need to upgrade to a hardened steel nozzle for Sunlu ASA?",
+      "answer": "No, standard Sunlu ASA is non-abrasive and performs optimally with the stock brass nozzle on the Prusa CORE One."
+    },
+    {
+      "question": "How does the CORE One handle ASA styrene fumes and odors?",
+      "answer": "While the CORE One enclosure retains heat and mitigates drafts, you should ensure the internal filtration system is running or exhaust the chamber safely in a well-ventilated area."
+    },
+    {
+      "question": "Why is the maximum recommended print speed capped at 202 mm/s?",
+      "answer": "At a 0.2mm layer height and 0.42mm line width, 202 mm/s reaches the 17 mm³/s volumetric melting capacity of the hotend without inducing extrusion grinding."
+    }
+  ]
+}

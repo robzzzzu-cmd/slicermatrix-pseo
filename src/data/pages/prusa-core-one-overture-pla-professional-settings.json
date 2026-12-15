@@ -1,0 +1,88 @@
+{
+  "slug": "prusa-core-one-overture-pla-professional-settings",
+  "status": "completed",
+  "printer": {
+    "name": "Prusa CORE One",
+    "slug": "prusa-core-one",
+    "vendor": "Prusa Research",
+    "maxNozzleTempC": 290,
+    "maxBedTempC": 120,
+    "enclosed": true,
+    "extruderType": "Direct Drive",
+    "defaultNozzleMaterial": "Brass",
+    "maxVolumetricFlowBaseline": 28
+  },
+  "filament": {
+    "name": "Overture PLA Professional",
+    "slug": "overture-pla-professional",
+    "brand": "Overture",
+    "materialType": "PLA+",
+    "minNozzleTempC": 200,
+    "maxNozzleTempC": 220,
+    "minBedTempC": 50,
+    "maxBedTempC": 65,
+    "volumetricFlowLimitMm3s": 21,
+    "isAbrasive": false,
+    "isHygroscopic": false,
+    "requiresEnclosure": false
+  },
+  "deterministicMath": {
+    "recommendedNozzleTempC": 210,
+    "recommendedBedTempC": 58,
+    "effectiveVolumetricFlowMm3s": 21,
+    "calculatedMaxPrintSpeedMmS": 250,
+    "requiresHardenedNozzleUpgrade": false,
+    "requiresFilamentDryer": false,
+    "enclosureWarning": false
+  },
+  "generatedAt": "2026-12-15T01:08:32.835Z",
+  "compatibilityVerdict": "Optimal Match",
+  "heroSummary": "The Prusa CORE One natively runs Overture PLA Professional at its calculated safe limit of 250 mm/s driven by a robust 21 mm³/s maximum volumetric flow rate. No hardened nozzle or heated enclosure workflow is required, though keeping the front door slightly cracked or top cover vented avoids potential heat creep during sustained high-speed runs.",
+  "retractionDistanceMm": 0.6,
+  "retractionSpeedMmS": 35,
+  "coolingFanMinPct": 80,
+  "coolingFanMaxPct": 100,
+  "firstLayerSpeedMmS": 40,
+  "bedSurfaceRecommendation": "Smooth PEI Sheet (Clean with 90%+ Isopropyl Alcohol, no adhesive required)",
+  "slicerTweaks": [
+    "Set Maximum Volumetric Speed to 21 mm³/s in the Filament Profile to safely cap volumetric output during fast infill moves.",
+    "Configure Pressure Advance to 0.038 s (testable via OrcaSlicer Line method) to eliminate corner bulging at 250 mm/s print speeds.",
+    "Enable Wipe While Retracting with a distance of 1.0 mm to cleanly sever the modified PLA+ melt pool before rapid travel moves.",
+    "Set Chamber Fan to 60-80% or open top ventilation slots to prevent ambient chamber temperatures from exceeding 35°C."
+  ],
+  "troubleshootingMatrix": [
+    {
+      "issue": "Extruder clicking and under-extrusion 40 minutes into a print",
+      "rootCause": "Heat creep inside the enclosed CoreXY chamber softening PLA Professional above its 55°C glass transition temperature before reaching the heater block.",
+      "exactFix": "Crack open the CORE One front door or prop open the top lid vent, and verify the cold-end heatsink fan is operating at 100%."
+    },
+    {
+      "issue": "Stringing and fine wisps across open travel moves",
+      "rootCause": "PLA Professional contains impact modifiers that lower melt viscosity, causing slow nozzle dripping at high travel speeds.",
+      "exactFix": "Increase direct drive retraction speed from 30 mm/s to 35 mm/s, reduce nozzle temperature to 205°C, and ensure filament is thoroughly dry."
+    },
+    {
+      "issue": "Corner curling on steep overhangs and fine details",
+      "rootCause": "Insufficient convective cooling inside the warm chamber at high deposition speeds.",
+      "exactFix": "Increase Minimum Fan Speed to 80% and Maximum to 100%, and enable Slow Down for Overhangs in the Cooling tab."
+    }
+  ],
+  "faq": [
+    {
+      "question": "Can I print Overture PLA Professional with the Prusa CORE One chamber completely sealed?",
+      "answer": "It is not recommended; PLA has a low glass transition temperature (~55°C), and a sealed chamber can retain enough ambient heat to cause premature softening in the Nextruder gears, leading to heat creep clogs."
+    },
+    {
+      "question": "Does Overture PLA Professional require a hardened steel nozzle on the Prusa CORE One?",
+      "answer": "No, Overture PLA Professional is a toughened polymer blend without abrasive fillers like carbon fiber or glass, making the stock brass Nextruder nozzle fully compatible and wear-resistant."
+    },
+    {
+      "question": "How do I achieve the rated 250 mm/s print speed without under-extruding?",
+      "answer": "Keep your print temperature at 210°C, set the Maximum Volumetric Speed to 21 mm³/s in OrcaSlicer, and standard layer heights (0.20 mm) with a 0.42 mm line width will sustain up to 250 mm/s without exceeding the hotend melt capacity."
+    },
+    {
+      "question": "Which build sheet works best on the Prusa CORE One for this material?",
+      "answer": "The Prusa Smooth PEI sheet is ideal for PLA Professional. Clean it thoroughly with dish soap and warm water followed by 99% IPA; no gluestick or specialized release agents are necessary."
+    }
+  ]
+}

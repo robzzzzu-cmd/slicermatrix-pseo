@@ -1,0 +1,88 @@
+{
+  "slug": "prusa-core-one-esun-abs-plus-settings",
+  "status": "completed",
+  "printer": {
+    "name": "Prusa CORE One",
+    "slug": "prusa-core-one",
+    "vendor": "Prusa Research",
+    "maxNozzleTempC": 290,
+    "maxBedTempC": 120,
+    "enclosed": true,
+    "extruderType": "Direct Drive",
+    "defaultNozzleMaterial": "Brass",
+    "maxVolumetricFlowBaseline": 28
+  },
+  "filament": {
+    "name": "eSUN ABS+",
+    "slug": "esun-abs-plus",
+    "brand": "eSUN",
+    "materialType": "ABS+",
+    "minNozzleTempC": 240,
+    "maxNozzleTempC": 260,
+    "minBedTempC": 90,
+    "maxBedTempC": 105,
+    "volumetricFlowLimitMm3s": 18,
+    "isAbrasive": false,
+    "isHygroscopic": true,
+    "requiresEnclosure": true
+  },
+  "deterministicMath": {
+    "recommendedNozzleTempC": 250,
+    "recommendedBedTempC": 98,
+    "effectiveVolumetricFlowMm3s": 18,
+    "calculatedMaxPrintSpeedMmS": 214,
+    "requiresHardenedNozzleUpgrade": false,
+    "requiresFilamentDryer": true,
+    "enclosureWarning": false
+  },
+  "generatedAt": "2026-12-15T01:06:57.569Z",
+  "compatibilityVerdict": "Optimal Match",
+  "heroSummary": "The Prusa CORE One handles eSUN ABS+ with exceptional stability, achieving production speeds up to 214 mm/s constrained by the 18 mm³/s volumetric flow limit. Thanks to the fully enclosed chamber and direct-drive Nextruder, prints adhere flawlessly without requiring nozzle upgrades over the stock brass assembly.",
+  "retractionDistanceMm": 0.6,
+  "retractionSpeedMmS": 35,
+  "coolingFanMinPct": 10,
+  "coolingFanMaxPct": 30,
+  "firstLayerSpeedMmS": 30,
+  "bedSurfaceRecommendation": "Textured PEI Sheet with thin glue stick layer or Satin PEI Sheet cleaned with 99% IPA",
+  "slicerTweaks": [
+    "Set the Max Volumetric Flow limit to 18 mm³/s in the filament settings to automatically cap print speeds at a safe 214 mm/s for 0.2mm layers.",
+    "Tune OrcaSlicer Pressure Advance to 0.032s for the Nextruder direct drive to eliminate corner bulging and oozing.",
+    "Set Part Cooling Fan threshold to 10% min and 30% max, keeping the fan completely off for the first 3 layers to prevent premature thermal contraction.",
+    "Enable Mouse Ear brims on sharp corners with a 0.15mm brim-object gap for effortless removal without corner lift."
+  ],
+  "troubleshootingMatrix": [
+    {
+      "issue": "Corner warping and detachment from the build surface",
+      "rootCause": "Chamber thermal gradients and residual internal stress before the 98°C bed fully heat-soaks the enclosure.",
+      "exactFix": "Pre-heat the bed at 100°C with the door closed for 15 minutes before printing, clean the plate thoroughly with 99% IPA, and increase first layer bed temp to 100°C."
+    },
+    {
+      "issue": "Interlayer cracking and delamination under structural load",
+      "rootCause": "Excessive auxiliary or part cooling fan speeds chilling extruded layers below the glass transition point too quickly.",
+      "exactFix": "Cap OrcaSlicer part cooling to 25%, ensure chamber doors remain tightly closed, and bump nozzle temperature to 255°C."
+    },
+    {
+      "issue": "Fine surface stringing and whisker artifacts during open travels",
+      "rootCause": "Hydrophilic moisture absorption in the ABS+ filament coupled with unoptimized travel wipe.",
+      "exactFix": "Dry the filament spool at 65°C for 6 hours in a filament dryer, set retraction to 0.6mm at 35 mm/s, and turn on Wipe While Retracting (1mm)."
+    }
+  ],
+  "faq": [
+    {
+      "question": "Does the Prusa CORE One require an enclosure upgrade to print eSUN ABS+?",
+      "answer": "No, the Prusa CORE One features a fully enclosed chassis that naturally traps bed heat, keeping ambient temperatures in the ideal 40-50°C zone for ABS+."
+    },
+    {
+      "question": "Can I safely use the stock brass nozzle on the Prusa CORE One with eSUN ABS+?",
+      "answer": "Yes, eSUN ABS+ is non-abrasive, so the stock 0.4mm brass Nextruder nozzle works reliably without premature bore wear."
+    },
+    {
+      "question": "Why shouldn't I use the smooth PEI sheet directly for ABS+?",
+      "answer": "ABS+ bonds too aggressively to bare smooth PEI, which can rip the coating off the spring steel; use the textured or satin sheet, or apply glue stick as a release barrier."
+    },
+    {
+      "question": "How hygroscopic is eSUN ABS+ compared to standard ABS?",
+      "answer": "eSUN ABS+ contains functional impact modifiers that increase moisture uptake compared to standard ABS, necessitating spool drying at 65°C if left exposed to ambient air."
+    }
+  ]
+}

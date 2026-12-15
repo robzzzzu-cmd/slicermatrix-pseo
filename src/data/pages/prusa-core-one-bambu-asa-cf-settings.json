@@ -1,0 +1,88 @@
+{
+  "slug": "prusa-core-one-bambu-asa-cf-settings",
+  "status": "completed",
+  "printer": {
+    "name": "Prusa CORE One",
+    "slug": "prusa-core-one",
+    "vendor": "Prusa Research",
+    "maxNozzleTempC": 290,
+    "maxBedTempC": 120,
+    "enclosed": true,
+    "extruderType": "Direct Drive",
+    "defaultNozzleMaterial": "Brass",
+    "maxVolumetricFlowBaseline": 28
+  },
+  "filament": {
+    "name": "Bambu ASA-CF",
+    "slug": "bambu-asa-cf",
+    "brand": "Bambu Lab",
+    "materialType": "ASA-CF",
+    "minNozzleTempC": 255,
+    "maxNozzleTempC": 280,
+    "minBedTempC": 90,
+    "maxBedTempC": 105,
+    "volumetricFlowLimitMm3s": 15,
+    "isAbrasive": true,
+    "isHygroscopic": true,
+    "requiresEnclosure": true
+  },
+  "deterministicMath": {
+    "recommendedNozzleTempC": 268,
+    "recommendedBedTempC": 98,
+    "effectiveVolumetricFlowMm3s": 15,
+    "calculatedMaxPrintSpeedMmS": 179,
+    "requiresHardenedNozzleUpgrade": true,
+    "requiresFilamentDryer": true,
+    "enclosureWarning": false
+  },
+  "generatedAt": "2026-12-15T01:05:20.646Z",
+  "compatibilityVerdict": "Requires Upgrade",
+  "heroSummary": "The enclosed Prusa CORE One manages the thermal demands of Bambu ASA-CF effortlessly, reaching a safe maximum speed of 179 mm/s capped by its 15 mm³/s volumetric flow limit. However, you must upgrade the stock brass nozzle to hardened steel or a Prusa Nozzle ObXidian before printing to prevent immediate abrasive bore erosion.",
+  "retractionDistanceMm": 0.6,
+  "retractionSpeedMmS": 35,
+  "coolingFanMinPct": 10,
+  "coolingFanMaxPct": 25,
+  "firstLayerSpeedMmS": 30,
+  "bedSurfaceRecommendation": "Textured PEI Sheet with PVA glue stick (acting as a necessary release agent to prevent sheet damage)",
+  "slicerTweaks": [
+    "Set Maximum Volumetric Speed to 15 mm³/s in the Filament Profile to automatically limit print moves to the safe maximum of 179 mm/s.",
+    "Configure Extrusion Multiplier (Flow Ratio) to 0.94–0.96; the carbon fiber content alters bulk density and often over-extrudes at 1.0.",
+    "Lower Part Cooling Fan to 10% min and 25% max with Fan Speed Threshold layer time set to 30s to maximize inter-layer bonding while avoiding thermal shock.",
+    "Enable a 5mm outer-only Brim and ensure Chamber Temperature control/exhaust fan remains completely off during the entire print duration."
+  ],
+  "troubleshootingMatrix": [
+    {
+      "issue": "Severe corner lifting and bed warping",
+      "rootCause": "Insufficient chamber thermal stabilization or excessive auxiliary part cooling creating high thermal contraction gradients in the ASA matrix.",
+      "exactFix": "Preheat the enclosed chamber with the bed at 105°C for 15 minutes before printing, disable all auxiliary cooling fans, and reduce part cooling fan to a 10-15% ceiling."
+    },
+    {
+      "issue": "Extruder clicking, partial clogs, or rapid under-extrusion",
+      "rootCause": "Chopped carbon fiber strands accumulating or jamming in a standard 0.4mm nozzle, accelerated by bore wear on stock brass.",
+      "exactFix": "Install a 0.4mm or 0.6mm Hardened Steel / ObXidian nozzle and increase nozzle temperature to 270°C to lower melt viscosity."
+    },
+    {
+      "issue": "Rough fuzzy exterior finish and stringing between travels",
+      "rootCause": "Bambu ASA-CF has absorbed ambient moisture, causing micro-steam explosions at the nozzle exit.",
+      "exactFix": "Dry the filament spool in an active blast-drying oven at 75°C to 80°C for at least 8 hours prior to printing."
+    }
+  ],
+  "faq": [
+    {
+      "question": "Why is the verdict 'Requires Upgrade' if the Prusa CORE One is fully enclosed?",
+      "answer": "The Prusa CORE One ships with a standard brass nozzle which will suffer rapid bore expansion from the abrasive carbon fibers in Bambu ASA-CF within a few hundred grams of printing. A hardened steel or ObXidian nozzle upgrade is required."
+    },
+    {
+      "question": "Can I print Bambu ASA-CF directly onto the Prusa Satin or Smooth PEI sheet?",
+      "answer": "Direct printing onto smooth PEI can tear the coating upon removal due to extreme adhesion. Use a Textured PEI sheet or apply a thin layer of PVA glue stick on the Satin sheet to act as a sacrificial release agent."
+    },
+    {
+      "question": "How do I enforce the 179 mm/s calculated limit in OrcaSlicer?",
+      "answer": "In your Filament Settings under Filament Properties, set 'Max volumetric speed' to 15 mm³/s. OrcaSlicer dynamically throttles print speeds for standard 0.2mm layer heights and 0.42mm line widths to exactly 178.6 mm/s."
+    },
+    {
+      "question": "Does Bambu ASA-CF require an active chamber heater on the Prusa CORE One?",
+      "answer": "No. The CORE One's passive enclosure traps sufficient radiant heat from the 98°C–105°C heated bed to sustain passive internal temperatures of 45°C–55°C, which is adequate to prevent delamination."
+    }
+  ]
+}

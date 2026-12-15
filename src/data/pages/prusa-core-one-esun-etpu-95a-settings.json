@@ -1,0 +1,88 @@
+{
+  "slug": "prusa-core-one-esun-etpu-95a-settings",
+  "status": "completed",
+  "printer": {
+    "name": "Prusa CORE One",
+    "slug": "prusa-core-one",
+    "vendor": "Prusa Research",
+    "maxNozzleTempC": 290,
+    "maxBedTempC": 120,
+    "enclosed": true,
+    "extruderType": "Direct Drive",
+    "defaultNozzleMaterial": "Brass",
+    "maxVolumetricFlowBaseline": 28
+  },
+  "filament": {
+    "name": "eSUN eTPU-95A",
+    "slug": "esun-etpu-95a",
+    "brand": "eSUN",
+    "materialType": "TPU",
+    "minNozzleTempC": 210,
+    "maxNozzleTempC": 230,
+    "minBedTempC": 45,
+    "maxBedTempC": 60,
+    "volumetricFlowLimitMm3s": 4.5,
+    "isAbrasive": false,
+    "isHygroscopic": true,
+    "requiresEnclosure": false
+  },
+  "deterministicMath": {
+    "recommendedNozzleTempC": 220,
+    "recommendedBedTempC": 53,
+    "effectiveVolumetricFlowMm3s": 4.5,
+    "calculatedMaxPrintSpeedMmS": 54,
+    "requiresHardenedNozzleUpgrade": false,
+    "requiresFilamentDryer": true,
+    "enclosureWarning": false
+  },
+  "generatedAt": "2026-12-15T01:08:11.619Z",
+  "compatibilityVerdict": "Optimal Match",
+  "heroSummary": "The Prusa CORE One handles eSUN eTPU-95A straight out of the box using its direct drive Nextruder, reaching a safe maximum print speed of 54 mm/s at a volumetric flow limit of 4.5 mm³/s. No hardened nozzle or active chamber heating is required, though keeping the enclosure door cracked is recommended to prevent internal heat creep.",
+  "retractionDistanceMm": 0.8,
+  "retractionSpeedMmS": 35,
+  "coolingFanMinPct": 40,
+  "coolingFanMaxPct": 80,
+  "firstLayerSpeedMmS": 25,
+  "bedSurfaceRecommendation": "Textured PEI Sheet or Satin Sheet with PVA Glue Stick / Window Cleaner as a release agent",
+  "slicerTweaks": [
+    "Cap Max Volumetric Speed at 4.5 mm³/s in the Filament settings to prevent buckling inside the Nextruder drive gears.",
+    "Disable Pressure Advance or calibrate down to a very low value (typically 0.02-0.04s) to eliminate severe under-extrusion at seam corners.",
+    "Turn on Avoid Crossing Walls (OrcaSlicer) to constrain travel moves within infill boundaries and reduce flexible stringing artifacts.",
+    "Set Retraction Distance to 0.8 mm with Retraction Speed at 35 mm/s and Deretraction Speed at 25 mm/s to preserve filament cross-section integrity."
+  ],
+  "troubleshootingMatrix": [
+    {
+      "issue": "Filament wrapping around Nextruder drive gear / jamming before heatbreak",
+      "rootCause": "Excessive volumetric speed exceeding material melt rate or overly tight idler tension squishing flexible filament.",
+      "exactFix": "Loosen the Nextruder idler tension screw until it lightly engages, and clamp the maximum volumetric flow rate to 4.5 mm³/s in OrcaSlicer."
+    },
+    {
+      "issue": "Extreme stringing, surface blobs, and frequent popping sounds during extrusion",
+      "rootCause": "Severe moisture absorption in hygroscopic TPU expanding as steam at the 220°C nozzle tip.",
+      "exactFix": "Dry the eSUN eTPU-95A spool in a dedicated filament dryer at 65°C for 6 to 8 hours before printing, and print directly from a drybox."
+    },
+    {
+      "issue": "Bed surface tear-out / permanent bonding to PEI print sheet",
+      "rootCause": "TPU forms aggressive chemical and mechanical bonds to smooth and textured PEI surfaces without a sacrificial barrier.",
+      "exactFix": "Apply a uniform layer of PVA glue stick or spray a dilute glass cleaner release film onto the Textured or Satin PEI sheet prior to starting the print."
+    }
+  ],
+  "faq": [
+    {
+      "question": "Can I print eSUN eTPU-95A with the chamber fully closed on the Prusa CORE One?",
+      "answer": "It is safer to prop the top lid or front door slightly ajar; TPU softens at low temperatures, and enclosed ambient chamber temperatures can lead to premature filament buckling above the heatbreak."
+    },
+    {
+      "question": "Do I need to replace the stock brass nozzle with a hardened steel nozzle?",
+      "answer": "No. eSUN eTPU-95A is non-abrasive, so the stock brass nozzle on the Prusa CORE One provides ideal thermal conductivity without excessive wear."
+    },
+    {
+      "question": "Can I use the Prusa CORE One's high-speed input shaping profiles with eTPU-95A?",
+      "answer": "No, flexible filaments cannot sustain high acceleration or speeds. You must limit the print speed to 54 mm/s and cap the maximum volumetric flow to 4.5 mm³/s."
+    },
+    {
+      "question": "Why is TPU not sticking to the bed or pulling off the plate entirely?",
+      "answer": "Ensure the first layer bed temperature is set to 53°C, verify the print speed is reduced to 25 mm/s, and make sure the release agent layer is applied evenly without touching the build area with bare fingers."
+    }
+  ]
+}

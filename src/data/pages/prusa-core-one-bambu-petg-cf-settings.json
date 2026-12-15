@@ -1,0 +1,88 @@
+{
+  "slug": "prusa-core-one-bambu-petg-cf-settings",
+  "status": "completed",
+  "printer": {
+    "name": "Prusa CORE One",
+    "slug": "prusa-core-one",
+    "vendor": "Prusa Research",
+    "maxNozzleTempC": 290,
+    "maxBedTempC": 120,
+    "enclosed": true,
+    "extruderType": "Direct Drive",
+    "defaultNozzleMaterial": "Brass",
+    "maxVolumetricFlowBaseline": 28
+  },
+  "filament": {
+    "name": "Bambu PETG-CF",
+    "slug": "bambu-petg-cf",
+    "brand": "Bambu Lab",
+    "materialType": "PETG-CF",
+    "minNozzleTempC": 240,
+    "maxNozzleTempC": 270,
+    "minBedTempC": 65,
+    "maxBedTempC": 80,
+    "volumetricFlowLimitMm3s": 15,
+    "isAbrasive": true,
+    "isHygroscopic": true,
+    "requiresEnclosure": false
+  },
+  "deterministicMath": {
+    "recommendedNozzleTempC": 255,
+    "recommendedBedTempC": 73,
+    "effectiveVolumetricFlowMm3s": 15,
+    "calculatedMaxPrintSpeedMmS": 179,
+    "requiresHardenedNozzleUpgrade": true,
+    "requiresFilamentDryer": true,
+    "enclosureWarning": false
+  },
+  "generatedAt": "2026-12-15T01:04:12.818Z",
+  "compatibilityVerdict": "Requires Upgrade",
+  "heroSummary": "The Prusa CORE One can comfortably achieve speeds up to 179 mm/s at its safe 15 mm³/s volumetric flow ceiling when printing Bambu PETG-CF. However, an immediate upgrade from the stock brass nozzle to a Prusa Nextruder Hardened Steel or ObXidian nozzle is mandatory to prevent rapid abrasive wear.",
+  "retractionDistanceMm": 0.6,
+  "retractionSpeedMmS": 35,
+  "coolingFanMinPct": 20,
+  "coolingFanMaxPct": 50,
+  "firstLayerSpeedMmS": 35,
+  "bedSurfaceRecommendation": "Textured PEI or Satin Powder-Coated Sheet with glue stick / Magigoo applied as a release agent to prevent surface tear-out",
+  "slicerTweaks": [
+    "Cap Maximum Volumetric Speed strictly at 15 mm³/s under the Filament profile to avoid extruder clicking and underextrusion during high-speed segments.",
+    "Set Extruder Temperature to 260°C for the first layer and 255°C for other layers, with Bed Temperature locked at 73°C.",
+    "Limit Part Cooling Fan to a minimum of 20% and maximum of 50%, maintaining fan deactivation for the first 3 layers to secure robust inter-layer bonding.",
+    "Enable Wipe on Retract (1.0 mm) and tune Pressure Advance to approximately 0.038 s to mitigate CF-induced seam blobs and stringing."
+  ],
+  "troubleshootingMatrix": [
+    {
+      "issue": "Severe nozzle wear and inconsistent extrusion width within a few hundred grams",
+      "rootCause": "Carbon fiber fragments are highly abrasive, rapidly enlarging and degrading the factory stock brass nozzle bore.",
+      "exactFix": "Install an authentic Prusa Nextruder Hardened Steel or E3D ObXidian nozzle before initiating PETG-CF prints."
+    },
+    {
+      "issue": "Extruder gear grinding and heat creep jams during long prints",
+      "rootCause": "The enclosed chamber of the CORE One traps too much ambient heat, softening PETG inside the Nextruder cold zone.",
+      "exactFix": "Set the chamber exhaust fan profile to maintain internal temperatures below 40°C or slightly crack the front door during extended jobs."
+    },
+    {
+      "issue": "Fuzzy stringing, surface pockmarks, and brittle perimeter boundaries",
+      "rootCause": "Bambu PETG-CF is hygroscopic and absorbed ambient humidity, vaporizing moisture inside the meltzone.",
+      "exactFix": "Dry the spool in an active filament dryer at 65°C for 6 to 8 hours prior to printing, and feed directly from a drybox if possible."
+    }
+  ],
+  "faq": [
+    {
+      "question": "Can I run Bambu PETG-CF with the factory brass nozzle on my Prusa CORE One?",
+      "answer": "No. The chopped carbon fibers will erode the 0.4mm brass orifice into an irregular 0.5mm+ opening within a single spool, destroying dimensional accuracy. Upgrade to a hardened steel or ObXidian Nextruder nozzle first."
+    },
+    {
+      "question": "Does printing PETG-CF in the enclosed CORE One risk clogging?",
+      "answer": "Yes, if the chamber exceeds 45°C, the filament can soften early above the heatbreak and cause feeding failure. Keep the chamber exhaust fan active or crack the door to regulate ambient temperature."
+    },
+    {
+      "question": "Is glue stick necessary on the Prusa Textured PEI sheet for PETG-CF?",
+      "answer": "Yes, primarily as a release barrier. PETG exhibits extreme adhesion to PEI, and without an interface layer like glue stick or Magigoo, removal risks pulling the PEI coating off the steel flex plate."
+    },
+    {
+      "question": "How do I safely reach the calculated 179 mm/s print speed?",
+      "answer": "Keep the standard 0.20mm layer height and 0.42mm extrusion width, then configure the Max Volumetric Speed to 15 mm³/s. OrcaSlicer will automatically translate this into a safe top speed of ~179 mm/s without outrunning the hotend melt capacity."
+    }
+  ]
+}

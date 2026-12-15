@@ -1,0 +1,88 @@
+{
+  "slug": "prusa-core-one-overture-petg-settings",
+  "status": "completed",
+  "printer": {
+    "name": "Prusa CORE One",
+    "slug": "prusa-core-one",
+    "vendor": "Prusa Research",
+    "maxNozzleTempC": 290,
+    "maxBedTempC": 120,
+    "enclosed": true,
+    "extruderType": "Direct Drive",
+    "defaultNozzleMaterial": "Brass",
+    "maxVolumetricFlowBaseline": 28
+  },
+  "filament": {
+    "name": "Overture PETG",
+    "slug": "overture-petg",
+    "brand": "Overture",
+    "materialType": "PETG",
+    "minNozzleTempC": 230,
+    "maxNozzleTempC": 250,
+    "minBedTempC": 75,
+    "maxBedTempC": 85,
+    "volumetricFlowLimitMm3s": 14,
+    "isAbrasive": false,
+    "isHygroscopic": true,
+    "requiresEnclosure": false
+  },
+  "deterministicMath": {
+    "recommendedNozzleTempC": 240,
+    "recommendedBedTempC": 80,
+    "effectiveVolumetricFlowMm3s": 14,
+    "calculatedMaxPrintSpeedMmS": 167,
+    "requiresHardenedNozzleUpgrade": false,
+    "requiresFilamentDryer": true,
+    "enclosureWarning": false
+  },
+  "generatedAt": "2026-12-15T01:08:50.991Z",
+  "compatibilityVerdict": "Optimal Match",
+  "heroSummary": "The Prusa CORE One handles Overture PETG natively out of the box with exceptional thermal stability and flow control. Utilizing the stock brass nozzle and direct drive extruder, it comfortably achieves up to 167 mm/s print speeds at an effective max volumetric flow rate of 14 mm³/s.",
+  "retractionDistanceMm": 0.8,
+  "retractionSpeedMmS": 35,
+  "coolingFanMinPct": 20,
+  "coolingFanMaxPct": 50,
+  "firstLayerSpeedMmS": 30,
+  "bedSurfaceRecommendation": "Textured PEI Plate with no adhesive, or Smooth PEI Plate with glue stick as a release agent",
+  "slicerTweaks": [
+    "Set Max Volumetric Speed cap to 14 mm³/s in the Filament Settings to prevent underextrusion at high feedrates.",
+    "Enable Wipe While Retracting with a distance of 1.0 mm to combat PETG oozing and stringing across open travels.",
+    "Set Chamber Fan / Exhaust management to active ventilation or crack the top lid slightly to prevent the internal chamber temperature from exceeding 40°C and causing heat creep.",
+    "Configure Z-hop type to 'Spiral' or 'Normal' at 0.2 mm to eliminate nozzle collision with curled overhangs."
+  ],
+  "troubleshootingMatrix": [
+    {
+      "issue": "Severe fine stringing and web-like whisps across travels",
+      "rootCause": "Overture PETG is hygroscopic and tends to retain moisture, coupled with excessive nozzle temperature or insufficient retraction wipe.",
+      "exactFix": "Dry the filament spool in a dedicated dryer at 65°C for 6 hours; verify retraction distance is 0.8 mm at 35 mm/s and drop nozzle temperature from 240°C to 235°C."
+    },
+    {
+      "issue": "Extruder clicking and heat creep jamming during long enclosed prints",
+      "rootCause": "The passive heat accumulation inside the enclosed Prusa CORE One exceeds PETG's glass transition threshold (~75°C-80°C filament softening, motor/chamber heat creep in Nextruder).",
+      "exactFix": "Crack open the top door or vent panel during printing to maintain chamber ambient temperature below 40°C."
+    },
+    {
+      "issue": "First layer tearing or permanently bonding to the print bed",
+      "rootCause": "PETG has an aggressive chemical affinity for smooth PEI and can fuse directly to the surface, or the Z-offset is compressed too tightly.",
+      "exactFix": "Switch to a powder-coated Textured PEI sheet, or apply a thin layer of PVA glue stick on smooth PEI as a sacrificial release barrier."
+    }
+  ],
+  "faq": [
+    {
+      "question": "Can I print Overture PETG on the Prusa CORE One with the chamber doors fully closed?",
+      "answer": "It is recommended to vent the chamber or keep the top cover vented because PETG has a relatively low glass transition temperature; excessive internal chamber heat can lead to filament softening and heat creep in the extruder drive gears."
+    },
+    {
+      "question": "Do I need a hardened steel nozzle to print Overture PETG on this printer?",
+      "answer": "No, standard Overture PETG is non-abrasive, so the stock brass nozzle on the Prusa CORE One handles it perfectly without premature wear."
+    },
+    {
+      "question": "Why is the maximum recommended speed capped at 167 mm/s?",
+      "answer": "At a standard 0.2 mm layer height and 0.42 mm line width, 167 mm/s matches the maximum volumetric melt capacity of 14 mm³/s for Overture PETG on the hotend, avoiding underextrusion."
+    },
+    {
+      "question": "What build sheet provides the best results for Overture PETG on the CORE One?",
+      "answer": "The Prusa Double-Sided Textured PEI Powder-Coated sheet is ideal because PETG releases cleanly when cool without needing any release agents or risking bed damage."
+    }
+  ]
+}

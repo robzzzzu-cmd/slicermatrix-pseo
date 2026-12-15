@@ -1,0 +1,88 @@
+{
+  "slug": "prusa-core-one-esun-epa-cf-settings",
+  "status": "completed",
+  "printer": {
+    "name": "Prusa CORE One",
+    "slug": "prusa-core-one",
+    "vendor": "Prusa Research",
+    "maxNozzleTempC": 290,
+    "maxBedTempC": 120,
+    "enclosed": true,
+    "extruderType": "Direct Drive",
+    "defaultNozzleMaterial": "Brass",
+    "maxVolumetricFlowBaseline": 28
+  },
+  "filament": {
+    "name": "eSUN ePA-CF",
+    "slug": "esun-epa-cf",
+    "brand": "eSUN",
+    "materialType": "PA-CF",
+    "minNozzleTempC": 265,
+    "maxNozzleTempC": 285,
+    "minBedTempC": 75,
+    "maxBedTempC": 90,
+    "volumetricFlowLimitMm3s": 11,
+    "isAbrasive": true,
+    "isHygroscopic": true,
+    "requiresEnclosure": true
+  },
+  "deterministicMath": {
+    "recommendedNozzleTempC": 275,
+    "recommendedBedTempC": 83,
+    "effectiveVolumetricFlowMm3s": 11,
+    "calculatedMaxPrintSpeedMmS": 131,
+    "requiresHardenedNozzleUpgrade": true,
+    "requiresFilamentDryer": true,
+    "enclosureWarning": false
+  },
+  "generatedAt": "2026-12-15T01:07:41.868Z",
+  "compatibilityVerdict": "Requires Upgrade",
+  "heroSummary": "The Prusa CORE One handles eSUN ePA-CF with exceptional layer adhesion inside its enclosed chamber, sustaining print speeds up to 131 mm/s capped at an 11 mm³/s volumetric flow limit. However, you must upgrade the stock brass nozzle to a hardened steel or ObXidian nozzle before printing to prevent rapid abrasive wear from the carbon fibers.",
+  "retractionDistanceMm": 0.6,
+  "retractionSpeedMmS": 35,
+  "coolingFanMinPct": 0,
+  "coolingFanMaxPct": 20,
+  "firstLayerSpeedMmS": 30,
+  "bedSurfaceRecommendation": "Textured PEI Sheet or Satin Sheet coated with Magigoo PA or PVP glue stick as an adhesion promoter and release agent",
+  "slicerTweaks": [
+    "Cap Filament Maximum Volumetric Speed strictly at 11 mm³/s to prevent underextrusion and feeder grinding during high-acceleration CoreXY moves.",
+    "Set part cooling fan to 0% for the first 3 layers, maintaining a low 0-20% band afterwards to preserve interlayer bonding strength and minimize warping.",
+    "Configure Retraction Distance to 0.6 mm, Retraction Speed to 35 mm/s, and enable 'Wipe on Loops' by 1.5 mm to limit fiber-induced nozzle oozing.",
+    "Calibrate Pressure Advance (linear advance) to approximately 0.038 s to avoid bulging seams and uneven corner transitions at 131 mm/s travel speeds."
+  ],
+  "troubleshootingMatrix": [
+    {
+      "issue": "Severe stringing, surface popping, and rough perimeter finish",
+      "rootCause": "Nylon is extremely hygroscopic; ambient moisture trapped inside the filament expands into steam at 275°C.",
+      "exactFix": "Dehydrate the filament spool at 80°C for 8 to 12 hours in an active filament dryer and print directly from a sealed drybox."
+    },
+    {
+      "issue": "Corner lifting and warping away from the build plate edges",
+      "rootCause": "Thermal contraction forces overcoming bed adhesion due to inadequate surface interface or excessive cooling drafts.",
+      "exactFix": "Increase bed temperature to 85°C, keep the printer doors fully closed, and apply a thin, even layer of Magigoo PA adhesive."
+    },
+    {
+      "issue": "Under-extrusion and extruder clicking mid-print",
+      "rootCause": "Nozzle aperture erosion or partial clogging caused by CF slurry passing through a non-hardened or undersized nozzle path.",
+      "exactFix": "Upgrade to a hardened steel or Prusa ObXidian nozzle (0.4mm minimum, 0.6mm preferred) and verify hotend temperature is at least 275°C."
+    }
+  ],
+  "faq": [
+    {
+      "question": "Can I print eSUN ePA-CF with the Prusa CORE One's stock brass nozzle?",
+      "answer": "No. The chopped carbon fibers will rapidly bore out the stock brass nozzle orifice within 100 to 200 grams of printing; you must install a hardened steel or Prusa Nozzle ObXidian."
+    },
+    {
+      "question": "Does the Prusa CORE One require an actively heated chamber for ePA-CF?",
+      "answer": "No. The CORE One's passive enclosure absorbs sufficient radiated heat from the 83°C bed (reaching internal temperatures around 40-50°C) to eliminate severe nylon warping."
+    },
+    {
+      "question": "Why is print speed limited to 131 mm/s?",
+      "answer": "ePA-CF has high melt viscosity that caps stable volumetric flow at 11 mm³/s; at a standard 0.42mm line width and 0.2mm layer height, 131 mm/s is the calculated physical threshold."
+    },
+    {
+      "question": "Should eSUN ePA-CF parts be annealed after printing?",
+      "answer": "Yes. Annealing printed parts in an oven at 80°C-90°C for 4 to 6 hours relieves residual print stress, elevates heat deflection temperature, and optimizes tensile strength."
+    }
+  ]
+}

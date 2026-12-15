@@ -1,0 +1,88 @@
+{
+  "slug": "prusa-core-one-prusament-pla-settings",
+  "status": "completed",
+  "printer": {
+    "name": "Prusa CORE One",
+    "slug": "prusa-core-one",
+    "vendor": "Prusa Research",
+    "maxNozzleTempC": 290,
+    "maxBedTempC": 120,
+    "enclosed": true,
+    "extruderType": "Direct Drive",
+    "defaultNozzleMaterial": "Brass",
+    "maxVolumetricFlowBaseline": 28
+  },
+  "filament": {
+    "name": "Prusament PLA",
+    "slug": "prusament-pla",
+    "brand": "Prusament",
+    "materialType": "PLA",
+    "minNozzleTempC": 205,
+    "maxNozzleTempC": 220,
+    "minBedTempC": 55,
+    "maxBedTempC": 60,
+    "volumetricFlowLimitMm3s": 20,
+    "isAbrasive": false,
+    "isHygroscopic": false,
+    "requiresEnclosure": false
+  },
+  "deterministicMath": {
+    "recommendedNozzleTempC": 213,
+    "recommendedBedTempC": 58,
+    "effectiveVolumetricFlowMm3s": 20,
+    "calculatedMaxPrintSpeedMmS": 238,
+    "requiresHardenedNozzleUpgrade": false,
+    "requiresFilamentDryer": false,
+    "enclosureWarning": false
+  },
+  "generatedAt": "2026-12-15T01:11:16.884Z",
+  "compatibilityVerdict": "Optimal Match",
+  "heroSummary": "The Prusa CORE One natively processes Prusament PLA with zero hardware upgrades, achieving print speeds up to 238 mm/s backed by a 20 mm³/s volumetric flow limit. Thanks to its rigid CoreXY architecture and direct-drive extruder, standard brass nozzles deliver exceptional dimensional accuracy while keeping the enclosure ventilated.",
+  "retractionDistanceMm": 0.6,
+  "retractionSpeedMmS": 35,
+  "coolingFanMinPct": 80,
+  "coolingFanMaxPct": 100,
+  "firstLayerSpeedMmS": 40,
+  "bedSurfaceRecommendation": "Smooth PEI Sheet cleaned thoroughly with 99% Isopropyl Alcohol (no adhesive needed)",
+  "slicerTweaks": [
+    "Set Max Volumetric Speed cap to 20 mm³/s in the Filament Settings to avoid extruder clicking during rapid infill moves.",
+    "Enable Chamber Fan / Door management or limit internal chamber temperature below 35°C to prevent heat creep on long prints.",
+    "Set Seam Alignment to 'Scarf Joint' with a 15 mm length to eliminate visible layer transition blemishes on round perimeter walls.",
+    "Configure Pressure Advance to 0.038 s in OrcaSlicer filament overrides to maintain sharp corners at 200+ mm/s acceleration rates."
+  ],
+  "troubleshootingMatrix": [
+    {
+      "issue": "Heat creep and cold-end jamming during long prints",
+      "rootCause": "Trapped chamber heat in the enclosed CORE One softens standard PLA prior to entering the melt zone.",
+      "exactFix": "Crack the top lid/front door slightly or increase active chamber exhaust fan speed to keep chamber ambient under 35°C."
+    },
+    {
+      "issue": "Corner lifting and warping on large flat models",
+      "rootCause": "Excessive early cooling fan draft combined with bed surface contamination or improper first-layer bed temperature.",
+      "exactFix": "Wash the PEI sheet with warm dish soap and water, set bed temperature to 58°C, and keep the part cooling fan at 0% for the first 3 layers."
+    },
+    {
+      "issue": "Fine stringing and whisker formation across open travel paths",
+      "rootCause": "Slight over-extrusion or unoptimized retraction z-hop triggering oozing at 213°C target temperature.",
+      "exactFix": "Reduce nozzle temperature to 210°C, enable OrcaSlicer 'Wipe while retracting' (2 mm), and set direct-drive retraction to 0.6 mm at 35 mm/s."
+    }
+  ],
+  "faq": [
+    {
+      "question": "Can I print Prusament PLA with the Prusa CORE One enclosure door completely closed?",
+      "answer": "It is strongly recommended to vent the chamber or ensure the exhaust fan runs continuously. While PLA prints reliably, sealed chamber temperatures over 35°C can cause heat creep inside the direct-drive heatbreak, leading to filament swelling and extruder jams."
+    },
+    {
+      "question": "Do I need an ObXidian or hardened steel nozzle for Prusament PLA?",
+      "answer": "No, standard Prusament PLA is non-abrasive, making the stock brass Nextruder nozzle ideal for maximum thermal transfer up to the 20 mm³/s flow limit."
+    },
+    {
+      "question": "Why is the max print speed capped at 238 mm/s in OrcaSlicer?",
+      "answer": "With a standard 0.4 mm nozzle printing 0.2 mm layer heights and 0.42 mm line widths, 238 mm/s corresponds directly to Prusament PLA's reliable 20 mm³/s melt rate, preventing under-extrusion."
+    },
+    {
+      "question": "Which build sheet works best for Prusament PLA on the Prusa CORE One?",
+      "answer": "The Prusa Smooth PEI sheet provides the strongest adhesion and flattest bottom surface finish. Clean it solely with 99% IPA, avoiding glue stick unless using high-flex variants."
+    }
+  ]
+}

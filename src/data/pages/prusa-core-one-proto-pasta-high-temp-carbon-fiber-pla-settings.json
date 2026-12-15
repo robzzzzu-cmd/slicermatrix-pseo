@@ -1,0 +1,88 @@
+{
+  "slug": "prusa-core-one-proto-pasta-high-temp-carbon-fiber-pla-settings",
+  "status": "completed",
+  "printer": {
+    "name": "Prusa CORE One",
+    "slug": "prusa-core-one",
+    "vendor": "Prusa Research",
+    "maxNozzleTempC": 290,
+    "maxBedTempC": 120,
+    "enclosed": true,
+    "extruderType": "Direct Drive",
+    "defaultNozzleMaterial": "Brass",
+    "maxVolumetricFlowBaseline": 28
+  },
+  "filament": {
+    "name": "Proto-pasta High Temp Carbon Fiber PLA",
+    "slug": "proto-pasta-high-temp-carbon-fiber-pla",
+    "brand": "Proto-pasta",
+    "materialType": "PLA-CF",
+    "minNozzleTempC": 210,
+    "maxNozzleTempC": 230,
+    "minBedTempC": 55,
+    "maxBedTempC": 65,
+    "volumetricFlowLimitMm3s": 13,
+    "isAbrasive": true,
+    "isHygroscopic": true,
+    "requiresEnclosure": false
+  },
+  "deterministicMath": {
+    "recommendedNozzleTempC": 220,
+    "recommendedBedTempC": 60,
+    "effectiveVolumetricFlowMm3s": 13,
+    "calculatedMaxPrintSpeedMmS": 155,
+    "requiresHardenedNozzleUpgrade": true,
+    "requiresFilamentDryer": true,
+    "enclosureWarning": false
+  },
+  "generatedAt": "2026-12-15T01:16:33.214Z",
+  "compatibilityVerdict": "Requires Upgrade",
+  "heroSummary": "The Prusa CORE One achieves exceptional dimensional accuracy with Proto-pasta High Temp CF-PLA up to a safe print speed of 155 mm/s capped at 13 mm³/s volumetric flow. However, running this abrasive carbon-fiber blend requires swapping the stock brass nozzle for an ObXidian or hardened steel nozzle before printing.",
+  "retractionDistanceMm": 0.6,
+  "retractionSpeedMmS": 35,
+  "coolingFanMinPct": 50,
+  "coolingFanMaxPct": 90,
+  "firstLayerSpeedMmS": 30,
+  "bedSurfaceRecommendation": "Satin or Textured PEI Sheet cleaned with 90%+ Isopropyl Alcohol",
+  "slicerTweaks": [
+    "Set Maximum Volumetric Speed to 13 mm³/s in the Filament Settings tab to eliminate high-speed extrusion grinding.",
+    "Set Retraction Distance to 0.6 mm and Retraction Speed to 35 mm/s with 'Wipe while retracting' enabled to control CF ooze.",
+    "Enable 'Avoid Crossing Walls' with a Max Detour Length of 150 mm to prevent abrasive nozzle travel marks across top shell surfaces.",
+    "Set Active Chamber Management / Venting target to 30°C or crack the top cover to avoid PLA heat creep jamming inside the Nextruder heatbreak."
+  ],
+  "troubleshootingMatrix": [
+    {
+      "issue": "Nozzle Clogging / Extruder Clicking mid-print",
+      "rootCause": "Enclosed chamber heat buildup causing thermal softening (heat creep) in the Nextruder assembly, combined with abrasive CF fibers.",
+      "exactFix": "Open the top vent or front door to keep chamber ambient under 35°C, and ensure nozzle temperature is locked at 220°C."
+    },
+    {
+      "issue": "Rapid Bore Wear and Inconsistent Extrusion Width",
+      "rootCause": "Abrasive chopped carbon fibers rapidly enlarging the orifice of the factory brass nozzle.",
+      "exactFix": "Install an official Prusa Nextruder ObXidian hardened steel nozzle (0.4mm or 0.6mm) and recalibrate live Z-offset."
+    },
+    {
+      "issue": "Brittle Layer Adhesion / Layer Splitting",
+      "rootCause": "Carbon fibers restricting polymer chain intermingling at high part cooling levels or printing below thermal processing sweet spot.",
+      "exactFix": "Increase nozzle temperature to 225°C-230°C and drop maximum part cooling fan from 100% to 70%."
+    }
+  ],
+  "faq": [
+    {
+      "question": "Why is an upgrade required when the Prusa CORE One can reach the required extrusion temperatures?",
+      "answer": "The Prusa CORE One ships with a brass nozzle, which abrasive carbon fibers will erode and widen within a few hundred grams of printing, requiring an ObXidian or hardened steel nozzle."
+    },
+    {
+      "question": "Do I need to keep the Prusa CORE One enclosure closed when printing Proto-pasta CF-PLA?",
+      "answer": "No, you should keep the chamber vented or cracked open because PLA has a low glass transition temperature (~55°C-60°C) and can soften prematurely inside an enclosed Nextruder drive."
+    },
+    {
+      "question": "Is it possible to anneal Proto-pasta High Temp Carbon Fiber PLA printed on the CORE One?",
+      "answer": "Yes, post-print annealing in an oven at 110°C for 30 minutes increases thermal resistance up to 140°C+, though you must scale 1-2% in X/Y to account for crystallization shrinkage."
+    },
+    {
+      "question": "Does Proto-pasta Carbon Fiber PLA require active drying before printing?",
+      "answer": "Yes, the chopped carbon fibers act as conduits for atmospheric moisture; dry at 50°C for 4 to 6 hours to prevent foaming, stringing, and internal void formation."
+    }
+  ]
+}
