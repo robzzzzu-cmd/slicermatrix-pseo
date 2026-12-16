@@ -1,0 +1,88 @@
+{
+  "slug": "prusa-xl-polymaker-polylite-abs-settings",
+  "status": "completed",
+  "printer": {
+    "name": "Prusa XL",
+    "slug": "prusa-xl",
+    "vendor": "Prusa Research",
+    "maxNozzleTempC": 290,
+    "maxBedTempC": 120,
+    "enclosed": false,
+    "extruderType": "Direct Drive",
+    "defaultNozzleMaterial": "Brass",
+    "maxVolumetricFlowBaseline": 24
+  },
+  "filament": {
+    "name": "Polymaker PolyLite ABS",
+    "slug": "polymaker-polylite-abs",
+    "brand": "Polymaker",
+    "materialType": "ABS",
+    "minNozzleTempC": 245,
+    "maxNozzleTempC": 265,
+    "minBedTempC": 90,
+    "maxBedTempC": 105,
+    "volumetricFlowLimitMm3s": 18,
+    "isAbrasive": false,
+    "isHygroscopic": true,
+    "requiresEnclosure": true
+  },
+  "deterministicMath": {
+    "recommendedNozzleTempC": 255,
+    "recommendedBedTempC": 98,
+    "effectiveVolumetricFlowMm3s": 18,
+    "calculatedMaxPrintSpeedMmS": 214,
+    "requiresHardenedNozzleUpgrade": false,
+    "requiresFilamentDryer": true,
+    "enclosureWarning": true
+  },
+  "generatedAt": "2026-12-16T02:21:26.406Z",
+  "compatibilityVerdict": "Advanced Setup",
+  "heroSummary": "The Prusa XL can reliably extrude Polymaker PolyLite ABS at volumetric speeds up to 214 mm/s (18 mm³/s flow) using its standard Nextruder direct drive system. However, achieving successful, warp-free prints on this large open-frame printer strictly necessitates an official or third-party enclosure to retain radiant bed heat and prevent severe layer delamination.",
+  "retractionDistanceMm": 0.8,
+  "retractionSpeedMmS": 35,
+  "coolingFanMinPct": 0,
+  "coolingFanMaxPct": 15,
+  "firstLayerSpeedMmS": 30,
+  "bedSurfaceRecommendation": "Satin or Textured PEI Sheet with thin layer of PVA glue stick or Dimafix as a release agent",
+  "slicerTweaks": [
+    "Cap Maximum Volumetric Speed at 18 mm³/s under Filament Settings > Filament flow limit to prevent underextrusion at high carriage speeds.",
+    "Enable a 6-10mm brim with zero brim-object gap to mechanically constrain corners from lifting due to high ABS thermal contraction.",
+    "Set the Part Cooling Fan threshold to keep the fan entirely disabled (0%) for standard layers, permitting a 15% maximum burst strictly on bridges or overhangs steeper than 75°.",
+    "Configure individual modular bed segment heating to only heat tiles beneath and immediately adjacent to the print to minimize thermal gradients across the print bed."
+  ],
+  "troubleshootingMatrix": [
+    {
+      "issue": "Corner lifting and severe warping from the build plate",
+      "rootCause": "Thermal contraction of ABS combined with cool ambient drafts in an open-frame Prusa XL environment.",
+      "exactFix": "Install an enclosure around the Prusa XL, preheat the segmented bed to 100°C for 15 minutes before printing to heat-soak the area, and apply PVA glue stick to the textured PEI sheet."
+    },
+    {
+      "issue": "Inter-layer cracking and split walls (delamination)",
+      "rootCause": "Excessive part cooling or low ambient chamber temperature causing weak chemical bonding between successive ABS layers.",
+      "exactFix": "Turn off the part cooling fan completely (0% min/max), raise the nozzle temperature to 255°C, and ensure the enclosure draft shields are fully sealed."
+    },
+    {
+      "issue": "Stringing and blobbing on multi-tool tool changes",
+      "rootCause": "Ooze during tool parking caused by hygroscopic moisture absorption in the filament or insufficiently tuned standby temperatures.",
+      "exactFix": "Dry the PolyLite ABS spool at 70°C for 6 hours, lower toolhead standby temperature by 30°C in multi-tool configurations, and set Nextruder retraction to 0.8 mm at 35 mm/s."
+    }
+  ],
+  "faq": [
+    {
+      "question": "Can I print Polymaker PolyLite ABS on the Prusa XL without an enclosure?",
+      "answer": "Only very small, low-profile components can succeed without an enclosure. Tall or wide models printed on an open-frame Prusa XL will inevitably warp or crack along layer lines due to rapid cooling from ambient room drafts."
+    },
+    {
+      "question": "Does Polymaker PolyLite ABS require a hardened steel nozzle on the Prusa XL?",
+      "answer": "No, standard PolyLite ABS is non-abrasive, making the stock brass Nextruder nozzle fully compatible and thermally optimal."
+    },
+    {
+      "question": "How should I handle the Prusa XL's modular segmented bed with ABS?",
+      "answer": "In OrcaSlicer, enable the XL's multi-zone heating but ensure perimeter tiles surrounding your part boundary are active to create a uniform radiant heat zone and prevent edge-cooling shock."
+    },
+    {
+      "question": "Why is a release agent recommended on the PEI sheet for ABS?",
+      "answer": "Polymaker PolyLite ABS can bond excessively well to smooth or worn PEI surfaces at 100°C, risking surface tearing or PEI coating removal upon part removal; a thin layer of PVA glue or Dimafix acts as an essential release interface."
+    }
+  ]
+}

@@ -1,0 +1,88 @@
+{
+  "slug": "prusa-xl-polymaker-pa6-cf-settings",
+  "status": "completed",
+  "printer": {
+    "name": "Prusa XL",
+    "slug": "prusa-xl",
+    "vendor": "Prusa Research",
+    "maxNozzleTempC": 290,
+    "maxBedTempC": 120,
+    "enclosed": false,
+    "extruderType": "Direct Drive",
+    "defaultNozzleMaterial": "Brass",
+    "maxVolumetricFlowBaseline": 24
+  },
+  "filament": {
+    "name": "Polymaker PA6-CF",
+    "slug": "polymaker-pa6-cf",
+    "brand": "Polymaker",
+    "materialType": "PA6-CF",
+    "minNozzleTempC": 280,
+    "maxNozzleTempC": 300,
+    "minBedTempC": 40,
+    "maxBedTempC": 50,
+    "volumetricFlowLimitMm3s": 11,
+    "isAbrasive": true,
+    "isHygroscopic": true,
+    "requiresEnclosure": true
+  },
+  "deterministicMath": {
+    "recommendedNozzleTempC": 290,
+    "recommendedBedTempC": 45,
+    "effectiveVolumetricFlowMm3s": 11,
+    "calculatedMaxPrintSpeedMmS": 131,
+    "requiresHardenedNozzleUpgrade": true,
+    "requiresFilamentDryer": true,
+    "enclosureWarning": true
+  },
+  "generatedAt": "2026-12-16T02:18:42.645Z",
+  "compatibilityVerdict": "Requires Upgrade",
+  "heroSummary": "The Prusa XL requires an upgrade to an ObXidian or hardened steel nozzle and an enclosure to reliably print Polymaker PA6-CF without nozzle degradation or ambient draft warping. With hardware in place, it achieves high-strength functional parts at a safe maximum print speed of 131 mm/s governed by an 11 mm³/s volumetric flow limit.",
+  "retractionDistanceMm": 0.8,
+  "retractionSpeedMmS": 35,
+  "coolingFanMinPct": 0,
+  "coolingFanMaxPct": 20,
+  "firstLayerSpeedMmS": 25,
+  "bedSurfaceRecommendation": "Textured PEI or Satin Sheet with Magigoo PA or PVA glue stick",
+  "slicerTweaks": [
+    "Cap Maximum Volumetric Speed at 11 mm³/s under Filament Settings to prevent extruder skipping and maintain reliable feeding through the Nextruder planetary gearbox.",
+    "Set Hotend Temperature to 290°C for all layers (the maximum hardware ceiling for the Prusa XL) to ensure sufficient melting and inter-layer bonding of PA6.",
+    "Disable part cooling fan for the first 4 layers and limit maximum fan speed to 20% with a minimum layer time threshold of 15 seconds to prevent nylon delamination.",
+    "Enable a 5mm outer-and-inner brim with a 0.1mm brim-object gap to anchor corners on the low-temperature (45-50°C) bed surface."
+  ],
+  "troubleshootingMatrix": [
+    {
+      "issue": "Severe nozzle erosion and diameter enlargement after short print durations",
+      "rootCause": "The stock Prusa XL brass nozzle cannot withstand the high abrasiveness of chopped carbon fibers embedded in PA6-CF.",
+      "exactFix": "Replace the stock brass nozzle with a Prusa Nextruder ObXidian hardened nozzle or install the Nextruder V6 adapter with a hardened steel nozzle."
+    },
+    {
+      "issue": "Corner lifting, part warping, or premature print detachment from the build plate",
+      "rootCause": "Ambient drafts across the open-frame Prusa XL combined with inadequate bed chemical adhesion on bare PEI.",
+      "exactFix": "Install an official Prusa XL Enclosure or draft shield tent, clean the sheet with hot water and dish soap, and apply a uniform layer of Magigoo PA or glue stick at a 45-50°C bed temperature."
+    },
+    {
+      "issue": "Extrusion bubbling, excessive stringing, and weak brittle inter-layer adhesion",
+      "rootCause": "Polymaker PA6-CF is extremely hygroscopic and absorbs ambient moisture within hours, boiling off in the 290°C melt zone.",
+      "exactFix": "Dry the filament spool in an active filament dryer at 80-100°C for at least 8 to 12 hours and print directly from a sealed dry box."
+    }
+  ],
+  "faq": [
+    {
+      "question": "Can I print Polymaker PA6-CF on a stock Prusa XL without any upgrades?",
+      "answer": "No, the stock nozzle is brass and will erode within a fraction of a spool, destroying dimensional accuracy and print quality. You must install a hardened ObXidian or hardened steel nozzle first."
+    },
+    {
+      "question": "Why is the recommended bed temperature set to only 45-50°C for PA6-CF?",
+      "answer": "Polymaker PA6-CF is specially engineered with low-warp technology that achieves optimal bonding on adhesive-coated sheets between 40°C and 50°C; higher bed temperatures can actually increase thermal crystallization stress and cause warping."
+    },
+    {
+      "question": "Is an enclosure strictly necessary on the Prusa XL for this material?",
+      "answer": "While small components can print in a draft-free room, medium-to-large structural prints on the open-frame Prusa XL will experience severe warping and layer cracking without an enclosure to stabilize ambient chamber temperatures."
+    },
+    {
+      "question": "How does the toolchanger on the multi-head Prusa XL handle abrasive PA6-CF?",
+      "answer": "The toolchanger mechanics work fine, but every individual toolhead dedicated to PA6-CF must be fitted with its own hardened nozzle and fed from a dedicated heated dry box to prevent moisture uptake."
+    }
+  ]
+}

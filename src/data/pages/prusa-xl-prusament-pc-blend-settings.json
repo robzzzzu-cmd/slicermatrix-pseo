@@ -1,0 +1,88 @@
+{
+  "slug": "prusa-xl-prusament-pc-blend-settings",
+  "status": "completed",
+  "printer": {
+    "name": "Prusa XL",
+    "slug": "prusa-xl",
+    "vendor": "Prusa Research",
+    "maxNozzleTempC": 290,
+    "maxBedTempC": 120,
+    "enclosed": false,
+    "extruderType": "Direct Drive",
+    "defaultNozzleMaterial": "Brass",
+    "maxVolumetricFlowBaseline": 24
+  },
+  "filament": {
+    "name": "Prusament PC Blend",
+    "slug": "prusament-pc-blend",
+    "brand": "Prusament",
+    "materialType": "PC",
+    "minNozzleTempC": 265,
+    "maxNozzleTempC": 285,
+    "minBedTempC": 105,
+    "maxBedTempC": 115,
+    "volumetricFlowLimitMm3s": 12,
+    "isAbrasive": false,
+    "isHygroscopic": true,
+    "requiresEnclosure": true
+  },
+  "deterministicMath": {
+    "recommendedNozzleTempC": 275,
+    "recommendedBedTempC": 110,
+    "effectiveVolumetricFlowMm3s": 12,
+    "calculatedMaxPrintSpeedMmS": 143,
+    "requiresHardenedNozzleUpgrade": false,
+    "requiresFilamentDryer": true,
+    "enclosureWarning": true
+  },
+  "generatedAt": "2026-12-16T02:19:16.525Z",
+  "compatibilityVerdict": "Advanced Setup",
+  "heroSummary": "The Prusa XL can reliably extrude Prusament PC Blend at speeds up to 143 mm/s capped at a 12 mm³/s volumetric flow rate using the stock Nextruder. However, because of the open-frame architecture and PC's high thermal contraction, an enclosure or full draft shield is critical to prevent severe corner warping and layer splitting.",
+  "retractionDistanceMm": 0.8,
+  "retractionSpeedMmS": 35,
+  "coolingFanMinPct": 0,
+  "coolingFanMaxPct": 20,
+  "firstLayerSpeedMmS": 25,
+  "bedSurfaceRecommendation": "Prusa Satin or Textured PEI Sheet with glue stick / Magigoo PC as a mandatory release agent",
+  "slicerTweaks": [
+    "Set the OrcaSlicer Max Volumetric Speed limit to 12 mm³/s to prevent extrusion stalls during high-velocity line infill.",
+    "Enable a full-height Draft Shield in OrcaSlicer to trap localized heat around the print bed and protect against open-frame ambient drafts.",
+    "Configure a 6-8 mm brim with a 0.0 mm Brim-object gap to solidly anchor wide parts to the heated bed tiles.",
+    "Keep the part cooling fan at 0% for standard printing, allowing a maximum of 20% only on bridges and extreme overhangs with layer times under 15 seconds."
+  ],
+  "troubleshootingMatrix": [
+    {
+      "issue": "Corner lifting and severe bed warping",
+      "rootCause": "High thermal shrinkage coefficient of polycarbonate compounded by the open-frame environment of the Prusa XL.",
+      "exactFix": "Set bed temperature to 115°C, add a 10 mm brim, enclose the printer, and apply a thin, even coat of Magigoo PC or glue stick."
+    },
+    {
+      "issue": "PEI surface tearing upon part removal",
+      "rootCause": "Polycarbonate bonds directly into PEI coatings at temperatures above 100°C without a separation barrier.",
+      "exactFix": "Apply PVP glue stick or liquid release agent before printing; allow the segmented bed to fully cool below 30°C before gently flexing the sheet."
+    },
+    {
+      "issue": "Interlayer cracking and splitting along Z-axis",
+      "rootCause": "Part cooling fan running too aggressively or cold room air causing inadequate layer fusion.",
+      "exactFix": "Turn part cooling fan completely to 0%, raise hotend temperature to 280°C, and ensure no ceiling fans or AC units blow towards the toolhead."
+    }
+  ],
+  "faq": [
+    {
+      "question": "Can I print Prusament PC Blend on the Prusa XL without an enclosure?",
+      "answer": "Small structural parts under 50 mm in width can print successfully without an enclosure if a draft shield is enabled, but medium-to-large prints will warp and pull off the bed without a dedicated chamber."
+    },
+    {
+      "question": "Does Prusament PC Blend require a hardened nozzle upgrade on the Prusa XL?",
+      "answer": "No, unmodified Prusament PC Blend is an unfilled polycarbonate blend and is non-abrasive, making it completely safe to print through the stock brass Nextruder nozzle."
+    },
+    {
+      "question": "How should Prusament PC Blend be dried and handled?",
+      "answer": "PC is highly hygroscopic; dry the spool in a blast dryer at 80°C for at least 8 to 12 hours before printing, and feed it directly from a sealed dry box."
+    },
+    {
+      "question": "Why is glue stick mandatory on the Prusa PEI sheet when printing PC?",
+      "answer": "Glue stick acts as a sacrificial release interface rather than an adhesive; without it, the PC will fuse molecularly to the PEI film and tear it off the steel core during removal."
+    }
+  ]
+}

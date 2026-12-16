@@ -1,0 +1,88 @@
+{
+  "slug": "prusa-xl-sunlu-petg-settings",
+  "status": "completed",
+  "printer": {
+    "name": "Prusa XL",
+    "slug": "prusa-xl",
+    "vendor": "Prusa Research",
+    "maxNozzleTempC": 290,
+    "maxBedTempC": 120,
+    "enclosed": false,
+    "extruderType": "Direct Drive",
+    "defaultNozzleMaterial": "Brass",
+    "maxVolumetricFlowBaseline": 24
+  },
+  "filament": {
+    "name": "Sunlu PETG",
+    "slug": "sunlu-petg",
+    "brand": "Sunlu",
+    "materialType": "PETG",
+    "minNozzleTempC": 230,
+    "maxNozzleTempC": 250,
+    "minBedTempC": 70,
+    "maxBedTempC": 85,
+    "volumetricFlowLimitMm3s": 15,
+    "isAbrasive": false,
+    "isHygroscopic": true,
+    "requiresEnclosure": false
+  },
+  "deterministicMath": {
+    "recommendedNozzleTempC": 240,
+    "recommendedBedTempC": 78,
+    "effectiveVolumetricFlowMm3s": 15,
+    "calculatedMaxPrintSpeedMmS": 179,
+    "requiresHardenedNozzleUpgrade": false,
+    "requiresFilamentDryer": true,
+    "enclosureWarning": false
+  },
+  "generatedAt": "2026-12-16T02:17:22.844Z",
+  "compatibilityVerdict": "Optimal Match",
+  "heroSummary": "The Prusa XL effortlessly processes Sunlu PETG using its Nextruder direct drive system, achieving reliable throughput up to 179 mm/s constrained by a 15 mm³/s max volumetric speed. Because the filament is non-abrasive and open-frame friendly, no chamber enclosure or hardened nozzle upgrade is required for out-of-the-box production.",
+  "retractionDistanceMm": 0.8,
+  "retractionSpeedMmS": 35,
+  "coolingFanMinPct": 20,
+  "coolingFanMaxPct": 50,
+  "firstLayerSpeedMmS": 30,
+  "bedSurfaceRecommendation": "Textured PEI Spring Steel Sheet (or Satin Sheet) with no adhesive, or Smooth PEI with Windex/glue stick as a release agent to prevent surface tear-out.",
+  "slicerTweaks": [
+    "Set Maximum Volumetric Speed to 15 mm³/s under Filament Settings > Advanced to prevent under-extrusion when printing at peak speeds.",
+    "Enable 'Wipe while retracting' (1 mm) and set Retraction Length to 0.8 mm at 35 mm/s to curb PETG ooze and stringing on the Nextruder.",
+    "Configure Part Cooling Fan thresholds to 20% minimum and 50% maximum, keeping the fan completely off for the first 3 layers to guarantee structural layer bonding.",
+    "Calibrate Pressure Advance to approximately 0.04s in the filament profile to eliminate corner bulging and seams on fast directional changes."
+  ],
+  "troubleshootingMatrix": [
+    {
+      "issue": "Severe stringing and fine hair-like cobwebs across travel moves",
+      "rootCause": "Sunlu PETG is highly hygroscopic and absorbs ambient moisture quickly, coupled with unoptimized direct drive retraction or excessive travel oozing.",
+      "exactFix": "Dry the filament in a dedicated dryer at 65°C for 6 hours, enable 'Avoid Crossing Walls' in OrcaSlicer, and ensure z-hop is disabled or set to spiral lift at 0.2 mm."
+    },
+    {
+      "issue": "First layer tearing PEI coating or fusing permanently to the print bed",
+      "rootCause": "PETG has an aggressive chemical affinity for smooth PEI surfaces, creating a bond stronger than the PEI-to-steel adhesive layer.",
+      "exactFix": "Switch to a Prusa Textured or Satin PEI sheet; if using Smooth PEI, apply a thin barrier layer of PVA glue stick or wipe with window cleaner before heating."
+    },
+    {
+      "issue": "Brittle parts and poor inter-layer adhesion during rapid print passes",
+      "rootCause": "Excessive cooling fan speed (over 50%) quenching the extruded bead too rapidly, or printing near the lower thermal limit at high volumetric rates.",
+      "exactFix": "Raise nozzle temperature to 245°C, cap cooling fan speed at 40% for regular perimeters, and verify the volumetric flow limit does not exceed 15 mm³/s."
+    }
+  ],
+  "faq": [
+    {
+      "question": "Do I need to enclose the Prusa XL when printing Sunlu PETG?",
+      "answer": "No, Sunlu PETG prints reliably in open-air environments without draft-induced thermal cracking or severe warping issues typical of ABS or ASA."
+    },
+    {
+      "question": "Can I print Sunlu PETG using the stock brass nozzle on the Prusa XL?",
+      "answer": "Yes, standard unfilled Sunlu PETG contains no abrasive additives such as carbon fiber or glass, making it fully compatible with the stock brass Nextruder nozzle."
+    },
+    {
+      "question": "Why does my first layer look rough or pull up on travel moves?",
+      "answer": "PETG prefers laying down rather than being squished flat like PLA; ensure your first layer nozzle height is slightly higher and keep first layer speed at or below 30 mm/s."
+    },
+    {
+      "question": "What is the primary factor limiting Sunlu PETG printing speed to 179 mm/s?",
+      "answer": "The restriction comes from the melt rate of the stock hotend configuration, which hits an optimal flow ceiling at 15 mm³/s for consistent PETG viscosity."
+    }
+  ]
+}

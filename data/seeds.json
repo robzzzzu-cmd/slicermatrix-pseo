@@ -17975,7 +17975,7 @@
   },
   {
     "slug": "prusa-core-one-hatchbox-wood-pla-settings",
-    "status": "pending",
+    "status": "completed",
     "printer": {
       "name": "Prusa CORE One",
       "slug": "prusa-core-one",
@@ -18089,7 +18089,7 @@
   },
   {
     "slug": "prusa-core-one-amolen-glow-in-the-dark-pla-settings",
-    "status": "pending",
+    "status": "completed",
     "printer": {
       "name": "Prusa CORE One",
       "slug": "prusa-core-one",
@@ -18241,7 +18241,7 @@
   },
   {
     "slug": "prusa-xl-polymaker-polylite-petg-settings",
-    "status": "pending",
+    "status": "completed",
     "printer": {
       "name": "Prusa XL",
       "slug": "prusa-xl",
@@ -18279,7 +18279,7 @@
   },
   {
     "slug": "prusa-xl-polymaker-polyterra-pla-settings",
-    "status": "pending",
+    "status": "completed",
     "printer": {
       "name": "Prusa XL",
       "slug": "prusa-xl",
@@ -18355,7 +18355,7 @@
   },
   {
     "slug": "prusa-xl-bambu-pla-cf-settings",
-    "status": "pending",
+    "status": "completed",
     "printer": {
       "name": "Prusa XL",
       "slug": "prusa-xl",
@@ -18393,7 +18393,7 @@
   },
   {
     "slug": "prusa-xl-overture-tpu-95a-settings",
-    "status": "pending",
+    "status": "completed",
     "printer": {
       "name": "Prusa XL",
       "slug": "prusa-xl",
@@ -18431,7 +18431,7 @@
   },
   {
     "slug": "prusa-xl-sunlu-petg-settings",
-    "status": "pending",
+    "status": "completed",
     "printer": {
       "name": "Prusa XL",
       "slug": "prusa-xl",
@@ -18469,7 +18469,7 @@
   },
   {
     "slug": "prusa-xl-eryone-silk-pla-settings",
-    "status": "pending",
+    "status": "completed",
     "printer": {
       "name": "Prusa XL",
       "slug": "prusa-xl",
@@ -18507,7 +18507,7 @@
   },
   {
     "slug": "prusa-xl-polymaker-pa6-cf-settings",
-    "status": "pending",
+    "status": "completed",
     "printer": {
       "name": "Prusa XL",
       "slug": "prusa-xl",
@@ -18545,7 +18545,7 @@
   },
   {
     "slug": "prusa-xl-prusament-pc-blend-settings",
-    "status": "pending",
+    "status": "completed",
     "printer": {
       "name": "Prusa XL",
       "slug": "prusa-xl",
@@ -18583,7 +18583,7 @@
   },
   {
     "slug": "prusa-xl-sainsmart-glow-tpu-settings",
-    "status": "pending",
+    "status": "completed",
     "printer": {
       "name": "Prusa XL",
       "slug": "prusa-xl",
@@ -18621,7 +18621,7 @@
   },
   {
     "slug": "prusa-xl-siraya-tech-abs-gf-settings",
-    "status": "pending",
+    "status": "completed",
     "printer": {
       "name": "Prusa XL",
       "slug": "prusa-xl",
@@ -18659,7 +18659,7 @@
   },
   {
     "slug": "prusa-xl-polymaker-polylite-asa-settings",
-    "status": "pending",
+    "status": "completed",
     "printer": {
       "name": "Prusa XL",
       "slug": "prusa-xl",
@@ -18697,7 +18697,7 @@
   },
   {
     "slug": "prusa-xl-polymaker-polylite-abs-settings",
-    "status": "pending",
+    "status": "completed",
     "printer": {
       "name": "Prusa XL",
       "slug": "prusa-xl",
@@ -18735,7 +18735,7 @@
   },
   {
     "slug": "prusa-xl-polymaker-polymax-petg-settings",
-    "status": "pending",
+    "status": "completed",
     "printer": {
       "name": "Prusa XL",
       "slug": "prusa-xl",
@@ -18811,7 +18811,7 @@
   },
   {
     "slug": "prusa-xl-bambu-petg-hf-settings",
-    "status": "pending",
+    "status": "completed",
     "printer": {
       "name": "Prusa XL",
       "slug": "prusa-xl",
@@ -18849,7 +18849,7 @@
   },
   {
     "slug": "prusa-xl-bambu-petg-cf-settings",
-    "status": "pending",
+    "status": "completed",
     "printer": {
       "name": "Prusa XL",
       "slug": "prusa-xl",
@@ -18925,7 +18925,7 @@
   },
   {
     "slug": "prusa-xl-bambu-asa-cf-settings",
-    "status": "pending",
+    "status": "completed",
     "printer": {
       "name": "Prusa XL",
       "slug": "prusa-xl",
@@ -19001,7 +19001,7 @@
   },
   {
     "slug": "prusa-xl-esun-abs-plus-settings",
-    "status": "pending",
+    "status": "completed",
     "printer": {
       "name": "Prusa XL",
       "slug": "prusa-xl",

@@ -1,0 +1,88 @@
+{
+  "slug": "prusa-xl-eryone-silk-pla-settings",
+  "status": "completed",
+  "printer": {
+    "name": "Prusa XL",
+    "slug": "prusa-xl",
+    "vendor": "Prusa Research",
+    "maxNozzleTempC": 290,
+    "maxBedTempC": 120,
+    "enclosed": false,
+    "extruderType": "Direct Drive",
+    "defaultNozzleMaterial": "Brass",
+    "maxVolumetricFlowBaseline": 24
+  },
+  "filament": {
+    "name": "Eryone Silk PLA",
+    "slug": "eryone-silk-pla",
+    "brand": "Eryone",
+    "materialType": "Silk PLA",
+    "minNozzleTempC": 205,
+    "maxNozzleTempC": 225,
+    "minBedTempC": 55,
+    "maxBedTempC": 65,
+    "volumetricFlowLimitMm3s": 12,
+    "isAbrasive": false,
+    "isHygroscopic": false,
+    "requiresEnclosure": false
+  },
+  "deterministicMath": {
+    "recommendedNozzleTempC": 215,
+    "recommendedBedTempC": 60,
+    "effectiveVolumetricFlowMm3s": 12,
+    "calculatedMaxPrintSpeedMmS": 143,
+    "requiresHardenedNozzleUpgrade": false,
+    "requiresFilamentDryer": false,
+    "enclosureWarning": false
+  },
+  "generatedAt": "2026-12-16T02:17:42.571Z",
+  "compatibilityVerdict": "Optimal Match",
+  "heroSummary": "The Prusa XL handles Eryone Silk PLA natively out of the box with exceptional precision on its open-frame Nextruder platform without requiring any hardware upgrades or enclosures. Due to the melt characteristics of silk additives, flow is capped at 12 mm³/s, yielding a safe maximum printing speed of 143 mm/s at standard 0.2mm layer heights.",
+  "retractionDistanceMm": 0.8,
+  "retractionSpeedMmS": 35,
+  "coolingFanMinPct": 80,
+  "coolingFanMaxPct": 100,
+  "firstLayerSpeedMmS": 30,
+  "bedSurfaceRecommendation": "Smooth PEI Sheet or Satin Powder-Coated Sheet cleaned thoroughly with 99% Isopropyl Alcohol (IPA); no adhesive required.",
+  "slicerTweaks": [
+    "Cap 'Max volumetric speed' at 12 mm³/s in OrcaSlicer filament settings to prevent under-extrusion and dull patches.",
+    "Set outer wall speed to a uniform 50-60 mm/s to ensure a consistent, mirror-like glossy finish across all exterior surfaces.",
+    "Lower Nextruder retraction distance to 0.8 mm at 35 mm/s to prevent clogging inside the heatbreak caused by heat-sensitive elastomer silk additives.",
+    "Configure OrcaSlicer Seam position to 'Scarf Joint Seam' or 'Aligned' to minimize visible bulges caused by the low shear viscosity of Silk PLA."
+  ],
+  "troubleshootingMatrix": [
+    {
+      "issue": "Uneven sheen and patchy matte bands across tall prints",
+      "rootCause": "Fluctuating volumetric flow rates and varying print speeds, which alter the crystallization cooling rate of the elastomer additives.",
+      "exactFix": "Enforce uniform outer wall speed (e.g., 50 mm/s) in OrcaSlicer and keep part cooling fan constant at 100% on outer perimeters."
+    },
+    {
+      "issue": "Weak interlayer adhesion and brittle Z-axis breaks",
+      "rootCause": "Silk elastomers reduce polymer chain entanglement if printed too cold or cooled prematurely at high speeds.",
+      "exactFix": "Increase nozzle temperature to 220°C-225°C and reduce fan speed to 70-80% for structural walls to restore layer bonding."
+    },
+    {
+      "issue": "Severe stringing and fine cobwebbing across travel moves",
+      "rootCause": "High melt elasticity and oozing typical of Silk PLA combined with residual pressure in the Nextruder nozzle.",
+      "exactFix": "Enable OrcaSlicer 'Wipe while retracting' (2 mm distance) and calibrate pressure advance (typically 0.035-0.045 s on Prusa XL)."
+    }
+  ],
+  "faq": [
+    {
+      "question": "Can I print Eryone Silk PLA with the Prusa XL multi-toolhead system without jamming inactive tools?",
+      "answer": "Yes, but ensure your standby tool temperature is reduced to 160°C-170°C to prevent filament baking, heat creep, and nozzle oozing inside inactive docked toolheads."
+    },
+    {
+      "question": "Why does Eryone Silk PLA look matte instead of glossy on my Prusa XL prints?",
+      "answer": "Silk PLA requires lower print speeds and higher nozzle temps to produce high gloss. Slow down outer walls to 40-50 mm/s and raise the nozzle temperature to 220°C."
+    },
+    {
+      "question": "Do I need an enclosure or hardened nozzle for Eryone Silk PLA on the Prusa XL?",
+      "answer": "No, standard brass Nextruder nozzles handle Silk PLA perfectly as it is completely non-abrasive, and open-frame printing provides the strong cooling Silk PLA requires."
+    },
+    {
+      "question": "Why is the safe printing speed capped at 143 mm/s when the Prusa XL can move much faster?",
+      "answer": "The flow is limited by Eryone Silk PLA's thermal conductivity and modifier viscosity, safely maxing out at 12 mm³/s which corresponds to 143 mm/s using a 0.4mm nozzle at 0.2mm layer height."
+    }
+  ]
+}

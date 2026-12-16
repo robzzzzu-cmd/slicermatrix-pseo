@@ -1,0 +1,88 @@
+{
+  "slug": "prusa-xl-overture-tpu-95a-settings",
+  "status": "completed",
+  "printer": {
+    "name": "Prusa XL",
+    "slug": "prusa-xl",
+    "vendor": "Prusa Research",
+    "maxNozzleTempC": 290,
+    "maxBedTempC": 120,
+    "enclosed": false,
+    "extruderType": "Direct Drive",
+    "defaultNozzleMaterial": "Brass",
+    "maxVolumetricFlowBaseline": 24
+  },
+  "filament": {
+    "name": "Overture TPU 95A",
+    "slug": "overture-tpu-95a",
+    "brand": "Overture",
+    "materialType": "TPU",
+    "minNozzleTempC": 215,
+    "maxNozzleTempC": 235,
+    "minBedTempC": 40,
+    "maxBedTempC": 60,
+    "volumetricFlowLimitMm3s": 4.5,
+    "isAbrasive": false,
+    "isHygroscopic": true,
+    "requiresEnclosure": false
+  },
+  "deterministicMath": {
+    "recommendedNozzleTempC": 225,
+    "recommendedBedTempC": 50,
+    "effectiveVolumetricFlowMm3s": 4.5,
+    "calculatedMaxPrintSpeedMmS": 54,
+    "requiresHardenedNozzleUpgrade": false,
+    "requiresFilamentDryer": true,
+    "enclosureWarning": false
+  },
+  "generatedAt": "2026-12-16T02:16:12.802Z",
+  "compatibilityVerdict": "Optimal Match",
+  "heroSummary": "The Prusa XL handles Overture TPU 95A reliably out of the box with its direct-drive Nextruder, reaching safe print speeds up to 54 mm/s capped at a 4.5 mm³/s volumetric flow limit. No enclosure or hardened nozzle upgrade is required, though thorough pre-drying and a dedicated release agent are critical to avoid bed damage.",
+  "retractionDistanceMm": 0.8,
+  "retractionSpeedMmS": 35,
+  "coolingFanMinPct": 40,
+  "coolingFanMaxPct": 80,
+  "firstLayerSpeedMmS": 25,
+  "bedSurfaceRecommendation": "Textured PEI or Satin Sheet with glue stick / Magigoo as a mandatory release agent",
+  "slicerTweaks": [
+    "Cap Maximum Volumetric Speed to 4.5 mm³/s under Filament Settings to prevent Nextruder gear slippage and buckling.",
+    "Enable 'Avoid Crossing Walls' (Avoid Crossing Perimeters) to minimize stringing travel moves over open perimeters.",
+    "Set outer wall speed to 35 mm/s and inner walls to 45 mm/s to ensure consistent extrusion and prevent pressure spikes.",
+    "Disable or lower Pressure Advance to 0.02s (or calibrate specifically for TPU) to prevent gear grinding during acceleration changes."
+  ],
+  "troubleshootingMatrix": [
+    {
+      "issue": "Severe stringing, oozing, and surface blobs",
+      "rootCause": "Overture TPU 95A is highly hygroscopic and absorbs ambient moisture rapidly, boiling off in the melt zone.",
+      "exactFix": "Dry filament in a dedicated dryer at 55°C for 6 to 8 hours before printing, and print directly from a drybox."
+    },
+    {
+      "issue": "Filament jams or coils around Nextruder drive gears",
+      "rootCause": "Excessive backpressure from printing beyond the 4.5 mm³/s volumetric limit or excessive idler tension.",
+      "exactFix": "Loosen the Nextruder idler tension screw slightly and enforce a hard max volumetric speed cap of 4.5 mm³/s in OrcaSlicer."
+    },
+    {
+      "issue": "PEI sheet damage or permanent bonding upon removal",
+      "rootCause": "TPU forms an excessively strong molecular bond with bare PEI when printed without an interface layer.",
+      "exactFix": "Always apply a uniform layer of glue stick or specialized bed release adhesive before printing, and allow the bed to cool to room temperature before part removal."
+    }
+  ],
+  "faq": [
+    {
+      "question": "Can I print Overture TPU 95A on the multi-tool Prusa XL without toolchange issues?",
+      "answer": "Yes, but ensure you keep retraction lengths short (under 1.0mm) during toolparking to avoid clogging the cold break, and purge thoroughly after dock changes."
+    },
+    {
+      "question": "Why is a glue stick required if TPU adheres well to PEI?",
+      "answer": "TPU bonds excessively well to clean PEI, often tearing the coating off the spring steel sheet upon removal; the glue stick acts as a necessary release barrier."
+    },
+    {
+      "question": "Can I print Overture TPU 95A faster than 54 mm/s on the Prusa XL?",
+      "answer": "Pushing past 54 mm/s (exceeding 4.5 mm³/s flow at standard 0.4mm nozzle geometry) risks under-extrusion, extruder clicking, and filament looping around the Nextruder drive gears."
+    },
+    {
+      "question": "Does Overture TPU 95A require an enclosure on the Prusa XL?",
+      "answer": "No, TPU does not suffer from high thermal contraction or warping like ABS or PC, so the Prusa XL's open-frame configuration is completely optimal."
+    }
+  ]
+}

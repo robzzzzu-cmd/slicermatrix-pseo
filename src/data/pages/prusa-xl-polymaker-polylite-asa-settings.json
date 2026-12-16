@@ -1,0 +1,88 @@
+{
+  "slug": "prusa-xl-polymaker-polylite-asa-settings",
+  "status": "completed",
+  "printer": {
+    "name": "Prusa XL",
+    "slug": "prusa-xl",
+    "vendor": "Prusa Research",
+    "maxNozzleTempC": 290,
+    "maxBedTempC": 120,
+    "enclosed": false,
+    "extruderType": "Direct Drive",
+    "defaultNozzleMaterial": "Brass",
+    "maxVolumetricFlowBaseline": 24
+  },
+  "filament": {
+    "name": "Polymaker PolyLite ASA",
+    "slug": "polymaker-polylite-asa",
+    "brand": "Polymaker",
+    "materialType": "ASA",
+    "minNozzleTempC": 240,
+    "maxNozzleTempC": 260,
+    "minBedTempC": 90,
+    "maxBedTempC": 105,
+    "volumetricFlowLimitMm3s": 17,
+    "isAbrasive": false,
+    "isHygroscopic": true,
+    "requiresEnclosure": true
+  },
+  "deterministicMath": {
+    "recommendedNozzleTempC": 250,
+    "recommendedBedTempC": 98,
+    "effectiveVolumetricFlowMm3s": 17,
+    "calculatedMaxPrintSpeedMmS": 202,
+    "requiresHardenedNozzleUpgrade": false,
+    "requiresFilamentDryer": true,
+    "enclosureWarning": true
+  },
+  "generatedAt": "2026-12-16T02:20:55.140Z",
+  "compatibilityVerdict": "Advanced Setup",
+  "heroSummary": "The Prusa XL can reliably print Polymaker PolyLite ASA at speeds up to 202 mm/s backed by a 17 mm³/s volumetric flow limit. However, because the printer has an open frame design, an official or third-party enclosure is critical to prevent severe warping and layer separation across its large build volume.",
+  "retractionDistanceMm": 0.8,
+  "retractionSpeedMmS": 35,
+  "coolingFanMinPct": 0,
+  "coolingFanMaxPct": 20,
+  "firstLayerSpeedMmS": 30,
+  "bedSurfaceRecommendation": "Satin or Textured Powder-Coated PEI Sheet + PVA Glue Stick or Magigoo release agent",
+  "slicerTweaks": [
+    "Set Max Volumetric Speed to 17 mm³/s under the Filament Settings > Advanced tab to automatically cap linear extrusion speed around 202 mm/s.",
+    "Enable a 5mm to 8mm outer brim with 0mm brim-object gap to anchor sharp corners on parts prone to thermal shrinkage.",
+    "Configure Part Cooling Fan thresholds to 0% minimum and 20% maximum, keeping the fan off for the first 4 layers to maximize layer adhesion.",
+    "Enable Draft Shield (Tall) under Others > Prime Tower / Ooze Prevention if printing without a physical enclosure to shield the part from cross-drafts."
+  ],
+  "troubleshootingMatrix": [
+    {
+      "issue": "Corner lifting and bed detachment (warping)",
+      "rootCause": "High thermal contraction coefficient combined with cool ambient room air drafts across the open Prusa XL bed.",
+      "exactFix": "Increase bed temperature to 100°C, apply PVA glue stick to the textured sheet, enable an 8mm brim, and install an enclosure or enable OrcaSlicer draft shield."
+    },
+    {
+      "issue": "Interlayer splitting or cracking during/after printing",
+      "rootCause": "Excessive part cooling or low ambient chamber temperature causing rapid thermal shock between successive layers.",
+      "exactFix": "Reduce cooling fan to 0-10% max, raise nozzle temperature to 255°C, and ensure ambient chamber temperatures maintain at least 35-45°C."
+    },
+    {
+      "issue": "Stringing and surface bubbling (rough perimeter acne)",
+      "rootCause": "Polymaker PolyLite ASA has absorbed ambient moisture, causing water steam explosions in the melt zone.",
+      "exactFix": "Dry the filament spool in an active filament dryer at 70°C for 6 to 8 hours before printing, and verify retraction is set to 0.8mm at 35 mm/s."
+    }
+  ],
+  "faq": [
+    {
+      "question": "Can I print Polymaker PolyLite ASA on the Prusa XL without an enclosure?",
+      "answer": "Small parts (under 50mm) can succeed using a draft shield and warm bed settings, but medium-to-large models will almost certainly warp or delaminate without a dedicated enclosure."
+    },
+    {
+      "question": "Do I need a hardened steel nozzle to print PolyLite ASA on the Prusa XL?",
+      "answer": "No. PolyLite ASA is non-abrasive, so the stock brass Nextruder nozzle works perfectly without accelerated wear."
+    },
+    {
+      "question": "Why is the first layer speed restricted to 30 mm/s?",
+      "answer": "ASA requires extra thermal contact time to bond securely to the PEI sheet; running at 30 mm/s guarantees high bed adhesion and prevents early print release."
+    },
+    {
+      "question": "Why is a release agent recommended for PEI sheets when printing ASA?",
+      "answer": "ASA adheres aggressively to smooth PEI and can fuse permanently, tearing off the coating; a glue stick or liquid adhesive acts as an interface barrier to allow safe release."
+    }
+  ]
+}

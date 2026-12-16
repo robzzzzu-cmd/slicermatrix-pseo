@@ -1,0 +1,88 @@
+{
+  "slug": "prusa-xl-polymaker-polylite-petg-settings",
+  "status": "completed",
+  "printer": {
+    "name": "Prusa XL",
+    "slug": "prusa-xl",
+    "vendor": "Prusa Research",
+    "maxNozzleTempC": 290,
+    "maxBedTempC": 120,
+    "enclosed": false,
+    "extruderType": "Direct Drive",
+    "defaultNozzleMaterial": "Brass",
+    "maxVolumetricFlowBaseline": 24
+  },
+  "filament": {
+    "name": "Polymaker PolyLite PETG",
+    "slug": "polymaker-polylite-petg",
+    "brand": "Polymaker",
+    "materialType": "PETG",
+    "minNozzleTempC": 230,
+    "maxNozzleTempC": 250,
+    "minBedTempC": 70,
+    "maxBedTempC": 80,
+    "volumetricFlowLimitMm3s": 14,
+    "isAbrasive": false,
+    "isHygroscopic": true,
+    "requiresEnclosure": false
+  },
+  "deterministicMath": {
+    "recommendedNozzleTempC": 240,
+    "recommendedBedTempC": 75,
+    "effectiveVolumetricFlowMm3s": 14,
+    "calculatedMaxPrintSpeedMmS": 167,
+    "requiresHardenedNozzleUpgrade": false,
+    "requiresFilamentDryer": true,
+    "enclosureWarning": false
+  },
+  "generatedAt": "2026-12-16T02:06:40.436Z",
+  "compatibilityVerdict": "Optimal Match",
+  "heroSummary": "The Prusa XL handles Polymaker PolyLite PETG reliably out of the box with stock brass nozzles and an open frame design. With a tuned volumetric flow limit of 14 mm³/s, the system reliably achieves speeds up to 167 mm/s at a 0.2mm layer height without extrusion failure.",
+  "retractionDistanceMm": 0.8,
+  "retractionSpeedMmS": 35,
+  "coolingFanMinPct": 20,
+  "coolingFanMaxPct": 50,
+  "firstLayerSpeedMmS": 30,
+  "bedSurfaceRecommendation": "Textured PEI or Satin Sheet (Use glue stick or Windex release agent on smooth PEI to prevent surface tear-out)",
+  "slicerTweaks": [
+    "Cap 'Max volumetric speed' at 14 mm³/s in the Filament settings to prevent under-extrusion at high print velocities.",
+    "Set 'Pressure Advance' to 0.045 s in OrcaSlicer to sharpen corners and eliminate PETG seam bulging on the Nextruder.",
+    "Enable 'Wipe while retracting' with a wipe distance of 1.0mm to mitigate PETG stringing and nozzle buildup.",
+    "Adjust first layer nozzle temperature to 240°C and bed to 80°C, lowering the bed to 75°C for subsequent layers to prevent base warping."
+  ],
+  "troubleshootingMatrix": [
+    {
+      "issue": "Severe stringing and fine cobwebbing across travel paths",
+      "rootCause": "PolyLite PETG absorbs ambient moisture quickly, causing steam micro-explosions in the melt zone that induce persistent oozing.",
+      "exactFix": "Dry the filament in a dedicated dryer at 65°C for 6 hours and enable 'Avoid Crossing Wall' in OrcaSlicer Quality settings."
+    },
+    {
+      "issue": "Sheet damage or impossible print removal",
+      "rootCause": "PETG chemically welds to clean, smooth PEI surfaces when printed at high bed temperatures.",
+      "exactFix": "Switch to a Prusa Textured or Satin powder-coated PEI sheet, or apply an even layer of PVA glue stick as a sacrificial release barrier."
+    },
+    {
+      "issue": "Poor layer adhesion and brittle parts along the Z-axis",
+      "rootCause": "Excessive part cooling fan speeds chilling the extruded bead before molecular bonding occurs.",
+      "exactFix": "Reduce maximum part cooling fan speed to 40-50% in OrcaSlicer and disable the fan completely for the first 3 layers."
+    }
+  ],
+  "faq": [
+    {
+      "question": "Can I print Polymaker PolyLite PETG on the Prusa XL without an enclosure?",
+      "answer": "Yes, PETG does not require an enclosure and performs exceptionally well on the open-frame Prusa XL due to its low thermal shrinkage."
+    },
+    {
+      "question": "Do I need to upgrade to a hardened steel or ObXidian nozzle for this filament?",
+      "answer": "No, standard PolyLite PETG is non-abrasive, making the stock brass Nextruder nozzle fully compatible and wear-resistant."
+    },
+    {
+      "question": "What is the max safe print speed for PolyLite PETG on the Prusa XL?",
+      "answer": "Using a standard 0.4mm nozzle at 0.2mm layer height with the safe 14 mm³/s volumetric limit, your maximum print speed should be capped at 167 mm/s."
+    },
+    {
+      "question": "Why is PolyLite PETG accumulating on the Prusa XL nozzle during prints?",
+      "answer": "PETG tends to curl upward if over-extruded or if the Z-offset is slightly too low; ensure your first layer extrusion multiplier is calibrated to 0.98 and wipe nozzle cleanly before starting."
+    }
+  ]
+}

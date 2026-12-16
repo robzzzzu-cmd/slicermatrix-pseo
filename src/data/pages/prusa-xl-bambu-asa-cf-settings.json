@@ -1,0 +1,88 @@
+{
+  "slug": "prusa-xl-bambu-asa-cf-settings",
+  "status": "completed",
+  "printer": {
+    "name": "Prusa XL",
+    "slug": "prusa-xl",
+    "vendor": "Prusa Research",
+    "maxNozzleTempC": 290,
+    "maxBedTempC": 120,
+    "enclosed": false,
+    "extruderType": "Direct Drive",
+    "defaultNozzleMaterial": "Brass",
+    "maxVolumetricFlowBaseline": 24
+  },
+  "filament": {
+    "name": "Bambu ASA-CF",
+    "slug": "bambu-asa-cf",
+    "brand": "Bambu Lab",
+    "materialType": "ASA-CF",
+    "minNozzleTempC": 255,
+    "maxNozzleTempC": 280,
+    "minBedTempC": 90,
+    "maxBedTempC": 105,
+    "volumetricFlowLimitMm3s": 15,
+    "isAbrasive": true,
+    "isHygroscopic": true,
+    "requiresEnclosure": true
+  },
+  "deterministicMath": {
+    "recommendedNozzleTempC": 268,
+    "recommendedBedTempC": 98,
+    "effectiveVolumetricFlowMm3s": 15,
+    "calculatedMaxPrintSpeedMmS": 179,
+    "requiresHardenedNozzleUpgrade": true,
+    "requiresFilamentDryer": true,
+    "enclosureWarning": true
+  },
+  "generatedAt": "2026-12-16T02:29:55.350Z",
+  "compatibilityVerdict": "Requires Upgrade",
+  "heroSummary": "The Prusa XL can effectively process Bambu ASA-CF at print speeds up to 179 mm/s capped by a 15 mm³/s volumetric flow limit. However, reliable operation requires replacing the stock brass nozzle with a hardened steel or ObXidian nozzle and utilizing an enclosure to mitigate severe thermal contraction across its large build volume.",
+  "retractionDistanceMm": 0.8,
+  "retractionSpeedMmS": 35,
+  "coolingFanMinPct": 10,
+  "coolingFanMaxPct": 25,
+  "firstLayerSpeedMmS": 30,
+  "bedSurfaceRecommendation": "Satin or Textured PEI Sheet with PVA glue stick or Dimafix as a release agent",
+  "slicerTweaks": [
+    "Set Maximum Volumetric Speed to 15 mm3/s under the Filament Settings > Advanced tab to automatically prevent underextrusion above 179 mm/s.",
+    "Set Nozzle Temperature to 270°C for the first layer and 265°C for subsequent layers, keeping the Bed Temperature at 100°C across all active segmented bed tiles.",
+    "Disable the auxiliary fan completely and clamp Part Cooling Fan speed between 10% min and 25% max with a 30-second layer threshold to preserve layer bonding.",
+    "Add an outer brim width of 8-10 mm with a 0.1 mm brim-object gap to counteract corners lifting from ambient draft cooling."
+  ],
+  "troubleshootingMatrix": [
+    {
+      "issue": "Severe bed warping and corner lifting",
+      "rootCause": "Open-frame draft exposure and uneven thermal gradients across the segmented heatbed inducing high internal shrinkage stresses in the ASA matrix.",
+      "exactFix": "Install an official Prusa XL enclosure or draft shield, preheat the heatbed to 100°C for 15 minutes before printing, and apply a 10 mm mouse-ear brim."
+    },
+    {
+      "issue": "Accelerated nozzle wear leading to inconsistent extrusion widths",
+      "rootCause": "Short carbon fiber strands within Bambu ASA-CF rapidly eroding the stock brass nozzle bore and orifice geometry.",
+      "exactFix": "Swap the toolhead nozzle for a hardened steel or Nextruder ObXidian nozzle (0.4mm or 0.6mm) and recalibrate the first layer Z-offset."
+    },
+    {
+      "issue": "Interlayer cracking and delamination on tall parts",
+      "rootCause": "Excessive part cooling fan speeds combined with low ambient chamber temperature causing rapid thermal quenching.",
+      "exactFix": "Reduce cooling fan maximum to 15-20%, increase print temperature to 272°C, and ensure drafts are completely blocked from the print volume."
+    }
+  ],
+  "faq": [
+    {
+      "question": "Can I print Bambu ASA-CF on the Prusa XL using the stock Nextruder nozzle?",
+      "answer": "No, the stock nozzle is brass and will rapidly wear down within a few hundred grams of carbon fiber abrasive filament, ruining dimensional accuracy. Upgrade to a Prusa Nextruder ObXidian or hardened steel nozzle first."
+    },
+    {
+      "question": "Is an enclosure strictly necessary for printing ASA-CF on the Prusa XL?",
+      "answer": "While the carbon fiber filling reduces shrinkage compared to neat ASA, an enclosure or draft shield is strongly recommended for large or tall prints to prevent edge warping and layer splitting due to the printer's large open frame."
+    },
+    {
+      "question": "Why is print speed limited to 179 mm/s with a standard 0.4mm nozzle?",
+      "answer": "Bambu ASA-CF has a reliable maximum volumetric flow rate of roughly 15 mm³/s in standard hotends. At a 0.2mm layer height and 0.42mm line width, 15 mm³/s mathematically caps the safe maximum print speed at 179 mm/s."
+    },
+    {
+      "question": "Does Bambu ASA-CF require drying prior to printing on the Prusa XL?",
+      "answer": "Yes, ASA is hygroscopic and moisture causes foaming, surface bubbling, and stringing. Dry the spool in a dedicated filament dryer at 75-80°C for 6 to 8 hours before printing."
+    }
+  ]
+}

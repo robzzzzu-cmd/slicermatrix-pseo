@@ -1,0 +1,88 @@
+{
+  "slug": "prusa-xl-bambu-petg-hf-settings",
+  "status": "completed",
+  "printer": {
+    "name": "Prusa XL",
+    "slug": "prusa-xl",
+    "vendor": "Prusa Research",
+    "maxNozzleTempC": 290,
+    "maxBedTempC": 120,
+    "enclosed": false,
+    "extruderType": "Direct Drive",
+    "defaultNozzleMaterial": "Brass",
+    "maxVolumetricFlowBaseline": 24
+  },
+  "filament": {
+    "name": "Bambu PETG HF",
+    "slug": "bambu-petg-hf",
+    "brand": "Bambu Lab",
+    "materialType": "PETG",
+    "minNozzleTempC": 230,
+    "maxNozzleTempC": 260,
+    "minBedTempC": 65,
+    "maxBedTempC": 75,
+    "volumetricFlowLimitMm3s": 21,
+    "isAbrasive": false,
+    "isHygroscopic": true,
+    "requiresEnclosure": false
+  },
+  "deterministicMath": {
+    "recommendedNozzleTempC": 245,
+    "recommendedBedTempC": 70,
+    "effectiveVolumetricFlowMm3s": 21,
+    "calculatedMaxPrintSpeedMmS": 250,
+    "requiresHardenedNozzleUpgrade": false,
+    "requiresFilamentDryer": true,
+    "enclosureWarning": false
+  },
+  "generatedAt": "2026-12-16T02:24:02.441Z",
+  "compatibilityVerdict": "Optimal Match",
+  "heroSummary": "The Prusa XL handles Bambu PETG HF exceptionally well right out of the box using its direct drive Nextruder and stock brass nozzle without requiring an enclosure. Thanks to the high-flow formulation, it can achieve reliable speeds up to 250 mm/s capped at a 21 mm³/s volumetric flow limit.",
+  "retractionDistanceMm": 0.8,
+  "retractionSpeedMmS": 35,
+  "coolingFanMinPct": 20,
+  "coolingFanMaxPct": 50,
+  "firstLayerSpeedMmS": 35,
+  "bedSurfaceRecommendation": "Textured PEI Sheet (or Satin Sheet) with optional glue stick/Windex as a release agent to prevent excessive adhesion",
+  "slicerTweaks": [
+    "Set Max Volumetric Speed to 21 mm³/s in the OrcaSlicer filament profile to prevent extrusion bottlenecks during rapid infill moves.",
+    "Enable 'Wipe while retracting' (set wipe distance to 1.5 mm) and enable 'Retract on layer change' to minimize PETG stringing and nozzle accumulation.",
+    "Set Pressure Advance to approximately 0.045 s (calibrated for Nextruder direct drive with PETG HF) to eliminate corner bulging at high acceleration.",
+    "Lower internal bridge fan speed to 60% and set part cooling fan to keep fan off for the first 3 layers to ensure flawless bed and interlayer adhesion."
+  ],
+  "troubleshootingMatrix": [
+    {
+      "issue": "Fine wispy stringing and heavy nozzle buildup",
+      "rootCause": "PETG HF absorbs ambient moisture rapidly due to its hygroscopic nature, combined with excessive nozzle temperature or insufficient wipe.",
+      "exactFix": "Dry filament in a convective dryer at 65°C for 6 to 8 hours before printing, and increase retraction distance by 0.1 mm increments up to 1.0 mm while enabling wipe."
+    },
+    {
+      "issue": "First layer tearing or permanent damage to smooth PEI bed",
+      "rootCause": "PETG chemically bonds aggressively to smooth PEI surfaces without a parting agent.",
+      "exactFix": "Switch to the Prusa Textured PEI powder-coated sheet, or apply a thin layer of PVA glue stick on smooth sheets to act as a sacrificial release interface."
+    },
+    {
+      "issue": "Interlayer delamination or brittle parts at 250 mm/s",
+      "rootCause": "Excessive part cooling or insufficient hotend thermal transfer at high volumetric speeds exceeding the melt rate.",
+      "exactFix": "Increase nozzle temperature to 250°C-255°C, cap the cooling fan maximum speed to 40%, and reduce outer wall speed to 150 mm/s."
+    }
+  ],
+  "faq": [
+    {
+      "question": "Do I need an enclosure to print Bambu PETG HF on the Prusa XL?",
+      "answer": "No, an enclosure is not required. PETG HF exhibits very low shrinkage and warping tendencies, printing reliably in the Prusa XL's open-frame configuration."
+    },
+    {
+      "question": "Can I print Bambu PETG HF with the stock brass Nextruder nozzle?",
+      "answer": "Yes, Bambu PETG HF is non-abrasive and works perfectly with the standard Prusa XL brass nozzle without premature wear."
+    },
+    {
+      "question": "Why is my print failing when reaching the 250 mm/s limit?",
+      "answer": "Ensure your hotend temperature is elevated to around 250°C and your Max Volumetric Speed in OrcaSlicer is clamped to 21 mm³/s to avoid under-extrusion."
+    },
+    {
+      "question": "How should I store Bambu PETG HF when printing on a multi-tool Prusa XL?",
+      "answer": "Because the material is highly hygroscopic, spools parked on the multi-tool side holders should be housed in sealed dryboxes or dry buffer containers if left mounted for more than 24 hours."
+    }
+  ]
+}

@@ -1,0 +1,88 @@
+{
+  "slug": "prusa-core-one-hatchbox-wood-pla-settings",
+  "status": "completed",
+  "printer": {
+    "name": "Prusa CORE One",
+    "slug": "prusa-core-one",
+    "vendor": "Prusa Research",
+    "maxNozzleTempC": 290,
+    "maxBedTempC": 120,
+    "enclosed": true,
+    "extruderType": "Direct Drive",
+    "defaultNozzleMaterial": "Brass",
+    "maxVolumetricFlowBaseline": 28
+  },
+  "filament": {
+    "name": "Hatchbox Wood PLA",
+    "slug": "hatchbox-wood-pla",
+    "brand": "Hatchbox",
+    "materialType": "Wood PLA",
+    "minNozzleTempC": 195,
+    "maxNozzleTempC": 220,
+    "minBedTempC": 50,
+    "maxBedTempC": 60,
+    "volumetricFlowLimitMm3s": 11,
+    "isAbrasive": true,
+    "isHygroscopic": true,
+    "requiresEnclosure": false
+  },
+  "deterministicMath": {
+    "recommendedNozzleTempC": 208,
+    "recommendedBedTempC": 55,
+    "effectiveVolumetricFlowMm3s": 11,
+    "calculatedMaxPrintSpeedMmS": 131,
+    "requiresHardenedNozzleUpgrade": true,
+    "requiresFilamentDryer": true,
+    "enclosureWarning": false
+  },
+  "generatedAt": "2026-12-16T02:04:21.389Z",
+  "compatibilityVerdict": "Requires Upgrade",
+  "heroSummary": "The Prusa CORE One handles Hatchbox Wood PLA up to a calculated safe speed of 131 mm/s capped by an 11 mm³/s volumetric flow limit. Achieving consistent results requires swapping the stock brass nozzle for a hardened steel or ObXidian nozzle to prevent particulate abrasion and leaving the enclosure ventilated to avoid heat creep.",
+  "retractionDistanceMm": 0.6,
+  "retractionSpeedMmS": 35,
+  "coolingFanMinPct": 60,
+  "coolingFanMaxPct": 100,
+  "firstLayerSpeedMmS": 30,
+  "bedSurfaceRecommendation": "Smooth or Satin PEI Sheet cleaned with 99% IPA (no adhesive required)",
+  "slicerTweaks": [
+    "Set Maximum Volumetric Speed to 11 mm³/s under Filament settings to enforce the 131 mm/s speed ceiling and prevent particle drag jams.",
+    "Enable 'Wipe while retracting' with a 2.0 mm distance to reduce stringing and oozing caused by the fibrous wood filler.",
+    "Configure Chamber Temperature Control to ambient/exhaust mode or keep the front door slightly unlatched to keep chamber temps below 35°C and eliminate PLA heat creep.",
+    "Maintain layer heights at or above 0.18 mm to ensure smooth passage of wood fibers through the nozzle orifice."
+  ],
+  "troubleshootingMatrix": [
+    {
+      "issue": "Nozzle clogs and intermittent extrusion failure",
+      "rootCause": "Wood fibers agglomerating in the nozzle throat or rapid particulate wear of the stock brass nozzle bore.",
+      "exactFix": "Upgrade to a 0.4mm or 0.6mm hardened steel nozzle, increase nozzle temperature to 210°C, and do not slice below 0.15mm layer height."
+    },
+    {
+      "issue": "Heavy stringing and branch-like whiskers",
+      "rootCause": "Moisture absorbed by the porous organic wood particles turning to steam in the hotend.",
+      "exactFix": "Dry the filament spool in an active dryer at 45-50°C for 6 to 8 hours before printing, and increase retraction speed to 35 mm/s."
+    },
+    {
+      "issue": "Heat creep jamming inside the Nextruder drive gears",
+      "rootCause": "High ambient temperature inside the fully enclosed Prusa CORE One chamber softening the PLA before the melt zone.",
+      "exactFix": "Open the top venting flap or prop the front door ajar during printing, ensuring part cooling remains at 100%."
+    }
+  ],
+  "faq": [
+    {
+      "question": "Why does Hatchbox Wood PLA require a nozzle upgrade on the Prusa CORE One?",
+      "answer": "Although PLA is non-abrasive, the organic wood fibers in Hatchbox Wood PLA act as a mild abrasive that widens the stock brass nozzle over time. Upgrading to a hardened steel or Prusa Nozzle ObXidian ensures consistent extrusion diameter and prevents premature wear."
+    },
+    {
+      "question": "Should I print with the Prusa CORE One door open or closed?",
+      "answer": "Print with the door ajar or top vents fully open. Wood PLA has a low glass transition temperature of 55°C, and the sealed chamber of the CORE One can trap sufficient heat to cause filament swelling and heat creep inside the extruder."
+    },
+    {
+      "question": "Is a 0.4mm nozzle safe, or should I switch to a 0.6mm nozzle?",
+      "answer": "A 0.4mm hardened nozzle works reliably if layer heights remain above 0.18mm, but a 0.6mm nozzle is strongly recommended because it virtually eliminates clogging risks from clustered wood fibers."
+    },
+    {
+      "question": "Can I achieve artificial wood grain variations with OrcaSlicer?",
+      "answer": "Yes, you can simulate wood grain banding by setting slight temperature shifts (e.g., between 200°C and 215°C) using OrcaSlicer modifier zones or by applying subtle 'Fuzzy Skin' settings (0.1mm thickness, 10.0 point distance)."
+    }
+  ]
+}

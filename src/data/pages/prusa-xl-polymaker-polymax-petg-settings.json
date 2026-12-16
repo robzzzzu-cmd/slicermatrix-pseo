@@ -1,0 +1,88 @@
+{
+  "slug": "prusa-xl-polymaker-polymax-petg-settings",
+  "status": "completed",
+  "printer": {
+    "name": "Prusa XL",
+    "slug": "prusa-xl",
+    "vendor": "Prusa Research",
+    "maxNozzleTempC": 290,
+    "maxBedTempC": 120,
+    "enclosed": false,
+    "extruderType": "Direct Drive",
+    "defaultNozzleMaterial": "Brass",
+    "maxVolumetricFlowBaseline": 24
+  },
+  "filament": {
+    "name": "Polymaker PolyMax PETG",
+    "slug": "polymaker-polymax-petg",
+    "brand": "Polymaker",
+    "materialType": "PETG",
+    "minNozzleTempC": 235,
+    "maxNozzleTempC": 250,
+    "minBedTempC": 70,
+    "maxBedTempC": 80,
+    "volumetricFlowLimitMm3s": 14,
+    "isAbrasive": false,
+    "isHygroscopic": true,
+    "requiresEnclosure": false
+  },
+  "deterministicMath": {
+    "recommendedNozzleTempC": 243,
+    "recommendedBedTempC": 75,
+    "effectiveVolumetricFlowMm3s": 14,
+    "calculatedMaxPrintSpeedMmS": 167,
+    "requiresHardenedNozzleUpgrade": false,
+    "requiresFilamentDryer": true,
+    "enclosureWarning": false
+  },
+  "generatedAt": "2026-12-16T02:22:07.432Z",
+  "compatibilityVerdict": "Optimal Match",
+  "heroSummary": "The Prusa XL handles Polymaker PolyMax PETG seamlessly right out of the box with its stock brass Nextruder setup, achieving a reliable maximum print speed of 167 mm/s capped at a 14 mm³/s volumetric flow limit. Thanks to the open-frame design and modular heated bed, prints adhere reliably without needing an enclosure or hardware modifications.",
+  "retractionDistanceMm": 0.8,
+  "retractionSpeedMmS": 35,
+  "coolingFanMinPct": 20,
+  "coolingFanMaxPct": 50,
+  "firstLayerSpeedMmS": 30,
+  "bedSurfaceRecommendation": "Textured PEI Plate with Windex or thin Glue Stick release agent",
+  "slicerTweaks": [
+    "Set Max Volumetric Speed to 14 mm³/s under Filament Settings to prevent under-extrusion at speeds exceeding 167 mm/s.",
+    "Enable 'Wipe while retracting' (2 mm wipe distance) and configure Z-hop to 0.2 mm (Spiral mode) to avoid nozzle stringing and surface scarring.",
+    "Set the First Layer Bed Temperature to 80°C and subsequent layers to 75°C to minimize thermal shock across the Prusa XL individual tile heaters.",
+    "Adjust Part Cooling Fan to 0% for the first 3 layers, ramping linearly to 30% nominal and 50% for bridges to ensure maximum interlayer impact strength."
+  ],
+  "troubleshootingMatrix": [
+    {
+      "issue": "Severe stringing and fine hair webbing between travel moves",
+      "rootCause": "PolyMax PETG is inherently hygroscopic and oozes significantly when moisture plasticizes the melt pool, worsened by excessive nozzle idling temperature.",
+      "exactFix": "Dry the filament spool at 65°C for 6 hours in an active drybox, decrease printing temperature from 243°C to 238°C, and ensure retraction is set to 0.8 mm at 35 mm/s."
+    },
+    {
+      "issue": "Excessive bed adhesion resulting in PEI coating tearing or bubble formation",
+      "rootCause": "PETG bonds chemically to raw PEI surfaces when heated above glass transition temperature without a sacrificial boundary.",
+      "exactFix": "Apply a thin layer of PVA glue stick or clean the textured PEI sheet with window cleaner rather than pure IPA to serve as a release barrier."
+    },
+    {
+      "issue": "Corner warping and edge lifting on large cross-section prints",
+      "rootCause": "Draft exposure from the open-frame chassis combined with excessive part cooling fan speeds contracting the lower PolyMax layers.",
+      "exactFix": "Cap the minimum fan speed at 20%, reduce maximum fan speed to 40%, and raise the heated bed temperature to 80°C across all active bed tiles."
+    }
+  ],
+  "faq": [
+    {
+      "question": "Can I print Polymaker PolyMax PETG on the Prusa XL with the stock brass nozzle?",
+      "answer": "Yes. Polymaker PolyMax PETG is an unreinforced, non-abrasive modified glycol copolyester that will not wear down the stock brass Nextruder nozzle."
+    },
+    {
+      "question": "Do I need an enclosure to print PolyMax PETG on the Prusa XL?",
+      "answer": "No. PETG prints exceptionally well in open-frame environments, and keeping the frame open actually prevents heat creep and excessive chamber heat that causes PETG stringing."
+    },
+    {
+      "question": "Why is my maximum printing speed limited to 167 mm/s?",
+      "answer": "At a standard 0.4 mm line width and 0.2 mm layer height, 167 mm/s perfectly consumes the 14 mm³/s maximum reliable volumetric flow limit of the Nextruder hotend with this filament."
+    },
+    {
+      "question": "What is the best way to handle toolchanging without PolyMax PETG oozing on multi-head setups?",
+      "answer": "Set the standby temperature to 175°C in OrcaSlicer filament toolchange parameters and enable a prime tower to clean off minor nozzle buildup during head swaps."
+    }
+  ]
+}

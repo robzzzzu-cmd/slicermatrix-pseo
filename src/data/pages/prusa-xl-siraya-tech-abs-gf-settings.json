@@ -1,0 +1,88 @@
+{
+  "slug": "prusa-xl-siraya-tech-abs-gf-settings",
+  "status": "completed",
+  "printer": {
+    "name": "Prusa XL",
+    "slug": "prusa-xl",
+    "vendor": "Prusa Research",
+    "maxNozzleTempC": 290,
+    "maxBedTempC": 120,
+    "enclosed": false,
+    "extruderType": "Direct Drive",
+    "defaultNozzleMaterial": "Brass",
+    "maxVolumetricFlowBaseline": 24
+  },
+  "filament": {
+    "name": "Siraya Tech ABS-GF",
+    "slug": "siraya-tech-abs-gf",
+    "brand": "Siraya Tech",
+    "materialType": "ABS-GF",
+    "minNozzleTempC": 250,
+    "maxNozzleTempC": 270,
+    "minBedTempC": 95,
+    "maxBedTempC": 110,
+    "volumetricFlowLimitMm3s": 15,
+    "isAbrasive": true,
+    "isHygroscopic": true,
+    "requiresEnclosure": true
+  },
+  "deterministicMath": {
+    "recommendedNozzleTempC": 260,
+    "recommendedBedTempC": 103,
+    "effectiveVolumetricFlowMm3s": 15,
+    "calculatedMaxPrintSpeedMmS": 179,
+    "requiresHardenedNozzleUpgrade": true,
+    "requiresFilamentDryer": true,
+    "enclosureWarning": true
+  },
+  "generatedAt": "2026-12-16T02:20:39.383Z",
+  "compatibilityVerdict": "Requires Upgrade",
+  "heroSummary": "The Prusa XL can reliably print Siraya Tech ABS-GF up to 179 mm/s capped at a 15 mm³/s volumetric flow limit once fitted with an abrasive-resistant hardened nozzle. Because the XL is an open-frame printer, printing this glass-fiber ABS demands an official enclosure or draft shield to mitigate severe thermal warping and delamination.",
+  "retractionDistanceMm": 0.8,
+  "retractionSpeedMmS": 35,
+  "coolingFanMinPct": 0,
+  "coolingFanMaxPct": 15,
+  "firstLayerSpeedMmS": 30,
+  "bedSurfaceRecommendation": "Textured PEI Plate with PVP glue stick or Magigoo as a release and bonding agent",
+  "slicerTweaks": [
+    "Set Maximum Volumetric Speed to 15 mm³/s under Filament Settings > Advanced to prevent under-extrusion at high speeds.",
+    "Enable a 5mm outer brim with a 0.1mm brim-object gap to combat corner lifting on the open-frame bed.",
+    "Disable the auxiliary fan entirely and set layer fan speed between 0% and 15% to maintain critical interlayer adhesion.",
+    "Enable Scarf Joint Seam or set Retraction Wipe to 1.5mm to eliminate surface zits caused by glass-fiber melt characteristics."
+  ],
+  "troubleshootingMatrix": [
+    {
+      "issue": "Severe bed warping and lifting corners during print",
+      "rootCause": "Ambient drafts cooling the large 360x360mm multi-zone open bed, causing rapid differential contraction of ABS.",
+      "exactFix": "Install the Prusa XL Enclosure, increase bed temperature to 105°C, and use a 5-8mm brim with PVP glue stick."
+    },
+    {
+      "issue": "Interlayer split or poor Z-strength",
+      "rootCause": "Excessive part cooling or low chamber ambient temperatures chilling the glass-fiber matrix before fusion.",
+      "exactFix": "Set minimum and maximum cooling fans to 0% for structural prints, print at 265°C nozzle temperature, and avoid high draft areas."
+    },
+    {
+      "issue": "Premature nozzle wear and uneven extrusion width",
+      "rootCause": "Abrasive glass-fiber fillers wearing down the factory brass Nextruder nozzle orifice.",
+      "exactFix": "Replace the brass nozzle with an official Prusa Nextruder ObXidian or hardened steel nozzle and recalibrate Z-offset."
+    }
+  ],
+  "faq": [
+    {
+      "question": "Can I print Siraya Tech ABS-GF using the stock brass Nextruder nozzle?",
+      "answer": "No, the glass-fiber reinforcement within the filament is highly abrasive and will erode a brass nozzle orifice within a few hundred grams, leading to poor extrusion consistency. Upgrade to a hardened steel or ObXidian Nextruder nozzle before printing."
+    },
+    {
+      "question": "Do I strictly need an enclosure to print this filament on the Prusa XL?",
+      "answer": "While small functional parts can occasionally succeed with a draft shield, medium-to-large ABS-GF components will warp and delaminate without an enclosure due to the XL's open-air frame design."
+    },
+    {
+      "question": "Does Siraya Tech ABS-GF require drying before printing?",
+      "answer": "Yes, ABS-GF is hygroscopic. Dry the spool in a filament dryer at 70°C for at least 4 to 6 hours prior to printing to prevent bubbling, foaming, and poor layer cohesion."
+    },
+    {
+      "question": "Why cap the speed at 179 mm/s if the Prusa XL can move faster?",
+      "answer": "The maximum safe volumetric flow for this fiber-filled ABS in the standard Nextruder block is 15 mm³/s, which geometrically caps linear print speed at 179 mm/s using a 0.4mm nozzle at a 0.2mm layer height."
+    }
+  ]
+}

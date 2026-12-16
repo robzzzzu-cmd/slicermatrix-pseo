@@ -1,0 +1,88 @@
+{
+  "slug": "prusa-xl-sainsmart-glow-tpu-settings",
+  "status": "completed",
+  "printer": {
+    "name": "Prusa XL",
+    "slug": "prusa-xl",
+    "vendor": "Prusa Research",
+    "maxNozzleTempC": 290,
+    "maxBedTempC": 120,
+    "enclosed": false,
+    "extruderType": "Direct Drive",
+    "defaultNozzleMaterial": "Brass",
+    "maxVolumetricFlowBaseline": 24
+  },
+  "filament": {
+    "name": "Sainsmart Glow TPU",
+    "slug": "sainsmart-glow-tpu",
+    "brand": "SainSmart",
+    "materialType": "Glow TPU",
+    "minNozzleTempC": 215,
+    "maxNozzleTempC": 230,
+    "minBedTempC": 45,
+    "maxBedTempC": 60,
+    "volumetricFlowLimitMm3s": 4,
+    "isAbrasive": true,
+    "isHygroscopic": true,
+    "requiresEnclosure": false
+  },
+  "deterministicMath": {
+    "recommendedNozzleTempC": 223,
+    "recommendedBedTempC": 53,
+    "effectiveVolumetricFlowMm3s": 4,
+    "calculatedMaxPrintSpeedMmS": 48,
+    "requiresHardenedNozzleUpgrade": true,
+    "requiresFilamentDryer": true,
+    "enclosureWarning": false
+  },
+  "generatedAt": "2026-12-16T02:19:44.835Z",
+  "compatibilityVerdict": "Requires Upgrade",
+  "heroSummary": "The Prusa XL handles Sainsmart Glow TPU reliably at a safe speed limit of 48 mm/s capped by its 4 mm³/s volumetric flow limit. However, printing requires upgrading the stock brass Nextruder nozzle to hardened steel or an ObXidian nozzle due to the abrasive phosphorescent additives.",
+  "retractionDistanceMm": 0.8,
+  "retractionSpeedMmS": 35,
+  "coolingFanMinPct": 40,
+  "coolingFanMaxPct": 80,
+  "firstLayerSpeedMmS": 25,
+  "bedSurfaceRecommendation": "Textured PEI Plate with PVA Glue Stick / Magigoo Flex release agent",
+  "slicerTweaks": [
+    "Set Maximum Volumetric Speed to 4.0 mm³/s under the Filament > Advanced tab to strictly avoid TPU jamming at higher feedrates.",
+    "Limit Retraction Distance to 0.8 mm at 35 mm/s and uncheck Wipe while Retracting to eliminate buckled filament in the Nextruder gears.",
+    "Enable 'Avoid Crossing Walls' with a Max Detour Length of 0 to contain abrasive TPU stringing within internal perimeters.",
+    "Adjust Extrusion Multiplier (Flow) to 1.05 and Pressure Advance to 0.04 to compensate for flexible compression within the drive zone."
+  ],
+  "troubleshootingMatrix": [
+    {
+      "issue": "Rapid nozzle wear and erratic under-extrusion",
+      "rootCause": "Abrasive strontium aluminate glow particles degrading the factory brass Nextruder nozzle orifice.",
+      "exactFix": "Install a 0.4mm or 0.6mm Hardened Steel or Prusa Nextruder ObXidian nozzle and re-run Z-calibration."
+    },
+    {
+      "issue": "Extruder clicking and filament wrap-around on drive gears",
+      "rootCause": "Excessive backpressure from attempting to print beyond 4 mm³/s or excessively tight Nextruder idler tension.",
+      "exactFix": "Reduce Maximum Volumetric Speed to 3.5-4.0 mm³/s and loosen the Nextruder idler screw until tension is just sufficient to grip the TPU."
+    },
+    {
+      "issue": "Excessive stringing, fuzzing, and nozzle popping",
+      "rootCause": "Severe ambient moisture absorption in the hygroscopic TPU matrix creating steam voids upon extrusion.",
+      "exactFix": "Dry the filament in an active desiccant/heated filament dryer at 55°C for at least 8 hours and feed directly from a dry box."
+    }
+  ],
+  "faq": [
+    {
+      "question": "Can I print Sainsmart Glow TPU with the stock brass nozzle on the Prusa XL?",
+      "answer": "No, the glow-in-the-dark additives are intensely abrasive and will erode a brass nozzle bore within a single spool; install an ObXidian or hardened steel Nextruder nozzle first."
+    },
+    {
+      "question": "Will flexible TPU damage the Prusa XL PEI spring steel bed sheet?",
+      "answer": "Yes, TPU bonds aggressively to smooth and textured PEI; you must apply a thin layer of PVA glue stick or specialized release agent to prevent tearing the PEI coating upon removal."
+    },
+    {
+      "question": "Can I print this filament across multiple toolheads on a multi-tool Prusa XL?",
+      "answer": "Yes, provided the filament paths are low-friction and each active toolhead utilizes a hardened nozzle and respects the 4 mm³/s volumetric speed restriction."
+    },
+    {
+      "question": "Does Sainsmart Glow TPU need an enclosure on the Prusa XL?",
+      "answer": "No, TPU does not suffer from high thermal contraction or warping like ABS/PA, so the Prusa XL's open-frame configuration is fully suitable."
+    }
+  ]
+}

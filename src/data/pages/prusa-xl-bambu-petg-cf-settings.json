@@ -1,0 +1,88 @@
+{
+  "slug": "prusa-xl-bambu-petg-cf-settings",
+  "status": "completed",
+  "printer": {
+    "name": "Prusa XL",
+    "slug": "prusa-xl",
+    "vendor": "Prusa Research",
+    "maxNozzleTempC": 290,
+    "maxBedTempC": 120,
+    "enclosed": false,
+    "extruderType": "Direct Drive",
+    "defaultNozzleMaterial": "Brass",
+    "maxVolumetricFlowBaseline": 24
+  },
+  "filament": {
+    "name": "Bambu PETG-CF",
+    "slug": "bambu-petg-cf",
+    "brand": "Bambu Lab",
+    "materialType": "PETG-CF",
+    "minNozzleTempC": 240,
+    "maxNozzleTempC": 270,
+    "minBedTempC": 65,
+    "maxBedTempC": 80,
+    "volumetricFlowLimitMm3s": 15,
+    "isAbrasive": true,
+    "isHygroscopic": true,
+    "requiresEnclosure": false
+  },
+  "deterministicMath": {
+    "recommendedNozzleTempC": 255,
+    "recommendedBedTempC": 73,
+    "effectiveVolumetricFlowMm3s": 15,
+    "calculatedMaxPrintSpeedMmS": 179,
+    "requiresHardenedNozzleUpgrade": true,
+    "requiresFilamentDryer": true,
+    "enclosureWarning": false
+  },
+  "generatedAt": "2026-12-16T02:26:08.966Z",
+  "compatibilityVerdict": "Requires Upgrade",
+  "heroSummary": "The Prusa XL delivers exceptional structural prints with Bambu PETG-CF reaching speeds up to 179 mm/s constrained by a 15 mm³/s volumetric flow limit. However, the stock brass Nextruder nozzle must be upgraded to hardened steel or an ObXidian nozzle to prevent rapid abrasive wear from carbon fibers.",
+  "retractionDistanceMm": 0.8,
+  "retractionSpeedMmS": 35,
+  "coolingFanMinPct": 20,
+  "coolingFanMaxPct": 50,
+  "firstLayerSpeedMmS": 30,
+  "bedSurfaceRecommendation": "Textured PEI Plate with a light layer of glue stick or liquid release agent",
+  "slicerTweaks": [
+    "Cap 'Max volumetric speed' at 15 mm³/s in OrcaSlicer Filament settings to avoid under-extrusion at high travel rates.",
+    "Set 'Pressure Advance' to approximately 0.04s for the Prusa XL direct-drive Nextruder to minimize seam bulges.",
+    "Enable 'Wipe while retracting' (2 mm distance) and 'Retract on layer change' to eliminate CF-induced stringing and surface whiskers.",
+    "Adjust first layer line width to 0.50 mm with 100% flow to ensure adequate bed adhesion without squishing filament excessively into PEI."
+  ],
+  "troubleshootingMatrix": [
+    {
+      "issue": "Severe stringing and rough fuzzy outer finish",
+      "rootCause": "PETG-CF is highly hygroscopic; moisture creates micro-explosions in the melt zone causing oozing.",
+      "exactFix": "Dry the filament spool in a dedicated dryer at 65°C for at least 8 hours prior to printing, and print directly from a drybox."
+    },
+    {
+      "issue": "Rapid nozzle wear and line width inconsistency mid-print",
+      "rootCause": "Carbon fibers aggressively abrade the stock brass Nextruder nozzle orifice.",
+      "exactFix": "Replace the stock brass nozzle with a Prusa Nextruder Hardened Steel or E3D ObXidian nozzle before printing."
+    },
+    {
+      "issue": "Part permanently fusing or tearing chunks from the PEI bed",
+      "rootCause": "PETG aggressively bonds chemically to smooth or unconditioned PEI surfaces.",
+      "exactFix": "Apply a thin layer of PVA glue stick or specialized bed release agent on a textured PEI sheet to act as a sacrificial release layer."
+    }
+  ],
+  "faq": [
+    {
+      "question": "Can I print Bambu PETG-CF using the stock brass nozzle on my Prusa XL?",
+      "answer": "No. The chopped carbon fibers will erode a brass nozzle bore within a few hundred grams of printing, leading to severe dimensional inaccuracy. Install a hardened steel or ObXidian Nextruder nozzle."
+    },
+    {
+      "question": "Does the Prusa XL require an enclosure to print Bambu PETG-CF successfully?",
+      "answer": "No, an enclosure is not required. PETG-CF exhibits minimal warping compared to standard PETG or ABS, though avoiding cold drafts across the large print bed is recommended."
+    },
+    {
+      "question": "What is the maximum achievable print speed for this combination?",
+      "answer": "At standard layer settings (0.2mm layer height, 0.42mm line width), the safe maximum printing speed is 179 mm/s, determined by Bambu PETG-CF's reliable melt limit of 15 mm³/s."
+    },
+    {
+      "question": "Can I use Bambu PETG-CF in multi-toolhead printing on the multi-tool Prusa XL?",
+      "answer": "Yes, provided each toolhead assigned to PETG-CF is fitted with a hardened nozzle and retract/dock temperatures are configured to prevent excessive oozing into the tool park."
+    }
+  ]
+}

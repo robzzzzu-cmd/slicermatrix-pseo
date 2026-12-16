@@ -1,0 +1,88 @@
+{
+  "slug": "prusa-core-one-amolen-glow-in-the-dark-pla-settings",
+  "status": "completed",
+  "printer": {
+    "name": "Prusa CORE One",
+    "slug": "prusa-core-one",
+    "vendor": "Prusa Research",
+    "maxNozzleTempC": 290,
+    "maxBedTempC": 120,
+    "enclosed": true,
+    "extruderType": "Direct Drive",
+    "defaultNozzleMaterial": "Brass",
+    "maxVolumetricFlowBaseline": 28
+  },
+  "filament": {
+    "name": "Amolen Glow in the Dark PLA",
+    "slug": "amolen-glow-in-the-dark-pla",
+    "brand": "Amolen",
+    "materialType": "Glow PLA",
+    "minNozzleTempC": 205,
+    "maxNozzleTempC": 225,
+    "minBedTempC": 55,
+    "maxBedTempC": 65,
+    "volumetricFlowLimitMm3s": 14,
+    "isAbrasive": true,
+    "isHygroscopic": true,
+    "requiresEnclosure": false
+  },
+  "deterministicMath": {
+    "recommendedNozzleTempC": 215,
+    "recommendedBedTempC": 60,
+    "effectiveVolumetricFlowMm3s": 14,
+    "calculatedMaxPrintSpeedMmS": 167,
+    "requiresHardenedNozzleUpgrade": true,
+    "requiresFilamentDryer": true,
+    "enclosureWarning": false
+  },
+  "generatedAt": "2026-12-16T02:05:18.786Z",
+  "compatibilityVerdict": "Requires Upgrade",
+  "heroSummary": "The Prusa CORE One handles Amolen Glow in the Dark PLA reliably at print speeds up to 167 mm/s governed by a 14 mm³/s volumetric flow limit. However, you must upgrade the stock brass Nextruder nozzle to a hardened steel or ObXidian variant to withstand this filament's severely abrasive phosphorescent particles.",
+  "retractionDistanceMm": 0.6,
+  "retractionSpeedMmS": 35,
+  "coolingFanMinPct": 80,
+  "coolingFanMaxPct": 100,
+  "firstLayerSpeedMmS": 35,
+  "bedSurfaceRecommendation": "Smooth PEI or Satin Sheet (washed thoroughly with dish soap and warm water; 99% IPA between prints)",
+  "slicerTweaks": [
+    "Cap Maximum Volumetric Speed to 14 mm³/s in the filament settings to maintain extrusion consistency without skipping.",
+    "Raise standard printing temperature to 215°C (220°C for the first layer) to compensate for the lower thermal conductivity of the required hardened steel nozzle.",
+    "Set the chamber exhaust fan profile to aggressive or crack the top lid to keep internal chamber temperatures below 35°C and prevent PLA heat creep.",
+    "Set Retraction Length to 0.6 mm with a 0.2 mm Z-hop to avoid abrasive nozzle scraping across travel moves."
+  ],
+  "troubleshootingMatrix": [
+    {
+      "issue": "Progressive over-extrusion, loss of detail, and fuzzy perimeter edges during long prints",
+      "rootCause": "Strontium aluminate particles inside the glow filament rapidly eroded the stock brass nozzle orifice to a larger, irregular diameter.",
+      "exactFix": "Install a genuine Prusa Nextruder Hardened Steel or Nozzle ObXidian before printing abrasive composites."
+    },
+    {
+      "issue": "Extruder clicking, motor skipping, and mid-print under-extrusion jamming",
+      "rootCause": "Heat creep caused by printing low-temp PLA inside a sealed enclosure, causing the filament to soften prematurely above the heatbreak.",
+      "exactFix": "Prop open the top enclosure lid or front door, and verify the internal chamber exhaust fan is running at high speed."
+    },
+    {
+      "issue": "Severe stringing, rough matte surface finish, and snapping filament",
+      "rootCause": "Filament absorbed atmospheric moisture; phosphorescent additives significantly accelerate ambient moisture uptake.",
+      "exactFix": "Dehydrate the filament spool in an active filament dryer at 45°C to 50°C for 6 to 8 hours prior to printing."
+    }
+  ],
+  "faq": [
+    {
+      "question": "Why is a hardened nozzle required for Amolen Glow in the Dark PLA on the Prusa CORE One?",
+      "answer": "Amolen Glow PLA is infused with ceramic strontium aluminate particles that act like sandpaper against soft brass, permanently boring out a stock nozzle in under a single spool."
+    },
+    {
+      "question": "Can I print this filament with the Prusa CORE One chamber fully closed?",
+      "answer": "No; printing standard PLA inside a tightly closed CoreXY chamber causes heat buildup past PLA's 55°C glass transition temperature, inducing heat creep jams in the Nextruder."
+    },
+    {
+      "question": "How do I maximize the glow intensity of printed parts in OrcaSlicer?",
+      "answer": "Increase your wall perimeters to 3 or 4 and use at least 20% to 25% infill, as thicker polymer volume directly correlates to greater photon absorption and glow retention."
+    },
+    {
+      "question": "Does switching to a hardened steel nozzle require temperature adjustments?",
+      "answer": "Yes, hardened steel transfers heat slower than brass, requiring a 5°C to 10°C bump in nozzle temperature (to 215°C-220°C) to maintain proper melt rates at 167 mm/s."
+    }
+  ]
+}

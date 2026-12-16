@@ -1,0 +1,88 @@
+{
+  "slug": "prusa-xl-esun-abs-plus-settings",
+  "status": "completed",
+  "printer": {
+    "name": "Prusa XL",
+    "slug": "prusa-xl",
+    "vendor": "Prusa Research",
+    "maxNozzleTempC": 290,
+    "maxBedTempC": 120,
+    "enclosed": false,
+    "extruderType": "Direct Drive",
+    "defaultNozzleMaterial": "Brass",
+    "maxVolumetricFlowBaseline": 24
+  },
+  "filament": {
+    "name": "eSUN ABS+",
+    "slug": "esun-abs-plus",
+    "brand": "eSUN",
+    "materialType": "ABS+",
+    "minNozzleTempC": 240,
+    "maxNozzleTempC": 260,
+    "minBedTempC": 90,
+    "maxBedTempC": 105,
+    "volumetricFlowLimitMm3s": 18,
+    "isAbrasive": false,
+    "isHygroscopic": true,
+    "requiresEnclosure": true
+  },
+  "deterministicMath": {
+    "recommendedNozzleTempC": 250,
+    "recommendedBedTempC": 98,
+    "effectiveVolumetricFlowMm3s": 18,
+    "calculatedMaxPrintSpeedMmS": 214,
+    "requiresHardenedNozzleUpgrade": false,
+    "requiresFilamentDryer": true,
+    "enclosureWarning": true
+  },
+  "generatedAt": "2026-12-16T02:33:55.036Z",
+  "compatibilityVerdict": "Advanced Setup",
+  "heroSummary": "The Prusa XL can reliably process eSUN ABS+ at speeds up to 214 mm/s under its 18 mm³/s volumetric flow ceiling using the stock brass nozzle. However, because the XL features an open-frame architecture, an enclosure or draft shield setup is strictly required to prevent thermal shrinkage and layer delamination.",
+  "retractionDistanceMm": 0.6,
+  "retractionSpeedMmS": 35,
+  "coolingFanMinPct": 0,
+  "coolingFanMaxPct": 20,
+  "firstLayerSpeedMmS": 30,
+  "bedSurfaceRecommendation": "Textured or Satin PEI sheet with glue stick or Dimafix as a release agent",
+  "slicerTweaks": [
+    "Cap 'Max volumetric speed' at 18 mm³/s in the Filament settings to prevent under-extrusion at high linear speeds.",
+    "Enable a 6-8 mm outer brim with a 0.1 mm brim-object gap to anchor sharp corners against warping.",
+    "Activate the 'Draft shield' feature set to 'Full height' under Others to mitigate open-frame ambient convection currents.",
+    "Set the part cooling fan to 0% for standard printing, allowing a ramp to 20% only when layer print time drops below 15 seconds."
+  ],
+  "troubleshootingMatrix": [
+    {
+      "issue": "Corner lifting and bed edge detachment",
+      "rootCause": "Severe thermal contraction caused by cool ambient room drafts striking the 98°C print bed.",
+      "exactFix": "Wash the PEI sheet with dish soap, apply a fresh layer of PVP glue stick, raise the bed temperature to 102°C for first layer, and enable a draft shield in OrcaSlicer."
+    },
+    {
+      "issue": "Inter-layer cracking and splitting along horizontal planes",
+      "rootCause": "Excessive part cooling fan speeds combined with low ambient chamber temperature preventing polymer fusion.",
+      "exactFix": "Drop the cooling fan max limit to 10% or disable it entirely, bump nozzle temperature to 255°C, and enclose the printer frame."
+    },
+    {
+      "issue": "Hairy stringing and oozing across travel moves",
+      "rootCause": "Atmospheric moisture absorption in the hygroscopic ABS+ or delayed pressure release in the Nextruder.",
+      "exactFix": "Dehydrate the spool at 70°C for 6 hours, ensure retraction is set to 0.6 mm, and enable 'Wipe while retracting' with a 1.5 mm distance."
+    }
+  ],
+  "faq": [
+    {
+      "question": "Can I print large eSUN ABS+ parts on the Prusa XL without an enclosure?",
+      "answer": "No. While small parts under 50 mm can succeed using a draft shield, large footprints will inevitably warp, release from the bed, or split along layer lines due to ambient temperature gradients."
+    },
+    {
+      "question": "Do I need to upgrade the stock Prusa XL brass nozzle for eSUN ABS+?",
+      "answer": "No upgrade is required; eSUN ABS+ contains no abrasive fillers like glass or carbon fiber, making the stock brass Nextruder nozzle fully compatible."
+    },
+    {
+      "question": "Why should I avoid the Smooth PEI sheet for ABS+ without glue?",
+      "answer": "ABS+ bonds aggressively to smooth PEI coatings; attempting to print directly onto bare smooth PEI will likely rip the PEI film off the steel spring sheet upon part removal."
+    },
+    {
+      "question": "How does the Prusa XL segmented bed affect ABS+ printing?",
+      "answer": "The XL only heats the bed tiles beneath the active print area, which saves power but can cause minor localized thermal air currents; using an enclosure equalizes this ambient zone."
+    }
+  ]
+}

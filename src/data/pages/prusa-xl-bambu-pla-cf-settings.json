@@ -1,0 +1,88 @@
+{
+  "slug": "prusa-xl-bambu-pla-cf-settings",
+  "status": "completed",
+  "printer": {
+    "name": "Prusa XL",
+    "slug": "prusa-xl",
+    "vendor": "Prusa Research",
+    "maxNozzleTempC": 290,
+    "maxBedTempC": 120,
+    "enclosed": false,
+    "extruderType": "Direct Drive",
+    "defaultNozzleMaterial": "Brass",
+    "maxVolumetricFlowBaseline": 24
+  },
+  "filament": {
+    "name": "Bambu PLA-CF",
+    "slug": "bambu-pla-cf",
+    "brand": "Bambu Lab",
+    "materialType": "PLA-CF",
+    "minNozzleTempC": 210,
+    "maxNozzleTempC": 240,
+    "minBedTempC": 45,
+    "maxBedTempC": 65,
+    "volumetricFlowLimitMm3s": 16,
+    "isAbrasive": true,
+    "isHygroscopic": true,
+    "requiresEnclosure": false
+  },
+  "deterministicMath": {
+    "recommendedNozzleTempC": 225,
+    "recommendedBedTempC": 55,
+    "effectiveVolumetricFlowMm3s": 16,
+    "calculatedMaxPrintSpeedMmS": 190,
+    "requiresHardenedNozzleUpgrade": true,
+    "requiresFilamentDryer": true,
+    "enclosureWarning": false
+  },
+  "generatedAt": "2026-12-16T02:14:08.112Z",
+  "compatibilityVerdict": "Requires Upgrade",
+  "heroSummary": "The Prusa XL handles Bambu PLA-CF reliably at print speeds up to 190 mm/s backed by a 16 mm³/s maximum volumetric flow rate. However, you must upgrade the stock brass Nextruder nozzle to a hardened steel or Prusa Nozzle ObXidian to prevent severe abrasive wear from the carbon fibers.",
+  "retractionDistanceMm": 0.8,
+  "retractionSpeedMmS": 35,
+  "coolingFanMinPct": 60,
+  "coolingFanMaxPct": 100,
+  "firstLayerSpeedMmS": 30,
+  "bedSurfaceRecommendation": "Textured PEI or Satin Powder-Coated Sheet cleaned thoroughly with 99% Isopropyl Alcohol",
+  "slicerTweaks": [
+    "Set Maximum Volumetric Speed to 16 mm³/s under the Filament Profile to strictly cap flow rates during high-speed printing.",
+    "Enable Pressure Advance (PA) calibration in OrcaSlicer and set an initial value near 0.038 s tailored for the Nextruder direct-drive gearing.",
+    "Keep Part Cooling Fan between 60% and 100% to preserve crisp overhangs and matte aesthetic without causing inter-layer delamination.",
+    "Set Infill Direction to alternate cross-patterns (e.g., Gyroid) to prevent carbon fiber nozzle collisions and dragging on crossing perimeters."
+  ],
+  "troubleshootingMatrix": [
+    {
+      "issue": "Rapid nozzle wear and line width inconsistency",
+      "rootCause": "Abrasive carbon fibers quickly erode stock brass Nextruder nozzle bores, altering orifice diameter and flow resistance.",
+      "exactFix": "Install an ObXidian or hardened steel Nextruder nozzle (0.4mm or 0.6mm) and recalibrate first layer offset."
+    },
+    {
+      "issue": "Intermittent clogs and heat creep in Nextruder",
+      "rootCause": "Printing with a 0.4mm nozzle at low temperatures or idling hot causes chopped carbon fibers to aggregate in the melt zone.",
+      "exactFix": "Increase printing temperature to 225°C-230°C, set minimum travel speed to 150 mm/s, and consider stepping up to a 0.6mm nozzle if fiber clustering persists."
+    },
+    {
+      "issue": "Brittle layer adhesion and perimeter separation",
+      "rootCause": "Excessive part cooling or printing below the 225°C target reduces molecular bonding between the CF-filled PLA matrix.",
+      "exactFix": "Bump hotend temperature to 230°C, limit maximum fan speed to 80% on structural models, and dry filament at 50°C for 6 hours before printing."
+    }
+  ],
+  "faq": [
+    {
+      "question": "Why is Bambu PLA-CF marked 'Requires Upgrade' for the Prusa XL?",
+      "answer": "The Prusa XL ships with standard brass Nextruder nozzles, which the chopped carbon fibers inside Bambu PLA-CF will erode within a single spool. Upgrading to a hardened steel or E3D ObXidian nozzle is mandatory."
+    },
+    {
+      "question": "Do I need an enclosure to print Bambu PLA-CF on the Prusa XL?",
+      "answer": "No, PLA-CF uses a PLA matrix that exhibits minimal thermal shrinkage and does not require an enclosure; printing in an open frame helps maintain adequate cooling and prevents heat creep."
+    },
+    {
+      "question": "Can I use a 0.4mm nozzle or is a 0.6mm nozzle mandatory for Bambu PLA-CF?",
+      "answer": "A 0.4mm hardened nozzle is suitable for Bambu PLA-CF because the carbon fibers are milled short, but a 0.6mm nozzle offers lower clogging risk and higher throughput for dense functional parts."
+    },
+    {
+      "question": "Does Bambu PLA-CF need to be dried before printing on the Prusa XL?",
+      "answer": "Yes, the porous nature of carbon fibers increases moisture absorption, causing stringing and rough surface finishes; dry the spool in a filament dryer at 50°C for 6-8 hours prior to use."
+    }
+  ]
+}

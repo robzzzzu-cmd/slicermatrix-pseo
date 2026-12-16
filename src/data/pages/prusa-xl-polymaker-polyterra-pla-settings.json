@@ -1,0 +1,88 @@
+{
+  "slug": "prusa-xl-polymaker-polyterra-pla-settings",
+  "status": "completed",
+  "printer": {
+    "name": "Prusa XL",
+    "slug": "prusa-xl",
+    "vendor": "Prusa Research",
+    "maxNozzleTempC": 290,
+    "maxBedTempC": 120,
+    "enclosed": false,
+    "extruderType": "Direct Drive",
+    "defaultNozzleMaterial": "Brass",
+    "maxVolumetricFlowBaseline": 24
+  },
+  "filament": {
+    "name": "Polymaker PolyTerra PLA",
+    "slug": "polymaker-polyterra-pla",
+    "brand": "Polymaker",
+    "materialType": "PLA",
+    "minNozzleTempC": 195,
+    "maxNozzleTempC": 225,
+    "minBedTempC": 50,
+    "maxBedTempC": 60,
+    "volumetricFlowLimitMm3s": 21,
+    "isAbrasive": false,
+    "isHygroscopic": false,
+    "requiresEnclosure": false
+  },
+  "deterministicMath": {
+    "recommendedNozzleTempC": 210,
+    "recommendedBedTempC": 55,
+    "effectiveVolumetricFlowMm3s": 21,
+    "calculatedMaxPrintSpeedMmS": 250,
+    "requiresHardenedNozzleUpgrade": false,
+    "requiresFilamentDryer": false,
+    "enclosureWarning": false
+  },
+  "generatedAt": "2026-12-16T02:09:38.466Z",
+  "compatibilityVerdict": "Optimal Match",
+  "heroSummary": "The Prusa XL handles Polymaker PolyTerra PLA exceptionally well out of the box with its stock brass nozzle and open-frame design. Leveraging the Nextruder high-flow hotend, you can reliably reach printing speeds up to 250 mm/s at a maximum volumetric flow rate of 21 mm³/s.",
+  "retractionDistanceMm": 0.8,
+  "retractionSpeedMmS": 35,
+  "coolingFanMinPct": 80,
+  "coolingFanMaxPct": 100,
+  "firstLayerSpeedMmS": 30,
+  "bedSurfaceRecommendation": "Smooth or Satin PEI Sheet cleaned thoroughly with 99% Isopropyl Alcohol (no glue required)",
+  "slicerTweaks": [
+    "Set Filament Max Volumetric Speed to 21 mm³/s to safely unlock print speeds up to 250 mm/s without skipping.",
+    "Set Nextruder Pressure Advance to 0.032 to prevent corner bulging on rapid directional changes.",
+    "Keep part cooling fan at 100% after layer 2 to maintain PolyTerra's uniform matte texture and crisp overhangs.",
+    "Configure Z-hop to 0.2 mm (Spiral) with 0.8 mm retraction to avoid tool collisions across the large 360x360mm bed."
+  ],
+  "troubleshootingMatrix": [
+    {
+      "issue": "Fine wispy stringing during toolhead travel",
+      "rootCause": "Slight moisture absorption in matte organic fillers or excessive nozzle temperature.",
+      "exactFix": "Lower nozzle temperature to 205°C, verify retraction is 0.8 mm at 35 mm/s, and dry filament at 45°C for 4 hours."
+    },
+    {
+      "issue": "Under-extrusion or weak layer bonding at maximum speed",
+      "rootCause": "Hotend thermal throughput unable to completely melt the polymer core at 250 mm/s using default temps.",
+      "exactFix": "Bump hotend temperature from 210°C to 220°C for high-speed layers or cap maximum volumetric speed to 18 mm³/s."
+    },
+    {
+      "issue": "First layer corner warping on expansive prints",
+      "rootCause": "Drafts over the open frame or localized thermal gradients across individual modular heatbed tiles.",
+      "exactFix": "Preheat the heatbed tiles to 60°C for 5 minutes prior to printing, clean PEI with warm water and dish soap, and reduce first layer speed to 25 mm/s."
+    }
+  ],
+  "faq": [
+    {
+      "question": "Does PolyTerra PLA wear down the Prusa XL stock brass nozzle?",
+      "answer": "No, PolyTerra uses bio-composite organic and mineral fillers rather than abrasive fibers like carbon or glass, making it fully safe for stock brass nozzles."
+    },
+    {
+      "question": "Should I close an aftermarket enclosure when printing PolyTerra on the XL?",
+      "answer": "No, keep the chamber open or well-ventilated; ambient temperatures exceeding 35°C can cause PLA heat creep and jam the Nextruder heatbreak."
+    },
+    {
+      "question": "Does PolyTerra PLA work reliably with the Prusa XL multi-tool changer?",
+      "answer": "Yes, the matte surface provides excellent grip for the Nextruder drive gears, and standard filament parking/unloading routines work seamlessly without tip swelling."
+    },
+    {
+      "question": "What is the ideal bed temperature for PolyTerra on the Prusa XL modular bed?",
+      "answer": "A bed temperature of 55°C to 60°C is optimal on both Smooth and Satin PEI sheets, providing firm adhesion while permitting self-release upon cooldown."
+    }
+  ]
+}
