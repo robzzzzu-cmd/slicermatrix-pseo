@@ -1,0 +1,88 @@
+{
+  "slug": "prusa-xl-sunlu-high-speed-pla-settings",
+  "status": "completed",
+  "printer": {
+    "name": "Prusa XL",
+    "slug": "prusa-xl",
+    "vendor": "Prusa Research",
+    "maxNozzleTempC": 290,
+    "maxBedTempC": 120,
+    "enclosed": false,
+    "extruderType": "Direct Drive",
+    "defaultNozzleMaterial": "Brass",
+    "maxVolumetricFlowBaseline": 24
+  },
+  "filament": {
+    "name": "Sunlu High Speed PLA",
+    "slug": "sunlu-high-speed-pla",
+    "brand": "Sunlu",
+    "materialType": "HS-PLA",
+    "minNozzleTempC": 210,
+    "maxNozzleTempC": 235,
+    "minBedTempC": 55,
+    "maxBedTempC": 65,
+    "volumetricFlowLimitMm3s": 26,
+    "isAbrasive": false,
+    "isHygroscopic": false,
+    "requiresEnclosure": false
+  },
+  "deterministicMath": {
+    "recommendedNozzleTempC": 223,
+    "recommendedBedTempC": 60,
+    "effectiveVolumetricFlowMm3s": 24,
+    "calculatedMaxPrintSpeedMmS": 286,
+    "requiresHardenedNozzleUpgrade": false,
+    "requiresFilamentDryer": false,
+    "enclosureWarning": false
+  },
+  "generatedAt": "2026-12-16T17:35:56.104Z",
+  "compatibilityVerdict": "Optimal Match",
+  "heroSummary": "The Prusa XL handles Sunlu High Speed PLA out of the box with zero hardware modifications, achieving print speeds up to 286 mm/s at a 24 mm³/s volumetric flow limit. Its open-frame architecture and Nextruder direct-drive assembly provide the necessary cooling and extrusion precision without needing an enclosure or hardened nozzle upgrade.",
+  "retractionDistanceMm": 0.8,
+  "retractionSpeedMmS": 35,
+  "coolingFanMinPct": 80,
+  "coolingFanMaxPct": 100,
+  "firstLayerSpeedMmS": 40,
+  "bedSurfaceRecommendation": "Smooth PEI Sheet (Clean with 99% IPA, no adhesive needed)",
+  "slicerTweaks": [
+    "Set Max Volumetric Speed to 24 mm³/s in the Filament settings to prevent under-extrusion during high-speed moves.",
+    "Configure Pressure Advance to 0.032 s and run an automated line calibration to eliminate corner bulging.",
+    "Set First Layer Temperature to 225°C / 60°C Bed, dropping to 223°C / 60°C Bed for other layers to maintain optimal melt viscosity.",
+    "Adjust Scarf Joint Seam to 'Contour and Hole' at 15mm length to minimize visible high-speed directional start/stop artifacts."
+  ],
+  "troubleshootingMatrix": [
+    {
+      "issue": "Under-extrusion or matte banding on high-speed outer perimeters",
+      "rootCause": "Volumetric flow bottleneck where the hotend cannot fully plasticize the core at speeds exceeding 24 mm³/s.",
+      "exactFix": "Cap Outer Wall Speed to 200 mm/s or increase nozzle temperature by 5°C (to 228°C) within the filament's safe thermal window."
+    },
+    {
+      "issue": "Fine wispy stringing during non-print travel moves across large toolhead distances",
+      "rootCause": "Low melt viscosity of HS-PLA combined with insufficient wipe distance on long CoreXY travel paths.",
+      "exactFix": "Enable 'Wipe while retracting' with a 2.0 mm wipe distance and increase retraction speed from 35 mm/s to 40 mm/s."
+    },
+    {
+      "issue": "Rough overhangs and curled perimeter edges on small features",
+      "rootCause": "Inadequate localized layer cooling due to short layer times despite high print speeds.",
+      "exactFix": "Set 'Slow down if layer print time is below' to 6 seconds and ensure the auxiliary cooling fan is running at 100%."
+    }
+  ],
+  "faq": [
+    {
+      "question": "Can I print Sunlu High Speed PLA on the Prusa XL using the stock 0.4mm brass nozzle?",
+      "answer": "Yes. Sunlu HS-PLA is completely non-abrasive, making the stock brass Nextruder nozzle fully compatible and thermally optimal for high-flow printing."
+    },
+    {
+      "question": "Do I need an enclosure on the Prusa XL to print Sunlu High Speed PLA?",
+      "answer": "No. PLA requires aggressive cooling to solidify cleanly at high speeds, and printing in an open frame prevents heat creep and poor overhang definition."
+    },
+    {
+      "question": "What is the true upper print speed limit for this setup at a 0.20mm layer height?",
+      "answer": "Given the 24 mm³/s volumetric flow ceiling and standard 0.42mm line width at 0.20mm layer height, the safe mathematical speed ceiling is 286 mm/s."
+    },
+    {
+      "question": "Which build sheet works best on the Prusa XL for Sunlu HS-PLA?",
+      "answer": "The Prusa Smooth PEI sheet provides the strongest adhesion and flattest surface finish; simply wipe it down with 99% isopropyl alcohol without any glue stick."
+    }
+  ]
+}

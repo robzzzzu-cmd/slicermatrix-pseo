@@ -1,0 +1,88 @@
+{
+  "slug": "prusa-xl-elegoo-rapid-pla-plus-settings",
+  "status": "completed",
+  "printer": {
+    "name": "Prusa XL",
+    "slug": "prusa-xl",
+    "vendor": "Prusa Research",
+    "maxNozzleTempC": 290,
+    "maxBedTempC": 120,
+    "enclosed": false,
+    "extruderType": "Direct Drive",
+    "defaultNozzleMaterial": "Brass",
+    "maxVolumetricFlowBaseline": 24
+  },
+  "filament": {
+    "name": "Elegoo Rapid PLA+",
+    "slug": "elegoo-rapid-pla-plus",
+    "brand": "Elegoo",
+    "materialType": "HS-PLA+",
+    "minNozzleTempC": 210,
+    "maxNozzleTempC": 230,
+    "minBedTempC": 55,
+    "maxBedTempC": 65,
+    "volumetricFlowLimitMm3s": 25,
+    "isAbrasive": false,
+    "isHygroscopic": false,
+    "requiresEnclosure": false
+  },
+  "deterministicMath": {
+    "recommendedNozzleTempC": 220,
+    "recommendedBedTempC": 60,
+    "effectiveVolumetricFlowMm3s": 24,
+    "calculatedMaxPrintSpeedMmS": 286,
+    "requiresHardenedNozzleUpgrade": false,
+    "requiresFilamentDryer": false,
+    "enclosureWarning": false
+  },
+  "generatedAt": "2026-12-16T17:47:31.936Z",
+  "compatibilityVerdict": "Optimal Match",
+  "heroSummary": "The Prusa XL handles Elegoo Rapid PLA+ natively right out of the box using stock brass nozzles and an open chamber, easily unlocking high-speed production. With an effective volumetric flow cap of 24 mm³/s, the printer reliably sustains speeds up to 286 mm/s at a standard 0.2mm layer height.",
+  "retractionDistanceMm": 0.8,
+  "retractionSpeedMmS": 35,
+  "coolingFanMinPct": 80,
+  "coolingFanMaxPct": 100,
+  "firstLayerSpeedMmS": 40,
+  "bedSurfaceRecommendation": "Smooth PEI or Satin Sheet cleaned with 99% IPA (no adhesive needed)",
+  "slicerTweaks": [
+    "Set Max Volumetric Speed to 24 mm³/s in the filament settings to automatically bound kinematic speeds to safe limits.",
+    "Tune Pressure Advance to approximately 0.032 s for the Prusa XL Nextruder assembly with low-viscosity high-speed PLA.",
+    "Enable 'Wipe while retracting' with a 1.0 mm wipe distance to prevent nozzle weeping during high-flow toolhead travel.",
+    "Configure Bridge Fan Speed to 100% and set overhang fan speed thresholds to ramp up aggressively past 50% overhangs."
+  ],
+  "troubleshootingMatrix": [
+    {
+      "issue": "Corner bulging and line overshoot at high speeds",
+      "rootCause": "Improper Pressure Advance compensation for low melt-viscosity Rapid PLA+ at 286 mm/s.",
+      "exactFix": "Recalibrate OrcaSlicer Pressure Advance (PA) using the Pattern method; lower PA in 0.004 increments until corners sharpen."
+    },
+    {
+      "issue": "Stringing and oozing between segmented bed zones",
+      "rootCause": "Excessive nozzle melt pool temperature and insufficient retraction over long non-print travel moves.",
+      "exactFix": "Reduce nozzle printing temperature from 230°C to 215-220°C and enable 'Avoid Crossing Wall' with a 35 mm/s retraction speed."
+    },
+    {
+      "issue": "First layer poor adhesion or edge lifting on massive prints",
+      "rootCause": "Individual modular bed tile temperature variance or finger grease contamination on PEI surface.",
+      "exactFix": "Wash sheet thoroughly with dish soap and warm water, set bed temperature to 60°C, and decrease first layer speed to 35-40 mm/s."
+    }
+  ],
+  "faq": [
+    {
+      "question": "Can I print Elegoo Rapid PLA+ on the Prusa XL with the stock brass nozzle?",
+      "answer": "Yes. Elegoo Rapid PLA+ contains no abrasive fibers or particles, making it completely safe and optimal for the stock brass Nextruder nozzle."
+    },
+    {
+      "question": "Do I need an enclosure to print Elegoo Rapid PLA+ on the Prusa XL?",
+      "answer": "No. Rapid PLA+ requires rapid cooling and prints best in an open-frame environment to avoid heat creep and poor bridging."
+    },
+    {
+      "question": "Why cap the maximum volumetric speed at 24 mm³/s?",
+      "answer": "While the Nextruder heater block can melt PLA efficiently, 24 mm³/s ensures zero skipping in the drive gears while sustaining up to 286 mm/s print speeds."
+    },
+    {
+      "question": "Is it safe to use multi-toolhead printing with this filament on the XL?",
+      "answer": "Yes. Use a standby temperature drop to around 175°C for idle toolheads to prevent oozing and material degradation while parked."
+    }
+  ]
+}

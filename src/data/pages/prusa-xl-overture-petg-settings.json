@@ -1,0 +1,88 @@
+{
+  "slug": "prusa-xl-overture-petg-settings",
+  "status": "completed",
+  "printer": {
+    "name": "Prusa XL",
+    "slug": "prusa-xl",
+    "vendor": "Prusa Research",
+    "maxNozzleTempC": 290,
+    "maxBedTempC": 120,
+    "enclosed": false,
+    "extruderType": "Direct Drive",
+    "defaultNozzleMaterial": "Brass",
+    "maxVolumetricFlowBaseline": 24
+  },
+  "filament": {
+    "name": "Overture PETG",
+    "slug": "overture-petg",
+    "brand": "Overture",
+    "materialType": "PETG",
+    "minNozzleTempC": 230,
+    "maxNozzleTempC": 250,
+    "minBedTempC": 75,
+    "maxBedTempC": 85,
+    "volumetricFlowLimitMm3s": 14,
+    "isAbrasive": false,
+    "isHygroscopic": true,
+    "requiresEnclosure": false
+  },
+  "deterministicMath": {
+    "recommendedNozzleTempC": 240,
+    "recommendedBedTempC": 80,
+    "effectiveVolumetricFlowMm3s": 14,
+    "calculatedMaxPrintSpeedMmS": 167,
+    "requiresHardenedNozzleUpgrade": false,
+    "requiresFilamentDryer": true,
+    "enclosureWarning": false
+  },
+  "generatedAt": "2026-12-16T17:27:18.463Z",
+  "compatibilityVerdict": "Optimal Match",
+  "heroSummary": "The Prusa XL handles Overture PETG right out of the box with exceptional reliability on its stock brass nozzle and open-frame design. Running at an effective max volumetric flow of 14 mm³/s, the system achieves a calculated safe maximum print speed of 167 mm/s without compromising layer adhesion.",
+  "retractionDistanceMm": 0.8,
+  "retractionSpeedMmS": 35,
+  "coolingFanMinPct": 20,
+  "coolingFanMaxPct": 50,
+  "firstLayerSpeedMmS": 30,
+  "bedSurfaceRecommendation": "Textured PEI or Satin Sheet with a thin layer of glue stick or Windex as a release agent",
+  "slicerTweaks": [
+    "Set Maximum Volumetric Speed to 14 mm³/s in OrcaSlicer Filament Settings to prevent under-extrusion at high print speeds.",
+    "Enable Wipe While Retracting (set to 2.0 mm) and Retract Amount Before Wipe to 70% to mitigate fine PETG stringing across multi-tool movements.",
+    "Configure Z-Hop type to Spiral or Normal at 0.2 mm to prevent the Nextruder nozzle from colliding with sticky PETG surface globs.",
+    "Set Fan Speed Thresholds to keep cooling off for the first 3 layers, ramping up from 20% to a maximum of 50% for overhangs to preserve interlayer strength."
+  ],
+  "troubleshootingMatrix": [
+    {
+      "issue": "Severe stringing and fine spiderweb hairs across tool changes or travel moves",
+      "rootCause": "PETG is highly hygroscopic and oozes easily due to absorbed moisture and low melt viscosity at 240°C.",
+      "exactFix": "Dry the filament at 65°C for 6-8 hours; in OrcaSlicer, increase retraction to 0.8 mm, enable retraction wipe (2 mm), and set travel speed to 300 mm/s."
+    },
+    {
+      "issue": "First layer tearing or permanently fusing to the build plate",
+      "rootCause": "PETG has an aggressive chemical affinity for smooth PEI and excessive first-layer squish causes permanent bond damage.",
+      "exactFix": "Switch to a textured PEI sheet and apply a glue stick release interface; ensure first layer Z-offset is slightly elevated (+0.02 mm) to lay down without excessive squish."
+    },
+    {
+      "issue": "Poor layer adhesion and brittle parts along Z-axis",
+      "rootCause": "Excessive part cooling fan speed or drafts from the open-frame chassis chilling the extruded bead too quickly.",
+      "exactFix": "Cap the maximum part cooling fan speed at 50% in OrcaSlicer, increase nozzle temperature to 245°C, and ensure the room is free of cross-drafts."
+    }
+  ],
+  "faq": [
+    {
+      "question": "Can I print Overture PETG on the Prusa XL without an enclosure?",
+      "answer": "Yes, PETG does not suffer from extreme shrinkage like ABS or ASA, so it prints reliably in the Prusa XL's open-frame environment as long as severe ambient drafts are avoided."
+    },
+    {
+      "question": "Why is a release agent mandatory on PEI sheets when printing PETG?",
+      "answer": "PETG forms an extremely strong chemical bond with PEI; without a barrier like glue stick, talc, or a textured sheet, removing the print can tear the PEI coating off the spring steel sheet."
+    },
+    {
+      "question": "How does the Prusa XL multi-toolhead system affect PETG oozing?",
+      "answer": "Parked toolheads with PETG will ooze if left at full temperature; ensure your OrcaSlicer toolchange script drops the standby toolhead temperature by 30-40°C during inactive phases."
+    },
+    {
+      "question": "What is the limiting factor for print speed with Overture PETG on the Prusa XL?",
+      "answer": "The flow limit of 14 mm³/s through the Nextruder hotend restricts standard 0.4 mm nozzle lines (0.2 mm layer height, 0.42 mm width) to an upper practical limit of 167 mm/s to ensure complete melting."
+    }
+  ]
+}

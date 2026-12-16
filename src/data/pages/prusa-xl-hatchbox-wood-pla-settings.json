@@ -1,0 +1,88 @@
+{
+  "slug": "prusa-xl-hatchbox-wood-pla-settings",
+  "status": "completed",
+  "printer": {
+    "name": "Prusa XL",
+    "slug": "prusa-xl",
+    "vendor": "Prusa Research",
+    "maxNozzleTempC": 290,
+    "maxBedTempC": 120,
+    "enclosed": false,
+    "extruderType": "Direct Drive",
+    "defaultNozzleMaterial": "Brass",
+    "maxVolumetricFlowBaseline": 24
+  },
+  "filament": {
+    "name": "Hatchbox Wood PLA",
+    "slug": "hatchbox-wood-pla",
+    "brand": "Hatchbox",
+    "materialType": "Wood PLA",
+    "minNozzleTempC": 195,
+    "maxNozzleTempC": 220,
+    "minBedTempC": 50,
+    "maxBedTempC": 60,
+    "volumetricFlowLimitMm3s": 11,
+    "isAbrasive": true,
+    "isHygroscopic": true,
+    "requiresEnclosure": false
+  },
+  "deterministicMath": {
+    "recommendedNozzleTempC": 208,
+    "recommendedBedTempC": 55,
+    "effectiveVolumetricFlowMm3s": 11,
+    "calculatedMaxPrintSpeedMmS": 131,
+    "requiresHardenedNozzleUpgrade": true,
+    "requiresFilamentDryer": true,
+    "enclosureWarning": false
+  },
+  "generatedAt": "2026-12-16T17:46:58.188Z",
+  "compatibilityVerdict": "Requires Upgrade",
+  "heroSummary": "The Prusa XL handles Hatchbox Wood PLA with excellent dimensional stability up to a calculated safe maximum print speed of 131 mm/s at 11 mm³/s volumetric flow. However, it strictly requires swapping the stock brass nozzle for a hardened steel or ObXidian nozzle to prevent rapid particulate abrasion and heat creep clogging.",
+  "retractionDistanceMm": 0.8,
+  "retractionSpeedMmS": 35,
+  "coolingFanMinPct": 40,
+  "coolingFanMaxPct": 100,
+  "firstLayerSpeedMmS": 30,
+  "bedSurfaceRecommendation": "Satin or Textured PEI Sheet with clean isopropyl alcohol (no adhesive required)",
+  "slicerTweaks": [
+    "Cap Max Volumetric Speed at 11.0 mm³/s under Filament Settings > Flow Ratio to prevent particulate-induced partial clogs.",
+    "Set Retraction Length to 0.8 mm and Retraction Speed to 35 mm/s to reduce stringing while avoiding drawing heated wood fibers back into the cold zone.",
+    "Enable Wipe While Retracting with a 1.5 mm distance to prevent organic wood oozing during non-print travel moves.",
+    "Adjust Extrusion Width to 0.45 mm for perimeters and infill to ensure reliable fiber flow and minimize backpressure in the melt zone."
+  ],
+  "troubleshootingMatrix": [
+    {
+      "issue": "Nozzle clogging or intermittent under-extrusion mid-print",
+      "rootCause": "Wood fiber particles accumulating behind a worn or standard 0.4mm brass orifice, or prolonged heat causing organic fibers to char.",
+      "exactFix": "Upgrade to a 0.5mm or 0.6mm Hardened Steel / ObXidian nozzle, lower print temperature to 205°C, and ensure minimum volumetric flow is sustained."
+    },
+    {
+      "issue": "Severe stringing and fine hairy artifacts between toolhead travel moves",
+      "rootCause": "Moisture absorption by organic wood fibers boiling off in the melt zone combined with inadequate travel wiping.",
+      "exactFix": "Dry filament in a convective dryer at 50°C for 6 to 8 hours, enable 'Avoid Crossing Walls', and raise Travel Speed to 250 mm/s."
+    },
+    {
+      "issue": "First layer peeling or curling on large modular bed segments",
+      "rootCause": "Localized draft exposure on the open-frame frame causing uneven thermal contraction, or residual finger oils on PEI.",
+      "exactFix": "Scrub the PEI sheet with dish soap and warm water, bump first layer bed temperature to 60°C, and enable an internal 5mm brim."
+    }
+  ],
+  "faq": [
+    {
+      "question": "Can I print Hatchbox Wood PLA using the stock Prusa XL brass nozzle?",
+      "answer": "No; real wood particles embedded in PLA act as mild abrasives that widen brass orifices within several hundred grams of printing, leading to erratic flow and degraded print quality. Install a hardened steel or E3D ObXidian nozzle instead."
+    },
+    {
+      "question": "What is the maximum printing speed I can achieve on the Prusa XL with this filament?",
+      "answer": "At standard 0.2mm layer height and 0.42mm line width, the maximum print speed is 131 mm/s, bounded by the material's maximum reliable volumetric flow limit of 11 mm³/s."
+    },
+    {
+      "question": "Do I need to enclose the Prusa XL for Hatchbox Wood PLA?",
+      "answer": "No enclosure is required since Wood PLA experiences minimal thermal shrinkage and warps significantly less than engineering materials like ABS or Nylon."
+    },
+    {
+      "question": "Should I use a larger nozzle diameter than 0.4 mm for wood-filled filament?",
+      "answer": "While a quality 0.4 mm hardened nozzle works with Hatchbox, upgrading to a 0.6 mm hardened nozzle drastically minimizes clogging risks from fiber clumps and allows richer surface texture."
+    }
+  ]
+}

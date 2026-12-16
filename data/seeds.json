@@ -18317,7 +18317,7 @@
   },
   {
     "slug": "prusa-xl-esun-pla-plus-settings",
-    "status": "pending",
+    "status": "completed",
     "printer": {
       "name": "Prusa XL",
       "slug": "prusa-xl",
@@ -18773,7 +18773,7 @@
   },
   {
     "slug": "prusa-xl-polymaker-fiberon-pa612-cf15-settings",
-    "status": "pending",
+    "status": "completed",
     "printer": {
       "name": "Prusa XL",
       "slug": "prusa-xl",
@@ -18963,7 +18963,7 @@
   },
   {
     "slug": "prusa-xl-esun-petg-settings",
-    "status": "pending",
+    "status": "completed",
     "printer": {
       "name": "Prusa XL",
       "slug": "prusa-xl",
@@ -19039,7 +19039,7 @@
   },
   {
     "slug": "prusa-xl-esun-epa-cf-settings",
-    "status": "pending",
+    "status": "completed",
     "printer": {
       "name": "Prusa XL",
       "slug": "prusa-xl",
@@ -19077,7 +19077,7 @@
   },
   {
     "slug": "prusa-xl-esun-etpu-95a-settings",
-    "status": "pending",
+    "status": "completed",
     "printer": {
       "name": "Prusa XL",
       "slug": "prusa-xl",
@@ -19115,7 +19115,7 @@
   },
   {
     "slug": "prusa-xl-overture-pla-professional-settings",
-    "status": "pending",
+    "status": "completed",
     "printer": {
       "name": "Prusa XL",
       "slug": "prusa-xl",
@@ -19153,7 +19153,7 @@
   },
   {
     "slug": "prusa-xl-overture-petg-settings",
-    "status": "pending",
+    "status": "completed",
     "printer": {
       "name": "Prusa XL",
       "slug": "prusa-xl",
@@ -19229,7 +19229,7 @@
   },
   {
     "slug": "prusa-xl-sunlu-pla-plus-2-0-settings",
-    "status": "pending",
+    "status": "completed",
     "printer": {
       "name": "Prusa XL",
       "slug": "prusa-xl",
@@ -19267,7 +19267,7 @@
   },
   {
     "slug": "prusa-xl-sunlu-high-speed-pla-settings",
-    "status": "pending",
+    "status": "completed",
     "printer": {
       "name": "Prusa XL",
       "slug": "prusa-xl",
@@ -19305,7 +19305,7 @@
   },
   {
     "slug": "prusa-xl-sunlu-asa-settings",
-    "status": "pending",
+    "status": "completed",
     "printer": {
       "name": "Prusa XL",
       "slug": "prusa-xl",
@@ -19343,7 +19343,7 @@
   },
   {
     "slug": "prusa-xl-prusament-pla-settings",
-    "status": "pending",
+    "status": "completed",
     "printer": {
       "name": "Prusa XL",
       "slug": "prusa-xl",
@@ -19419,7 +19419,7 @@
   },
   {
     "slug": "prusa-xl-hatchbox-pla-settings",
-    "status": "pending",
+    "status": "completed",
     "printer": {
       "name": "Prusa XL",
       "slug": "prusa-xl",
@@ -19495,7 +19495,7 @@
   },
   {
     "slug": "prusa-xl-hatchbox-wood-pla-settings",
-    "status": "pending",
+    "status": "completed",
     "printer": {
       "name": "Prusa XL",
       "slug": "prusa-xl",
@@ -19533,7 +19533,7 @@
   },
   {
     "slug": "prusa-xl-elegoo-rapid-pla-plus-settings",
-    "status": "pending",
+    "status": "completed",
     "printer": {
       "name": "Prusa XL",
       "slug": "prusa-xl",
@@ -19685,7 +19685,7 @@
   },
   {
     "slug": "prusa-xl-colorfabb-xt-cf20-settings",
-    "status": "pending",
+    "status": "completed",
     "printer": {
       "name": "Prusa XL",
       "slug": "prusa-xl",
@@ -19875,7 +19875,7 @@
   },
   {
     "slug": "qidi-plus-4-bambu-pla-cf-settings",
-    "status": "pending",
+    "status": "completed",
     "printer": {
       "name": "Qidi Plus 4",
       "slug": "qidi-plus-4",

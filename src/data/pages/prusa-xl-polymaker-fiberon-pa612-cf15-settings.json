@@ -1,0 +1,88 @@
+{
+  "slug": "prusa-xl-polymaker-fiberon-pa612-cf15-settings",
+  "status": "completed",
+  "printer": {
+    "name": "Prusa XL",
+    "slug": "prusa-xl",
+    "vendor": "Prusa Research",
+    "maxNozzleTempC": 290,
+    "maxBedTempC": 120,
+    "enclosed": false,
+    "extruderType": "Direct Drive",
+    "defaultNozzleMaterial": "Brass",
+    "maxVolumetricFlowBaseline": 24
+  },
+  "filament": {
+    "name": "Polymaker Fiberon PA612-CF15",
+    "slug": "polymaker-fiberon-pa612-cf15",
+    "brand": "Polymaker",
+    "materialType": "PA612-CF",
+    "minNozzleTempC": 275,
+    "maxNozzleTempC": 295,
+    "minBedTempC": 45,
+    "maxBedTempC": 55,
+    "volumetricFlowLimitMm3s": 12,
+    "isAbrasive": true,
+    "isHygroscopic": true,
+    "requiresEnclosure": true
+  },
+  "deterministicMath": {
+    "recommendedNozzleTempC": 285,
+    "recommendedBedTempC": 50,
+    "effectiveVolumetricFlowMm3s": 12,
+    "calculatedMaxPrintSpeedMmS": 143,
+    "requiresHardenedNozzleUpgrade": true,
+    "requiresFilamentDryer": true,
+    "enclosureWarning": true
+  },
+  "generatedAt": "2026-12-16T16:57:54.896Z",
+  "compatibilityVerdict": "Requires Upgrade",
+  "heroSummary": "The Prusa XL can reliably print Polymaker Fiberon PA612-CF15 up to a calculated safe speed of 143 mm/s (12 mm³/s volumetric flow limit), but requires an upgrade to a hardened steel or ObXidian nozzle to prevent severe abrasive wear on the stock brass nozzle. While PA612 exhibits lower warp than standard PA6, an official Prusa enclosure or draft shield is strongly recommended for larger structural geometries due to the machine's open-frame architecture.",
+  "retractionDistanceMm": 0.8,
+  "retractionSpeedMmS": 35,
+  "coolingFanMinPct": 0,
+  "coolingFanMaxPct": 25,
+  "firstLayerSpeedMmS": 25,
+  "bedSurfaceRecommendation": "Textured or Satin Powder-Coated Steel Sheet + Magigoo PA (or PVA glue stick release agent)",
+  "slicerTweaks": [
+    "Set Max Volumetric Speed to 12.0 mm³/s in Filament Settings to dynamically clamp outer perimeter and infill speeds within hotend melt capacity.",
+    "Configure Part Cooling Fan Min/Max to 0% and 25% with fan disabled for the first 3 layers to prevent premature delamination.",
+    "Enable Wipe While Retracting (set to 1.0 mm) and reduce Retraction Speed to 35 mm/s to minimize carbon fiber tip plugging and stringing.",
+    "Increase Line Width slightly to 0.45 mm on a 0.4 mm nozzle (or 0.65 mm on a 0.6 mm nozzle) to improve layer bonding and carbon strand alignment."
+  ],
+  "troubleshootingMatrix": [
+    {
+      "issue": "Severe nozzle orifice enlargement and flow inconsistency mid-print",
+      "rootCause": "Abrasive chopped carbon fibers rapidly eroding the stock brass Nextruder nozzle.",
+      "exactFix": "Install a genuine Prusa Nextruder ObXidian hardened nozzle or hardened steel nozzle assembly before printing carbon-filled composites."
+    },
+    {
+      "issue": "Interlayer splitting, cracking, or edge warping on large footprints",
+      "rootCause": "Excessive cooling fan or ambient cross-drafts across the large open-air build volume of the Prusa XL.",
+      "exactFix": "Install the official Prusa XL Enclosure or enable a tall Draft Shield in OrcaSlicer, keeping cooling fan capped at 15-20% max."
+    },
+    {
+      "issue": "Rough fuzzy surface finish, severe oozing, and brittle layer adhesion",
+      "rootCause": "Moisture absorption; PA612-CF is hygroscopic and hydro-degrades inside the melt zone at 285°C.",
+      "exactFix": "Dry the spool in a dedicated active filament dryer at 80°C for 8 to 12 hours, and print directly from a sealed dry box."
+    }
+  ],
+  "faq": [
+    {
+      "question": "Can I print Polymaker PA612-CF15 using the stock brass nozzle on the Prusa XL?",
+      "answer": "No. The 15% chopped carbon fiber loading will bore out a standard brass nozzle within a few hundred grams of extrusion, ruining dimensional accuracy. Upgrade to a hardened steel or Prusa Nextruder ObXidian nozzle."
+    },
+    {
+      "question": "Does the Prusa XL require an enclosure to print PA612-CF15?",
+      "answer": "While PA612 exhibits lower shrinkage and moisture absorption than standard PA6, large structural prints on the open Prusa XL bed are vulnerable to ambient drafts. An enclosure or slicer draft shield is strongly advised for tall or wide components."
+    },
+    {
+      "question": "Why is the recommended print bed temperature set to only 50°C?",
+      "answer": "Polymaker formulated Fiberon PA612-CF15 with low-warp co-polymers optimized for bed temperatures between 45°C and 55°C. Excessive bed temperatures can cause bottom-layer expansion and release issues on PEI surfaces."
+    },
+    {
+      "question": "Do I need to apply glue stick or adhesive on the Prusa textured PEI sheet?",
+      "answer": "Yes. While PA adheres aggressively to PEI, it can tear the PEI coating upon removal if no interface layer is used. Always apply Magigoo PA or a thin layer of PVA glue stick as a release agent."
+    }
+  ]
+}

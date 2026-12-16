@@ -1,0 +1,88 @@
+{
+  "slug": "prusa-xl-esun-etpu-95a-settings",
+  "status": "completed",
+  "printer": {
+    "name": "Prusa XL",
+    "slug": "prusa-xl",
+    "vendor": "Prusa Research",
+    "maxNozzleTempC": 290,
+    "maxBedTempC": 120,
+    "enclosed": false,
+    "extruderType": "Direct Drive",
+    "defaultNozzleMaterial": "Brass",
+    "maxVolumetricFlowBaseline": 24
+  },
+  "filament": {
+    "name": "eSUN eTPU-95A",
+    "slug": "esun-etpu-95a",
+    "brand": "eSUN",
+    "materialType": "TPU",
+    "minNozzleTempC": 210,
+    "maxNozzleTempC": 230,
+    "minBedTempC": 45,
+    "maxBedTempC": 60,
+    "volumetricFlowLimitMm3s": 4.5,
+    "isAbrasive": false,
+    "isHygroscopic": true,
+    "requiresEnclosure": false
+  },
+  "deterministicMath": {
+    "recommendedNozzleTempC": 220,
+    "recommendedBedTempC": 53,
+    "effectiveVolumetricFlowMm3s": 4.5,
+    "calculatedMaxPrintSpeedMmS": 54,
+    "requiresHardenedNozzleUpgrade": false,
+    "requiresFilamentDryer": true,
+    "enclosureWarning": false
+  },
+  "generatedAt": "2026-12-16T17:23:05.940Z",
+  "compatibilityVerdict": "Optimal Match",
+  "heroSummary": "The Prusa XL handles eSUN eTPU-95A flawlessly out of the box using its Nextruder direct drive system, achieving reliable prints up to a calculated safe speed of 54 mm/s at 4.5 mm³/s volumetric flow. Because this TPU is non-abrasive and prints best in open air, neither a hardened nozzle nor an enclosure upgrade is required.",
+  "retractionDistanceMm": 0.8,
+  "retractionSpeedMmS": 35,
+  "coolingFanMinPct": 40,
+  "coolingFanMaxPct": 80,
+  "firstLayerSpeedMmS": 25,
+  "bedSurfaceRecommendation": "Textured PEI Plate with PVP glue stick or release agent",
+  "slicerTweaks": [
+    "Cap Maximum Volumetric Speed to 4.5 mm³/s in the filament profile to prevent extruder gear grinding and filament buckling in the Nextruder drive gears.",
+    "Enable 'Avoid Crossing Wall' (Combing) with a max detour distance of 0 to route travel moves inside infill, significantly reducing visible stringing without excessive retractions.",
+    "Set Pressure Advance to 0.045 s (calibrated for flexible direct drive) to eliminate oozing during corner decelerations.",
+    "Lower Nextruder idler tension screw by 1 to 1.5 turns compared to PLA settings to prevent flattening and deforming the soft 95A filament."
+  ],
+  "troubleshootingMatrix": [
+    {
+      "issue": "Severe stringing and fine spiderweb hairs across open travels",
+      "rootCause": "eSUN eTPU-95A is highly hygroscopic and flexible; absorbed moisture vaporizes in the melt zone causing involuntary oozing even with active retractions.",
+      "exactFix": "Dry the filament spool in a dedicated dryer at 55°C for 6 to 8 hours prior to printing, and set retraction distance to 0.8 mm at 35 mm/s in OrcaSlicer."
+    },
+    {
+      "issue": "Filament wrapping around the Nextruder drive gear or under-extrusion mid-print",
+      "rootCause": "Excessive backpressure caused by printing above the 4.5 mm³/s volumetric flow limit or overtightened idler spring tension compressing the filament.",
+      "exactFix": "Loosen the Nextruder idler tension thumb screw so it lightly grips the TPU, and clamp print speed below 54 mm/s with max volumetric speed set to 4.5 mm³/s."
+    },
+    {
+      "issue": "Permanent fusion to smooth PEI bed surface tearing the sheet coating",
+      "rootCause": "Polyurethane molecularly bonds to smooth PEI when heated, creating adhesion forces stronger than the PEI film bonding.",
+      "exactFix": "Switch to a Satin or Textured PEI sheet and apply a uniform layer of PVA glue stick or talcum-based release agent to serve as a sacrificial boundary."
+    }
+  ],
+  "faq": [
+    {
+      "question": "Can I print eSUN eTPU-95A using the Prusa XL multi-toolhead toolchanger?",
+      "answer": "Yes, but ensure each toolhead utilizes its own direct side spool holder or low-friction PTFE guide without sharp bends, and limit tool-change retractions to under 2 mm to avoid jams."
+    },
+    {
+      "question": "Do I need to enclose the Prusa XL for eSUN eTPU-95A?",
+      "answer": "No, an enclosure is not required and can cause heat creep resulting in premature softening of TPU in the cold block; ambient open-frame printing is optimal."
+    },
+    {
+      "question": "Why is the print speed capped at 54 mm/s?",
+      "answer": "Flexible filaments have high flow resistance; restricting the speed to 54 mm/s maintains the flow safely within the 4.5 mm³/s volumetric limit, preventing buckling inside the extruder."
+    },
+    {
+      "question": "Is a hardened steel or tungsten carbide nozzle necessary for this filament?",
+      "answer": "No, eSUN eTPU-95A is a non-abrasive elastomer that runs safely on the stock Prusa XL brass nozzle without causing premature wear."
+    }
+  ]
+}

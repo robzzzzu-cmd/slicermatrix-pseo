@@ -1,0 +1,88 @@
+{
+  "slug": "prusa-xl-prusament-pla-settings",
+  "status": "completed",
+  "printer": {
+    "name": "Prusa XL",
+    "slug": "prusa-xl",
+    "vendor": "Prusa Research",
+    "maxNozzleTempC": 290,
+    "maxBedTempC": 120,
+    "enclosed": false,
+    "extruderType": "Direct Drive",
+    "defaultNozzleMaterial": "Brass",
+    "maxVolumetricFlowBaseline": 24
+  },
+  "filament": {
+    "name": "Prusament PLA",
+    "slug": "prusament-pla",
+    "brand": "Prusament",
+    "materialType": "PLA",
+    "minNozzleTempC": 205,
+    "maxNozzleTempC": 220,
+    "minBedTempC": 55,
+    "maxBedTempC": 60,
+    "volumetricFlowLimitMm3s": 20,
+    "isAbrasive": false,
+    "isHygroscopic": false,
+    "requiresEnclosure": false
+  },
+  "deterministicMath": {
+    "recommendedNozzleTempC": 213,
+    "recommendedBedTempC": 58,
+    "effectiveVolumetricFlowMm3s": 20,
+    "calculatedMaxPrintSpeedMmS": 238,
+    "requiresHardenedNozzleUpgrade": false,
+    "requiresFilamentDryer": false,
+    "enclosureWarning": false
+  },
+  "generatedAt": "2026-12-16T17:37:28.387Z",
+  "compatibilityVerdict": "Optimal Match",
+  "heroSummary": "The Prusa XL handles Prusament PLA natively with outstanding reliability, reaching safe printing speeds up to 238 mm/s supported by a 20 mm³/s volumetric flow limit. Operating with the stock brass nozzle on an open frame setup yields benchmark-grade dimensional accuracy without hardware modifications.",
+  "retractionDistanceMm": 0.6,
+  "retractionSpeedMmS": 35,
+  "coolingFanMinPct": 80,
+  "coolingFanMaxPct": 100,
+  "firstLayerSpeedMmS": 35,
+  "bedSurfaceRecommendation": "Smooth PEI Sheet cleaned with 90%+ Isopropyl Alcohol (IPA)",
+  "slicerTweaks": [
+    "Set Max Volumetric Speed to 20 mm³/s in Filament Settings to enforce the hotend flow ceiling.",
+    "Tune Pressure Advance to 0.036 s in OrcaSlicer to ensure sharp corners on the Nextruder direct drive.",
+    "Enable Wipe While Retracting with a 1.0 mm wipe distance to eliminate tiny oozing nits during long XY travels.",
+    "Activate Avoid Crossing Perimeters with a maximum detour factor of 2.0 to minimize perimeter collisions on large build plates."
+  ],
+  "troubleshootingMatrix": [
+    {
+      "issue": "Stringing and light cobwebbing between features",
+      "rootCause": "Extruder temperature too high or uncalibrated Nextruder retraction on rapid travel segments.",
+      "exactFix": "Lower nozzle printing temperature from 213°C to 208°C and bump retraction distance to 0.7 mm at 40 mm/s."
+    },
+    {
+      "issue": "First layer edge curling on wide-area prints",
+      "rootCause": "Fingerprint oils on the PEI surface or aggressive thermal dissipation from ambient open-air drafts.",
+      "exactFix": "Wash the smooth PEI sheet with warm water and dish soap, increase bed temperature to 60°C, and print the first layer at 30 mm/s."
+    },
+    {
+      "issue": "Extruder clicking and under-extrusion during heavy infill",
+      "rootCause": "Slicer attempting to push linear speeds that exceed the 20 mm³/s volumetric flow threshold.",
+      "exactFix": "Confirm Max Volumetric Flow is set to 20 mm³/s and cap inner wall and infill speeds below 238 mm/s in OrcaSlicer."
+    }
+  ],
+  "faq": [
+    {
+      "question": "Does Prusament PLA require an enclosure on the Prusa XL?",
+      "answer": "No, Prusament PLA prints best in an open-frame printer where high airflow and ambient cooling prevent heat creep and warping."
+    },
+    {
+      "question": "Which build sheet should I use for Prusament PLA?",
+      "answer": "The Smooth PEI Sheet is ideal, offering maximum contact adhesion and a glass-like base without needing adhesive glues."
+    },
+    {
+      "question": "Can I print Prusament PLA with the stock brass Nextruder nozzle?",
+      "answer": "Yes, Prusament PLA is non-abrasive, making the factory 0.4mm brass nozzle fully capable and thermally optimal."
+    },
+    {
+      "question": "How should I configure the prime tower for multi-tool PLA prints?",
+      "answer": "Enable a Prime Tower in OrcaSlicer with at least 35 mm³/s purge volume per tool change to equalize hotend pressure before re-engaging the model."
+    }
+  ]
+}

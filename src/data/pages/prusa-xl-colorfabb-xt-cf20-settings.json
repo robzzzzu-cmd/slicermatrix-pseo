@@ -1,0 +1,88 @@
+{
+  "slug": "prusa-xl-colorfabb-xt-cf20-settings",
+  "status": "completed",
+  "printer": {
+    "name": "Prusa XL",
+    "slug": "prusa-xl",
+    "vendor": "Prusa Research",
+    "maxNozzleTempC": 290,
+    "maxBedTempC": 120,
+    "enclosed": false,
+    "extruderType": "Direct Drive",
+    "defaultNozzleMaterial": "Brass",
+    "maxVolumetricFlowBaseline": 24
+  },
+  "filament": {
+    "name": "ColorFabb XT-CF20",
+    "slug": "colorfabb-xt-cf20",
+    "brand": "ColorFabb",
+    "materialType": "PETG-CF",
+    "minNozzleTempC": 245,
+    "maxNozzleTempC": 265,
+    "minBedTempC": 70,
+    "maxBedTempC": 80,
+    "volumetricFlowLimitMm3s": 12,
+    "isAbrasive": true,
+    "isHygroscopic": true,
+    "requiresEnclosure": false
+  },
+  "deterministicMath": {
+    "recommendedNozzleTempC": 255,
+    "recommendedBedTempC": 75,
+    "effectiveVolumetricFlowMm3s": 12,
+    "calculatedMaxPrintSpeedMmS": 143,
+    "requiresHardenedNozzleUpgrade": true,
+    "requiresFilamentDryer": true,
+    "enclosureWarning": false
+  },
+  "generatedAt": "2026-12-16T17:50:28.443Z",
+  "compatibilityVerdict": "Requires Upgrade",
+  "heroSummary": "The Prusa XL handles ColorFabb XT-CF20 reliably up to a safe max print speed of 143 mm/s (constrained by a 12 mm³/s volumetric flow limit), but requires a hardened steel or tungsten carbide nozzle upgrade due to high carbon fiber abrasiveness. Operating without an enclosure is fully viable given the low shrinkage of this PETG-based composite on the segmented bed.",
+  "retractionDistanceMm": 0.8,
+  "retractionSpeedMmS": 35,
+  "coolingFanMinPct": 20,
+  "coolingFanMaxPct": 50,
+  "firstLayerSpeedMmS": 30,
+  "bedSurfaceRecommendation": "Textured or Satin Powder-Coated PEI Sheet with thin layer of PVA glue stick or Magigoo",
+  "slicerTweaks": [
+    "Cap 'Max volumetric speed' at exactly 12.0 mm³/s under Filament Settings > Advanced to prevent underextrusion at high toolhead velocities.",
+    "Set 'Nozzle temperature' to 255°C for all layers and increase thermal offset by +5°C if switching to a hardened steel nozzle to counteract lower thermal conductivity.",
+    "Enable 'Wipe while retracting' (2 mm) and set 'Z hop when retracting' to 0.2 mm (Spiral or Normal) to mitigate abrasive nozzle stringing and surface scarring.",
+    "Tune Pressure Advance to 0.038 s in Filament Overrides, performing a direct drive line calibration specifically for this fiber-filled formulation."
+  ],
+  "troubleshootingMatrix": [
+    {
+      "issue": "Severe stringing and rough fuzzy surface finish",
+      "rootCause": "XT-CF20 is hygroscopic and absorbed atmospheric moisture, combined with excessive retraction speeds breaking internal carbon fibers.",
+      "exactFix": "Dry the spool at 65°C for 6 to 8 hours in a filament dryer; lower retraction speed to 35 mm/s and cap maximum fan cooling to 50%."
+    },
+    {
+      "issue": "Intermittent nozzle clogging and extruder clicking",
+      "rootCause": "Carbon fiber agglomeration in a worn stock 0.4 mm brass nozzle or heat creep inside the Nextruder cold zone.",
+      "exactFix": "Install an authentic Prusa Nextruder Hardened Steel or Nozzle ObXidian (0.4 mm or 0.6 mm) and verify the Nextruder heatsink fan is operating unrestricted."
+    },
+    {
+      "issue": "Excessive bed adhesion or surface tearing of the PEI coating",
+      "rootCause": "XT-CF20 copolyester bonds aggressively to smooth or textured PEI sheets without a sacrificial interface layer.",
+      "exactFix": "Apply a uniform coat of glue stick or Magigoo as a release agent on a textured PEI sheet; keep bed temperature steady at 75°C and allow full cooling to 30°C before part removal."
+    }
+  ],
+  "faq": [
+    {
+      "question": "Can I print ColorFabb XT-CF20 with the stock brass nozzle on the Prusa XL?",
+      "answer": "No. The 20% carbon fiber content is highly abrasive and will rapidly enlarge and erode a standard brass nozzle within a few hundred grams of printing. You must install a hardened steel or Prusa Nextruder ObXidian nozzle."
+    },
+    {
+      "question": "Does the Prusa XL require an enclosure to print ColorFabb XT-CF20?",
+      "answer": "No, an enclosure is not required. XT-CF20 is formulated on an amphora copolyester (PETG base) which exhibits minimal thermal shrinkage and excellent dimensional stability even in open-frame printing environments."
+    },
+    {
+      "question": "Why is the maximum printing speed restricted to 143 mm/s?",
+      "answer": "At standard extrusion parameters (0.4 mm nozzle, 0.42 mm line width, 0.2 mm layer height), the 12 mm³/s maximum volumetric flow rate of XT-CF20 mathematically bottlenecks linear speed to 143 mm/s to prevent extruder slipping and core under-extrusion."
+    },
+    {
+      "question": "Should I use a 0.4 mm or a 0.6 mm nozzle for printing XT-CF20?",
+      "answer": "While a 0.4 mm hardened nozzle works well due to ColorFabb's finely milled carbon fibers, stepping up to a 0.6 mm hardened nozzle further minimizes clogging risk, enhances layer bonding strength, and allows higher volumetric throughput."
+    }
+  ]
+}

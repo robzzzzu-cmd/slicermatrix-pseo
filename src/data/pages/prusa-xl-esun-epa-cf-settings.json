@@ -1,0 +1,88 @@
+{
+  "slug": "prusa-xl-esun-epa-cf-settings",
+  "status": "completed",
+  "printer": {
+    "name": "Prusa XL",
+    "slug": "prusa-xl",
+    "vendor": "Prusa Research",
+    "maxNozzleTempC": 290,
+    "maxBedTempC": 120,
+    "enclosed": false,
+    "extruderType": "Direct Drive",
+    "defaultNozzleMaterial": "Brass",
+    "maxVolumetricFlowBaseline": 24
+  },
+  "filament": {
+    "name": "eSUN ePA-CF",
+    "slug": "esun-epa-cf",
+    "brand": "eSUN",
+    "materialType": "PA-CF",
+    "minNozzleTempC": 265,
+    "maxNozzleTempC": 285,
+    "minBedTempC": 75,
+    "maxBedTempC": 90,
+    "volumetricFlowLimitMm3s": 11,
+    "isAbrasive": true,
+    "isHygroscopic": true,
+    "requiresEnclosure": true
+  },
+  "deterministicMath": {
+    "recommendedNozzleTempC": 275,
+    "recommendedBedTempC": 83,
+    "effectiveVolumetricFlowMm3s": 11,
+    "calculatedMaxPrintSpeedMmS": 131,
+    "requiresHardenedNozzleUpgrade": true,
+    "requiresFilamentDryer": true,
+    "enclosureWarning": true
+  },
+  "generatedAt": "2026-12-16T17:20:31.039Z",
+  "compatibilityVerdict": "Requires Upgrade",
+  "heroSummary": "The Prusa XL can produce exceptionally strong eSUN ePA-CF parts up to 131 mm/s at a maximum volumetric flow rate of 11 mm³/s. However, this setup strictly requires swapping the stock brass nozzle for a hardened steel or ObXidian nozzle and ideally utilizing an enclosure to mitigate warping on larger nylon prints.",
+  "retractionDistanceMm": 0.8,
+  "retractionSpeedMmS": 35,
+  "coolingFanMinPct": 0,
+  "coolingFanMaxPct": 20,
+  "firstLayerSpeedMmS": 30,
+  "bedSurfaceRecommendation": "Textured PEI or Satin Sheet with PVA glue stick or Magigoo PA as a bonding and release agent",
+  "slicerTweaks": [
+    "Cap the Max Volumetric Speed at 11 mm³/s in the filament profile to prevent under-extrusion and layer adhesion loss.",
+    "Enable a 5mm to 8mm outer brim with 0mm Brim-object gap to combat corner lifting on the open-frame bed.",
+    "Set Part Cooling Fan Min to 0% and Max to 20%, keeping the fan off for the first 4 layers to maximize interlayer bond strength.",
+    "Adjust Z-hop type to 'Spiral' or 'Normal' with a 0.2mm lift height to prevent the nozzle from clipping stiff carbon fiber artifacts."
+  ],
+  "troubleshootingMatrix": [
+    {
+      "issue": "Severe nozzle erosion and diameter enlargement leading to irregular extrusion",
+      "rootCause": "Abrasive chopped carbon fibers rapidly degrade the stock Prusa XL brass nozzle within a few hours of printing.",
+      "exactFix": "Install a hardened steel Prusa Nozzle or E3D ObXidian nozzle for the Nextruder hotend prior to running ePA-CF."
+    },
+    {
+      "issue": "Severe warping and edge lifting from the build platform",
+      "rootCause": "Differential thermal contraction of the nylon polymer matrix caused by open-frame drafts and heat loss on the large bed.",
+      "exactFix": "Apply Magigoo PA to the textured sheet, increase bed temperature to 85°C, and use the official Prusa XL Enclosure or draft shield."
+    },
+    {
+      "issue": "Rough outer finish, heavy stringing, and internal bubbling during extrusion",
+      "rootCause": "Extreme moisture absorption in the polyamide base material (hydrolytic degradation during melting).",
+      "exactFix": "Dry the filament spool in an active blast oven/dryer at 75-80°C for 8-12 hours and feed directly from a sealed dry box."
+    }
+  ],
+  "faq": [
+    {
+      "question": "Can I print eSUN ePA-CF using the stock brass nozzle on my Prusa XL?",
+      "answer": "No. Chopped carbon fibers are highly abrasive and will enlarge a brass nozzle aperture within 250-500g of filament. You must install a hardened steel or E3D ObXidian Nextruder nozzle."
+    },
+    {
+      "question": "Is an enclosure strictly necessary for printing ePA-CF on the Prusa XL?",
+      "answer": "For small structural components (under 80mm), an open frame with a draft shield is manageable. For medium-to-large prints, the Prusa XL Enclosure is necessary to prevent severe thermal warping and layer splitting."
+    },
+    {
+      "question": "Why is the volumetric flow limited to 11 mm³/s on the Nextruder?",
+      "answer": "Carbon-loaded nylon has high melt viscosity and poor thermal diffusivity; capping flow at 11 mm³/s guarantees complete polymer core melting and maintains structural layer adhesion."
+    },
+    {
+      "question": "Can I print ePA-CF directly onto a bare smooth PEI sheet?",
+      "answer": "No. Nylon can either tear chunks of PEI coating off smooth sheets upon removal or fail to stick entirely. Use a Textured or Satin powder-coated sheet paired with a dedicated PA adhesive like Magigoo PA."
+    }
+  ]
+}

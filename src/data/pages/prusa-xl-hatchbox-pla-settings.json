@@ -1,0 +1,88 @@
+{
+  "slug": "prusa-xl-hatchbox-pla-settings",
+  "status": "completed",
+  "printer": {
+    "name": "Prusa XL",
+    "slug": "prusa-xl",
+    "vendor": "Prusa Research",
+    "maxNozzleTempC": 290,
+    "maxBedTempC": 120,
+    "enclosed": false,
+    "extruderType": "Direct Drive",
+    "defaultNozzleMaterial": "Brass",
+    "maxVolumetricFlowBaseline": 24
+  },
+  "filament": {
+    "name": "Hatchbox PLA",
+    "slug": "hatchbox-pla",
+    "brand": "Hatchbox",
+    "materialType": "PLA",
+    "minNozzleTempC": 195,
+    "maxNozzleTempC": 215,
+    "minBedTempC": 50,
+    "maxBedTempC": 60,
+    "volumetricFlowLimitMm3s": 19,
+    "isAbrasive": false,
+    "isHygroscopic": false,
+    "requiresEnclosure": false
+  },
+  "deterministicMath": {
+    "recommendedNozzleTempC": 205,
+    "recommendedBedTempC": 55,
+    "effectiveVolumetricFlowMm3s": 19,
+    "calculatedMaxPrintSpeedMmS": 226,
+    "requiresHardenedNozzleUpgrade": false,
+    "requiresFilamentDryer": false,
+    "enclosureWarning": false
+  },
+  "generatedAt": "2026-12-16T17:43:25.486Z",
+  "compatibilityVerdict": "Optimal Match",
+  "heroSummary": "The Prusa XL handles Hatchbox PLA exceptionally well out of the box using its stock brass nozzle and open-frame configuration without requiring an enclosure. It effortlessly sustains high-throughput printing up to 226 mm/s bounded by an optimal volumetric flow limit of 19 mm³/s.",
+  "retractionDistanceMm": 0.8,
+  "retractionSpeedMmS": 35,
+  "coolingFanMinPct": 100,
+  "coolingFanMaxPct": 100,
+  "firstLayerSpeedMmS": 35,
+  "bedSurfaceRecommendation": "Smooth PEI sheet cleaned thoroughly with 99% Isopropyl Alcohol (IPA) without additional adhesives.",
+  "slicerTweaks": [
+    "Set Max Volumetric Speed to 19 mm³/s in the filament profile to cap print speeds safely near 226 mm/s.",
+    "Set Pressure Advance to 0.038 s in OrcaSlicer to prevent corner swelling during high-speed direction changes.",
+    "Configure Part Cooling to 100% starting on layer 2 and set nozzle temperature to 205°C with bed at 55°C.",
+    "Enable Z-hop at 0.2 mm spiral hop to prevent nozzle scraping across large travel paths across the multi-tool bed."
+  ],
+  "troubleshootingMatrix": [
+    {
+      "issue": "Corner lifting or warping on wide footprints",
+      "rootCause": "Drafts across the open bed or finger grease on the smooth PEI surface",
+      "exactFix": "Wash sheet thoroughly with warm water and dish soap, increase bed temp to 60°C for the first layer, and eliminate drafts."
+    },
+    {
+      "issue": "Fine stringing during multi-tool toolhead swaps",
+      "rootCause": "Nozzle oozing during idle tool parked state at 205°C",
+      "exactFix": "Enable idle temperature standby drop by 15°C in multi-material settings and verify retraction distance is set to 0.8 mm."
+    },
+    {
+      "issue": "Under-extrusion on long straight infill lines",
+      "rootCause": "Toolhead attempting to push past the material melt capacity beyond 19 mm³/s",
+      "exactFix": "Clamp Max Volumetric Speed strictly to 19 mm³/s in OrcaSlicer and verify extrusion multiplier is calibrated to 0.98."
+    }
+  ],
+  "faq": [
+    {
+      "question": "Do I need an enclosure to print Hatchbox PLA on the Prusa XL?",
+      "answer": "No, PLA performs best in an open-frame environment where maximum ventilation prevents heat creep and enables rapid part cooling."
+    },
+    {
+      "question": "Is an upgrade to a hardened steel nozzle required for Hatchbox PLA?",
+      "answer": "No, standard Hatchbox PLA is non-abrasive, making the stock brass Nextruder nozzle ideal for superior thermal conductivity."
+    },
+    {
+      "question": "How do I prevent oozing during tool changes on multi-head Prusa XL setups?",
+      "answer": "Utilize a prime tower in OrcaSlicer and configure toolhead idle temperature drops to 175°C to avoid parked nozzle dripping."
+    },
+    {
+      "question": "Which Prusa XL build plate provides the best adhesion for Hatchbox PLA?",
+      "answer": "The Prusa Smooth PEI sheet provides the strongest mechanical adhesion and a mirror-flat bottom finish when cleaned with 99% IPA."
+    }
+  ]
+}

@@ -1,0 +1,88 @@
+{
+  "slug": "prusa-xl-esun-pla-plus-settings",
+  "status": "completed",
+  "printer": {
+    "name": "Prusa XL",
+    "slug": "prusa-xl",
+    "vendor": "Prusa Research",
+    "maxNozzleTempC": 290,
+    "maxBedTempC": 120,
+    "enclosed": false,
+    "extruderType": "Direct Drive",
+    "defaultNozzleMaterial": "Brass",
+    "maxVolumetricFlowBaseline": 24
+  },
+  "filament": {
+    "name": "eSUN PLA+",
+    "slug": "esun-pla-plus",
+    "brand": "eSUN",
+    "materialType": "PLA+",
+    "minNozzleTempC": 205,
+    "maxNozzleTempC": 225,
+    "minBedTempC": 55,
+    "maxBedTempC": 65,
+    "volumetricFlowLimitMm3s": 22,
+    "isAbrasive": false,
+    "isHygroscopic": false,
+    "requiresEnclosure": false
+  },
+  "deterministicMath": {
+    "recommendedNozzleTempC": 215,
+    "recommendedBedTempC": 60,
+    "effectiveVolumetricFlowMm3s": 22,
+    "calculatedMaxPrintSpeedMmS": 262,
+    "requiresHardenedNozzleUpgrade": false,
+    "requiresFilamentDryer": false,
+    "enclosureWarning": false
+  },
+  "generatedAt": "2026-12-16T16:54:58.235Z",
+  "compatibilityVerdict": "Optimal Match",
+  "heroSummary": "The Prusa XL handles eSUN PLA+ exceptionally well out of the box with its Nextruder direct drive system, achieving reliable printing speeds up to 262 mm/s at a 22 mm³/s volumetric flow limit. No hardened nozzle or enclosed chamber is required, making this an ideal high-speed match for standard open-air production.",
+  "retractionDistanceMm": 0.8,
+  "retractionSpeedMmS": 35,
+  "coolingFanMinPct": 80,
+  "coolingFanMaxPct": 100,
+  "firstLayerSpeedMmS": 35,
+  "bedSurfaceRecommendation": "Smooth PEI Sheet cleaned with 99% Isopropyl Alcohol (no adhesive needed)",
+  "slicerTweaks": [
+    "Set Max Volumetric Speed to 22 mm³/s in OrcaSlicer filament settings to ensure the Nextruder does not outrun melt capacity.",
+    "Enable Pressure Advance with an initial baseline value of 0.038 s for crisp corners with eSUN PLA+ on the Nextruder direct drive.",
+    "Configure Z-hop to 0.2 mm with Spiral Lift enabled to prevent nozzle collisions during rapid multi-toolhead or broad bed movements.",
+    "Set auxiliary cooling fan speed curve to start at layer 2 with 80% min and 100% max cooling for fine overhang bridging performance."
+  ],
+  "troubleshootingMatrix": [
+    {
+      "issue": "Stringing and light whisker formation during travel moves",
+      "rootCause": "PLA+ modifiers reduce melt viscosity, leading to minor oozing during open-air toolhead travels if retraction or travel speeds are too low.",
+      "exactFix": "Increase travel speed to 300 mm/s or higher and raise retraction distance from 0.8 mm to 1.0 mm at 40 mm/s in OrcaSlicer Extruder settings."
+    },
+    {
+      "issue": "Corner lifting or warping on large prints",
+      "rootCause": "Drafts from the open-frame design cooling wide footprint bottom layers unevenly against the modular heated bed tiles.",
+      "exactFix": "Increase initial bed temperature to 65°C, disable part cooling for the first 3 layers, and use a 5 mm outer brim."
+    },
+    {
+      "issue": "Extruder clicking and underextrusion during rapid infill passes",
+      "rootCause": "Volumetric flow threshold exceeded beyond the melt rate of the brass nozzle at high print speeds.",
+      "exactFix": "Cap the maximum volumetric speed strictly at 22 mm³/s and increase nozzle printing temperature from 215°C to 220°C."
+    }
+  ],
+  "faq": [
+    {
+      "question": "Does eSUN PLA+ require an enclosure when printed on the Prusa XL?",
+      "answer": "No, eSUN PLA+ does not require an enclosure and prints best in an open-frame environment where adequate ambient cooling prevents heat creep."
+    },
+    {
+      "question": "Can I use the stock brass nozzle on the Prusa XL for eSUN PLA+?",
+      "answer": "Yes, eSUN PLA+ is a non-abrasive material, so the stock Nextruder brass nozzle delivers optimal thermal transfer with no premature wear."
+    },
+    {
+      "question": "What is the maximum realistic print speed for eSUN PLA+ on the Prusa XL?",
+      "answer": "At a standard 0.2mm layer height and 0.42mm extrusion width, the filament tops out at 262 mm/s based on the 22 mm³/s volumetric flow ceiling."
+    },
+    {
+      "question": "Which build plate sheet is best for printing eSUN PLA+ on the Prusa XL?",
+      "answer": "The Smooth PEI Sheet provides ideal adhesion and release characteristics for PLA+ without needing glue stick or specialized release agents."
+    }
+  ]
+}

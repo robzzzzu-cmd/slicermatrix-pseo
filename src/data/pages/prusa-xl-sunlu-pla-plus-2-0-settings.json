@@ -1,0 +1,88 @@
+{
+  "slug": "prusa-xl-sunlu-pla-plus-2-0-settings",
+  "status": "completed",
+  "printer": {
+    "name": "Prusa XL",
+    "slug": "prusa-xl",
+    "vendor": "Prusa Research",
+    "maxNozzleTempC": 290,
+    "maxBedTempC": 120,
+    "enclosed": false,
+    "extruderType": "Direct Drive",
+    "defaultNozzleMaterial": "Brass",
+    "maxVolumetricFlowBaseline": 24
+  },
+  "filament": {
+    "name": "Sunlu PLA+ 2.0",
+    "slug": "sunlu-pla-plus-2-0",
+    "brand": "Sunlu",
+    "materialType": "PLA+",
+    "minNozzleTempC": 205,
+    "maxNozzleTempC": 230,
+    "minBedTempC": 55,
+    "maxBedTempC": 65,
+    "volumetricFlowLimitMm3s": 24,
+    "isAbrasive": false,
+    "isHygroscopic": false,
+    "requiresEnclosure": false
+  },
+  "deterministicMath": {
+    "recommendedNozzleTempC": 218,
+    "recommendedBedTempC": 60,
+    "effectiveVolumetricFlowMm3s": 24,
+    "calculatedMaxPrintSpeedMmS": 286,
+    "requiresHardenedNozzleUpgrade": false,
+    "requiresFilamentDryer": false,
+    "enclosureWarning": false
+  },
+  "generatedAt": "2026-12-16T17:34:32.047Z",
+  "compatibilityVerdict": "Optimal Match",
+  "heroSummary": "The Prusa XL handles Sunlu PLA+ 2.0 effortlessly right out of the box on its stock brass nozzle and open-frame architecture. With an effective volumetric flow rate of 24 mm³/s, the machine can comfortably reach print speeds up to 286 mm/s at standard 0.2mm layer heights.",
+  "retractionDistanceMm": 0.8,
+  "retractionSpeedMmS": 35,
+  "coolingFanMinPct": 80,
+  "coolingFanMaxPct": 100,
+  "firstLayerSpeedMmS": 35,
+  "bedSurfaceRecommendation": "Smooth PEI or Textured PEI Sheet (Clean with 99% IPA, no adhesive required)",
+  "slicerTweaks": [
+    "Set Max Volumetric Speed to 24 mm³/s under Filament Settings > Basic Information to automatically cap movement within melt limits.",
+    "Tune Pressure Advance (Linear Advance) to approximately 0.038 s in OrcaSlicer to prevent bulging corners at high acceleration.",
+    "Set First Layer Temperature to 220°C with bed at 65°C, dropping to 215-218°C and 60°C bed for subsequent layers to optimize adhesion without elephant's foot.",
+    "Enable Wipe While Retracting (0.5 mm) and Retract on Layer Change to minimize oozing and toolhead seam stringing across large multi-tool travel paths."
+  ],
+  "troubleshootingMatrix": [
+    {
+      "issue": "Fine stringing across open toolhead travel spans",
+      "rootCause": "Direct drive retraction length set too low or nozzle temperature slightly above optimal flow threshold.",
+      "exactFix": "Increase retraction distance from 0.8mm to 1.0mm, enable 'Avoid Crossing Wall', and reduce printing temperature by 5°C."
+    },
+    {
+      "issue": "Corner lifting or localized warping on wide-footprint parts",
+      "rootCause": "Draft exposure on the open-frame chassis paired with inadequate first-layer squish or low bed temperature.",
+      "exactFix": "Set bed temperature to 65°C for the entire print, ensure draft protection, and recalibrate the first-layer Z offset using the loadcell homing sequence."
+    },
+    {
+      "issue": "Under-extrusion or rough top surfaces at high traversal speeds",
+      "rootCause": "Exceeding the melt capacity of the hotend beyond the maximum safe volumetric limit of 24 mm³/s.",
+      "exactFix": "Enforce a 24 mm³/s volumetric speed limit in OrcaSlicer and lower top surface speed to 150 mm/s for high cosmetic quality."
+    }
+  ],
+  "faq": [
+    {
+      "question": "Can I print Sunlu PLA+ 2.0 on the Prusa XL without an enclosure?",
+      "answer": "Yes, Sunlu PLA+ 2.0 does not require an enclosure and performs best in an open-frame printer like the stock Prusa XL where active cooling is most effective."
+    },
+    {
+      "question": "Do I need to upgrade to an ObXidian or hardened steel nozzle for Sunlu PLA+ 2.0?",
+      "answer": "No, Sunlu PLA+ 2.0 is non-abrasive and works perfectly with the Prusa XL's stock brass nozzle without causing premature bore wear."
+    },
+    {
+      "question": "What is the maximum safe printing speed for this filament on the Prusa XL?",
+      "answer": "At a standard 0.2mm layer height and 0.42mm extrusion width, the 24 mm³/s maximum flow limit translates to a safe maximum printing speed of 286 mm/s."
+    },
+    {
+      "question": "Does Sunlu PLA+ 2.0 require drying before printing on the Prusa XL?",
+      "answer": "PLA+ has very low hygroscopicity, so routine drying is usually unnecessary unless the spool has been exposed to high humidity ambient conditions for an extended period."
+    }
+  ]
+}

@@ -1,0 +1,88 @@
+{
+  "slug": "prusa-xl-sunlu-asa-settings",
+  "status": "completed",
+  "printer": {
+    "name": "Prusa XL",
+    "slug": "prusa-xl",
+    "vendor": "Prusa Research",
+    "maxNozzleTempC": 290,
+    "maxBedTempC": 120,
+    "enclosed": false,
+    "extruderType": "Direct Drive",
+    "defaultNozzleMaterial": "Brass",
+    "maxVolumetricFlowBaseline": 24
+  },
+  "filament": {
+    "name": "Sunlu ASA",
+    "slug": "sunlu-asa",
+    "brand": "Sunlu",
+    "materialType": "ASA",
+    "minNozzleTempC": 245,
+    "maxNozzleTempC": 265,
+    "minBedTempC": 90,
+    "maxBedTempC": 105,
+    "volumetricFlowLimitMm3s": 17,
+    "isAbrasive": false,
+    "isHygroscopic": true,
+    "requiresEnclosure": true
+  },
+  "deterministicMath": {
+    "recommendedNozzleTempC": 255,
+    "recommendedBedTempC": 98,
+    "effectiveVolumetricFlowMm3s": 17,
+    "calculatedMaxPrintSpeedMmS": 202,
+    "requiresHardenedNozzleUpgrade": false,
+    "requiresFilamentDryer": true,
+    "enclosureWarning": true
+  },
+  "generatedAt": "2026-12-16T17:36:19.528Z",
+  "compatibilityVerdict": "Advanced Setup",
+  "heroSummary": "The Prusa XL reaches a reliable maximum speed of 202 mm/s at its 17 mm³/s volumetric limit with Sunlu ASA, but its open-frame architecture poses a significant warping hazard for large parts. To achieve consistent production results, an official enclosure or draft shield is strongly recommended alongside precise thermal management.",
+  "retractionDistanceMm": 0.8,
+  "retractionSpeedMmS": 35,
+  "coolingFanMinPct": 10,
+  "coolingFanMaxPct": 25,
+  "firstLayerSpeedMmS": 30,
+  "bedSurfaceRecommendation": "Textured PEI Sheet with PVB/PVA glue stick or Dimafix layer to prevent excessive adhesion and surface damage",
+  "slicerTweaks": [
+    "Cap the Max Volumetric Speed at 17 mm³/s in the Sunlu ASA filament profile to prevent under-extrusion at high travel rates.",
+    "Enable a 5mm outer-only brim with a 0.1mm brim-object gap to anchor sharp corners against convective lifting.",
+    "Activate the Draft Shield feature (tall skirt matching model height) to mitigate thermal shock from the open-frame design.",
+    "Set the Part Cooling Fan to remain at 0% for the first 4 layers, ramping to a maximum of 20% only on short layer times under 25 seconds."
+  ],
+  "troubleshootingMatrix": [
+    {
+      "issue": "Corner lifting and severe warping from the bed",
+      "rootCause": "Ambient drafts across the open CoreXY frame causing uneven thermal contraction of the bottom layers.",
+      "exactFix": "Increase bed temperature to 100°C, apply PVA adhesive, and enable a draft shield or enclose the machine."
+    },
+    {
+      "issue": "Interlayer separation and delamination under mechanical stress",
+      "rootCause": "Excessive part cooling fan speed or low nozzle temperature preventing polymer chain diffusion across layer boundaries.",
+      "exactFix": "Raise nozzle temperature to 260°C and limit cooling fan speed to a maximum of 15% across all standard perimeters."
+    },
+    {
+      "issue": "Rough outer walls and micro-voids accompanied by popping noises",
+      "rootCause": "Moisture absorption within the Sunlu ASA filament boiling into steam inside the melt zone.",
+      "exactFix": "Dehydrate the filament spool in an active dryer at 70°C for 6 to 8 hours prior to printing."
+    }
+  ],
+  "faq": [
+    {
+      "question": "Can I print Sunlu ASA on the Prusa XL without an enclosure?",
+      "answer": "Small parts under 50mm print fine with a draft shield, but medium to large models will warp severely due to ambient drafts unless fully enclosed."
+    },
+    {
+      "question": "Do I need to swap out the stock brass nozzle on the Prusa XL for Sunlu ASA?",
+      "answer": "No, standard Sunlu ASA is non-abrasive, so the factory brass nozzle can be used safely without premature wear."
+    },
+    {
+      "question": "Why does ASA require an adhesive on the textured PEI sheet?",
+      "answer": "At 98°C-100°C, ASA can bond excessively to PEI coatings, potentially tearing the surface upon part removal; glue acts as a required release barrier."
+    },
+    {
+      "question": "How do the Prusa XL segmented bed tiles affect ASA printing?",
+      "answer": "Ensure OrcaSlicer or the XL firmware heats adjacent tiles to 95°C-100°C around your part to prevent edge thermal gradients that induce warping."
+    }
+  ]
+}

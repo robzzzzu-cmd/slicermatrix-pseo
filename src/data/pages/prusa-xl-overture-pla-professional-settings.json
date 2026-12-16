@@ -1,0 +1,88 @@
+{
+  "slug": "prusa-xl-overture-pla-professional-settings",
+  "status": "completed",
+  "printer": {
+    "name": "Prusa XL",
+    "slug": "prusa-xl",
+    "vendor": "Prusa Research",
+    "maxNozzleTempC": 290,
+    "maxBedTempC": 120,
+    "enclosed": false,
+    "extruderType": "Direct Drive",
+    "defaultNozzleMaterial": "Brass",
+    "maxVolumetricFlowBaseline": 24
+  },
+  "filament": {
+    "name": "Overture PLA Professional",
+    "slug": "overture-pla-professional",
+    "brand": "Overture",
+    "materialType": "PLA+",
+    "minNozzleTempC": 200,
+    "maxNozzleTempC": 220,
+    "minBedTempC": 50,
+    "maxBedTempC": 65,
+    "volumetricFlowLimitMm3s": 21,
+    "isAbrasive": false,
+    "isHygroscopic": false,
+    "requiresEnclosure": false
+  },
+  "deterministicMath": {
+    "recommendedNozzleTempC": 210,
+    "recommendedBedTempC": 58,
+    "effectiveVolumetricFlowMm3s": 21,
+    "calculatedMaxPrintSpeedMmS": 250,
+    "requiresHardenedNozzleUpgrade": false,
+    "requiresFilamentDryer": false,
+    "enclosureWarning": false
+  },
+  "generatedAt": "2026-12-16T17:24:52.873Z",
+  "compatibilityVerdict": "Optimal Match",
+  "heroSummary": "The Prusa XL handles Overture PLA Professional seamlessly out of the box with its Nextruder direct drive system, achieving reliable print speeds up to 250 mm/s capped at a 21 mm³/s volumetric flow limit. No hardened nozzle upgrade or enclosure is required, allowing pristine dimensional accuracy on the stock brass nozzle in an open-air environment.",
+  "retractionDistanceMm": 0.8,
+  "retractionSpeedMmS": 35,
+  "coolingFanMinPct": 60,
+  "coolingFanMaxPct": 100,
+  "firstLayerSpeedMmS": 35,
+  "bedSurfaceRecommendation": "Smooth PEI Sheet cleaned with 99% Isopropyl Alcohol (no adhesive required)",
+  "slicerTweaks": [
+    "Set Maximum Volumetric Speed to 21 mm³/s in the filament settings to prevent extruder skipping at high printing speeds.",
+    "Configure Retraction Length to 0.8 mm at 35 mm/s with 1.0 mm wiping distance to eliminate stringing on the Nextruder assembly.",
+    "Tune Pressure Advance to 0.038 s in OrcaSlicer to ensure sharp, clean 90-degree corners at 250 mm/s.",
+    "Set First Layer Bed Temperature to 60°C and Subsequent Layers to 58°C, disabling part cooling fan for the initial 2 layers."
+  ],
+  "troubleshootingMatrix": [
+    {
+      "issue": "Corner lifting and warping on large footprint prints",
+      "rootCause": "Localized drafts on the open-frame bed combined with inadequate initial PEI sheet surface degreasing.",
+      "exactFix": "Wash the PEI sheet with warm water and dish soap, increase bed temperature to 62°C, and add a 5mm outer brim in OrcaSlicer."
+    },
+    {
+      "issue": "Fine wispy stringing during non-print travel moves across multi-tool heads",
+      "rootCause": "Nozzle temperature slightly too high for PLA Professional combined with inadequate travel acceleration.",
+      "exactFix": "Reduce nozzle temperature from 210°C to 205°C and increase OrcaSlicer travel speed to 400 mm/s with Z-hop set to 0.2 mm Normal."
+    },
+    {
+      "issue": "Matte finish striping or under-extrusion during high-speed outer perimeter moves",
+      "rootCause": "Exceeding the melt capacity of the hotend beyond 21 mm³/s on sustained fast toolpaths.",
+      "exactFix": "Enforce Outer Wall Speed to 150 mm/s in OrcaSlicer while maintaining inner perimeters at 250 mm/s."
+    }
+  ],
+  "faq": [
+    {
+      "question": "Can I print Overture PLA Professional on the Prusa XL without an enclosure?",
+      "answer": "Yes, Overture PLA Professional performs best in an open-frame printer like the stock Prusa XL because it requires high ambient convective cooling to prevent heat creep and curling."
+    },
+    {
+      "question": "Do I need to upgrade to an ObXidian or hardened steel nozzle for this filament?",
+      "answer": "No, Overture PLA Professional is a non-abrasive modified PLA, meaning the stock brass Nextruder nozzle will experience zero premature wear."
+    },
+    {
+      "question": "What is the true maximum printing speed I can achieve on the Prusa XL with this profile?",
+      "answer": "Using a standard 0.4mm nozzle at 0.2mm layer height and 0.42mm line width, you can safely hit 250 mm/s before hitting the 21 mm³/s maximum volumetric flow threshold."
+    },
+    {
+      "question": "Should I use the Textured PEI or Smooth PEI sheet for Overture PLA+?",
+      "answer": "The Smooth PEI sheet is ideal for maximum first-layer adhesion with PLA Professional, though the Satin or Textured sheets work reliably if clean and heated to 60°C."
+    }
+  ]
+}
