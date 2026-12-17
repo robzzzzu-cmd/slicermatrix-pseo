@@ -1,0 +1,88 @@
+{
+  "slug": "qidi-plus-4-bambu-petg-cf-settings",
+  "status": "completed",
+  "printer": {
+    "name": "Qidi Plus 4",
+    "slug": "qidi-plus-4",
+    "vendor": "Qidi Tech",
+    "maxNozzleTempC": 370,
+    "maxBedTempC": 120,
+    "enclosed": true,
+    "extruderType": "Direct Drive",
+    "defaultNozzleMaterial": "Hardened Steel",
+    "maxVolumetricFlowBaseline": 30
+  },
+  "filament": {
+    "name": "Bambu PETG-CF",
+    "slug": "bambu-petg-cf",
+    "brand": "Bambu Lab",
+    "materialType": "PETG-CF",
+    "minNozzleTempC": 240,
+    "maxNozzleTempC": 270,
+    "minBedTempC": 65,
+    "maxBedTempC": 80,
+    "volumetricFlowLimitMm3s": 15,
+    "isAbrasive": true,
+    "isHygroscopic": true,
+    "requiresEnclosure": false
+  },
+  "deterministicMath": {
+    "recommendedNozzleTempC": 255,
+    "recommendedBedTempC": 73,
+    "effectiveVolumetricFlowMm3s": 15,
+    "calculatedMaxPrintSpeedMmS": 179,
+    "requiresHardenedNozzleUpgrade": false,
+    "requiresFilamentDryer": true,
+    "enclosureWarning": false
+  },
+  "generatedAt": "2026-12-17T13:41:39.010Z",
+  "compatibilityVerdict": "Optimal Match",
+  "heroSummary": "The Qidi Plus 4 handles Bambu PETG-CF straight out of the box thanks to its factory hardened steel nozzle and high-temperature direct drive extruder. Operating with a calibrated volumetric flow rate of 15 mm³/s, the machine safely sustains print speeds up to 179 mm/s while delivering exceptional composite part rigidity.",
+  "retractionDistanceMm": 0.6,
+  "retractionSpeedMmS": 35,
+  "coolingFanMinPct": 20,
+  "coolingFanMaxPct": 50,
+  "firstLayerSpeedMmS": 35,
+  "bedSurfaceRecommendation": "Textured PEI Plate with a thin layer of PVP glue stick or liquid glue as a release agent",
+  "slicerTweaks": [
+    "Set Max Volumetric Speed to 15 mm³/s under Filament Settings > Basic Information to prevent under-extrusion at high velocities.",
+    "Turn off active chamber heating (set chamber target to 0°C) and crack the top lid 10-20mm to prevent heat creep in the direct drive toolhead.",
+    "Enable 'Wipe while retracting' with a 2mm wipe distance and set Seam Gap to 10% to suppress carbon fiber oozing.",
+    "Tune Pressure Advance to 0.034s using OrcaSlicer's PA line calibration to achieve sharp, unswollen corners."
+  ],
+  "troubleshootingMatrix": [
+    {
+      "issue": "Extruder clicking and mid-print heat creep clogging",
+      "rootCause": "Enclosed chamber heat accumulation softens the PETG filament above the heat break before entering the meltzone.",
+      "exactFix": "Disable the chamber heater, vent the top enclosure cover, and ensure the hotend heatsink cooling fan runs at 100%."
+    },
+    {
+      "issue": "Build plate surface damage or sheet coating tear-out upon part release",
+      "rootCause": "PETG creates an overly aggressive polymer bond directly to PEI when heated above 70°C.",
+      "exactFix": "Apply a uniform layer of glue stick or liquid release agent across the textured PEI plate, and allow the bed to cool below 35°C before removing the print."
+    },
+    {
+      "issue": "Interlayer delamination and weak mechanical tensile strength",
+      "rootCause": "Part cooling fan running too high or hotend temperature too low, preventing proper polymer chain fusion around carbon fibers.",
+      "exactFix": "Raise hotend temperature to 260°C, restrict maximum fan speed to 40%, and lower layer print speed on thin wall geometries."
+    }
+  ],
+  "faq": [
+    {
+      "question": "Do I need to upgrade the nozzle on the Qidi Plus 4 to print Bambu PETG-CF?",
+      "answer": "No. The Qidi Plus 4 comes standard with a hardened steel nozzle and hardened extruder gears, which resist the abrasive wear of carbon fiber fillers."
+    },
+    {
+      "question": "Does Bambu PETG-CF require active filament drying before printing?",
+      "answer": "Yes. PETG-CF is highly hygroscopic; wet filament causes stringing, foaming, and poor strength. Dry it at 65°C for 6 to 8 hours prior to printing."
+    },
+    {
+      "question": "Should I activate the internal chamber heater for PETG-CF?",
+      "answer": "No. Active chamber heating should remain off for PETG-CF. PETG has a lower glass transition temperature (around 75°C) than engineering polymers like PA or PC, making it prone to heat creep clogging if the ambient chamber exceeds 45°C."
+    },
+    {
+      "question": "Can I use a 0.2mm nozzle for Bambu PETG-CF on this printer?",
+      "answer": "No. The embedded carbon fiber micro-strands will frequently clog 0.2mm nozzles. A 0.4mm nozzle is the minimum recommended size, while a 0.6mm nozzle provides the highest reliability for structural prints."
+    }
+  ]
+}

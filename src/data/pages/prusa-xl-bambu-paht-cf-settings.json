@@ -1,0 +1,88 @@
+{
+  "slug": "prusa-xl-bambu-paht-cf-settings",
+  "status": "completed",
+  "printer": {
+    "name": "Prusa XL",
+    "slug": "prusa-xl",
+    "vendor": "Prusa Research",
+    "maxNozzleTempC": 290,
+    "maxBedTempC": 120,
+    "enclosed": false,
+    "extruderType": "Direct Drive",
+    "defaultNozzleMaterial": "Brass",
+    "maxVolumetricFlowBaseline": 24
+  },
+  "filament": {
+    "name": "Bambu PAHT-CF",
+    "slug": "bambu-paht-cf",
+    "brand": "Bambu Lab",
+    "materialType": "PAHT-CF",
+    "minNozzleTempC": 275,
+    "maxNozzleTempC": 295,
+    "minBedTempC": 90,
+    "maxBedTempC": 105,
+    "volumetricFlowLimitMm3s": 11,
+    "isAbrasive": true,
+    "isHygroscopic": true,
+    "requiresEnclosure": true
+  },
+  "deterministicMath": {
+    "recommendedNozzleTempC": 285,
+    "recommendedBedTempC": 98,
+    "effectiveVolumetricFlowMm3s": 11,
+    "calculatedMaxPrintSpeedMmS": 131,
+    "requiresHardenedNozzleUpgrade": true,
+    "requiresFilamentDryer": true,
+    "enclosureWarning": true
+  },
+  "generatedAt": "2026-12-17T12:42:54.866Z",
+  "compatibilityVerdict": "Requires Upgrade",
+  "heroSummary": "The Prusa XL can produce exceptional PAHT-CF components at speeds up to 131 mm/s constrained by an 11 mm³/s volumetric limit, but it mandates an immediate swap to a hardened steel or ObXidian nozzle to prevent rapid bore erosion. Additionally, an enclosure or draft shield is critical on the open-frame XL to mitigate warp and inter-layer separation across its expansive bed.",
+  "retractionDistanceMm": 0.8,
+  "retractionSpeedMmS": 35,
+  "coolingFanMinPct": 0,
+  "coolingFanMaxPct": 20,
+  "firstLayerSpeedMmS": 30,
+  "bedSurfaceRecommendation": "Prusa Satin or Textured PEI Sheet with Magigoo PA or PVA glue stick barrier layer",
+  "slicerTweaks": [
+    "Set Maximum Volumetric Speed to 11 mm³/s in OrcaSlicer filament settings to prevent under-extrusion at high travel rates.",
+    "Configure Fan Speed threshold: 0% baseline part cooling, ramping to a maximum of 20% exclusively for overhangs below 25 seconds layer time.",
+    "Enable a 5mm outer brim with zero brim-object gap and set First Layer Height to 0.25mm to counteract corner lifting on the large bed.",
+    "Activate 'Avoid Crossing Perimeters' and set Z-hop type to 'Spiral' or 'Auto' at 0.4mm to prevent the nozzle from knocking against carbon fiber ridges."
+  ],
+  "troubleshootingMatrix": [
+    {
+      "issue": "Severe nozzle wear and inconsistent extrusion diameter",
+      "rootCause": "Carbon fibers in Bambu PAHT-CF are extremely abrasive and bore out the factory brass Prusa Nextruder nozzle within a few hundred grams.",
+      "exactFix": "Install an ObXidian hardened steel Nextruder nozzle (0.4mm or 0.6mm) and recalibrate nozzle offset."
+    },
+    {
+      "issue": "Edge warping and bed detachment during mid-print",
+      "rootCause": "The open-frame chassis of the Prusa XL permits ambient air drafts that cool high-shrinkage polyamide too quickly, overcoming bed adhesion.",
+      "exactFix": "Apply Magigoo PA on a warm 98°C Satin/Textured sheet, install the official Prusa XL Enclosure or draft shield, and disable part cooling fans."
+    },
+    {
+      "issue": "Fuzzy surface finish, popping sounds, and stringing",
+      "rootCause": "Polyamide matrix absorbed atmospheric moisture rapidly, vaporizing inside the 285°C melt zone.",
+      "exactFix": "Dehydrate spool in a dedicated filament dryer at 80°C for at least 8 to 12 hours before printing, and print directly from an active drybox."
+    }
+  ],
+  "faq": [
+    {
+      "question": "Can I safely print Bambu PAHT-CF with the stock Prusa XL brass nozzle?",
+      "answer": "No. The carbon fiber fill will aggressively abrade standard brass nozzles within hours, destroying dimensional tolerance; upgrade to an ObXidian or hardened steel nozzle first."
+    },
+    {
+      "question": "Is an enclosure strictly necessary for printing PAHT-CF on the Prusa XL?",
+      "answer": "While small functional components may succeed in a warm room, mid-to-large prints will suffer corner lifting or layer delamination without an enclosure due to ambient drafts across the expansive 360x360mm bed."
+    },
+    {
+      "question": "Why is the maximum speed capped at 131 mm/s?",
+      "answer": "Given standard 0.4mm nozzle geometry (0.2mm layer height and 0.42mm line width), the 11 mm³/s volumetric melt throughput limit of Bambu PAHT-CF caps physical print speed at 131 mm/s."
+    },
+    {
+      "question": "What bed preparation ensures proper release without damaging the PEI sheet?",
+      "answer": "Always apply a thin layer of PVA glue stick or specialized Magigoo PA on a Textured or Satin sheet; PAHT-CF bonds excessively hard to bare PEI and can rip the coating upon removal."
+    }
+  ]
+}

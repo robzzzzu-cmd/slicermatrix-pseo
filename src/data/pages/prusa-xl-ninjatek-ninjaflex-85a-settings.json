@@ -1,0 +1,88 @@
+{
+  "slug": "prusa-xl-ninjatek-ninjaflex-85a-settings",
+  "status": "completed",
+  "printer": {
+    "name": "Prusa XL",
+    "slug": "prusa-xl",
+    "vendor": "Prusa Research",
+    "maxNozzleTempC": 290,
+    "maxBedTempC": 120,
+    "enclosed": false,
+    "extruderType": "Direct Drive",
+    "defaultNozzleMaterial": "Brass",
+    "maxVolumetricFlowBaseline": 24
+  },
+  "filament": {
+    "name": "NinjaTek NinjaFlex 85A",
+    "slug": "ninjatek-ninjaflex-85a",
+    "brand": "NinjaTek",
+    "materialType": "TPU 85A",
+    "minNozzleTempC": 225,
+    "maxNozzleTempC": 240,
+    "minBedTempC": 40,
+    "maxBedTempC": 55,
+    "volumetricFlowLimitMm3s": 2.8,
+    "isAbrasive": false,
+    "isHygroscopic": true,
+    "requiresEnclosure": false
+  },
+  "deterministicMath": {
+    "recommendedNozzleTempC": 233,
+    "recommendedBedTempC": 48,
+    "effectiveVolumetricFlowMm3s": 2.8,
+    "calculatedMaxPrintSpeedMmS": 33,
+    "requiresHardenedNozzleUpgrade": false,
+    "requiresFilamentDryer": true,
+    "enclosureWarning": false
+  },
+  "generatedAt": "2026-12-17T13:08:11.962Z",
+  "compatibilityVerdict": "Optimal Match",
+  "heroSummary": "The Prusa XL handles NinjaTek NinjaFlex 85A exceptionally well using its direct-drive Nextruder, reaching reliable prints at a safe maximum speed of 33 mm/s governed by a 2.8 mm³/s volumetric flow limit. No hardened nozzle or enclosure upgrades are required, though strict filament drying and bed release agents are necessary for success.",
+  "retractionDistanceMm": 0.8,
+  "retractionSpeedMmS": 25,
+  "coolingFanMinPct": 30,
+  "coolingFanMaxPct": 70,
+  "firstLayerSpeedMmS": 20,
+  "bedSurfaceRecommendation": "Textured PEI Plate with a PVA glue stick release agent",
+  "slicerTweaks": [
+    "Set Maximum Volumetric Speed strictly to 2.8 mm³/s in the filament profile to prevent filament wrapping around the Nextruder drive gears.",
+    "Configure Retraction Length to 0.8 mm and Retraction Speed to 25 mm/s while disabling retraction wipe to prevent stretching the elastic 85A strand.",
+    "Enable Avoid Crossing Walls with max detour length set to 0 to keep nozzle travels over infill and minimize visible travel stringing.",
+    "Reduce Nextruder drive gear tension by loosening the idler spring screw so the soft elastomer is not flattened before entering the heatbreak."
+  ],
+  "troubleshootingMatrix": [
+    {
+      "issue": "Filament wrapping around Nextruder drive gears",
+      "rootCause": "Excessive drive gear idler tension or backpressure from printing beyond the 2.8 mm³/s volumetric limit",
+      "exactFix": "Loosen the Nextruder idler tension screw until it lightly grips the filament and clamp OrcaSlicer max print speed to 33 mm/s."
+    },
+    {
+      "issue": "Aggressive stringing, oozing, and surface popping",
+      "rootCause": "High moisture content in the hygroscopic TPU causing steam expansion in the melt zone",
+      "exactFix": "Dry the filament spool in a forced-air active dryer at 65°C for 6 to 8 hours prior to printing directly from a dry box."
+    },
+    {
+      "issue": "Build plate damage or TPU tearing upon part removal",
+      "rootCause": "Excessive molecular adhesion between the molten TPU and bare PEI surfaces",
+      "exactFix": "Apply an even barrier coat of PVA glue stick or window cleaner to the textured sheet before heating the bed to 48°C."
+    }
+  ],
+  "faq": [
+    {
+      "question": "Can the Prusa XL multi-toolhead system switch NinjaFlex 85A between tools?",
+      "answer": "Yes, the direct drive Nextruder handles tool changes reliably, provided the park and unpark retraction speeds are lowered to 20 mm/s."
+    },
+    {
+      "question": "Does NinjaFlex 85A require an enclosed chamber on the Prusa XL?",
+      "answer": "No, NinjaTek NinjaFlex 85A has negligible thermal shrinkage and prints cleanly in open-air conditions without warping."
+    },
+    {
+      "question": "Why is print speed restricted to 33 mm/s?",
+      "answer": "The low Shore hardness of 85A flexes under pressure, limiting volumetric throughput to 2.8 mm³/s to avoid buckling inside the extruder."
+    },
+    {
+      "question": "Is a hardened steel nozzle required for this filament?",
+      "answer": "No, NinjaFlex 85A is completely non-abrasive, making the stock brass Nextruder nozzle fully compatible and thermally optimal."
+    }
+  ]
+}

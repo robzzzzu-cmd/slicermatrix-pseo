@@ -1,0 +1,88 @@
+{
+  "slug": "qidi-plus-4-polymaker-polylite-petg-settings",
+  "status": "completed",
+  "printer": {
+    "name": "Qidi Plus 4",
+    "slug": "qidi-plus-4",
+    "vendor": "Qidi Tech",
+    "maxNozzleTempC": 370,
+    "maxBedTempC": 120,
+    "enclosed": true,
+    "extruderType": "Direct Drive",
+    "defaultNozzleMaterial": "Hardened Steel",
+    "maxVolumetricFlowBaseline": 30
+  },
+  "filament": {
+    "name": "Polymaker PolyLite PETG",
+    "slug": "polymaker-polylite-petg",
+    "brand": "Polymaker",
+    "materialType": "PETG",
+    "minNozzleTempC": 230,
+    "maxNozzleTempC": 250,
+    "minBedTempC": 70,
+    "maxBedTempC": 80,
+    "volumetricFlowLimitMm3s": 14,
+    "isAbrasive": false,
+    "isHygroscopic": true,
+    "requiresEnclosure": false
+  },
+  "deterministicMath": {
+    "recommendedNozzleTempC": 240,
+    "recommendedBedTempC": 75,
+    "effectiveVolumetricFlowMm3s": 14,
+    "calculatedMaxPrintSpeedMmS": 167,
+    "requiresHardenedNozzleUpgrade": false,
+    "requiresFilamentDryer": true,
+    "enclosureWarning": false
+  },
+  "generatedAt": "2026-12-17T13:10:51.816Z",
+  "compatibilityVerdict": "Optimal Match",
+  "heroSummary": "The Qidi Plus 4 prints Polymaker PolyLite PETG flawlessly out of the box with its direct-drive extruder and stock hardened steel nozzle, capping safe speeds at 167 mm/s based on a 14 mm³/s volumetric flow limit. While the printer is fully enclosed, active chamber heating should remain off and the top lid propped open to avoid heat creep during extended PETG jobs.",
+  "retractionDistanceMm": 0.8,
+  "retractionSpeedMmS": 35,
+  "coolingFanMinPct": 30,
+  "coolingFanMaxPct": 60,
+  "firstLayerSpeedMmS": 30,
+  "bedSurfaceRecommendation": "Textured PEI Plate + Glue Stick (applied as a release agent to prevent PEI tear-out)",
+  "slicerTweaks": [
+    "Cap 'Max volumetric speed' at exactly 14 mm³/s in OrcaSlicer Filament settings to avoid extruder skipping at high speeds.",
+    "Set active chamber target temperature to 0°C and uncheck chamber heating in the Machine/Filament profile to prevent softening PETG in the cold zone.",
+    "Enable 'Wipe while retracting' with a 2 mm wipe distance and 0.2 mm Z-hop on retraction to minimize PETG stringing and nozzle whisker accumulation.",
+    "Calibrate Pressure Advance to approximately 0.038 using OrcaSlicer PA line or pattern method to eliminate corner bulging at 167 mm/s."
+  ],
+  "troubleshootingMatrix": [
+    {
+      "issue": "Severe stringing and fine cobwebbing across travel paths",
+      "rootCause": "PolyLite PETG absorbs atmospheric moisture rapidly, reducing melt viscosity and causing persistent oozing during non-print moves.",
+      "exactFix": "Dry the filament in a dedicated dryer at 65°C for 6 to 8 hours before printing, and increase OrcaSlicer retraction distance to 0.8 mm with travel speed set to 350 mm/s."
+    },
+    {
+      "issue": "PEI coating delamination or chunks tearing out upon part removal",
+      "rootCause": "PETG has excessive chemical affinity for clean PEI, causing molecular fusion when printed directly onto a hot, unconditioned bed.",
+      "exactFix": "Apply a uniform thin layer of PVA glue stick or specialized liquid bed adhesive to the textured PEI sheet to serve as a sacrificial release interface."
+    },
+    {
+      "issue": "Extruder clicking and under-extrusion 20-30 minutes into print",
+      "rootCause": "Heat creep occurs due to elevated chamber ambient temps exceeding PETG's low glass transition temperature (~75°C) within the closed Qidi Plus 4 enclosure.",
+      "exactFix": "Turn off the active chamber heater, open the top cover or front door during printing, and ensure the cold-end heatsink cooling fan operates at 100%."
+    }
+  ],
+  "faq": [
+    {
+      "question": "Should I activate the Qidi Plus 4 chamber heater when printing Polymaker PolyLite PETG?",
+      "answer": "No. The active chamber heater should remain off because PETG softens at relatively low temperatures (~75°C), and heated ambient air will induce heat creep and extruder clogs."
+    },
+    {
+      "question": "Why is glue stick required on a textured PEI plate for PETG?",
+      "answer": "Glue stick acts as a release agent rather than an adhesion promoter; PETG adheres so aggressively to bare PEI that cooling can permanently bond and tear away the PEI coating."
+    },
+    {
+      "question": "What is the maximum achievable print speed for this setup?",
+      "answer": "Based on PolyLite PETG's 14 mm³/s volumetric flow limit using a 0.4 mm nozzle and standard 0.2 mm layer height with a 0.42 mm line width, the maximum reliable print speed is 167 mm/s."
+    },
+    {
+      "question": "What part cooling fan settings give the best balance of layer adhesion and detail?",
+      "answer": "Set the part cooling fan to a minimum of 30% for general layer strength, ramping up to 60% for overhangs and bridging, keeping cooling modest to preserve layer-to-layer weld integrity."
+    }
+  ]
+}

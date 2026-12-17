@@ -1,0 +1,88 @@
+{
+  "slug": "prusa-xl-overture-rock-pla-settings",
+  "status": "completed",
+  "printer": {
+    "name": "Prusa XL",
+    "slug": "prusa-xl",
+    "vendor": "Prusa Research",
+    "maxNozzleTempC": 290,
+    "maxBedTempC": 120,
+    "enclosed": false,
+    "extruderType": "Direct Drive",
+    "defaultNozzleMaterial": "Brass",
+    "maxVolumetricFlowBaseline": 24
+  },
+  "filament": {
+    "name": "Overture Rock PLA",
+    "slug": "overture-rock-pla",
+    "brand": "Overture",
+    "materialType": "Matte PLA",
+    "minNozzleTempC": 195,
+    "maxNozzleTempC": 220,
+    "minBedTempC": 50,
+    "maxBedTempC": 60,
+    "volumetricFlowLimitMm3s": 16,
+    "isAbrasive": true,
+    "isHygroscopic": false,
+    "requiresEnclosure": false
+  },
+  "deterministicMath": {
+    "recommendedNozzleTempC": 208,
+    "recommendedBedTempC": 55,
+    "effectiveVolumetricFlowMm3s": 16,
+    "calculatedMaxPrintSpeedMmS": 190,
+    "requiresHardenedNozzleUpgrade": true,
+    "requiresFilamentDryer": false,
+    "enclosureWarning": false
+  },
+  "generatedAt": "2026-12-17T12:45:57.060Z",
+  "compatibilityVerdict": "Requires Upgrade",
+  "heroSummary": "The Prusa XL handles Overture Rock PLA up to a calculated safe speed of 190 mm/s based on its 16 mm³/s maximum volumetric flow rate. However, because the mineral particles in this matte rock filament are abrasive, you must upgrade the stock brass nozzle to a hardened steel or Prusa Nozzle ObXidian before printing.",
+  "retractionDistanceMm": 0.8,
+  "retractionSpeedMmS": 35,
+  "coolingFanMinPct": 80,
+  "coolingFanMaxPct": 100,
+  "firstLayerSpeedMmS": 30,
+  "bedSurfaceRecommendation": "Textured or Satin PEI Plate cleaned with 99% IPA (no adhesive required)",
+  "slicerTweaks": [
+    "Set Maximum Volumetric Speed to 16 mm³/s under the Filament Profile > Advanced tab to prevent under-extrusion at high CoreXY print speeds.",
+    "Configure Retraction Length to 0.8 mm and Retraction Speed to 35 mm/s to match the Prusa Nextruder direct drive geometry and prevent stringing with mineral-filled PLA.",
+    "Enable Wipe While Retracting with a 1.5 mm distance to prevent nozzle oozing and surface pockmarks on the matte exterior walls.",
+    "Set Part Cooling Fan to 80% minimum and 100% maximum with a 1-layer threshold to maintain sharp detail and rapid layer freeze on fine overhangs."
+  ],
+  "troubleshootingMatrix": [
+    {
+      "issue": "Extruder clicking and severe under-extrusion mid-print",
+      "rootCause": "Volumetric flow rate exceeding 16 mm³/s or rapid wear/partial clogging of the stock brass nozzle caused by abrasive rock particles.",
+      "exactFix": "Install a hardened steel or ObXidian Nextruder nozzle and verify the Max Volumetric Speed cap is set to 16 mm³/s in OrcaSlicer."
+    },
+    {
+      "issue": "Stringing and rough matte surface scarring during tool-changes",
+      "rootCause": "Over-retraction causing internal air pockets or insufficient retraction speed leaving melted filament on the nozzle tip.",
+      "exactFix": "Set retraction length to exactly 0.8 mm, enable 1.5 mm retraction wipe, and reduce nozzle temperature by 5°C (to 203°C) for non-active parked tools."
+    },
+    {
+      "issue": "Poor first layer adhesion or small corners lifting",
+      "rootCause": "Bed temperature too low or contaminated PEI surface reducing natural PLA tackiness.",
+      "exactFix": "Increase initial bed temperature to 60°C and scrub the PEI sheet with warm dish soap and water followed by 99% isopropyl alcohol."
+    }
+  ],
+  "faq": [
+    {
+      "question": "Can I print Overture Rock PLA with the stock Prusa XL brass nozzle?",
+      "answer": "No. The mineral and composite fillers used to achieve the matte stone finish are abrasive and will rapidly erode a standard brass nozzle, leading to inconsistent extrusion widths within hours."
+    },
+    {
+      "question": "Does the Prusa XL need an enclosure to print this filament?",
+      "answer": "No. Overture Rock PLA is a modified PLA base that prints reliably in open-frame environments without layer separation, cracking, or severe warping issues."
+    },
+    {
+      "question": "Why is my maximum print speed limited to 190 mm/s?",
+      "answer": "With a standard 0.4 mm nozzle extrusion width (0.42 mm) and 0.2 mm layer height, 190 mm/s hits the safe 16 mm³/s maximum volumetric melt capacity of the hotend for this specific compound."
+    },
+    {
+      "question": "What build sheet works best on the Prusa XL for Rock PLA?",
+      "answer": "The Prusa Textured or Satin PEI sheet is ideal. It complements the stone texture of the filament and allows effortless part removal once cooled below 35°C."
+    }
+  ]
+}

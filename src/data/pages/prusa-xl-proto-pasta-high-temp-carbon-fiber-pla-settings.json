@@ -1,0 +1,88 @@
+{
+  "slug": "prusa-xl-proto-pasta-high-temp-carbon-fiber-pla-settings",
+  "status": "completed",
+  "printer": {
+    "name": "Prusa XL",
+    "slug": "prusa-xl",
+    "vendor": "Prusa Research",
+    "maxNozzleTempC": 290,
+    "maxBedTempC": 120,
+    "enclosed": false,
+    "extruderType": "Direct Drive",
+    "defaultNozzleMaterial": "Brass",
+    "maxVolumetricFlowBaseline": 24
+  },
+  "filament": {
+    "name": "Proto-pasta High Temp Carbon Fiber PLA",
+    "slug": "proto-pasta-high-temp-carbon-fiber-pla",
+    "brand": "Proto-pasta",
+    "materialType": "PLA-CF",
+    "minNozzleTempC": 210,
+    "maxNozzleTempC": 230,
+    "minBedTempC": 55,
+    "maxBedTempC": 65,
+    "volumetricFlowLimitMm3s": 13,
+    "isAbrasive": true,
+    "isHygroscopic": true,
+    "requiresEnclosure": false
+  },
+  "deterministicMath": {
+    "recommendedNozzleTempC": 220,
+    "recommendedBedTempC": 60,
+    "effectiveVolumetricFlowMm3s": 13,
+    "calculatedMaxPrintSpeedMmS": 155,
+    "requiresHardenedNozzleUpgrade": true,
+    "requiresFilamentDryer": true,
+    "enclosureWarning": false
+  },
+  "generatedAt": "2026-12-17T13:03:34.334Z",
+  "compatibilityVerdict": "Requires Upgrade",
+  "heroSummary": "The Prusa XL handles Proto-pasta High Temp Carbon Fiber PLA with exceptional precision, achieving a calculated safe maximum print speed of 155 mm/s at its 13 mm³/s volumetric limit. However, printing this abrasive material requires replacing the stock brass Nextruder nozzle with a hardened steel or NozzleX variant prior to operation.",
+  "retractionDistanceMm": 0.8,
+  "retractionSpeedMmS": 35,
+  "coolingFanMinPct": 40,
+  "coolingFanMaxPct": 90,
+  "firstLayerSpeedMmS": 30,
+  "bedSurfaceRecommendation": "Satin or Textured Powder-Coated PEI Sheet without adhesive agents.",
+  "slicerTweaks": [
+    "Cap Maximum Volumetric Speed at 13 mm³/s in the filament profile to prevent Nextruder planetary gear slippage.",
+    "Set outer wall speed to 100 mm/s and inner walls to 150 mm/s to ensure consistent surface matte finish and optimal fiber alignment.",
+    "Enable Wipe While Retracting with a 1.0 mm distance and set Retraction Length to 0.8 mm to eliminate stringing of milled carbon fibers.",
+    "Increase extrusion width to 0.45 mm for perimeters to optimize fiber packing density and inter-layer bond strength."
+  ],
+  "troubleshootingMatrix": [
+    {
+      "issue": "Rapid nozzle wear and erratic under-extrusion",
+      "rootCause": "Abrasive carbon fiber fragments eroding the stock brass nozzle bore and orifice geometry.",
+      "exactFix": "Install an authentic Prusa Nextruder hardened steel nozzle or Prusa Nozzle adapter paired with a V6 NozzleX."
+    },
+    {
+      "issue": "Partial clogs and heat creep during prolonged prints",
+      "rootCause": "Excessive retractions combined with brittle carbon fiber debris lodging in the heat break.",
+      "exactFix": "Limit retraction distance to 0.8 mm, reduce retraction speed to 35 mm/s, and maintain printing temperatures at 220°C."
+    },
+    {
+      "issue": "Rough, uneven surface texture and post-print brittleness",
+      "rootCause": "Filament moisture absorption causing micro-foaming and steam expansion during extrusion.",
+      "exactFix": "Dry the filament spool in a dedicated dryer at 50°C for 4 to 6 hours before printing."
+    }
+  ],
+  "faq": [
+    {
+      "question": "Can I print Proto-pasta CF-PLA using the stock 0.4mm brass Nextruder nozzle?",
+      "answer": "No, carbon fibers will abrade and enlarge a brass nozzle orifice within a few hundred grams of printing, leading to severe extrusion inconsistencies; install a hardened steel Nextruder nozzle instead."
+    },
+    {
+      "question": "Does the Prusa XL need an enclosure to print this high-temp CF-PLA successfully?",
+      "answer": "No, Proto-pasta CF-PLA has very low shrinkage and prints reliably on the open-frame Prusa XL without an enclosure."
+    },
+    {
+      "question": "How do I maximize the heat resistance of this material on the Prusa XL?",
+      "answer": "Anneal the printed part in an oven at 95°C to 110°C for 30 to 60 minutes after printing to induce crystallization, raising thermal resistance above 140°C."
+    },
+    {
+      "question": "Will a 0.4mm nozzle clog frequently with Proto-pasta CF-PLA?",
+      "answer": "Proto-pasta uses short-milled carbon fibers that pass through quality 0.4mm hardened nozzles reliably, though bumping layer heights to 0.15mm or above and keeping temperatures around 220°C prevents particulate bridging."
+    }
+  ]
+}

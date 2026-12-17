@@ -1,0 +1,88 @@
+{
+  "slug": "prusa-xl-hatchbox-petg-settings",
+  "status": "completed",
+  "printer": {
+    "name": "Prusa XL",
+    "slug": "prusa-xl",
+    "vendor": "Prusa Research",
+    "maxNozzleTempC": 290,
+    "maxBedTempC": 120,
+    "enclosed": false,
+    "extruderType": "Direct Drive",
+    "defaultNozzleMaterial": "Brass",
+    "maxVolumetricFlowBaseline": 24
+  },
+  "filament": {
+    "name": "Hatchbox PETG",
+    "slug": "hatchbox-petg",
+    "brand": "Hatchbox",
+    "materialType": "PETG",
+    "minNozzleTempC": 230,
+    "maxNozzleTempC": 245,
+    "minBedTempC": 70,
+    "maxBedTempC": 85,
+    "volumetricFlowLimitMm3s": 14,
+    "isAbrasive": false,
+    "isHygroscopic": true,
+    "requiresEnclosure": false
+  },
+  "deterministicMath": {
+    "recommendedNozzleTempC": 238,
+    "recommendedBedTempC": 78,
+    "effectiveVolumetricFlowMm3s": 14,
+    "calculatedMaxPrintSpeedMmS": 167,
+    "requiresHardenedNozzleUpgrade": false,
+    "requiresFilamentDryer": true,
+    "enclosureWarning": false
+  },
+  "generatedAt": "2026-12-17T12:48:54.062Z",
+  "compatibilityVerdict": "Optimal Match",
+  "heroSummary": "The Prusa XL handles Hatchbox PETG natively using its stock brass nozzle and direct-drive Nextruder without requiring an enclosure. Running at a safe volumetric limit of 14 mm³/s delivers reliable quality up to 167 mm/s at standard layer heights.",
+  "retractionDistanceMm": 0.8,
+  "retractionSpeedMmS": 35,
+  "coolingFanMinPct": 25,
+  "coolingFanMaxPct": 50,
+  "firstLayerSpeedMmS": 30,
+  "bedSurfaceRecommendation": "Textured or Satin Powder-Coated PEI Sheet (use Windex or glue stick as a release agent if printing on Smooth PEI to prevent surface damage)",
+  "slicerTweaks": [
+    "Cap the Max Volumetric Speed at 14.0 mm³/s in OrcaSlicer's filament settings to prevent under-extrusion at high linear speeds.",
+    "Enable Z-hop (0.2 mm spiral or auto lift) and set retraction to 0.8 mm at 35 mm/s to minimize PETG nozzle buildup and stringing across tool changes.",
+    "Lower part cooling to 25% min / 50% max and set bridging fan speed to 60% to maintain maximum layer adhesion without warping.",
+    "Adjust Pressure Advance to approximately 0.045 s in the filament tab to avoid bulged corners on the Prusa XL Nextruder."
+  ],
+  "troubleshootingMatrix": [
+    {
+      "issue": "Stringing and Whispering Hair Artifacts",
+      "rootCause": "PETG is hygroscopic and tends to ooze due to absorbed ambient moisture and low melt viscosity.",
+      "exactFix": "Dry Hatchbox PETG at 65°C for 6 hours; in OrcaSlicer, set Retraction Distance to 0.8 mm and enable 'Wipe while retracting' (2 mm)."
+    },
+    {
+      "issue": "Bed Damage / Over-Adhesion on Smooth Sheets",
+      "rootCause": "PETG chemically bonds aggressively to bare smooth PEI film, causing PEI tear-out upon removal.",
+      "exactFix": "Switch to a Prusa Textured or Satin PEI sheet, or apply an even layer of PVA glue stick or window cleaner to serve as a sacrificial release agent."
+    },
+    {
+      "issue": "Weak Layer Bonding / Brittleness",
+      "rootCause": "Excessive part cooling fan speed or hotend temperature set below the optimum crystallization threshold.",
+      "exactFix": "Increase nozzle temperature to 240°C, set normal part cooling fan to 30%, and disable fan for the first 3 layers."
+    }
+  ],
+  "faq": [
+    {
+      "question": "Can I print Hatchbox PETG on the Prusa XL without an enclosure?",
+      "answer": "Yes. PETG does not require an ambient heated chamber and prints reliably on the open-frame Prusa XL when using the target 78°C segmented heated bed."
+    },
+    {
+      "question": "Do I need a hardened steel nozzle to print Hatchbox PETG?",
+      "answer": "No. Hatchbox PETG is non-abrasive, so the stock Prusa XL brass nozzle handles this material without accelerated wear."
+    },
+    {
+      "question": "Why is my print failing when using multi-tool printing with PETG on the XL?",
+      "answer": "PETG oozes while parked. Set an idle nozzle temp reduction of 30°C in tool-change parameters and ensure the silicone nozzle wiper is clean."
+    },
+    {
+      "question": "What is the maximum reliable print speed for Hatchbox PETG on this setup?",
+      "answer": "At standard 0.2 mm layer height and 0.42 mm extrusion width, the 14 mm³/s volumetric flow limit safely yields a maximum print speed of 167 mm/s."
+    }
+  ]
+}

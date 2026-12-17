@@ -18887,7 +18887,7 @@
   },
   {
     "slug": "prusa-xl-bambu-paht-cf-settings",
-    "status": "pending",
+    "status": "completed",
     "printer": {
       "name": "Prusa XL",
       "slug": "prusa-xl",
@@ -19191,7 +19191,7 @@
   },
   {
     "slug": "prusa-xl-overture-rock-pla-settings",
-    "status": "pending",
+    "status": "completed",
     "printer": {
       "name": "Prusa XL",
       "slug": "prusa-xl",
@@ -19457,7 +19457,7 @@
   },
   {
     "slug": "prusa-xl-hatchbox-petg-settings",
-    "status": "pending",
+    "status": "completed",
     "printer": {
       "name": "Prusa XL",
       "slug": "prusa-xl",
@@ -19571,7 +19571,7 @@
   },
   {
     "slug": "prusa-xl-elegoo-rapid-petg-settings",
-    "status": "pending",
+    "status": "completed",
     "printer": {
       "name": "Prusa XL",
       "slug": "prusa-xl",
@@ -19609,7 +19609,7 @@
   },
   {
     "slug": "prusa-xl-amolen-glow-in-the-dark-pla-settings",
-    "status": "pending",
+    "status": "completed",
     "printer": {
       "name": "Prusa XL",
       "slug": "prusa-xl",
@@ -19647,7 +19647,7 @@
   },
   {
     "slug": "prusa-xl-proto-pasta-high-temp-carbon-fiber-pla-settings",
-    "status": "pending",
+    "status": "completed",
     "printer": {
       "name": "Prusa XL",
       "slug": "prusa-xl",
@@ -19723,7 +19723,7 @@
   },
   {
     "slug": "prusa-xl-ninjatek-ninjaflex-85a-settings",
-    "status": "pending",
+    "status": "completed",
     "printer": {
       "name": "Prusa XL",
       "slug": "prusa-xl",
@@ -19761,7 +19761,7 @@
   },
   {
     "slug": "qidi-plus-4-polymaker-polylite-petg-settings",
-    "status": "pending",
+    "status": "completed",
     "printer": {
       "name": "Qidi Plus 4",
       "slug": "qidi-plus-4",
@@ -19799,7 +19799,7 @@
   },
   {
     "slug": "qidi-plus-4-polymaker-polyterra-pla-settings",
-    "status": "pending",
+    "status": "completed",
     "printer": {
       "name": "Qidi Plus 4",
       "slug": "qidi-plus-4",
@@ -19837,7 +19837,7 @@
   },
   {
     "slug": "qidi-plus-4-esun-pla-plus-settings",
-    "status": "pending",
+    "status": "completed",
     "printer": {
       "name": "Qidi Plus 4",
       "slug": "qidi-plus-4",
@@ -20369,7 +20369,7 @@
   },
   {
     "slug": "qidi-plus-4-bambu-petg-cf-settings",
-    "status": "pending",
+    "status": "completed",
     "printer": {
       "name": "Qidi Plus 4",
       "slug": "qidi-plus-4",

@@ -1,0 +1,88 @@
+{
+  "slug": "prusa-xl-elegoo-rapid-petg-settings",
+  "status": "completed",
+  "printer": {
+    "name": "Prusa XL",
+    "slug": "prusa-xl",
+    "vendor": "Prusa Research",
+    "maxNozzleTempC": 290,
+    "maxBedTempC": 120,
+    "enclosed": false,
+    "extruderType": "Direct Drive",
+    "defaultNozzleMaterial": "Brass",
+    "maxVolumetricFlowBaseline": 24
+  },
+  "filament": {
+    "name": "Elegoo Rapid PETG",
+    "slug": "elegoo-rapid-petg",
+    "brand": "Elegoo",
+    "materialType": "PETG",
+    "minNozzleTempC": 230,
+    "maxNozzleTempC": 255,
+    "minBedTempC": 70,
+    "maxBedTempC": 85,
+    "volumetricFlowLimitMm3s": 20,
+    "isAbrasive": false,
+    "isHygroscopic": true,
+    "requiresEnclosure": false
+  },
+  "deterministicMath": {
+    "recommendedNozzleTempC": 243,
+    "recommendedBedTempC": 78,
+    "effectiveVolumetricFlowMm3s": 20,
+    "calculatedMaxPrintSpeedMmS": 238,
+    "requiresHardenedNozzleUpgrade": false,
+    "requiresFilamentDryer": true,
+    "enclosureWarning": false
+  },
+  "generatedAt": "2026-12-17T12:52:08.408Z",
+  "compatibilityVerdict": "Optimal Match",
+  "heroSummary": "The Prusa XL handles Elegoo Rapid PETG natively without enclosure requirements, easily sustaining up to 238 mm/s based on its high 20 mm³/s volumetric flow limit. The stock Nextruder direct-drive system and brass nozzle provide excellent thermal transfer and reliable extrusion right out of the box.",
+  "retractionDistanceMm": 0.8,
+  "retractionSpeedMmS": 35,
+  "coolingFanMinPct": 20,
+  "coolingFanMaxPct": 50,
+  "firstLayerSpeedMmS": 30,
+  "bedSurfaceRecommendation": "Textured PEI Sheet or Satin Powder-Coated Sheet (no glue required, or use Windex/glue stick as a release agent to prevent over-adhesion)",
+  "slicerTweaks": [
+    "Set Max Volumetric Speed to 20 mm³/s in the filament settings to safely saturate flow without risking extruder skipping at peak speeds.",
+    "Enable Pressure Advance (OrcaSlicer PA calibration) and set to approximately 0.035s to eliminate corner bulging and oozing typical of rapid-flow PETG.",
+    "Adjust Fan Speed threshold: keep cooling at 0% for the first 3 layers, ramp to 20% baseline, and limit maximum part cooling to 50% for overhangs to preserve interlayer bonding.",
+    "Set Z-hop / Lift Z type to 'Spiral' or 'Normal' at 0.2 mm with 'Wipe while retracting' enabled (2 mm wipe distance) to mitigate filament stringing on tool changes or travels."
+  ],
+  "troubleshootingMatrix": [
+    {
+      "issue": "Severe stringing and fine hairing across travel moves",
+      "rootCause": "PETG is hygroscopic and exhibits low melt viscosity at rapid flow temperatures, exacerbated by ambient humidity absorption.",
+      "exactFix": "Dry filament in a dedicated dryer at 65°C for 6 hours; set retraction distance to 0.8 mm, retraction speed to 35 mm/s, and enable 'Avoid Crossing Walls'."
+    },
+    {
+      "issue": "First layer tearing or PEI surface damage upon part removal",
+      "rootCause": "PETG bonds aggressively to smooth PEI surfaces, or the Nextruder load-cell auto-leveling is squishing the first layer too tightly.",
+      "exactFix": "Switch to a textured powder-coated PEI or satin sheet; apply a thin layer of PVA glue stick as a release barrier, and apply a +0.02 mm Z-offset tweak in slicer if over-squished."
+    },
+    {
+      "issue": "Interlayer delamination or brittle parts under mechanical stress",
+      "rootCause": "Excessive part cooling fan speeds preventing proper polymer chain cross-linking during rapid extrusion passes.",
+      "exactFix": "Lower maximum part cooling fan speed to 40% (minimum 20%), ensure chamber drafts are minimized, and increase nozzle temperature to 248°C."
+    }
+  ],
+  "faq": [
+    {
+      "question": "Can I print Elegoo Rapid PETG on the Prusa XL without an enclosure?",
+      "answer": "Yes. PETG does not suffer from aggressive thermal contraction like ABS or ASA, so the Prusa XL's open-frame architecture prints it cleanly without warping, provided there are no direct cold room drafts."
+    },
+    {
+      "question": "Does Elegoo Rapid PETG require a hardened steel nozzle on the Prusa XL?",
+      "answer": "No. Elegoo Rapid PETG is non-abrasive and runs optimally with the stock Prusa Nextruder brass nozzle, which provides superior thermal conductivity compared to hardened steel."
+    },
+    {
+      "question": "What is the maximum printing speed for Elegoo Rapid PETG on the Prusa XL?",
+      "answer": "Using a standard 0.4 mm nozzle with 0.2 mm layer height and 0.42 mm line width, the maximum volumetric flow rate of 20 mm³/s yields a safe maximum print speed of 238 mm/s."
+    },
+    {
+      "question": "Why is my PETG sticking too well to the Prusa XL build plate?",
+      "answer": "PETG naturally welds to smooth PEI coatings. Always print on the Prusa textured or satin sheet, or apply a thin coat of glue stick/hairspray to act as a sacrificial release interface rather than an adhesive."
+    }
+  ]
+}

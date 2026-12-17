@@ -1,0 +1,88 @@
+{
+  "slug": "qidi-plus-4-esun-pla-plus-settings",
+  "status": "completed",
+  "printer": {
+    "name": "Qidi Plus 4",
+    "slug": "qidi-plus-4",
+    "vendor": "Qidi Tech",
+    "maxNozzleTempC": 370,
+    "maxBedTempC": 120,
+    "enclosed": true,
+    "extruderType": "Direct Drive",
+    "defaultNozzleMaterial": "Hardened Steel",
+    "maxVolumetricFlowBaseline": 30
+  },
+  "filament": {
+    "name": "eSUN PLA+",
+    "slug": "esun-pla-plus",
+    "brand": "eSUN",
+    "materialType": "PLA+",
+    "minNozzleTempC": 205,
+    "maxNozzleTempC": 225,
+    "minBedTempC": 55,
+    "maxBedTempC": 65,
+    "volumetricFlowLimitMm3s": 22,
+    "isAbrasive": false,
+    "isHygroscopic": false,
+    "requiresEnclosure": false
+  },
+  "deterministicMath": {
+    "recommendedNozzleTempC": 215,
+    "recommendedBedTempC": 60,
+    "effectiveVolumetricFlowMm3s": 22,
+    "calculatedMaxPrintSpeedMmS": 262,
+    "requiresHardenedNozzleUpgrade": false,
+    "requiresFilamentDryer": false,
+    "enclosureWarning": false
+  },
+  "generatedAt": "2026-12-17T13:32:44.378Z",
+  "compatibilityVerdict": "Optimal Match",
+  "heroSummary": "The Qidi Plus 4 prints eSUN PLA+ out of the box with exceptional throughput, achieving reliable prints at speeds up to 262 mm/s capped at a 22 mm³/s volumetric flow limit. To avoid heat creep in this fully enclosed machine, print with the top lid removed or vented and ensure the active chamber heater is deactivated.",
+  "retractionDistanceMm": 0.8,
+  "retractionSpeedMmS": 35,
+  "coolingFanMinPct": 80,
+  "coolingFanMaxPct": 100,
+  "firstLayerSpeedMmS": 35,
+  "bedSurfaceRecommendation": "Textured PEI Plate cleaned with dish soap and warm water (no adhesive required)",
+  "slicerTweaks": [
+    "Set Max Volumetric Speed to 22 mm³/s in the Filament Settings to automatically govern maximum print velocities without under-extrusion.",
+    "Disable Chamber Temperature control entirely (set target to 0°C) to prevent pre-softening of PLA inside the extruder gears.",
+    "Calibrate Pressure Advance in OrcaSlicer using the Line or Pattern method, setting the starting baseline to 0.024.",
+    "Set Auxiliary Part Cooling Fan speed to 50% for standard layers and up to 80% for overhangs exceeding 45 degrees."
+  ],
+  "troubleshootingMatrix": [
+    {
+      "issue": "Extruder clicking and mid-print cold-end clog",
+      "rootCause": "Heat creep caused by running an enclosed chamber with high ambient air temps exceeding the low glass transition temperature of PLA (55-60°C).",
+      "exactFix": "Remove the top acrylic lid, vent or open the front door, and verify the active chamber heating feature is powered off."
+    },
+    {
+      "issue": "Corner curling on steep overhangs and fine details",
+      "rootCause": "Insufficient directional cooling during high-speed travel passes before the previous layer fully solidifies.",
+      "exactFix": "Increase OrcaSlicer Slow Down for Overhangs threshold, set Min Print Speed to 15 mm/s, and engage the auxiliary side fan to 70%."
+    },
+    {
+      "issue": "Fine wispy stringing across travel moves",
+      "rootCause": "Slightly elevated nozzle temp (215°C) combined with moisture absorption or unoptimized retraction wipe.",
+      "exactFix": "Enable Wipe While Retracting (2mm) in Printer Settings and drop printing temperature by 5°C if stringing persists."
+    }
+  ],
+  "faq": [
+    {
+      "question": "Should the Qidi Plus 4 door and lid stay closed when printing eSUN PLA+?",
+      "answer": "No, keep the top lid vented or off and leave the front door slightly ajar. Trapped heat easily causes PLA+ to swell inside the extruder drive gears, resulting in severe heat creep clogs."
+    },
+    {
+      "question": "Why is 215°C recommended when standard PLA often prints at 200°C?",
+      "answer": "eSUN PLA+ contains impact modifiers that increase melt viscosity, and the Qidi Plus 4 prints at high volumetric speeds (up to 22 mm³/s) which require 215°C to achieve thorough melting inside the high-flow hotend."
+    },
+    {
+      "question": "Can I use the Qidi Plus 4 active chamber heater for eSUN PLA+?",
+      "answer": "No. The active chamber heater is designed for high-temperature engineering filaments like ABS, ASA, and PC. Running it with PLA+ will immediately cause extrusion failure and jammed gears."
+    },
+    {
+      "question": "Does eSUN PLA+ require drying prior to printing on the Qidi Plus 4?",
+      "answer": "PLA+ is non-hygroscopic under standard ambient conditions, so drying is typically unnecessary unless the spool has been exposed to high relative humidity for several weeks."
+    }
+  ]
+}

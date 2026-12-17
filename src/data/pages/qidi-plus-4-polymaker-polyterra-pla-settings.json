@@ -1,0 +1,88 @@
+{
+  "slug": "qidi-plus-4-polymaker-polyterra-pla-settings",
+  "status": "completed",
+  "printer": {
+    "name": "Qidi Plus 4",
+    "slug": "qidi-plus-4",
+    "vendor": "Qidi Tech",
+    "maxNozzleTempC": 370,
+    "maxBedTempC": 120,
+    "enclosed": true,
+    "extruderType": "Direct Drive",
+    "defaultNozzleMaterial": "Hardened Steel",
+    "maxVolumetricFlowBaseline": 30
+  },
+  "filament": {
+    "name": "Polymaker PolyTerra PLA",
+    "slug": "polymaker-polyterra-pla",
+    "brand": "Polymaker",
+    "materialType": "PLA",
+    "minNozzleTempC": 195,
+    "maxNozzleTempC": 225,
+    "minBedTempC": 50,
+    "maxBedTempC": 60,
+    "volumetricFlowLimitMm3s": 21,
+    "isAbrasive": false,
+    "isHygroscopic": false,
+    "requiresEnclosure": false
+  },
+  "deterministicMath": {
+    "recommendedNozzleTempC": 210,
+    "recommendedBedTempC": 55,
+    "effectiveVolumetricFlowMm3s": 21,
+    "calculatedMaxPrintSpeedMmS": 250,
+    "requiresHardenedNozzleUpgrade": false,
+    "requiresFilamentDryer": false,
+    "enclosureWarning": false
+  },
+  "generatedAt": "2026-12-17T13:22:23.290Z",
+  "compatibilityVerdict": "Optimal Match",
+  "heroSummary": "The Qidi Plus 4 handles Polymaker PolyTerra PLA straight out of the box with exceptional surface finish at print speeds up to 250 mm/s (backed by a 21 mm³/s volumetric flow limit). Because the printer is enclosed, keep the top cover vented or door ajar to avoid heat creep and jam risks with this bio-composite PLA.",
+  "retractionDistanceMm": 0.8,
+  "retractionSpeedMmS": 35,
+  "coolingFanMinPct": 80,
+  "coolingFanMaxPct": 100,
+  "firstLayerSpeedMmS": 35,
+  "bedSurfaceRecommendation": "Textured PEI Plate (clean with warm water and dish soap, no adhesive required)",
+  "slicerTweaks": [
+    "Set Max Volumetric Speed to 21 mm³/s in the filament profile to cap outer/inner wall speeds safely below extrusion limits.",
+    "Set Chamber Temperature regulation to OFF and crack the top lid open to keep ambient chamber temperatures below 35°C.",
+    "Tune Pressure Advance to 0.024 s in OrcaSlicer to ensure crisp corners and prevent bulging on this matte PLA formulation.",
+    "Enable auxiliary cooling fan at 50% for overhangs exceeding 45 degrees, maintaining print head fan at 100%."
+  ],
+  "troubleshootingMatrix": [
+    {
+      "issue": "Extruder clicking and mid-print clogging (Heat Creep)",
+      "rootCause": "PolyTerra PLA has a lower glass transition temperature (~56°C); printing in a fully sealed Qidi Plus 4 chamber causes premature filament softening above the heat break.",
+      "exactFix": "Keep the front door cracked open or remove the top lid during printing, and verify the cold block fan is spinning at 100%."
+    },
+    {
+      "issue": "Weak layer adhesion or matte surface showing brittle layer splits",
+      "rootCause": "Printing at extreme speeds (above 200 mm/s) without adequate nozzle temperature leads to under-melting through the stock hardened steel nozzle.",
+      "exactFix": "Increase nozzle temperature by 5-10°C (up to 215°C-220°C) to compensate for hardened steel's lower thermal conductivity at high flow."
+    },
+    {
+      "issue": "Rough first layer with ridges or dragging marks",
+      "rootCause": "Over-extrusion on the initial layer or z-offset calibrated too close to the textured PEI sheet.",
+      "exactFix": "Reduce First Layer Flow Ratio to 0.96 in OrcaSlicer and clean the bed with isopropyl alcohol (or Dawn dish soap) to eliminate residue."
+    }
+  ],
+  "faq": [
+    {
+      "question": "Can I print PolyTerra PLA with the Qidi Plus 4 enclosure closed?",
+      "answer": "No, it is strongly advised to leave the door cracked or top lid removed because the chamber temperature will quickly exceed 35°C, causing heat creep and clogs."
+    },
+    {
+      "question": "Does PolyTerra PLA require drying prior to printing on the Qidi Plus 4?",
+      "answer": "PolyTerra is standard PLA and generally prints well out of the sealed bag, but if left in humid environments for over a week, drying at 45°C for 4 hours will restore crisp matte detail and eliminate light stringing."
+    },
+    {
+      "question": "Why does the Qidi Plus 4 stock hardened steel nozzle require slightly higher print temperatures?",
+      "answer": "Hardened steel has lower thermal conductivity than brass, so bumping the target temperature to 215°C ensures sufficient melt rate at 21 mm³/s flow speeds."
+    },
+    {
+      "question": "Is glue stick required for PolyTerra PLA on the Qidi Plus 4 textured PEI plate?",
+      "answer": "No glue stick is necessary; PolyTerra PLA adheres exceptionally well to clean textured PEI at 55°C and self-releases once the plate cools below 35°C."
+    }
+  ]
+}
