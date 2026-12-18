@@ -1,0 +1,88 @@
+{
+  "slug": "qidi-plus-4-eryone-silk-pla-settings",
+  "status": "completed",
+  "printer": {
+    "name": "Qidi Plus 4",
+    "slug": "qidi-plus-4",
+    "vendor": "Qidi Tech",
+    "maxNozzleTempC": 370,
+    "maxBedTempC": 120,
+    "enclosed": true,
+    "extruderType": "Direct Drive",
+    "defaultNozzleMaterial": "Hardened Steel",
+    "maxVolumetricFlowBaseline": 30
+  },
+  "filament": {
+    "name": "Eryone Silk PLA",
+    "slug": "eryone-silk-pla",
+    "brand": "Eryone",
+    "materialType": "Silk PLA",
+    "minNozzleTempC": 205,
+    "maxNozzleTempC": 225,
+    "minBedTempC": 55,
+    "maxBedTempC": 65,
+    "volumetricFlowLimitMm3s": 12,
+    "isAbrasive": false,
+    "isHygroscopic": false,
+    "requiresEnclosure": false
+  },
+  "deterministicMath": {
+    "recommendedNozzleTempC": 215,
+    "recommendedBedTempC": 60,
+    "effectiveVolumetricFlowMm3s": 12,
+    "calculatedMaxPrintSpeedMmS": 143,
+    "requiresHardenedNozzleUpgrade": false,
+    "requiresFilamentDryer": false,
+    "enclosureWarning": false
+  },
+  "generatedAt": "2026-12-18T12:28:32.479Z",
+  "compatibilityVerdict": "Optimal Match",
+  "heroSummary": "The Qidi Plus 4 handles Eryone Silk PLA exceptionally well out of the box using its direct drive extruder and stock hardened steel nozzle. Printing is safely capped at 143 mm/s based on the material's 12 mm³/s maximum volumetric flow rate to guarantee consistent glossy sheen and layer strength.",
+  "retractionDistanceMm": 0.8,
+  "retractionSpeedMmS": 35,
+  "coolingFanMinPct": 80,
+  "coolingFanMaxPct": 100,
+  "firstLayerSpeedMmS": 30,
+  "bedSurfaceRecommendation": "Textured PEI Plate (clean with isopropyl alcohol, no adhesive required)",
+  "slicerTweaks": [
+    "Set Max Volumetric Speed to 12 mm³/s in the filament profile to prevent extrusion bottlenecks.",
+    "Keep the chamber door or top lid vented to prevent heat creep in the enclosed Qidi Plus 4 chamber.",
+    "Set outer wall speed uniformly to 50-80 mm/s to ensure a consistent, uniform silk sheen across all perimeter surfaces.",
+    "Configure nozzle temperature to 215°C with a 5°C boost (220°C) if layer adhesion tests show brittleness on hardened steel."
+  ],
+  "troubleshootingMatrix": [
+    {
+      "issue": "Dull or uneven surface finish across layers",
+      "rootCause": "Fluctuations in printing speed causing variable cooling rates and thermal exposure of the silk elastomer additives.",
+      "exactFix": "Lock outer wall speed to a constant 60 mm/s and match inner/outer wall temperatures in OrcaSlicer."
+    },
+    {
+      "issue": "Clogging or grinding in extruder during long prints",
+      "rootCause": "Chamber heat creep softening the low-glass-transition PLA inside the direct drive cold zone.",
+      "exactFix": "Turn off the active chamber heater, open the top cover or front door, and keep auxiliary cooling fans active."
+    },
+    {
+      "issue": "Poor interlayer bonding and delamination",
+      "rootCause": "Printing too fast or cold for hardened steel nozzle thermal transfer characteristics.",
+      "exactFix": "Increase nozzle temperature to 220°C-225°C and reduce overall print speed below 120 mm/s."
+    }
+  ],
+  "faq": [
+    {
+      "question": "Can I use the Qidi Plus 4 active chamber heater for Eryone Silk PLA?",
+      "answer": "No, the active chamber heater must remain off because Silk PLA has a low glass transition temperature (~55°C) and will easily suffer heat creep and jam the extruder."
+    },
+    {
+      "question": "Why does Eryone Silk PLA need to print slower than standard PLA?",
+      "answer": "Silk PLA incorporates elastomeric additives that require sufficient melt residence time (capped at 12 mm³/s flow or ~143 mm/s) to achieve high gloss and prevent micro-voids."
+    },
+    {
+      "question": "Does the stock hardened steel nozzle affect Silk PLA performance?",
+      "answer": "Hardened steel conducts heat slightly slower than brass, so running the nozzle temperature at 215°C-220°C ensures optimal melt flow and surface sheen."
+    },
+    {
+      "question": "What build plate temperature should I set for Eryone Silk PLA on the Qidi Plus 4?",
+      "answer": "A bed temperature of 60°C on the textured PEI sheet provides optimal first-layer adhesion without causing base elephant foot or thermal softening."
+    }
+  ]
+}

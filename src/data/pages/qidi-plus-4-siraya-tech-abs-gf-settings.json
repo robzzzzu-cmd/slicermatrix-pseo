@@ -1,0 +1,88 @@
+{
+  "slug": "qidi-plus-4-siraya-tech-abs-gf-settings",
+  "status": "completed",
+  "printer": {
+    "name": "Qidi Plus 4",
+    "slug": "qidi-plus-4",
+    "vendor": "Qidi Tech",
+    "maxNozzleTempC": 370,
+    "maxBedTempC": 120,
+    "enclosed": true,
+    "extruderType": "Direct Drive",
+    "defaultNozzleMaterial": "Hardened Steel",
+    "maxVolumetricFlowBaseline": 30
+  },
+  "filament": {
+    "name": "Siraya Tech ABS-GF",
+    "slug": "siraya-tech-abs-gf",
+    "brand": "Siraya Tech",
+    "materialType": "ABS-GF",
+    "minNozzleTempC": 250,
+    "maxNozzleTempC": 270,
+    "minBedTempC": 95,
+    "maxBedTempC": 110,
+    "volumetricFlowLimitMm3s": 15,
+    "isAbrasive": true,
+    "isHygroscopic": true,
+    "requiresEnclosure": true
+  },
+  "deterministicMath": {
+    "recommendedNozzleTempC": 260,
+    "recommendedBedTempC": 103,
+    "effectiveVolumetricFlowMm3s": 15,
+    "calculatedMaxPrintSpeedMmS": 179,
+    "requiresHardenedNozzleUpgrade": false,
+    "requiresFilamentDryer": true,
+    "enclosureWarning": false
+  },
+  "generatedAt": "2026-12-18T12:38:25.625Z",
+  "compatibilityVerdict": "Advanced Setup",
+  "heroSummary": "The Qidi Plus 4 is fully equipped out of the box with an enclosed heated chamber and a hardened steel nozzle to handle abrasive Siraya Tech ABS-GF reliably. Operating at an effective volumetric flow cap of 15 mm³/s, this configuration delivers stable, defect-free industrial parts up to a safe maximum speed of 179 mm/s.",
+  "retractionDistanceMm": 0.6,
+  "retractionSpeedMmS": 35,
+  "coolingFanMinPct": 0,
+  "coolingFanMaxPct": 20,
+  "firstLayerSpeedMmS": 30,
+  "bedSurfaceRecommendation": "Textured PEI Plate with a thin PVP glue stick layer or liquid bed adhesive as an interface release agent.",
+  "slicerTweaks": [
+    "Set the Chamber Temperature target in OrcaSlicer filament settings to 55°C-60°C to activate the Qidi Plus 4 active chamber heater and prevent delamination.",
+    "Cap Max Volumetric Speed at 15 mm³/s within the filament profile to prevent underextrusion and feeder gear grinding caused by the glass fiber loading.",
+    "Disable the auxiliary side part cooling fan entirely, and set the primary part cooling fan threshold to activate only on overhangs exceeding 50% or layer times under 15 seconds.",
+    "Set Pressure Advance to 0.035 s and enable OrcaSlicer's 'Wipe on Loops' (0.4 mm) to eliminate seams and fiber stringing across travel moves."
+  ],
+  "troubleshootingMatrix": [
+    {
+      "issue": "Interlayer cracking or part delamination under stress",
+      "rootCause": "Chamber temperature is too low or part cooling airflow is excessive, preventing polymer chain entanglement across layers.",
+      "exactFix": "Ensure the Qidi Plus 4 active chamber heater is set to at least 55°C, verify the top lid and front door are completely sealed, and lower maximum part cooling fan speed to 10% or off."
+    },
+    {
+      "issue": "First layer warping or corner lifting on large parts",
+      "rootCause": "Insufficient bed temperature or thermal shock from uneven bed adhesion on the textured surface.",
+      "exactFix": "Increase first layer bed temperature to 105°C, thoroughly clean the PEI sheet with warm soapy water followed by isopropyl alcohol, apply a thin layer of PVP glue stick, and add a 5 mm outer brim with 0.1 mm brim-object gap."
+    },
+    {
+      "issue": "Surface roughness, nozzle clogging, or brittle extrusion bursts",
+      "rootCause": "Filament has absorbed ambient moisture, causing water steam bubbles during extrusion that void the glass fiber matrix.",
+      "exactFix": "Dry the Siraya Tech ABS-GF spool in a dedicated filament dryer or the Qidi Plus 4 chamber at 70°C for 6 to 8 hours prior to printing, and print directly from a sealed drybox."
+    }
+  ],
+  "faq": [
+    {
+      "question": "Does the Qidi Plus 4 require a nozzle upgrade before printing Siraya Tech ABS-GF?",
+      "answer": "No. The Qidi Plus 4 comes standard with a factory-installed hardened steel nozzle and hardened dual-drive extruder gears capable of resisting the abrasive glass fibers in this filament."
+    },
+    {
+      "question": "Can I print Siraya Tech ABS-GF with the Qidi Plus 4 top lid off?",
+      "answer": "No. ABS-GF requires high ambient thermal stability to prevent warping, shrinkage, and severe layer splitting; the printer must remain fully enclosed with its active chamber heater running."
+    },
+    {
+      "question": "Why is the printing speed capped at 179 mm/s for this profile?",
+      "answer": "The safe maximum print speed of 179 mm/s ensures standard line dimensions (0.42 mm width, 0.20 mm height) do not exceed the 15 mm³/s safe melt-flow ceiling of glass-fiber-filled ABS in the hotend."
+    },
+    {
+      "question": "Do I need to calibrate Pressure Advance specifically for this glass-fiber filament?",
+      "answer": "Yes. Fiber-filled filaments exhibit altered viscoelastic properties compared to standard ABS; calibrating PA in OrcaSlicer (typically landing between 0.030 and 0.040) is necessary to avoid corner bulging and underfilled seam junctions."
+    }
+  ]
+}

@@ -1,0 +1,88 @@
+{
+  "slug": "qidi-plus-4-polymaker-pa6-cf-settings",
+  "status": "completed",
+  "printer": {
+    "name": "Qidi Plus 4",
+    "slug": "qidi-plus-4",
+    "vendor": "Qidi Tech",
+    "maxNozzleTempC": 370,
+    "maxBedTempC": 120,
+    "enclosed": true,
+    "extruderType": "Direct Drive",
+    "defaultNozzleMaterial": "Hardened Steel",
+    "maxVolumetricFlowBaseline": 30
+  },
+  "filament": {
+    "name": "Polymaker PA6-CF",
+    "slug": "polymaker-pa6-cf",
+    "brand": "Polymaker",
+    "materialType": "PA6-CF",
+    "minNozzleTempC": 280,
+    "maxNozzleTempC": 300,
+    "minBedTempC": 40,
+    "maxBedTempC": 50,
+    "volumetricFlowLimitMm3s": 11,
+    "isAbrasive": true,
+    "isHygroscopic": true,
+    "requiresEnclosure": true
+  },
+  "deterministicMath": {
+    "recommendedNozzleTempC": 290,
+    "recommendedBedTempC": 45,
+    "effectiveVolumetricFlowMm3s": 11,
+    "calculatedMaxPrintSpeedMmS": 131,
+    "requiresHardenedNozzleUpgrade": false,
+    "requiresFilamentDryer": true,
+    "enclosureWarning": false
+  },
+  "generatedAt": "2026-12-18T12:31:29.365Z",
+  "compatibilityVerdict": "Advanced Setup",
+  "heroSummary": "The Qidi Plus 4 handles Polymaker PA6-CF out of the box with its stock hardened steel nozzle, reaching a safe maximum print speed of 131 mm/s at an 11 mm³/s volumetric flow limit. While the hardware easily meets the thermal demands, strict hygroscopic handling and precise chamber thermal management classify this engineering polymer as an advanced setup.",
+  "retractionDistanceMm": 0.8,
+  "retractionSpeedMmS": 35,
+  "coolingFanMinPct": 0,
+  "coolingFanMaxPct": 20,
+  "firstLayerSpeedMmS": 30,
+  "bedSurfaceRecommendation": "Textured PEI Plate with PVP glue stick or Magigoo PA",
+  "slicerTweaks": [
+    "Cap the Max Volumetric Speed at 11 mm³/s under the Filament > Advanced tab to prevent underextrusion above 131 mm/s.",
+    "Set the active chamber heater to 50°C-55°C and turn off the part cooling fan for the first 3 layers to minimize internal thermal stress.",
+    "Enable 'Wipe while retracting' with a 1.5 mm wipe distance to eliminate nozzle ooze and stringing typical of carbon-fiber filled nylon.",
+    "Configure a 5 mm outer brim with a 0.1 mm brim-object gap to ensure edge anchoring without degrading the lower perimeter finish."
+  ],
+  "troubleshootingMatrix": [
+    {
+      "issue": "Severe stringing, surface foaming, and rough perimeter finish",
+      "rootCause": "Atmospheric moisture absorption rapidly vaporizing inside the 290°C hotend.",
+      "exactFix": "Dry the spool at 80°C-90°C for at least 8 to 12 hours in a dedicated filament dryer and feed directly from an active dry box."
+    },
+    {
+      "issue": "Corner lifting and warping off the build plate",
+      "rootCause": "Poor first-layer chemical bonding or excessive thermal gradient between the 45°C bed and surrounding air.",
+      "exactFix": "Apply a uniform layer of Magigoo PA or PVP glue stick, set the chamber heater to 55°C, and keep the bed at 50°C."
+    },
+    {
+      "issue": "Intermittent hotend jamming or extruder gear clicking during infill",
+      "rootCause": "Exceeding the 11 mm³/s volumetric flow limit or nozzle clogs caused by clumped carbon fiber fragments in a cold melt zone.",
+      "exactFix": "Raise nozzle temperature to 295°C, verify volumetric speed does not exceed 11 mm³/s, and ensure nozzle size is at least 0.4 mm."
+    }
+  ],
+  "faq": [
+    {
+      "question": "Can I print Polymaker PA6-CF on the Qidi Plus 4 using the stock nozzle?",
+      "answer": "Yes, the Qidi Plus 4 includes a factory-installed hardened steel nozzle rated up to 370°C, which resists the abrasiveness of chopped carbon fibers."
+    },
+    {
+      "question": "Should I run the active chamber heater for Polymaker PA6-CF?",
+      "answer": "Yes, setting the active chamber heater between 50°C and 55°C significantly reduces internal residual stresses and prevents delamination across tall components."
+    },
+    {
+      "question": "Why is the recommended bed temperature set to only 45°C-50°C for a nylon filament?",
+      "answer": "Polymaker formulated PA6-CF to bond reliably at low bed temperatures with suitable adhesive; heating past 50°C can lower the material's modulus at the base and increase warping."
+    },
+    {
+      "question": "Do I need to anneal Polymaker PA6-CF parts after printing?",
+      "answer": "Annealing at 80°C to 100°C for 6 to 8 hours is recommended to relieve printed stresses, maximize tensile strength, and reach its full heat deflection temperature."
+    }
+  ]
+}

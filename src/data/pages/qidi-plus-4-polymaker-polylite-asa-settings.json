@@ -1,0 +1,88 @@
+{
+  "slug": "qidi-plus-4-polymaker-polylite-asa-settings",
+  "status": "completed",
+  "printer": {
+    "name": "Qidi Plus 4",
+    "slug": "qidi-plus-4",
+    "vendor": "Qidi Tech",
+    "maxNozzleTempC": 370,
+    "maxBedTempC": 120,
+    "enclosed": true,
+    "extruderType": "Direct Drive",
+    "defaultNozzleMaterial": "Hardened Steel",
+    "maxVolumetricFlowBaseline": 30
+  },
+  "filament": {
+    "name": "Polymaker PolyLite ASA",
+    "slug": "polymaker-polylite-asa",
+    "brand": "Polymaker",
+    "materialType": "ASA",
+    "minNozzleTempC": 240,
+    "maxNozzleTempC": 260,
+    "minBedTempC": 90,
+    "maxBedTempC": 105,
+    "volumetricFlowLimitMm3s": 17,
+    "isAbrasive": false,
+    "isHygroscopic": true,
+    "requiresEnclosure": true
+  },
+  "deterministicMath": {
+    "recommendedNozzleTempC": 250,
+    "recommendedBedTempC": 98,
+    "effectiveVolumetricFlowMm3s": 17,
+    "calculatedMaxPrintSpeedMmS": 202,
+    "requiresHardenedNozzleUpgrade": false,
+    "requiresFilamentDryer": true,
+    "enclosureWarning": false
+  },
+  "generatedAt": "2026-12-18T12:41:36.496Z",
+  "compatibilityVerdict": "Optimal Match",
+  "heroSummary": "The Qidi Plus 4 handles Polymaker PolyLite ASA natively with outstanding thermal stability thanks to its heated chamber and stock hardened steel hotend. With a volumetric flow limit of 17 mm³/s, the machine safely sustains peak print speeds of up to 202 mm/s with exceptional layer adhesion.",
+  "retractionDistanceMm": 0.8,
+  "retractionSpeedMmS": 35,
+  "coolingFanMinPct": 10,
+  "coolingFanMaxPct": 25,
+  "firstLayerSpeedMmS": 30,
+  "bedSurfaceRecommendation": "Textured PEI Plate with a thin layer of PVA glue stick or Magigoo release agent",
+  "slicerTweaks": [
+    "Set Filament Max Volumetric Speed to 17 mm³/s in OrcaSlicer to automatically constrain linear print speeds to 202 mm/s at standard line geometries.",
+    "Configure Chamber Temperature control to 55°C - 60°C to virtually eliminate internal stress and thermal corner lifting.",
+    "Disable auxiliary side cooling fan completely and limit primary part cooling to 10% min / 25% max with fan disabled for the first 3 layers.",
+    "Enable Pressure Advance with an initial calibrated value of 0.032s to prevent bulging on corners at high acceleration."
+  ],
+  "troubleshootingMatrix": [
+    {
+      "issue": "Corner warping and base detachment on wide parts",
+      "rootCause": "Thermal contraction induced by uneven cooling and suboptimal first layer bed adhesion.",
+      "exactFix": "Increase bed temperature to 100°C, set the active chamber heater to 60°C, apply a fresh coat of PVP glue stick, and add a 5mm brim."
+    },
+    {
+      "issue": "Z-axis layer delamination or brittle mechanical strength",
+      "rootCause": "Excessive part cooling fan speed or hotend temperature set below the polymer melt threshold.",
+      "exactFix": "Raise hotend temperature to 255°C, clamp maximum part cooling fan speed to 20%, and ensure the printer top lid and front door remain fully sealed."
+    },
+    {
+      "issue": "Fine stringing and rough surface pimples",
+      "rootCause": "Moisture absorption in the hygroscopic ASA material causing steam expansion at the nozzle.",
+      "exactFix": "Dry the filament spool in a dedicated dryer at 70°C for 6 to 8 hours before printing, and verify retraction is set to 0.8mm at 35 mm/s."
+    }
+  ],
+  "faq": [
+    {
+      "question": "Do I need to enable the active chamber heater for Polymaker PolyLite ASA on the Qidi Plus 4?",
+      "answer": "Yes. Setting the chamber heater to 55°C - 60°C stabilizes the ambient environment, minimizes internal crystallization stress, and prevents warping on structural components."
+    },
+    {
+      "question": "Can the stock hardened steel nozzle handle PolyLite ASA without modification?",
+      "answer": "Yes. Although PolyLite ASA is non-abrasive and does not strictly require hardened steel, the stock high-temp nozzle assembly handles the 250°C target temperature effortlessly."
+    },
+    {
+      "question": "Should I run the Qidi Plus 4 side auxiliary cooling fan when printing ASA?",
+      "answer": "No. Auxiliary cooling fans cause severe draft cooling, which leads directly to severe layer separation and part cracking in ASA prints. Keep it turned off."
+    },
+    {
+      "question": "Why is a release agent recommended on the textured PEI plate?",
+      "answer": "ASA forms an extremely strong chemical bond with raw PEI when hot; applying a thin layer of glue stick acts as an interfacial release barrier to prevent tearing the PEI coating upon part removal."
+    }
+  ]
+}

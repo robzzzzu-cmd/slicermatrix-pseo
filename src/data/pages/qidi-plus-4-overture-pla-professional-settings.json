@@ -1,0 +1,88 @@
+{
+  "slug": "qidi-plus-4-overture-pla-professional-settings",
+  "status": "completed",
+  "printer": {
+    "name": "Qidi Plus 4",
+    "slug": "qidi-plus-4",
+    "vendor": "Qidi Tech",
+    "maxNozzleTempC": 370,
+    "maxBedTempC": 120,
+    "enclosed": true,
+    "extruderType": "Direct Drive",
+    "defaultNozzleMaterial": "Hardened Steel",
+    "maxVolumetricFlowBaseline": 30
+  },
+  "filament": {
+    "name": "Overture PLA Professional",
+    "slug": "overture-pla-professional",
+    "brand": "Overture",
+    "materialType": "PLA+",
+    "minNozzleTempC": 200,
+    "maxNozzleTempC": 220,
+    "minBedTempC": 50,
+    "maxBedTempC": 65,
+    "volumetricFlowLimitMm3s": 21,
+    "isAbrasive": false,
+    "isHygroscopic": false,
+    "requiresEnclosure": false
+  },
+  "deterministicMath": {
+    "recommendedNozzleTempC": 210,
+    "recommendedBedTempC": 58,
+    "effectiveVolumetricFlowMm3s": 21,
+    "calculatedMaxPrintSpeedMmS": 250,
+    "requiresHardenedNozzleUpgrade": false,
+    "requiresFilamentDryer": false,
+    "enclosureWarning": false
+  },
+  "generatedAt": "2026-12-18T12:49:59.185Z",
+  "compatibilityVerdict": "Optimal Match",
+  "heroSummary": "The Qidi Plus 4 handles Overture PLA Professional seamlessly right out of the box, pushing up to 250 mm/s based on its 21 mm³/s volumetric flow limit. While the stock hardened steel nozzle handles the material easily, printing with the chamber door or top lid vented is essential to avoid heat creep.",
+  "retractionDistanceMm": 0.8,
+  "retractionSpeedMmS": 35,
+  "coolingFanMinPct": 80,
+  "coolingFanMaxPct": 100,
+  "firstLayerSpeedMmS": 35,
+  "bedSurfaceRecommendation": "Textured PEI Plate (clean with Isopropyl Alcohol; glue stick optional)",
+  "slicerTweaks": [
+    "Set Max Volumetric Speed to 21.0 mm³/s in the filament profile to cap extruder throughput safely.",
+    "Disable Active Chamber Heating and keep chamber exhaust fan running or top lid vented to prevent PLA heat creep.",
+    "Set Hotend Temperature to 215°C for high-speed moves to compensate for the lower thermal conductivity of the stock hardened steel nozzle.",
+    "Calibrate Pressure Advance (PA) in OrcaSlicer, setting a baseline value around 0.022-0.028 for the direct drive extruder."
+  ],
+  "troubleshootingMatrix": [
+    {
+      "issue": "Extruder clicking and under-extrusion mid-print",
+      "rootCause": "Heat creep in the cold zone caused by printing PLA inside a fully sealed heated chamber.",
+      "exactFix": "Keep the top lid vented or front door propped open, ensure active chamber heating is off, and set chamber exhaust fan to 100%."
+    },
+    {
+      "issue": "Poor corner detail and slight bulging at deceleration points",
+      "rootCause": "Pressure Advance setting uncalibrated for high acceleration (up to 20000 mm/s²).",
+      "exactFix": "Run OrcaSlicer Pressure Advance line calibration and apply the exact value (typically 0.024) to the filament override."
+    },
+    {
+      "issue": "First layer peeling or warping on plate corners",
+      "rootCause": "Insufficient bed temperature or fingerprint oils on the textured PEI sheet.",
+      "exactFix": "Wash the build plate with warm water and dish soap, increase initial bed temperature to 60°C, and lower first layer speed to 35 mm/s."
+    }
+  ],
+  "faq": [
+    {
+      "question": "Do I need to leave the Qidi Plus 4 door open when printing Overture PLA Professional?",
+      "answer": "Yes, leaving the door cracked or the top lid vented is strongly advised to maintain internal chamber temperatures below 35°C and prevent nozzle clogging from heat creep."
+    },
+    {
+      "question": "Does the stock hardened steel nozzle on the Qidi Plus 4 affect PLA printing temps?",
+      "answer": "Hardened steel conducts heat slightly slower than brass; printing at 215°C to 220°C ensures optimal melt flow at high volumetric speeds without thermal lag."
+    },
+    {
+      "question": "What is the maximum printing speed I can achieve with this combination?",
+      "answer": "With a standard 0.4mm nozzle at a 0.2mm layer height and 0.42mm line width, the 21 mm³/s volumetric limit allows a safe continuous print speed of 250 mm/s."
+    },
+    {
+      "question": "Can I use the auxiliary cooling fan with Overture PLA Professional?",
+      "answer": "Yes, setting the auxiliary side fan to 40-60% provides critical additional cooling during rapid infill and overhang paths above 150 mm/s."
+    }
+  ]
+}

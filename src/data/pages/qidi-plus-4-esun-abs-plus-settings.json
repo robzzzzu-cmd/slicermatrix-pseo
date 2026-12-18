@@ -1,0 +1,88 @@
+{
+  "slug": "qidi-plus-4-esun-abs-plus-settings",
+  "status": "completed",
+  "printer": {
+    "name": "Qidi Plus 4",
+    "slug": "qidi-plus-4",
+    "vendor": "Qidi Tech",
+    "maxNozzleTempC": 370,
+    "maxBedTempC": 120,
+    "enclosed": true,
+    "extruderType": "Direct Drive",
+    "defaultNozzleMaterial": "Hardened Steel",
+    "maxVolumetricFlowBaseline": 30
+  },
+  "filament": {
+    "name": "eSUN ABS+",
+    "slug": "esun-abs-plus",
+    "brand": "eSUN",
+    "materialType": "ABS+",
+    "minNozzleTempC": 240,
+    "maxNozzleTempC": 260,
+    "minBedTempC": 90,
+    "maxBedTempC": 105,
+    "volumetricFlowLimitMm3s": 18,
+    "isAbrasive": false,
+    "isHygroscopic": true,
+    "requiresEnclosure": true
+  },
+  "deterministicMath": {
+    "recommendedNozzleTempC": 250,
+    "recommendedBedTempC": 98,
+    "effectiveVolumetricFlowMm3s": 18,
+    "calculatedMaxPrintSpeedMmS": 214,
+    "requiresHardenedNozzleUpgrade": false,
+    "requiresFilamentDryer": true,
+    "enclosureWarning": false
+  },
+  "generatedAt": "2026-12-18T12:47:03.674Z",
+  "compatibilityVerdict": "Optimal Match",
+  "heroSummary": "The Qidi Plus 4 handles eSUN ABS+ out of the box with its actively heated enclosure and direct drive extruder, reaching safe print speeds up to 214 mm/s at an 18 mm³/s volumetric flow limit. Its stock hardened steel nozzle and 120°C bed ensure flawless thermal stability and layer adhesion without requiring hardware modifications.",
+  "retractionDistanceMm": 0.6,
+  "retractionSpeedMmS": 35,
+  "coolingFanMinPct": 10,
+  "coolingFanMaxPct": 25,
+  "firstLayerSpeedMmS": 30,
+  "bedSurfaceRecommendation": "Textured PEI Plate with PVP glue stick or ABS slurry as an interface and release layer",
+  "slicerTweaks": [
+    "Set Max Volumetric Speed to 18 mm³/s in the filament profile to prevent underextrusion at high traversal speeds.",
+    "Enable Chamber Temperature Control to 55°C-60°C to minimize thermal contraction stresses and prevent edge warping.",
+    "Set Part Cooling Fan to 0% for the first 4 layers, ramping to a 10% minimum and 25% maximum for small overhangs and bridging.",
+    "Configure Retraction to 0.6 mm at 35 mm/s with Z-hop set to 0.2 mm (Normal) to avoid stringing and nozzle collisions on fast travel moves."
+  ],
+  "troubleshootingMatrix": [
+    {
+      "issue": "Corner Lifting / Bed Warping",
+      "rootCause": "Insufficient ambient chamber temperature or draft exposure causing uneven contraction of bottom layers.",
+      "exactFix": "Preheat the Qidi Plus 4 chamber heater to 60°C for 15 minutes prior to printing, set bed temp to 100°C, and use a 5mm outer brim."
+    },
+    {
+      "issue": "Interlayer Separation (Delamination)",
+      "rootCause": "Excessive part cooling or printing below optimal polymer melting temperature, preventing layer cross-linking.",
+      "exactFix": "Increase nozzle temperature to 255°C, reduce maximum part cooling fan speed to 15%, and verify the chamber stays above 50°C."
+    },
+    {
+      "issue": "Fine Hair Stringing and Oozing",
+      "rootCause": "Moisture absorption in hygroscopic ABS+ filament or suboptimal retraction distance on the direct drive extruder.",
+      "exactFix": "Dry the filament in a dedicated dryer at 70°C for 6 hours; set retraction to 0.6mm and enable OrcaSlicer wipe on retract (1.5mm distance)."
+    }
+  ],
+  "faq": [
+    {
+      "question": "What is the maximum reliable printing speed for eSUN ABS+ on the Qidi Plus 4?",
+      "answer": "At standard 0.20mm layer height and 0.42mm line width, the maximum volumetric flow rate of 18 mm³/s caps your reliable sustained speed at 214 mm/s."
+    },
+    {
+      "question": "Does eSUN ABS+ require active chamber heating on the Qidi Plus 4?",
+      "answer": "While passive enclosed chambers can work for small parts, setting the Qidi Plus 4 active chamber heater to 55°C-60°C eliminates warping and ensures superior layer strength on large structural components."
+    },
+    {
+      "question": "Do I need to dry eSUN ABS+ before printing?",
+      "answer": "Yes, ABS+ is hygroscopic. For smooth surface finish and bubble-free extrusion, dry the spool at 65°C-70°C for 4 to 6 hours before printing and keep it in a dry box."
+    },
+    {
+      "question": "Can I print eSUN ABS+ on the textured PEI sheet without glue?",
+      "answer": "No, printing ABS directly onto bare PEI can chemically bond the polymer to the sheet and tear the coating upon removal; always apply a thin layer of PVP glue stick as a release agent."
+    }
+  ]
+}

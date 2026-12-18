@@ -1,0 +1,88 @@
+{
+  "slug": "qidi-plus-4-esun-petg-settings",
+  "status": "completed",
+  "printer": {
+    "name": "Qidi Plus 4",
+    "slug": "qidi-plus-4",
+    "vendor": "Qidi Tech",
+    "maxNozzleTempC": 370,
+    "maxBedTempC": 120,
+    "enclosed": true,
+    "extruderType": "Direct Drive",
+    "defaultNozzleMaterial": "Hardened Steel",
+    "maxVolumetricFlowBaseline": 30
+  },
+  "filament": {
+    "name": "eSUN PETG",
+    "slug": "esun-petg",
+    "brand": "eSUN",
+    "materialType": "PETG",
+    "minNozzleTempC": 230,
+    "maxNozzleTempC": 250,
+    "minBedTempC": 70,
+    "maxBedTempC": 85,
+    "volumetricFlowLimitMm3s": 14,
+    "isAbrasive": false,
+    "isHygroscopic": true,
+    "requiresEnclosure": false
+  },
+  "deterministicMath": {
+    "recommendedNozzleTempC": 240,
+    "recommendedBedTempC": 78,
+    "effectiveVolumetricFlowMm3s": 14,
+    "calculatedMaxPrintSpeedMmS": 167,
+    "requiresHardenedNozzleUpgrade": false,
+    "requiresFilamentDryer": true,
+    "enclosureWarning": false
+  },
+  "generatedAt": "2026-12-18T12:46:00.556Z",
+  "compatibilityVerdict": "Optimal Match",
+  "heroSummary": "The Qidi Plus 4 handles eSUN PETG exceptionally well straight out of the box with its direct-drive extruder and high-temperature heated bed. Given the material's volumetric flow limit of 14 mm³/s, the calculated safe maximum print speed is 167 mm/s without risking underextrusion or layer separation.",
+  "retractionDistanceMm": 0.8,
+  "retractionSpeedMmS": 35,
+  "coolingFanMinPct": 20,
+  "coolingFanMaxPct": 50,
+  "firstLayerSpeedMmS": 30,
+  "bedSurfaceRecommendation": "Textured PEI Plate with PVP glue stick or liquid release agent",
+  "slicerTweaks": [
+    "Cap Maximum Volumetric Speed at 14 mm³/s in the filament profile to prevent underextrusion during high-speed moves.",
+    "Disable active chamber heating and vent the top cover slightly to avoid heat creep and premature softening of PETG in the direct drive cold side.",
+    "Set Pressure Advance to 0.038 s (test range 0.030-0.045 s) to eliminate corner bulging and nozzle blobbing during rapid deceleration.",
+    "Enable 'Wipe while retracting' set to 2 mm and set Z-hop to 0.2 mm (Spiral) to minimize stringing and nozzle scarring across open perimeters."
+  ],
+  "troubleshootingMatrix": [
+    {
+      "issue": "Severe stringing and fine hair-like wisps between geometries",
+      "rootCause": "PETG is hygroscopic and exhibits low melt-viscosity when exposed to ambient moisture or insufficient retraction wiping.",
+      "exactFix": "Dry the filament at 65°C for 6 to 8 hours before printing, increase retraction speed to 40 mm/s, and enable 'Avoid Crossing Walls' in OrcaSlicer."
+    },
+    {
+      "issue": "Nozzle dragging and filament build-up causing black burnt specks",
+      "rootCause": "Overextrusion on solid infill and lack of Z-hop causing molten PETG to accumulate on the hardened steel nozzle tip.",
+      "exactFix": "Calibrate Flow Ratio down to 0.96-0.97, apply a 0.2 mm spiral Z-hop on retraction, and clean the nozzle exterior with a brass brush."
+    },
+    {
+      "issue": "Tearing chunks out of the PEI build surface upon part removal",
+      "rootCause": "Excessive molecular adhesion between hot PETG and bare PEI coating without a sacrificial separation barrier.",
+      "exactFix": "Always apply a thin layer of washable glue stick to act as an interface release agent, and let the bed cool below 35°C before removing parts."
+    }
+  ],
+  "faq": [
+    {
+      "question": "Should I run the Qidi Plus 4 chamber heater when printing eSUN PETG?",
+      "answer": "No, do not turn on the active chamber heater. PETG prints best in ambient conditions under 40°C; running the chamber heater risks cold-end heat creep and clogging inside the direct-drive extruder."
+    },
+    {
+      "question": "Why is the maximum speed limited to 167 mm/s on a high-speed printer?",
+      "answer": "The speed limit is constrained by the melt rate of eSUN PETG (14 mm³/s volumetric flow at 240°C) across a standard 0.4 mm line width and 0.2 mm layer height. Exceeding 167 mm/s causes severe underextrusion and brittle layer bonding."
+    },
+    {
+      "question": "Does printing eSUN PETG require the hardened steel nozzle on the Plus 4?",
+      "answer": "No, standard eSUN PETG is non-abrasive and does not mandate hardened steel. However, the stock hardened steel nozzle on the Plus 4 performs reliably provided you maintain the target hotend temperature of 240°C."
+    },
+    {
+      "question": "Can I print eSUN PETG directly on the bare textured PEI sheet?",
+      "answer": "It is strongly advised to use a release agent like glue stick or hairspray. PETG forms a chemical bond with PEI that can permanently tear off the coating if removed without an interface layer."
+    }
+  ]
+}

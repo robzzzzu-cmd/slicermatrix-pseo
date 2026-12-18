@@ -1,0 +1,88 @@
+{
+  "slug": "qidi-plus-4-prusament-pc-blend-settings",
+  "status": "completed",
+  "printer": {
+    "name": "Qidi Plus 4",
+    "slug": "qidi-plus-4",
+    "vendor": "Qidi Tech",
+    "maxNozzleTempC": 370,
+    "maxBedTempC": 120,
+    "enclosed": true,
+    "extruderType": "Direct Drive",
+    "defaultNozzleMaterial": "Hardened Steel",
+    "maxVolumetricFlowBaseline": 30
+  },
+  "filament": {
+    "name": "Prusament PC Blend",
+    "slug": "prusament-pc-blend",
+    "brand": "Prusament",
+    "materialType": "PC",
+    "minNozzleTempC": 265,
+    "maxNozzleTempC": 285,
+    "minBedTempC": 105,
+    "maxBedTempC": 115,
+    "volumetricFlowLimitMm3s": 12,
+    "isAbrasive": false,
+    "isHygroscopic": true,
+    "requiresEnclosure": true
+  },
+  "deterministicMath": {
+    "recommendedNozzleTempC": 275,
+    "recommendedBedTempC": 110,
+    "effectiveVolumetricFlowMm3s": 12,
+    "calculatedMaxPrintSpeedMmS": 143,
+    "requiresHardenedNozzleUpgrade": false,
+    "requiresFilamentDryer": true,
+    "enclosureWarning": false
+  },
+  "generatedAt": "2026-12-18T12:32:06.278Z",
+  "compatibilityVerdict": "Advanced Setup",
+  "heroSummary": "The Qidi Plus 4 handles Prusament PC Blend exceptionally well thanks to its 370°C hotend and actively heated chamber, sustaining a calculated safe print speed of up to 143 mm/s at a 12 mm³/s volumetric flow limit. While the hardened nozzle easily resists thermal demands, precise chamber temperature control and bed separation barriers are essential to avoid warping and plate damage.",
+  "retractionDistanceMm": 0.8,
+  "retractionSpeedMmS": 35,
+  "coolingFanMinPct": 0,
+  "coolingFanMaxPct": 20,
+  "firstLayerSpeedMmS": 25,
+  "bedSurfaceRecommendation": "Textured PEI Plate with PVP Glue Stick (mandatory release agent to prevent PEI tear-out)",
+  "slicerTweaks": [
+    "Set Maximum Volumetric Speed to 12 mm³/s under the Filament > Advanced tab to automatically constrain printing speeds to safe rheological limits.",
+    "Enable Chamber Temperature control and set target to 60°C to minimize thermal gradients and internal residual stress during printing.",
+    "Disable part cooling entirely for the first 4 layers, allowing fan speed to scale to a maximum of 20% only for layer times shorter than 15 seconds.",
+    "Add a 5mm outer brim with 0.1mm brim-to-object gap to anchor sharp corners while maintaining clean post-print edge separation."
+  ],
+  "troubleshootingMatrix": [
+    {
+      "issue": "Corner lifting and severe warping from bed",
+      "rootCause": "Thermal contraction of polycarbonate coupled with insufficient chamber heat or rapid drafts.",
+      "exactFix": "Preheat the bed to 110°C and chamber to 60°C for 20 minutes before printing, apply an even coat of PVP glue, and disable auxiliary fans."
+    },
+    {
+      "issue": "Extruder clicking and surface under-extrusion on long perimeters",
+      "rootCause": "Volumetric flow rate exceeding the melt zone capacity of 12 mm³/s at high toolhead velocities.",
+      "exactFix": "Enforce the 12 mm³/s Max Volumetric Speed cap in OrcaSlicer and raise nozzle temperature from 275°C to 280°C."
+    },
+    {
+      "issue": "Part delamination or brittleness between Z-layers",
+      "rootCause": "Excessive part cooling airflow quenching extruded polycarbonate beads before molecular bonding completes.",
+      "exactFix": "Reduce coolingFanMaxPct to 10% or disable part cooling completely, ensuring the active chamber heater maintains 60°C."
+    }
+  ],
+  "faq": [
+    {
+      "question": "Can I print Prusament PC Blend directly on smooth PEI without glue?",
+      "answer": "No, polycarbonate bonds excessively to PEI and will tear the PEI coating off the spring steel sheet during removal; always apply PVP glue stick as a release agent."
+    },
+    {
+      "question": "Do I need to dry Prusament PC Blend before printing on the Qidi Plus 4?",
+      "answer": "Yes, PC is hygroscopic. Dry the spool in a filament dryer at 80°C for at least 8 hours prior to printing to prevent stringing, voids, and hydrolysis-induced brittleness."
+    },
+    {
+      "question": "What active chamber temperature should be set for this material?",
+      "answer": "Set the Qidi Plus 4 active chamber heater between 55°C and 60°C to minimize thermal contraction without exceeding the motor thermal limits."
+    },
+    {
+      "question": "Why is the maximum print speed capped at 143 mm/s?",
+      "answer": "Using standard 0.4mm nozzle geometry (0.42mm line width, 0.20mm layer height), 143 mm/s corresponds directly to the safe volumetric limit of 12 mm³/s for high-viscosity PC."
+    }
+  ]
+}

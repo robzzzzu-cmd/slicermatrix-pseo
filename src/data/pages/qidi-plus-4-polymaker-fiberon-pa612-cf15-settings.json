@@ -1,0 +1,88 @@
+{
+  "slug": "qidi-plus-4-polymaker-fiberon-pa612-cf15-settings",
+  "status": "completed",
+  "printer": {
+    "name": "Qidi Plus 4",
+    "slug": "qidi-plus-4",
+    "vendor": "Qidi Tech",
+    "maxNozzleTempC": 370,
+    "maxBedTempC": 120,
+    "enclosed": true,
+    "extruderType": "Direct Drive",
+    "defaultNozzleMaterial": "Hardened Steel",
+    "maxVolumetricFlowBaseline": 30
+  },
+  "filament": {
+    "name": "Polymaker Fiberon PA612-CF15",
+    "slug": "polymaker-fiberon-pa612-cf15",
+    "brand": "Polymaker",
+    "materialType": "PA612-CF",
+    "minNozzleTempC": 275,
+    "maxNozzleTempC": 295,
+    "minBedTempC": 45,
+    "maxBedTempC": 55,
+    "volumetricFlowLimitMm3s": 12,
+    "isAbrasive": true,
+    "isHygroscopic": true,
+    "requiresEnclosure": true
+  },
+  "deterministicMath": {
+    "recommendedNozzleTempC": 285,
+    "recommendedBedTempC": 50,
+    "effectiveVolumetricFlowMm3s": 12,
+    "calculatedMaxPrintSpeedMmS": 143,
+    "requiresHardenedNozzleUpgrade": false,
+    "requiresFilamentDryer": true,
+    "enclosureWarning": false
+  },
+  "generatedAt": "2026-12-18T12:42:34.005Z",
+  "compatibilityVerdict": "Advanced Setup",
+  "heroSummary": "The Qidi Plus 4 handles Polymaker Fiberon PA612-CF15 exceptionally well out of the box using its stock hardened steel nozzle, reaching a safe maximum print speed of 143 mm/s capped by a 12 mm³/s volumetric flow limit. While the enclosed heated chamber provides ideal thermal stability, this material requires careful moisture management and tuned low-bed thermal profiles to prevent deformation.",
+  "retractionDistanceMm": 0.6,
+  "retractionSpeedMmS": 35,
+  "coolingFanMinPct": 0,
+  "coolingFanMaxPct": 20,
+  "firstLayerSpeedMmS": 30,
+  "bedSurfaceRecommendation": "Textured PEI Plate + Magigoo PA or PVP Glue Stick release agent",
+  "slicerTweaks": [
+    "Cap Maximum Volumetric Speed to 12 mm³/s in the Filament settings to prevent under-extrusion at high travel velocities.",
+    "Set Active Chamber Temperature to 50°C to eliminate residual stress without exceeding the material glass transition point.",
+    "Disable the auxiliary side-part cooling fan entirely and clamp the main printhead fan between 0% and 20% for superior layer bonding.",
+    "Tune Pressure Advance to roughly 0.032–0.038s and reduce seam gap to 10% to eliminate corner bulging and visible start/stop pits."
+  ],
+  "troubleshootingMatrix": [
+    {
+      "issue": "Interlayer delamination or weak Z-strength under mechanical load",
+      "rootCause": "Excessive part cooling airflow or nozzle temperature set too low for complete polymer matrix fusion",
+      "exactFix": "Increase nozzle temperature to 290°C, set the part cooling fan to 0% for standard layers, and run the chamber heater at 50°C."
+    },
+    {
+      "issue": "Extruder clicking, nozzle clogging, or grinding during long retracts",
+      "rootCause": "Heat creep in the toolhead pulling softened, abrasive carbon-fiber filament past the thermal break boundary",
+      "exactFix": "Limit retraction distance to 0.5–0.6 mm at 35 mm/s, keep the top lid on but verify the hotend heatsink fan runs at 100% duty cycle."
+    },
+    {
+      "issue": "Rough fuzzy exterior walls, extensive stringing, and audible popping at the hotend",
+      "rootCause": "Filament moisture absorption causing steam explosions and micro-voids during polymer extrusion",
+      "exactFix": "Bake the filament in an active blast oven or filament dryer at 80°C to 90°C for 8 to 12 hours and print directly from a sealed drybox."
+    }
+  ],
+  "faq": [
+    {
+      "question": "Does the Qidi Plus 4 require a nozzle swap to print Fiberon PA612-CF15?",
+      "answer": "No, the Qidi Plus 4 is factory-equipped with a hardened steel nozzle rated up to 370°C, fully ready for abrasive carbon-fiber composites."
+    },
+    {
+      "question": "Why is the recommended bed temperature only 50°C for a nylon-based filament?",
+      "answer": "PA612 incorporates long-chain polymer structures that exhibit substantially lower shrinkage than standard PA6, and exceeding 55°C can cause bottom-layer distortion and warping."
+    },
+    {
+      "question": "Can I leave the Qidi Plus 4 chamber fully sealed without venting for this material?",
+      "answer": "Yes, keeping the chamber sealed while operating the active heater at 45°C to 50°C stabilizes the build volume and prevents drafts, ensuring optimal warp resistance."
+    },
+    {
+      "question": "Why must I print directly from a drybox even with PA612 having lower moisture absorption?",
+      "answer": "While PA612 absorbs less atmospheric water than PA6, nylon remains highly hygroscopic, and even small amounts of ambient moisture will rapidly degrade surface finish and tensile strength."
+    }
+  ]
+}

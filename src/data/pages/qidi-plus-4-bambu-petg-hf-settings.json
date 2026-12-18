@@ -1,0 +1,88 @@
+{
+  "slug": "qidi-plus-4-bambu-petg-hf-settings",
+  "status": "completed",
+  "printer": {
+    "name": "Qidi Plus 4",
+    "slug": "qidi-plus-4",
+    "vendor": "Qidi Tech",
+    "maxNozzleTempC": 370,
+    "maxBedTempC": 120,
+    "enclosed": true,
+    "extruderType": "Direct Drive",
+    "defaultNozzleMaterial": "Hardened Steel",
+    "maxVolumetricFlowBaseline": 30
+  },
+  "filament": {
+    "name": "Bambu PETG HF",
+    "slug": "bambu-petg-hf",
+    "brand": "Bambu Lab",
+    "materialType": "PETG",
+    "minNozzleTempC": 230,
+    "maxNozzleTempC": 260,
+    "minBedTempC": 65,
+    "maxBedTempC": 75,
+    "volumetricFlowLimitMm3s": 21,
+    "isAbrasive": false,
+    "isHygroscopic": true,
+    "requiresEnclosure": false
+  },
+  "deterministicMath": {
+    "recommendedNozzleTempC": 245,
+    "recommendedBedTempC": 70,
+    "effectiveVolumetricFlowMm3s": 21,
+    "calculatedMaxPrintSpeedMmS": 250,
+    "requiresHardenedNozzleUpgrade": false,
+    "requiresFilamentDryer": true,
+    "enclosureWarning": false
+  },
+  "generatedAt": "2026-12-18T12:43:24.222Z",
+  "compatibilityVerdict": "Optimal Match",
+  "heroSummary": "The Qidi Plus 4 handles Bambu PETG HF exceptionally well right out of the box, reaching safe print speeds up to 250 mm/s driven by its high volumetric flow limit of 21 mm³/s. With a stock hardened steel nozzle and direct-drive extruder, no hardware modifications are required, though keeping the top lid or front door cracked is recommended to prevent heat creep.",
+  "retractionDistanceMm": 0.8,
+  "retractionSpeedMmS": 35,
+  "coolingFanMinPct": 20,
+  "coolingFanMaxPct": 60,
+  "firstLayerSpeedMmS": 35,
+  "bedSurfaceRecommendation": "Textured PEI Plate + PVP glue stick or liquid release agent",
+  "slicerTweaks": [
+    "Cap 'Max volumetric speed' at 21 mm³/s in the Bambu PETG HF filament profile to prevent under-extrusion at 250 mm/s high-speed passes.",
+    "Set 'Pressure Advance' to 0.032 s in OrcaSlicer to sharpen corners and eliminate bulges caused by the modified flow viscosity of HF PETG.",
+    "Enable 'Wipe while retracting' with a 1.5 mm wipe distance to minimize oozing and nozzle build-up characteristic of high-flow PETG.",
+    "Turn off chamber heating entirely and keep auxiliary part cooling capped at 40% to maintain layer bonding without softening the filament in the heatbreak."
+  ],
+  "troubleshootingMatrix": [
+    {
+      "issue": "Severe stringing and fine whisker buildup on external perimeters",
+      "rootCause": "Bambu PETG HF is highly hygroscopic and prone to oozing at 245°C when saturated with atmospheric moisture.",
+      "exactFix": "Dry filament spool at 65°C for 8 hours in an active dryer before printing, and increase retraction distance to 0.8 mm with 35 mm/s speed."
+    },
+    {
+      "issue": "First layer tearing or permanent fusion to the build surface",
+      "rootCause": "PETG bonds aggressively to bare PEI surfaces and will delaminate coatings if an interface layer is missing.",
+      "exactFix": "Apply a uniform layer of PVP glue stick as a release agent and calibrate Z-offset up by +0.02 mm to prevent excessive squish."
+    },
+    {
+      "issue": "Extruder clicking and mid-print clogging during long prints",
+      "rootCause": "Heat creep caused by running an enclosed chamber at elevated bed temps (70°C), softening the PETG prior to the meltzone.",
+      "exactFix": "Keep the printer's top lid cracked open or front door slightly ajar, and verify the active heatbreak cooling fan is operating at 100%."
+    }
+  ],
+  "faq": [
+    {
+      "question": "Can I print Bambu PETG HF at the maximum advertised 250 mm/s on the Qidi Plus 4?",
+      "answer": "Yes, provided the OrcaSlicer maximum volumetric flow rate is set to 21 mm³/s, which allows 250 mm/s print speeds at a 0.2mm layer height and 0.42mm line width without skipping steps."
+    },
+    {
+      "question": "Should I turn on the active chamber heater for Bambu PETG HF on the Qidi Plus 4?",
+      "answer": "No, active chamber heating should remain off for PETG. Enclosed chamber temperatures above 40°C can cause PETG to soften in the direct drive cold zone and trigger heat creep clogs."
+    },
+    {
+      "question": "Is the stock hardened steel nozzle suitable for Bambu PETG HF?",
+      "answer": "Yes, the Qidi Plus 4 stock hardened steel nozzle easily reaches the target 245°C and provides sufficient thermal conduction to maintain 21 mm³/s flow rates without degradation."
+    },
+    {
+      "question": "Why is release agent necessary on the textured PEI sheet for PETG?",
+      "answer": "PETG chemically fuses to PEI coatings when heated to 70°C; a glue stick or liquid adhesive acts as a sacrificial barrier to ensure safe release upon cooling without damaging the plate."
+    }
+  ]
+}

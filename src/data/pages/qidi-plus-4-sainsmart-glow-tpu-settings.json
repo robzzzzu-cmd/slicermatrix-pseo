@@ -1,0 +1,88 @@
+{
+  "slug": "qidi-plus-4-sainsmart-glow-tpu-settings",
+  "status": "completed",
+  "printer": {
+    "name": "Qidi Plus 4",
+    "slug": "qidi-plus-4",
+    "vendor": "Qidi Tech",
+    "maxNozzleTempC": 370,
+    "maxBedTempC": 120,
+    "enclosed": true,
+    "extruderType": "Direct Drive",
+    "defaultNozzleMaterial": "Hardened Steel",
+    "maxVolumetricFlowBaseline": 30
+  },
+  "filament": {
+    "name": "Sainsmart Glow TPU",
+    "slug": "sainsmart-glow-tpu",
+    "brand": "SainSmart",
+    "materialType": "Glow TPU",
+    "minNozzleTempC": 215,
+    "maxNozzleTempC": 230,
+    "minBedTempC": 45,
+    "maxBedTempC": 60,
+    "volumetricFlowLimitMm3s": 4,
+    "isAbrasive": true,
+    "isHygroscopic": true,
+    "requiresEnclosure": false
+  },
+  "deterministicMath": {
+    "recommendedNozzleTempC": 223,
+    "recommendedBedTempC": 53,
+    "effectiveVolumetricFlowMm3s": 4,
+    "calculatedMaxPrintSpeedMmS": 48,
+    "requiresHardenedNozzleUpgrade": false,
+    "requiresFilamentDryer": true,
+    "enclosureWarning": false
+  },
+  "generatedAt": "2026-12-18T12:33:55.465Z",
+  "compatibilityVerdict": "Optimal Match",
+  "heroSummary": "The Qidi Plus 4 handles Sainsmart Glow TPU exceptionally well out of the box thanks to its direct drive extruder and factory-installed hardened steel nozzle which resists the phosphorescent additives. Cap the maximum volumetric flow rate to 4 mm³/s in OrcaSlicer to achieve a safe, reliable maximum print speed of 48 mm/s without buckling or jamming.",
+  "retractionDistanceMm": 0.8,
+  "retractionSpeedMmS": 30,
+  "coolingFanMinPct": 40,
+  "coolingFanMaxPct": 80,
+  "firstLayerSpeedMmS": 25,
+  "bedSurfaceRecommendation": "Textured PEI Plate + Glue Stick (required as a release agent to prevent permanent bonding)",
+  "slicerTweaks": [
+    "Set 'Max volumetric speed' under Filament Settings to 4.0 mm³/s to automatically throttle print speeds to safe TPU thresholds.",
+    "Limit retraction distance to 0.8 mm and retraction speed to 30 mm/s to prevent flexible filament wrapping around the dual-drive gears.",
+    "Turn off chamber heating entirely and leave the top cover or front door vented to avoid heat creep in the cold block during slow TPU extrusion.",
+    "Enable 'Avoid crossing perimeters' and set 'Z hop when retracting' to 0 mm to minimize stringing and nozzle clogging caused by abrasive glow particles."
+  ],
+  "troubleshootingMatrix": [
+    {
+      "issue": "Extruder clicking, filament grinding, or buckling inside the drive gears",
+      "rootCause": "Printing faster than the 4 mm³/s volumetric flow limit or chamber heat creep softening the TPU before the meltzone.",
+      "exactFix": "Reduce print speeds below 48 mm/s, keep the top lid removed, and loosen the extruder idler tension screw slightly."
+    },
+    {
+      "issue": "Severe stringing, oozing, and rough, cloudy outer surface finish",
+      "rootCause": "Excessive moisture absorbed by the hygroscopic TPU matrix.",
+      "exactFix": "Dry the filament spool in an active filament dryer at 55°C for 6 to 8 hours before printing, and print directly from a drybox."
+    },
+    {
+      "issue": "First layer permanently tearing chunks out of the PEI build plate coating",
+      "rootCause": "Excessive molecular adhesion between hot polyurethane and bare PEI surfaces.",
+      "exactFix": "Apply a uniform layer of PVP glue stick or liquid release agent to the textured PEI sheet before heating the bed."
+    }
+  ],
+  "faq": [
+    {
+      "question": "Does Sainsmart Glow TPU wear down the Qidi Plus 4 stock nozzle?",
+      "answer": "No. The Qidi Plus 4 comes factory-equipped with a hardened steel nozzle, which natively resists the abrasive phosphorescent glow-in-the-dark compounds."
+    },
+    {
+      "question": "Should I run the active chamber heater on the Qidi Plus 4 for Glow TPU?",
+      "answer": "No, chamber heating should remain off. TPU has a low glass transition temperature, and ambient chamber heat above 40°C can cause filament softening and extruder jams."
+    },
+    {
+      "question": "Can I feed this flexible filament through the external side spool holder or reverse Bowden tube?",
+      "answer": "While it can feed through the standard PTFE guide, routing it straight down into the toolhead from an overhead mount or drying box minimizes friction and feed tension."
+    },
+    {
+      "question": "Why is my glow intensity weak on finished prints?",
+      "answer": "Glow brightness correlates directly with wall thickness and infill density; increase wall loops to at least 3 or 4 and print at 100% flow to maximize phosphor concentration."
+    }
+  ]
+}

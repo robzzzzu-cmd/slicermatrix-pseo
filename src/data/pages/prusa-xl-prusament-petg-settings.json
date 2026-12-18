@@ -1,0 +1,88 @@
+{
+  "slug": "prusa-xl-prusament-petg-settings",
+  "status": "completed",
+  "printer": {
+    "name": "Prusa XL",
+    "slug": "prusa-xl",
+    "vendor": "Prusa Research",
+    "maxNozzleTempC": 290,
+    "maxBedTempC": 120,
+    "enclosed": false,
+    "extruderType": "Direct Drive",
+    "defaultNozzleMaterial": "Brass",
+    "maxVolumetricFlowBaseline": 24
+  },
+  "filament": {
+    "name": "Prusament PETG",
+    "slug": "prusament-petg",
+    "brand": "Prusament",
+    "materialType": "PETG",
+    "minNozzleTempC": 240,
+    "maxNozzleTempC": 255,
+    "minBedTempC": 75,
+    "maxBedTempC": 90,
+    "volumetricFlowLimitMm3s": 15,
+    "isAbrasive": false,
+    "isHygroscopic": true,
+    "requiresEnclosure": false
+  },
+  "deterministicMath": {
+    "recommendedNozzleTempC": 248,
+    "recommendedBedTempC": 83,
+    "effectiveVolumetricFlowMm3s": 15,
+    "calculatedMaxPrintSpeedMmS": 179,
+    "requiresHardenedNozzleUpgrade": false,
+    "requiresFilamentDryer": true,
+    "enclosureWarning": false
+  },
+  "generatedAt": "2026-12-18T12:19:47.630Z",
+  "compatibilityVerdict": "Optimal Match",
+  "heroSummary": "The Prusa XL handles Prusament PETG straight out of the box with its stock brass Nextruder nozzle and open-frame design, achieving a safe maximum print speed of 179 mm/s at 15 mm³/s volumetric flow. No enclosure or nozzle upgrades are required, though using a textured or satin sheet is essential to prevent permanent bed bonding.",
+  "retractionDistanceMm": 0.8,
+  "retractionSpeedMmS": 35,
+  "coolingFanMinPct": 25,
+  "coolingFanMaxPct": 50,
+  "firstLayerSpeedMmS": 35,
+  "bedSurfaceRecommendation": "Prusa Textured or Satin Powder-coated PEI sheet (do not use Smooth PEI without a release agent)",
+  "slicerTweaks": [
+    "Cap Maximum Volumetric Speed at 15 mm³/s under Filament Settings > Flow Ratio to prevent high-speed underextrusion on long perimeters.",
+    "Set Pressure Advance to 0.045 s in OrcaSlicer to compensate for PETG elasticity on the Nextruder assembly and eliminate corner bulging.",
+    "Enable Wipe on Loops with a 1.0 mm wipe distance and avoid crossing perimeters to minimize PETG wisps and nozzle buildup.",
+    "Configure Z-Hop (Spiral or Auto Z-hop of 0.2 mm) during retractions to stop the nozzle from dragging across cooling PETG ridges."
+  ],
+  "troubleshootingMatrix": [
+    {
+      "issue": "Fine stringing and cobwebbing across travel moves",
+      "rootCause": "PETG absorbs atmospheric moisture quickly, causing boiling vapor inside the melt zone during rapid non-print travels.",
+      "exactFix": "Dry Prusament PETG at 65°C for 6 hours in a dedicated filament dryer; increase OrcaSlicer retraction speed to 35 mm/s and lower printing temperature from 248°C to 242°C."
+    },
+    {
+      "issue": "First layer tearing or chunks peeling out of the PEI build plate",
+      "rootCause": "PETG creates excessive chemical adhesion to smooth PEI surfaces at temperatures exceeding 80°C.",
+      "exactFix": "Switch to a Prusa Satin or Textured PEI sheet, or apply a thin layer of PVA glue stick or Windex as a sacrificial release agent on smooth sheets."
+    },
+    {
+      "issue": "Blobbing and filament buildup on the brass nozzle block",
+      "rootCause": "Overextrusion combined with PETG dragging on the nozzle exterior, accumulating burnt drops on the print.",
+      "exactFix": "Calibrate Extrusion Multiplier (Flow Ratio) down to 0.96-0.98 in OrcaSlicer and install an official E3D Nextruder silicone sock."
+    }
+  ],
+  "faq": [
+    {
+      "question": "Can I print Prusament PETG on the Prusa XL without an enclosure?",
+      "answer": "Yes, PETG prints exceptionally well in an open ambient environment because it does not suffer from extreme thermal shrinkage or warping like ABS or ASA."
+    },
+    {
+      "question": "Why shouldn't I print PETG directly on the stock Smooth PEI sheet?",
+      "answer": "PETG forms an aggressive molecular bond with smooth PEI, often ripping the coating off the steel plate during part removal unless a release agent like glue stick is applied."
+    },
+    {
+      "question": "What Pressure Advance value should I set for Prusament PETG on the Nextruder?",
+      "answer": "The typical Pressure Advance for the Prusa XL Nextruder running Prusament PETG at 248°C is between 0.040 and 0.050 seconds."
+    },
+    {
+      "question": "Does multi-toolhead printing with PETG on the Prusa XL require special tool change settings?",
+      "answer": "Yes, enable OrcaSlicer wipe towers and configure idle tool temperatures down to 175°C to prevent PETG from drooling and causing clogs while parked."
+    }
+  ]
+}

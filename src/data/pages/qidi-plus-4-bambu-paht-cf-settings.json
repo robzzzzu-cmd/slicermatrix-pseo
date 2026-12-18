@@ -1,0 +1,88 @@
+{
+  "slug": "qidi-plus-4-bambu-paht-cf-settings",
+  "status": "completed",
+  "printer": {
+    "name": "Qidi Plus 4",
+    "slug": "qidi-plus-4",
+    "vendor": "Qidi Tech",
+    "maxNozzleTempC": 370,
+    "maxBedTempC": 120,
+    "enclosed": true,
+    "extruderType": "Direct Drive",
+    "defaultNozzleMaterial": "Hardened Steel",
+    "maxVolumetricFlowBaseline": 30
+  },
+  "filament": {
+    "name": "Bambu PAHT-CF",
+    "slug": "bambu-paht-cf",
+    "brand": "Bambu Lab",
+    "materialType": "PAHT-CF",
+    "minNozzleTempC": 275,
+    "maxNozzleTempC": 295,
+    "minBedTempC": 90,
+    "maxBedTempC": 105,
+    "volumetricFlowLimitMm3s": 11,
+    "isAbrasive": true,
+    "isHygroscopic": true,
+    "requiresEnclosure": true
+  },
+  "deterministicMath": {
+    "recommendedNozzleTempC": 285,
+    "recommendedBedTempC": 98,
+    "effectiveVolumetricFlowMm3s": 11,
+    "calculatedMaxPrintSpeedMmS": 131,
+    "requiresHardenedNozzleUpgrade": false,
+    "requiresFilamentDryer": true,
+    "enclosureWarning": false
+  },
+  "generatedAt": "2026-12-18T12:44:02.450Z",
+  "compatibilityVerdict": "Advanced Setup",
+  "heroSummary": "The Qidi Plus 4 handles Bambu PAHT-CF exceptionally well out of the box thanks to its standard hardened steel nozzle, active chamber heating, and high-temp hotend. Operating within an 11 mm³/s volumetric limit, it safely prints clean structural parts at speeds up to 131 mm/s.",
+  "retractionDistanceMm": 0.6,
+  "retractionSpeedMmS": 35,
+  "coolingFanMinPct": 0,
+  "coolingFanMaxPct": 20,
+  "firstLayerSpeedMmS": 30,
+  "bedSurfaceRecommendation": "Textured PEI Plate + Magigoo PA or PVP Glue Stick release agent",
+  "slicerTweaks": [
+    "Set Max Volumetric Speed to 11 mm³/s in the filament profile to prevent underextrusion during high-speed moves.",
+    "Enable the active chamber heater setting in OrcaSlicer and set target chamber temperature to 60°C to eliminate warping and promote layer bonding.",
+    "Set 'Keep fan always on' to disabled, with minimum fan speed at 0% and maximum at 20% for layer times under 15 seconds.",
+    "Calibrate Pressure Advance to approximately 0.032s to prevent bulging on corners while maintaining continuous carbon fiber strand consistency."
+  ],
+  "troubleshootingMatrix": [
+    {
+      "issue": "Corner lifting and severe warping from the bed",
+      "rootCause": "Inadequate bed adhesion or insufficient chamber ambient heat causing differential thermal contraction across the nylon matrix.",
+      "exactFix": "Apply a thin layer of PVA/PVP glue stick or Magigoo PA on the textured PEI plate, boost the bed temp to 100°C, and preheat the chamber to 60°C for 15 minutes before starting."
+    },
+    {
+      "issue": "Rough, matte surface finish with micro-voids and persistent stringing",
+      "rootCause": "Moisture absorption within the polyamide base boiling off in the hotend melt zone.",
+      "exactFix": "Dry the filament spool in a dedicated active filament dryer or inside the Qidi Plus 4 chamber at 80°C for 8 to 12 hours prior to printing."
+    },
+    {
+      "issue": "Intermittent underextrusion or complete hotend clogging during high-flow paths",
+      "rootCause": "Exceeding the maximum volumetric melt rate of 11 mm³/s, or carbon fiber particulate bridging in the nozzle tip.",
+      "exactFix": "Cap the Maximum Volumetric Speed to 11 mm³/s, verify nozzle temp is set to 285°C, and ensure nozzle size is at least 0.4mm."
+    }
+  ],
+  "faq": [
+    {
+      "question": "Can I print Bambu PAHT-CF on the Qidi Plus 4 with the stock 0.4mm nozzle?",
+      "answer": "Yes, the Qidi Plus 4 comes standard with a hardened steel nozzle that resists the abrasive nature of carbon fibers, though using a 0.6mm nozzle is even safer against fiber clogs."
+    },
+    {
+      "question": "Why is active chamber heating recommended for PAHT-CF prints?",
+      "answer": "High-temperature polyamides contract significantly as they cool; maintaining a 60°C heated chamber prevents internal stress buildup, delamination, and warping on functional parts."
+    },
+    {
+      "question": "Do I need to dry Bambu PAHT-CF even if it comes fresh out of the vacuum-sealed foil bag?",
+      "answer": "Yes, PAHT-CF is hygroscopic and factory bags often contain residual moisture; bake it at 80°C for 8 to 12 hours before printing for optimal mechanical strength and surface quality."
+    },
+    {
+      "question": "Why is print speed limited to 131 mm/s on a machine capable of much higher speeds?",
+      "answer": "The reinforced nylon melt pool is constrained by a maximum volumetric flow rate of 11 mm³/s at standard layer heights (0.2mm) and widths (0.42mm), making 131 mm/s the safe ceiling to prevent extrusion failure."
+    }
+  ]
+}

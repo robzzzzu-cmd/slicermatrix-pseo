@@ -1,0 +1,88 @@
+{
+  "slug": "qidi-plus-4-overture-tpu-95a-settings",
+  "status": "completed",
+  "printer": {
+    "name": "Qidi Plus 4",
+    "slug": "qidi-plus-4",
+    "vendor": "Qidi Tech",
+    "maxNozzleTempC": 370,
+    "maxBedTempC": 120,
+    "enclosed": true,
+    "extruderType": "Direct Drive",
+    "defaultNozzleMaterial": "Hardened Steel",
+    "maxVolumetricFlowBaseline": 30
+  },
+  "filament": {
+    "name": "Overture TPU 95A",
+    "slug": "overture-tpu-95a",
+    "brand": "Overture",
+    "materialType": "TPU",
+    "minNozzleTempC": 215,
+    "maxNozzleTempC": 235,
+    "minBedTempC": 40,
+    "maxBedTempC": 60,
+    "volumetricFlowLimitMm3s": 4.5,
+    "isAbrasive": false,
+    "isHygroscopic": true,
+    "requiresEnclosure": false
+  },
+  "deterministicMath": {
+    "recommendedNozzleTempC": 225,
+    "recommendedBedTempC": 50,
+    "effectiveVolumetricFlowMm3s": 4.5,
+    "calculatedMaxPrintSpeedMmS": 54,
+    "requiresHardenedNozzleUpgrade": false,
+    "requiresFilamentDryer": true,
+    "enclosureWarning": false
+  },
+  "generatedAt": "2026-12-18T12:20:21.257Z",
+  "compatibilityVerdict": "Optimal Match",
+  "heroSummary": "The Qidi Plus 4 handles Overture TPU 95A out of the box with its direct-drive extruder, operating at a safe maximum print speed of 54 mm/s capped by a 4.5 mm³/s volumetric flow limit. While the hardened steel nozzle and heated chamber are ready for engineering materials, printing TPU requires keeping the chamber unheated or ventilated to avoid heat creep.",
+  "retractionDistanceMm": 0.8,
+  "retractionSpeedMmS": 30,
+  "coolingFanMinPct": 40,
+  "coolingFanMaxPct": 80,
+  "firstLayerSpeedMmS": 25,
+  "bedSurfaceRecommendation": "Textured PEI Plate with PVP Glue Stick (mandatory release agent to prevent permanent surface bonding)",
+  "slicerTweaks": [
+    "Set Max Volumetric Speed to 4.5 mm³/s in the Filament Settings to inherently throttle feed rates to safe speeds around 54 mm/s.",
+    "Enable 'Avoid Crossing Walls' and set Max Detour Length to 0 to keep nozzle travels inside infill and minimize visible TPU stringing.",
+    "Disable Active Chamber Heating and vent or crack the top lid during printing to prevent premature softening of the flexible filament in the extruder gears.",
+    "Set Pressure Advance to 0.04s initially and recalibrate specifically for TPU to avoid severe under-extrusion at the end of acceleration moves."
+  ],
+  "troubleshootingMatrix": [
+    {
+      "issue": "Filament wrapping around the extruder gears or jamming before the hotend entry",
+      "rootCause": "Excessive backpressure from attempting to print beyond 4.5 mm³/s, or heat creep softening the flexible filament inside the drive cavity.",
+      "exactFix": "Ensure print speed stays below 54 mm/s, keep the chamber unheated with the top lid open, and loosen extruder idler tension if adjustable."
+    },
+    {
+      "issue": "Severe fine stringing and cobwebbing across travel paths",
+      "rootCause": "Overture TPU 95A is highly hygroscopic and flexible, leading to steam cavitation and delayed nozzle pressure drop during retractions.",
+      "exactFix": "Dry filament at 55°C for 6 to 8 hours before printing, increase retraction speed to 30-35 mm/s, and enable 'Wipe While Retracting' with a 1.5mm distance."
+    },
+    {
+      "issue": "Bed surface damage or plate tearing when removing the finished model",
+      "rootCause": "Extremely high natural chemical adhesion between polyurethane (TPU) and smooth or textured PEI coatings.",
+      "exactFix": "Apply a uniform layer of PVA/PVP glue stick or liquid release agent across the PEI plate before heating to 50°C to act as an intentional separation interface."
+    }
+  ],
+  "faq": [
+    {
+      "question": "Can I feed Overture TPU 95A through the Qidi Plus 4 rear spool holder and runout sensor?",
+      "answer": "Yes, but it is strongly advised to bypass long reverse-Bowden PTFE runs or place the spool directly above the toolhead to minimize friction that can stretch the flexible filament and cause underextrusion."
+    },
+    {
+      "question": "Should I turn on the Qidi Plus 4 active chamber heater for TPU?",
+      "answer": "No, active chamber heating should remain off. TPU 95A has a low glass transition temperature, and elevated chamber temperatures will cause heat creep and buckle the filament inside the direct-drive extruder."
+    },
+    {
+      "question": "Does printing TPU with the stock hardened steel nozzle require temperature adjustments?",
+      "answer": "Yes, hardened steel has lower thermal conductivity than brass; printing at 225°C to 230°C ensures optimal melt flow at the 4.5 mm³/s volumetric limit."
+    },
+    {
+      "question": "Why is my first layer tearing and dragging on the bed?",
+      "answer": "Flexible filament grips nozzle edges easily; ensure the first layer speed is capped at 25 mm/s, the Z-offset is not over-squishing the extrusion, and the bed temperature is set to a stable 50°C."
+    }
+  ]
+}

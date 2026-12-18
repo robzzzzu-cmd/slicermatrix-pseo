@@ -1,0 +1,88 @@
+{
+  "slug": "qidi-plus-4-bambu-asa-cf-settings",
+  "status": "completed",
+  "printer": {
+    "name": "Qidi Plus 4",
+    "slug": "qidi-plus-4",
+    "vendor": "Qidi Tech",
+    "maxNozzleTempC": 370,
+    "maxBedTempC": 120,
+    "enclosed": true,
+    "extruderType": "Direct Drive",
+    "defaultNozzleMaterial": "Hardened Steel",
+    "maxVolumetricFlowBaseline": 30
+  },
+  "filament": {
+    "name": "Bambu ASA-CF",
+    "slug": "bambu-asa-cf",
+    "brand": "Bambu Lab",
+    "materialType": "ASA-CF",
+    "minNozzleTempC": 255,
+    "maxNozzleTempC": 280,
+    "minBedTempC": 90,
+    "maxBedTempC": 105,
+    "volumetricFlowLimitMm3s": 15,
+    "isAbrasive": true,
+    "isHygroscopic": true,
+    "requiresEnclosure": true
+  },
+  "deterministicMath": {
+    "recommendedNozzleTempC": 268,
+    "recommendedBedTempC": 98,
+    "effectiveVolumetricFlowMm3s": 15,
+    "calculatedMaxPrintSpeedMmS": 179,
+    "requiresHardenedNozzleUpgrade": false,
+    "requiresFilamentDryer": true,
+    "enclosureWarning": false
+  },
+  "generatedAt": "2026-12-18T12:44:38.779Z",
+  "compatibilityVerdict": "Optimal Match",
+  "heroSummary": "The Qidi Plus 4 handles Bambu ASA-CF effortlessly out of the box thanks to its standard hardened steel nozzle and actively heated chamber. You can reliably achieve print speeds up to 179 mm/s constrained by the material volumetric flow limit of 15 mm³/s.",
+  "retractionDistanceMm": 0.8,
+  "retractionSpeedMmS": 35,
+  "coolingFanMinPct": 10,
+  "coolingFanMaxPct": 25,
+  "firstLayerSpeedMmS": 30,
+  "bedSurfaceRecommendation": "Textured PEI Plate with PVP glue stick or liquid adhesive as a thermal release barrier",
+  "slicerTweaks": [
+    "Set Chamber Temperature target to 60°C in OrcaSlicer filament settings to eliminate internal stresses and layer delamination.",
+    "Cap Max Volumetric Speed at 15 mm³/s to prevent extruder grinding and underextrusion of carbon-fiber filled resin.",
+    "Enable Wipe While Retracting (2 mm distance) and set Retraction to 0.8 mm at 35 mm/s to curb carbon fiber nozzle oozing.",
+    "Reduce Part Cooling Fan to 10% min and 25% max, disabling fan entirely for the first 3 layers to ensure maximum inter-layer bonding."
+  ],
+  "troubleshootingMatrix": [
+    {
+      "issue": "Corner lifting and print warping off the bed",
+      "rootCause": "Insufficient chamber temperature combined with rapid cooling drafts shrinking the ASA matrix.",
+      "exactFix": "Increase active chamber heating to 60°C, set bed to 100°C, ensure the printer lid/door are sealed, and apply a thin layer of glue stick."
+    },
+    {
+      "issue": "Severe layer delamination or low Z-axis tensile strength",
+      "rootCause": "Excessive auxiliary or part cooling fan speeds preventing polymer chain diffusion across layer boundaries.",
+      "exactFix": "Turn off auxiliary cooling fan completely and limit primary print head fan between 0% and 15% for non-bridging geometries."
+    },
+    {
+      "issue": "Extruder clicking and severe intermittent underextrusion",
+      "rootCause": "Attempting to exceed the 15 mm³/s volumetric flow limit or nozzle clogging caused by fiber clustering at lower temperatures.",
+      "exactFix": "Verify nozzle temperature is maintained at 268°C and enforce a 15 mm³/s maximum volumetric speed limit in OrcaSlicer."
+    }
+  ],
+  "faq": [
+    {
+      "question": "Does the stock Qidi Plus 4 need a nozzle swap to print Bambu ASA-CF?",
+      "answer": "No, the Qidi Plus 4 comes factory-equipped with a hardened steel nozzle capable of handling abrasive carbon-fiber filaments without premature bore wear."
+    },
+    {
+      "question": "What active chamber temperature should I set for Bambu ASA-CF on the Plus 4?",
+      "answer": "Set the active chamber heater between 55°C and 65°C (60°C target) in OrcaSlicer to prevent warping and optimize interlayer adhesion."
+    },
+    {
+      "question": "Do I need to dry Bambu ASA-CF before printing on the Qidi Plus 4?",
+      "answer": "Yes, ASA-CF is hygroscopic; dry the spool at 75°C to 80°C for 6 to 8 hours prior to printing to prevent foaming, voids, and stringing."
+    },
+    {
+      "question": "Can I use the auxiliary cooling side fan with Bambu ASA-CF?",
+      "answer": "No, completely disable the auxiliary chamber fan in your OrcaSlicer cooling profile, as lateral cold drafts cause ASA-CF to instantly crack and warp."
+    }
+  ]
+}
