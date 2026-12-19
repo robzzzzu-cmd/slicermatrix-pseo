@@ -1,0 +1,88 @@
+{
+  "slug": "qidi-plus-4-esun-epa-cf-settings",
+  "status": "completed",
+  "printer": {
+    "name": "Qidi Plus 4",
+    "slug": "qidi-plus-4",
+    "vendor": "Qidi Tech",
+    "maxNozzleTempC": 370,
+    "maxBedTempC": 120,
+    "enclosed": true,
+    "extruderType": "Direct Drive",
+    "defaultNozzleMaterial": "Hardened Steel",
+    "maxVolumetricFlowBaseline": 30
+  },
+  "filament": {
+    "name": "eSUN ePA-CF",
+    "slug": "esun-epa-cf",
+    "brand": "eSUN",
+    "materialType": "PA-CF",
+    "minNozzleTempC": 265,
+    "maxNozzleTempC": 285,
+    "minBedTempC": 75,
+    "maxBedTempC": 90,
+    "volumetricFlowLimitMm3s": 11,
+    "isAbrasive": true,
+    "isHygroscopic": true,
+    "requiresEnclosure": true
+  },
+  "deterministicMath": {
+    "recommendedNozzleTempC": 275,
+    "recommendedBedTempC": 83,
+    "effectiveVolumetricFlowMm3s": 11,
+    "calculatedMaxPrintSpeedMmS": 131,
+    "requiresHardenedNozzleUpgrade": false,
+    "requiresFilamentDryer": true,
+    "enclosureWarning": false
+  },
+  "generatedAt": "2026-12-19T11:43:32.108Z",
+  "compatibilityVerdict": "Advanced Setup",
+  "heroSummary": "The Qidi Plus 4 handles eSUN ePA-CF effectively out of the box with its stock hardened steel nozzle and active chamber heater, topping out at a safe print speed of 131 mm/s based on an 11 mm³/s volumetric limit. Due to intense hygroscopic moisture sensitivity and nylon warping tendencies, proper pre-drying and enclosed chamber heat management are critical for clean mechanical prints.",
+  "retractionDistanceMm": 0.8,
+  "retractionSpeedMmS": 35,
+  "coolingFanMinPct": 0,
+  "coolingFanMaxPct": 20,
+  "firstLayerSpeedMmS": 30,
+  "bedSurfaceRecommendation": "Textured PEI Plate with PVP glue stick or Magigoo PA release agent",
+  "slicerTweaks": [
+    "Set Maximum Volumetric Speed to 11 mm³/s in the filament profile to prevent extrusion grinding and under-extrusion at higher toolhead speeds.",
+    "Enable Chamber Temperature control and target 55°C-60°C to minimize thermal shrinkage and internal residual stress.",
+    "Configure Part Cooling Fan thresholds to Min 0% and Max 20%, keeping the fan off for the first 3 layers to preserve layer bonding strength.",
+    "Activate 'Wipe while Retracting' with a 2 mm wipe distance and set Seam Gap to 10% to eliminate abrasive carbon fiber stringing."
+  ],
+  "troubleshootingMatrix": [
+    {
+      "issue": "Severe stringing, rough surface texture, and frequent nozzle popping sounds",
+      "rootCause": "eSUN ePA-CF is extremely hygroscopic and absorbed ambient humidity, causing moisture vaporization in the hotend melt zone.",
+      "exactFix": "Dry the filament spool in an active blast-drying oven at 70°C to 80°C for 8 to 12 hours before printing, and print directly from a sealed dry box."
+    },
+    {
+      "issue": "Corner lifting and warping from the bed plate on medium-to-large prints",
+      "rootCause": "High thermal gradient between the 83°C build surface, the nylon matrix, and insufficient ambient chamber heat.",
+      "exactFix": "Turn on the active chamber heater to 60°C, apply a thin coat of Magigoo PA or PVP glue stick to the textured PEI plate, and add an 8 mm brim with 0 mm brim-object gap."
+    },
+    {
+      "issue": "Intermittent under-extrusion and weak interlayer adhesion",
+      "rootCause": "Toolhead exceeding the 11 mm³/s volumetric flow limit or nozzle temperature dropping below the 265°C lower threshold during fast infill moves.",
+      "exactFix": "Lock hotend temperature to 275°C, verify the volumetric flow clamp in OrcaSlicer is capped at 11 mm³/s, and increase nozzle temperature to 280°C if running close to the 131 mm/s ceiling."
+    }
+  ],
+  "faq": [
+    {
+      "question": "Can I print eSUN ePA-CF on the Qidi Plus 4 without changing the nozzle?",
+      "answer": "Yes, the Qidi Plus 4 comes factory-equipped with a hardened steel nozzle that resists the abrasive nature of carbon fiber filled filaments."
+    },
+    {
+      "question": "What chamber temperature should I set on the Qidi Plus 4 for ePA-CF?",
+      "answer": "Set the active chamber heater to 55°C-60°C to prevent warping, relieve internal stresses, and maximize the mechanical layer adhesion of the nylon matrix."
+    },
+    {
+      "question": "Why is print speed limited to 131 mm/s for eSUN ePA-CF?",
+      "answer": "The flow behavior of ePA-CF is constrained by an 11 mm³/s volumetric flow limit; at a standard 0.4 mm line width and 0.2 mm layer height, 131 mm/s is the calculated physical ceiling before under-extrusion occurs."
+    },
+    {
+      "question": "Is an adhesive required when printing on the textured PEI sheet?",
+      "answer": "Yes, always apply a thin layer of PVA/PVP glue stick or dedicated nylon bed adhesive (like Magigoo PA) to provide proper adhesion while acting as a release barrier to avoid tearing the PEI coating upon part removal."
+    }
+  ]
+}

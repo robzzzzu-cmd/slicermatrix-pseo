@@ -1,0 +1,88 @@
+{
+  "slug": "qidi-plus-4-overture-petg-settings",
+  "status": "completed",
+  "printer": {
+    "name": "Qidi Plus 4",
+    "slug": "qidi-plus-4",
+    "vendor": "Qidi Tech",
+    "maxNozzleTempC": 370,
+    "maxBedTempC": 120,
+    "enclosed": true,
+    "extruderType": "Direct Drive",
+    "defaultNozzleMaterial": "Hardened Steel",
+    "maxVolumetricFlowBaseline": 30
+  },
+  "filament": {
+    "name": "Overture PETG",
+    "slug": "overture-petg",
+    "brand": "Overture",
+    "materialType": "PETG",
+    "minNozzleTempC": 230,
+    "maxNozzleTempC": 250,
+    "minBedTempC": 75,
+    "maxBedTempC": 85,
+    "volumetricFlowLimitMm3s": 14,
+    "isAbrasive": false,
+    "isHygroscopic": true,
+    "requiresEnclosure": false
+  },
+  "deterministicMath": {
+    "recommendedNozzleTempC": 240,
+    "recommendedBedTempC": 80,
+    "effectiveVolumetricFlowMm3s": 14,
+    "calculatedMaxPrintSpeedMmS": 167,
+    "requiresHardenedNozzleUpgrade": false,
+    "requiresFilamentDryer": true,
+    "enclosureWarning": false
+  },
+  "generatedAt": "2026-12-19T11:45:57.993Z",
+  "compatibilityVerdict": "Optimal Match",
+  "heroSummary": "The Qidi Plus 4 handles Overture PETG exceptionally well straight out of the box, reaching safe speeds up to 167 mm/s based on its 14 mm³/s volumetric flow limit. Thanks to the direct drive extruder and stock hardened steel nozzle, high-quality printing is easily achieved with the chamber door slightly vented to prevent heat creep.",
+  "retractionDistanceMm": 0.8,
+  "retractionSpeedMmS": 35,
+  "coolingFanMinPct": 20,
+  "coolingFanMaxPct": 50,
+  "firstLayerSpeedMmS": 35,
+  "bedSurfaceRecommendation": "Textured PEI Plate with PVP glue stick or liquid release agent",
+  "slicerTweaks": [
+    "Cap Maximum Volumetric Speed at 14 mm³/s in the filament profile to prevent under-extrusion at high speeds.",
+    "Enable 'Wipe while retracting' set to 2 mm with a travel speed of 350 mm/s to minimize Overture PETG nozzle ooze.",
+    "Disable active chamber heating and keep the top lid or front door slightly ajar to avoid filament softening in the extruder.",
+    "Set Pressure Advance to approximately 0.038 s (tuned via OrcaSlicer line test) to eliminate seam blobbing."
+  ],
+  "troubleshootingMatrix": [
+    {
+      "issue": "Severe stringing and fine hair webbing across travel paths",
+      "rootCause": "PETG has absorbed ambient moisture or retraction tuning is insufficient for high-temp direct drive travel.",
+      "exactFix": "Dry the spool at 65°C for 6-8 hours, then adjust retraction to 0.8 mm at 35 mm/s and enable 'Avoid Crossing Walls'."
+    },
+    {
+      "issue": "Excessive bed adhesion tearing chunks off the PEI sheet",
+      "rootCause": "PETG bonds chemically to raw PEI coatings at temperatures around 80°C.",
+      "exactFix": "Apply a uniform layer of PVP glue stick or specialized bed release agent as a sacrificial boundary layer before heating the bed."
+    },
+    {
+      "issue": "Extruder clicking and clogging halfway through large prints",
+      "rootCause": "Heat creep caused by running an enclosed chamber without active ventilation on a low-glass-transition filament.",
+      "exactFix": "Turn off the chamber heater entirely, crack the top cover or front door open, and ensure the hotend cooling fan is running at 100%."
+    }
+  ],
+  "faq": [
+    {
+      "question": "Should I keep the Qidi Plus 4 chamber fully closed when printing Overture PETG?",
+      "answer": "No, keep the door slightly cracked or remove the top glass lid, and turn off chamber heating to prevent heat creep in the cold block."
+    },
+    {
+      "question": "Why is a release agent mandatory on a textured PEI sheet for PETG?",
+      "answer": "PETG forms an extremely strong molecular bond with PEI; without glue stick or release liquid, removing prints can rip the PEI coating off the spring steel."
+    },
+    {
+      "question": "What is the maximum practical print speed for Overture PETG on the Qidi Plus 4?",
+      "answer": "With a standard 0.4 mm nozzle and 0.2 mm layer height, the safe cap is 167 mm/s to remain within the 14 mm³/s volumetric limit."
+    },
+    {
+      "question": "Does Overture PETG require drying straight out of the vacuum-sealed pack?",
+      "answer": "Yes, PETG is hygroscopic and factory packaging often retains residual moisture; drying at 65°C for 6 hours eliminates stringing and micro-voids."
+    }
+  ]
+}

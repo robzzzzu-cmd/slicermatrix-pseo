@@ -1,0 +1,88 @@
+{
+  "slug": "qidi-plus-4-hatchbox-wood-pla-settings",
+  "status": "completed",
+  "printer": {
+    "name": "Qidi Plus 4",
+    "slug": "qidi-plus-4",
+    "vendor": "Qidi Tech",
+    "maxNozzleTempC": 370,
+    "maxBedTempC": 120,
+    "enclosed": true,
+    "extruderType": "Direct Drive",
+    "defaultNozzleMaterial": "Hardened Steel",
+    "maxVolumetricFlowBaseline": 30
+  },
+  "filament": {
+    "name": "Hatchbox Wood PLA",
+    "slug": "hatchbox-wood-pla",
+    "brand": "Hatchbox",
+    "materialType": "Wood PLA",
+    "minNozzleTempC": 195,
+    "maxNozzleTempC": 220,
+    "minBedTempC": 50,
+    "maxBedTempC": 60,
+    "volumetricFlowLimitMm3s": 11,
+    "isAbrasive": true,
+    "isHygroscopic": true,
+    "requiresEnclosure": false
+  },
+  "deterministicMath": {
+    "recommendedNozzleTempC": 208,
+    "recommendedBedTempC": 55,
+    "effectiveVolumetricFlowMm3s": 11,
+    "calculatedMaxPrintSpeedMmS": 131,
+    "requiresHardenedNozzleUpgrade": false,
+    "requiresFilamentDryer": true,
+    "enclosureWarning": false
+  },
+  "generatedAt": "2026-12-19T11:55:22.266Z",
+  "compatibilityVerdict": "Optimal Match",
+  "heroSummary": "The Qidi Plus 4 handles Hatchbox Wood PLA exceptionally well out of the box thanks to its standard hardened steel nozzle and direct drive extruder. Print speeds cap at a safe 131 mm/s governed by an 11 mm³/s volumetric flow limit to prevent particulate-induced hotend clogging.",
+  "retractionDistanceMm": 0.6,
+  "retractionSpeedMmS": 35,
+  "coolingFanMinPct": 80,
+  "coolingFanMaxPct": 100,
+  "firstLayerSpeedMmS": 30,
+  "bedSurfaceRecommendation": "Textured PEI Plate (clean with IPA, no adhesive required)",
+  "slicerTweaks": [
+    "Cap 'Max volumetric speed' at 11 mm³/s in the filament settings to eliminate wood particle backpressure and extruder slipping.",
+    "Set nozzle temperature to 205°C-210°C; do not exceed 215°C to avoid scorching organic wood fibers inside the meltzone.",
+    "Enable 'Wipe while retracting' with 2 mm wipe distance to minimize fine stringing caused by organic filler additives.",
+    "Keep chamber heating OFF and crack open the top cover or front door to prevent PLA heat creep within the enclosed chamber."
+  ],
+  "troubleshootingMatrix": [
+    {
+      "issue": "Hotend Clogging / Partial Extrusion",
+      "rootCause": "Wood fiber particles accumulating at excessive feedrates or charring during long idle times at elevated temperatures.",
+      "exactFix": "Keep volumetric flow at or below 11 mm³/s, purge hotend with standard PLA at 230°C immediately after printing, and use a 0.5mm+ nozzle if printing ultra-fine layers."
+    },
+    {
+      "issue": "Severe Stringing and Oozing",
+      "rootCause": "Hygroscopic moisture uptake by wood fibers causing steam micro-explosions in the meltzone.",
+      "exactFix": "Dry the spool in a filament dryer at 50°C for 6 to 8 hours before printing, and increase retraction distance to 0.7 mm."
+    },
+    {
+      "issue": "Poor Layer Adhesion / Brittle Parts",
+      "rootCause": "Printing too cold or excessive part cooling dropping the inter-layer interface temperature.",
+      "exactFix": "Raise nozzle temperature to 212°C, reduce maximum part cooling fan to 80%, and lower outer wall speed to 80 mm/s."
+    }
+  ],
+  "faq": [
+    {
+      "question": "Can I print Hatchbox Wood PLA using the stock 0.4mm nozzle on the Qidi Plus 4?",
+      "answer": "Yes, the Qidi Plus 4 features a stock hardened steel nozzle which resists abrasion, but ensure layer heights remain between 0.16mm and 0.28mm to prevent particles bridging inside a 0.4mm orifice."
+    },
+    {
+      "question": "Should I keep the Qidi Plus 4 chamber fully enclosed when printing Wood PLA?",
+      "answer": "No. Active chamber heating must be disabled and the top lid or door kept slightly ajar to prevent heat creep from softening the PLA in the direct drive cold zone."
+    },
+    {
+      "question": "Why is the print speed capped at 131 mm/s instead of the printer's 600 mm/s limit?",
+      "answer": "Wood PLA contains natural organic fibers that alter fluid dynamics; keeping maximum volumetric flow under 11 mm³/s (yielding ~131 mm/s at 0.2mm layer height) avoids localized clogging and under-extrusion."
+    },
+    {
+      "question": "Can prints made with Hatchbox Wood PLA be sanded and stained like real wood?",
+      "answer": "Yes. The embedded wood particles accept standard wood stains and sand cleanly, especially when using 220-grit sandpaper and applying stain with a foam brush."
+    }
+  ]
+}

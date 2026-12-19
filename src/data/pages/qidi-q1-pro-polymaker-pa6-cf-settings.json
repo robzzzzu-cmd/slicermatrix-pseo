@@ -1,0 +1,88 @@
+{
+  "slug": "qidi-q1-pro-polymaker-pa6-cf-settings",
+  "status": "completed",
+  "printer": {
+    "name": "Qidi Q1 Pro",
+    "slug": "qidi-q1-pro",
+    "vendor": "Qidi Tech",
+    "maxNozzleTempC": 350,
+    "maxBedTempC": 120,
+    "enclosed": true,
+    "extruderType": "Direct Drive",
+    "defaultNozzleMaterial": "Hardened Steel",
+    "maxVolumetricFlowBaseline": 28
+  },
+  "filament": {
+    "name": "Polymaker PA6-CF",
+    "slug": "polymaker-pa6-cf",
+    "brand": "Polymaker",
+    "materialType": "PA6-CF",
+    "minNozzleTempC": 280,
+    "maxNozzleTempC": 300,
+    "minBedTempC": 40,
+    "maxBedTempC": 50,
+    "volumetricFlowLimitMm3s": 11,
+    "isAbrasive": true,
+    "isHygroscopic": true,
+    "requiresEnclosure": true
+  },
+  "deterministicMath": {
+    "recommendedNozzleTempC": 290,
+    "recommendedBedTempC": 45,
+    "effectiveVolumetricFlowMm3s": 11,
+    "calculatedMaxPrintSpeedMmS": 131,
+    "requiresHardenedNozzleUpgrade": false,
+    "requiresFilamentDryer": true,
+    "enclosureWarning": false
+  },
+  "generatedAt": "2026-12-19T12:08:33.299Z",
+  "compatibilityVerdict": "Advanced Setup",
+  "heroSummary": "The Qidi Q1 Pro handles Polymaker PA6-CF exceptionally well out of the box thanks to its factory hardened steel nozzle and active chamber heater, achieving a safe maximum print speed of 131 mm/s at a volumetric flow limit of 11 mm³/s. Because PA6-CF is hygroscopic and warp-prone, careful active chamber management and rigorous pre-drying are essential for reliable mechanical performance.",
+  "retractionDistanceMm": 0.8,
+  "retractionSpeedMmS": 35,
+  "coolingFanMinPct": 0,
+  "coolingFanMaxPct": 20,
+  "firstLayerSpeedMmS": 30,
+  "bedSurfaceRecommendation": "Textured PEI Plate with PVP glue stick or Magigoo PA release adhesive",
+  "slicerTweaks": [
+    "Set Max Volumetric Speed to 11 mm³/s under the Filament > Advanced tab to automatically constrain feedrates to safe limits.",
+    "Set Active Chamber Temperature to 55°C (or max recommended chamber temp for nylon) to minimize thermal gradient stress and layer delamination.",
+    "Enable Wipe While Retracting (2 mm distance) and set Retraction Distance to 0.8 mm to suppress carbon-fiber oozing during non-print travels.",
+    "Disable part cooling entirely for standard geometries (0-20% only for overhangs shorter than 30s layer time) to maximize inter-layer adhesion."
+  ],
+  "troubleshootingMatrix": [
+    {
+      "issue": "Severe stringing, foaming, and poor surface finish with popping sounds at the nozzle",
+      "rootCause": "Polymaker PA6-CF has absorbed ambient moisture due to nylon's high hygroscopic nature.",
+      "exactFix": "Dry the filament spool in an active blast oven or filament dryer at 80-90°C for at least 8 to 12 hours before printing, and print directly from a sealed dry box."
+    },
+    {
+      "issue": "Part warping and lifting at corners from the textured PEI bed",
+      "rootCause": "Insufficient bed adhesion combined with thermal shrinkage stresses across lower layers.",
+      "exactFix": "Apply a uniform layer of Magigoo PA or PVP glue stick, set the bed temperature strictly to 45-50°C, and preheat the Q1 Pro active chamber to 50-55°C for 15 minutes prior to printing."
+    },
+    {
+      "issue": "Partial extrusion or intermittent hotend clicking during long continuous infill sections",
+      "rootCause": "Extruder trying to push beyond the 11 mm³/s volumetric melt threshold of the filled PA matrix.",
+      "exactFix": "Cap the outer/inner wall and sparse infill speeds to 130 mm/s or lower, and confirm hotend temperature is set to 290°C."
+    }
+  ],
+  "faq": [
+    {
+      "question": "Does the stock Qidi Q1 Pro require a nozzle swap to run Polymaker PA6-CF?",
+      "answer": "No. The Qidi Q1 Pro comes equipped with a bimetal hotend featuring a factory hardened steel tip capable of resisting the abrasive carbon fibers in Polymaker PA6-CF."
+    },
+    {
+      "question": "Can I print Polymaker PA6-CF with the chamber door open or top cover off?",
+      "answer": "No. PA6-CF requires a fully enclosed, draft-free environment; keep the door closed and use the Q1 Pro active chamber heater at 50-55°C to prevent warping and ensure optimal layer bonding."
+    },
+    {
+      "question": "Why is the recommended bed temperature for PA6-CF only 40°C to 50°C?",
+      "answer": "Polymaker PA6-CF is specially formulated to prevent crystallization warp at lower bed temperatures; exceeding 50°C on the bed can soften the base layer and cause severe dimensional distortion."
+    },
+    {
+      "question": "What build surface preparation is best to avoid tearing the PEI coating?",
+      "answer": "Always apply a PVA/PVP glue stick or dedicated nylon interface adhesive such as Magigoo PA to serve as both an adhesion promoter and a release barrier against destructive over-adhesion to the PEI sheet."
+    }
+  ]
+}

@@ -1,0 +1,88 @@
+{
+  "slug": "qidi-plus-4-proto-pasta-high-temp-carbon-fiber-pla-settings",
+  "status": "completed",
+  "printer": {
+    "name": "Qidi Plus 4",
+    "slug": "qidi-plus-4",
+    "vendor": "Qidi Tech",
+    "maxNozzleTempC": 370,
+    "maxBedTempC": 120,
+    "enclosed": true,
+    "extruderType": "Direct Drive",
+    "defaultNozzleMaterial": "Hardened Steel",
+    "maxVolumetricFlowBaseline": 30
+  },
+  "filament": {
+    "name": "Proto-pasta High Temp Carbon Fiber PLA",
+    "slug": "proto-pasta-high-temp-carbon-fiber-pla",
+    "brand": "Proto-pasta",
+    "materialType": "PLA-CF",
+    "minNozzleTempC": 210,
+    "maxNozzleTempC": 230,
+    "minBedTempC": 55,
+    "maxBedTempC": 65,
+    "volumetricFlowLimitMm3s": 13,
+    "isAbrasive": true,
+    "isHygroscopic": true,
+    "requiresEnclosure": false
+  },
+  "deterministicMath": {
+    "recommendedNozzleTempC": 220,
+    "recommendedBedTempC": 60,
+    "effectiveVolumetricFlowMm3s": 13,
+    "calculatedMaxPrintSpeedMmS": 155,
+    "requiresHardenedNozzleUpgrade": false,
+    "requiresFilamentDryer": true,
+    "enclosureWarning": false
+  },
+  "generatedAt": "2026-12-19T12:00:12.468Z",
+  "compatibilityVerdict": "Optimal Match",
+  "heroSummary": "The Qidi Plus 4 handles Proto-pasta High Temp Carbon Fiber PLA seamlessly right out of the box thanks to its standard factory hardened steel nozzle and high-flow direct drive extruder. Operating within the filament's 13 mm³/s volumetric flow limit yields a reliable maximum print speed of 155 mm/s at standard 0.2mm layer heights with top lid venting recommended.",
+  "retractionDistanceMm": 0.8,
+  "retractionSpeedMmS": 35,
+  "coolingFanMinPct": 40,
+  "coolingFanMaxPct": 80,
+  "firstLayerSpeedMmS": 35,
+  "bedSurfaceRecommendation": "Textured PEI Plate with light PVA glue stick as a protective release agent",
+  "slicerTweaks": [
+    "Set Max Volumetric Speed cap to 13 mm³/s in OrcaSlicer filament settings to ensure extrusion never outpaces filament melt capacity at 155 mm/s.",
+    "Disable the Qidi Plus 4 active chamber heater (set chamber target to 0°C) and vent the top glass lid to avoid heat creep during long PLA prints.",
+    "Enable 'Wipe while retracting' (1.5mm) and set 'Retract on layer change' to true to eliminate stringing from carbon fiber whisker trailing.",
+    "Adjust Pressure Advance to roughly 0.028s using OrcaSlicer line calibration to prevent under-extrusion at corner decelerations."
+  ],
+  "troubleshootingMatrix": [
+    {
+      "issue": "Extruder clicking and hotend clogging mid-print",
+      "rootCause": "Heat creep caused by fully sealed chamber holding bed heat above PLA glass transition temp (55-60°C).",
+      "exactFix": "Keep the top cover tilted or removed, ensure chamber heater is turned off, and reduce bed temperature to 55°C after layer 1."
+    },
+    {
+      "issue": "Excessive fuzzy stringing and brittle inter-layer adhesion",
+      "rootCause": "Moisture absorption in the HTPLA matrix interfering with fiber bonding and causing steam expansion.",
+      "exactFix": "Dry the filament spool in a dedicated dryer at 50°C for 6 to 8 hours before printing and store in a sealed drybox."
+    },
+    {
+      "issue": "Rough, matte surface scarring and poor corner dimensional accuracy",
+      "rootCause": "Uncompensated nozzle drag from abrasive chopped carbon fibers under excessive print acceleration.",
+      "exactFix": "Lower outer wall speed to 80 mm/s and calibrate OrcaSlicer Pressure Advance down to 0.026-0.030."
+    }
+  ],
+  "faq": [
+    {
+      "question": "Does the Qidi Plus 4 need a nozzle swap before printing Proto-pasta Carbon Fiber PLA?",
+      "answer": "No, the Qidi Plus 4 comes factory-equipped with a hardened steel nozzle capable of handling abrasive carbon fiber fillers without premature wear."
+    },
+    {
+      "question": "Should I run the Qidi Plus 4 active chamber heater for this filament?",
+      "answer": "No, Proto-pasta HTPLA should be printed without active chamber heating; keeping the chamber near ambient prevents premature softening in the cold zone."
+    },
+    {
+      "question": "Can I print faster than 155 mm/s if I increase the nozzle temperature to 230°C?",
+      "answer": "While higher temperatures slightly increase flow, exceeding 13 mm³/s can compromise the dispersion of carbon fibers and lead to intermittent under-extrusion."
+    },
+    {
+      "question": "How do I achieve the 'High Temp' thermal resistance advertised by Proto-pasta?",
+      "answer": "Post-process your printed parts by annealing them in an oven at 100°C-110°C for 30-60 minutes to induce secondary crystallization."
+    }
+  ]
+}

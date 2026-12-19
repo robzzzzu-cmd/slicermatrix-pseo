@@ -1,0 +1,88 @@
+{
+  "slug": "qidi-plus-4-sunlu-pla-plus-2-0-settings",
+  "status": "completed",
+  "printer": {
+    "name": "Qidi Plus 4",
+    "slug": "qidi-plus-4",
+    "vendor": "Qidi Tech",
+    "maxNozzleTempC": 370,
+    "maxBedTempC": 120,
+    "enclosed": true,
+    "extruderType": "Direct Drive",
+    "defaultNozzleMaterial": "Hardened Steel",
+    "maxVolumetricFlowBaseline": 30
+  },
+  "filament": {
+    "name": "Sunlu PLA+ 2.0",
+    "slug": "sunlu-pla-plus-2-0",
+    "brand": "Sunlu",
+    "materialType": "PLA+",
+    "minNozzleTempC": 205,
+    "maxNozzleTempC": 230,
+    "minBedTempC": 55,
+    "maxBedTempC": 65,
+    "volumetricFlowLimitMm3s": 24,
+    "isAbrasive": false,
+    "isHygroscopic": false,
+    "requiresEnclosure": false
+  },
+  "deterministicMath": {
+    "recommendedNozzleTempC": 218,
+    "recommendedBedTempC": 60,
+    "effectiveVolumetricFlowMm3s": 24,
+    "calculatedMaxPrintSpeedMmS": 286,
+    "requiresHardenedNozzleUpgrade": false,
+    "requiresFilamentDryer": false,
+    "enclosureWarning": false
+  },
+  "generatedAt": "2026-12-19T11:48:20.781Z",
+  "compatibilityVerdict": "Optimal Match",
+  "heroSummary": "The Qidi Plus 4 handles Sunlu PLA+ 2.0 with exceptional performance out of the box, reaching safe print speeds up to 286 mm/s backed by a 24 mm³/s maximum volumetric flow rate. Printing requires leaving the top lid vented or door ajar to avoid heat creep within the enclosed chamber, while the stock hardened steel nozzle easily sustains continuous high-speed extrusion.",
+  "retractionDistanceMm": 0.8,
+  "retractionSpeedMmS": 40,
+  "coolingFanMinPct": 80,
+  "coolingFanMaxPct": 100,
+  "firstLayerSpeedMmS": 40,
+  "bedSurfaceRecommendation": "Textured PEI Plate (clean with Isopropyl Alcohol, no adhesive required)",
+  "slicerTweaks": [
+    "Set Maximum Volumetric Speed to 24 mm³/s in the filament profile to cap print speed automatically at 286 mm/s for standard 0.2mm layer heights.",
+    "Tune Pressure Advance to 0.024 s (or run line calibration) to prevent corner bulging at high-acceleration transitions on the Qidi direct-drive extruder.",
+    "Turn off Chamber Heating entirely in OrcaSlicer and keep the exhaust fan active at 60-80% to keep the chamber under 38°C.",
+    "Set Hardened Steel Nozzle thermal offset to +3°C to +5°C (nozzle temp 220°C-222°C) to compensate for lower thermal conductivity compared to brass at high flow rates."
+  ],
+  "troubleshootingMatrix": [
+    {
+      "issue": "Extruder clicking and mid-print under-extrusion (Heat Creep)",
+      "rootCause": "The sealed enclosure retains excessive heat from the 60°C heated bed, causing the low glass-transition Sunlu PLA+ 2.0 to soften early in the cold zone.",
+      "exactFix": "Remove the top glass cover or prop open the front door during printing, and ensure active chamber exhaust fan is set to run above 35°C."
+    },
+    {
+      "issue": "Stringing and wisps across travel paths",
+      "rootCause": "Slightly elevated nozzle temperatures needed for high volumetric flow combined with default 0.4mm retraction settings on the direct drive.",
+      "exactFix": "Increase retraction length to 0.8mm at 40 mm/s and enable 'Wipe while retracting' (2mm wipe distance) with Z-hop set to 0.2mm Normal."
+    },
+    {
+      "issue": "Rough outer walls and matte patches along fast segments",
+      "rootCause": "Flow rate throttling due to inadequate melt rate across alternating low- and high-speed outer wall transitions.",
+      "exactFix": "Lock Outer Wall speed to a constant 150-180 mm/s and increase target nozzle temperature to 222°C to ensure uniform melt viscosity."
+    }
+  ],
+  "faq": [
+    {
+      "question": "Should I turn on the active chamber heater for Sunlu PLA+ 2.0 on the Qidi Plus 4?",
+      "answer": "No. The active chamber heater must remain off. PLA+ softens around 55°C-60°C, and using chamber heating will quickly induce severe heat creep and extruder clogging."
+    },
+    {
+      "question": "Does the stock hardened steel nozzle on the Plus 4 affect PLA+ print temperatures?",
+      "answer": "Yes. Hardened steel conducts heat less efficiently than brass or copper; setting the nozzle target temperature between 218°C and 222°C ensures adequate thermal transfer at speeds up to 286 mm/s."
+    },
+    {
+      "question": "Can I reach 286 mm/s with default layer height settings?",
+      "answer": "Yes, with a standard 0.4mm nozzle, 0.42mm line width, and 0.2mm layer height, a 24 mm³/s volumetric flow limit allows linear speeds up to 286 mm/s on straight toolpaths."
+    },
+    {
+      "question": "Do I need glue stick on the Qidi Plus 4 textured PEI sheet for Sunlu PLA+?",
+      "answer": "No glue stick is necessary. Thoroughly clean the textured PEI sheet with warm dish soap or 99% IPA; PLA+ adheres firmly at a 60°C bed temperature and releases effortlessly once cooled below 35°C."
+    }
+  ]
+}

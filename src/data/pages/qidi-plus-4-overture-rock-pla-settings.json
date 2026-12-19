@@ -1,0 +1,88 @@
+{
+  "slug": "qidi-plus-4-overture-rock-pla-settings",
+  "status": "completed",
+  "printer": {
+    "name": "Qidi Plus 4",
+    "slug": "qidi-plus-4",
+    "vendor": "Qidi Tech",
+    "maxNozzleTempC": 370,
+    "maxBedTempC": 120,
+    "enclosed": true,
+    "extruderType": "Direct Drive",
+    "defaultNozzleMaterial": "Hardened Steel",
+    "maxVolumetricFlowBaseline": 30
+  },
+  "filament": {
+    "name": "Overture Rock PLA",
+    "slug": "overture-rock-pla",
+    "brand": "Overture",
+    "materialType": "Matte PLA",
+    "minNozzleTempC": 195,
+    "maxNozzleTempC": 220,
+    "minBedTempC": 50,
+    "maxBedTempC": 60,
+    "volumetricFlowLimitMm3s": 16,
+    "isAbrasive": true,
+    "isHygroscopic": false,
+    "requiresEnclosure": false
+  },
+  "deterministicMath": {
+    "recommendedNozzleTempC": 208,
+    "recommendedBedTempC": 55,
+    "effectiveVolumetricFlowMm3s": 16,
+    "calculatedMaxPrintSpeedMmS": 190,
+    "requiresHardenedNozzleUpgrade": false,
+    "requiresFilamentDryer": false,
+    "enclosureWarning": false
+  },
+  "generatedAt": "2026-12-19T11:47:10.259Z",
+  "compatibilityVerdict": "Optimal Match",
+  "heroSummary": "The Qidi Plus 4 is fully equipped to handle abrasive Overture Rock PLA out of the box thanks to its factory-installed hardened steel nozzle. By capping the volumetric flow rate at 16 mm³/s, the system achieves reliable print speeds up to 190 mm/s while maintaining structural integrity and matte surface finish.",
+  "retractionDistanceMm": 0.8,
+  "retractionSpeedMmS": 35,
+  "coolingFanMinPct": 80,
+  "coolingFanMaxPct": 100,
+  "firstLayerSpeedMmS": 30,
+  "bedSurfaceRecommendation": "Textured PEI Plate (washed with dish soap; no adhesive required)",
+  "slicerTweaks": [
+    "Set Filament Max Volumetric Speed to 16 mm³/s to restrict maximum feed rates below the 190 mm/s threshold.",
+    "Set Nozzle Temperature to 208°C across all layers to counteract the thermal penalty of the stock hardened steel nozzle.",
+    "Disable Active Chamber Heating and prop open the top lid or front door to avoid heat creep in the extruder cold block.",
+    "Enable 'Precise Wall' in OrcaSlicer Quality tab and set outer wall speed to 100-120 mm/s for optimal layer stacking and consistent matte sheen."
+  ],
+  "troubleshootingMatrix": [
+    {
+      "issue": "Extruder clicking and mid-print cold block clogging",
+      "rootCause": "Chamber air temperature exceeding 35°C causing PLA softening inside the direct drive heat break (heat creep).",
+      "exactFix": "Keep the chamber heater completely off, open the front door or remove the top lid, and keep the chamber exhaust fan active."
+    },
+    {
+      "issue": "Under-extrusion and matte patchiness during fast infill moves",
+      "rootCause": "Volumetric demand exceeding the melt rate of the filament through a hardened steel nozzle.",
+      "exactFix": "Clamp Maximum Volumetric Speed to 15-16 mm³/s and increase nozzle temperature by 5°C (up to 215°C)."
+    },
+    {
+      "issue": "First layer peeling or corner lifting on small details",
+      "rootCause": "Grease contamination on the PEI surface or bed temperature dipping below the filament glass transition threshold.",
+      "exactFix": "Wash the build sheet with warm water and dish soap, set bed temperature strictly to 55°C, and print the first layer at 30 mm/s."
+    }
+  ],
+  "faq": [
+    {
+      "question": "Will Overture Rock PLA abrade or destroy the stock Qidi Plus 4 nozzle?",
+      "answer": "No. The Qidi Plus 4 comes factory-equipped with a hardened steel nozzle that is rated to handle composite and abrasive mineral-filled filaments without wear."
+    },
+    {
+      "question": "Can I keep the printer chamber fully sealed during printing?",
+      "answer": "No. Rock PLA has a low glass transition point (~55°C). Leaving the chamber sealed will build passive ambient heat, leading to premature filament swelling and clogs."
+    },
+    {
+      "question": "What is the recommended Pressure Advance value for this combination in OrcaSlicer?",
+      "answer": "A Pressure Advance value between 0.024 and 0.030 seconds provides sharp corners and clean seams on the direct drive extruder of the Plus 4."
+    },
+    {
+      "question": "Can I use a 0.2 mm nozzle for ultra-fine details with Rock PLA?",
+      "answer": "No. The rock and mineral additives in this matte filament will easily jam in nozzle orifices smaller than 0.4 mm. Stick to 0.4 mm or larger."
+    }
+  ]
+}

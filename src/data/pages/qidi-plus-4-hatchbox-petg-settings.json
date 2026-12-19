@@ -1,0 +1,88 @@
+{
+  "slug": "qidi-plus-4-hatchbox-petg-settings",
+  "status": "completed",
+  "printer": {
+    "name": "Qidi Plus 4",
+    "slug": "qidi-plus-4",
+    "vendor": "Qidi Tech",
+    "maxNozzleTempC": 370,
+    "maxBedTempC": 120,
+    "enclosed": true,
+    "extruderType": "Direct Drive",
+    "defaultNozzleMaterial": "Hardened Steel",
+    "maxVolumetricFlowBaseline": 30
+  },
+  "filament": {
+    "name": "Hatchbox PETG",
+    "slug": "hatchbox-petg",
+    "brand": "Hatchbox",
+    "materialType": "PETG",
+    "minNozzleTempC": 230,
+    "maxNozzleTempC": 245,
+    "minBedTempC": 70,
+    "maxBedTempC": 85,
+    "volumetricFlowLimitMm3s": 14,
+    "isAbrasive": false,
+    "isHygroscopic": true,
+    "requiresEnclosure": false
+  },
+  "deterministicMath": {
+    "recommendedNozzleTempC": 238,
+    "recommendedBedTempC": 78,
+    "effectiveVolumetricFlowMm3s": 14,
+    "calculatedMaxPrintSpeedMmS": 167,
+    "requiresHardenedNozzleUpgrade": false,
+    "requiresFilamentDryer": true,
+    "enclosureWarning": false
+  },
+  "generatedAt": "2026-12-19T11:52:49.368Z",
+  "compatibilityVerdict": "Optimal Match",
+  "heroSummary": "The Qidi Plus 4 handles Hatchbox PETG natively with exceptional reliability, leveraging its direct drive system up to a safe maximum print speed of 167 mm/s based on the material's 14 mm³/s volumetric flow limit. While the printer features an actively enclosed heated chamber, chamber heating should remain off and the top lid vented to prevent heat creep with this standard PETG.",
+  "retractionDistanceMm": 0.8,
+  "retractionSpeedMmS": 35,
+  "coolingFanMinPct": 30,
+  "coolingFanMaxPct": 60,
+  "firstLayerSpeedMmS": 30,
+  "bedSurfaceRecommendation": "Textured PEI Plate with PVA Glue Stick release agent",
+  "slicerTweaks": [
+    "Set Max Volumetric Speed to 14 mm³/s in the Hatchbox PETG filament profile to automatically cap speeds at 167 mm/s for 0.2mm layer heights.",
+    "Disable Active Chamber Heating and prop the top lid open or vent the front door to prevent heat creep in the high-flow hotend.",
+    "Configure Retraction to 0.8 mm at 35 mm/s with 1.5 mm wipe distance and 'Wipe while retracting' enabled to control PETG ooze.",
+    "Set Pressure Advance to 0.038 s in OrcaSlicer filament overrides, optimized for the direct-drive hardened steel nozzle."
+  ],
+  "troubleshootingMatrix": [
+    {
+      "issue": "Severe stringing and fine webbing across travel moves",
+      "rootCause": "PETG is hygroscopic and absorbed ambient moisture, lowering melt viscosity and exacerbating nozzle drool.",
+      "exactFix": "Dry the filament in a dedicated dryer at 65°C for 6 to 8 hours and ensure OrcaSlicer has 'Wipe on Loops' enabled."
+    },
+    {
+      "issue": "Build plate surface damage / PEI coating tear-out",
+      "rootCause": "PETG bonds molecularly to smooth or textured PEI at 78°C, creating excessive adhesion upon cooling.",
+      "exactFix": "Apply a uniform layer of PVA glue stick or liquid release agent prior to printing, and allow the bed to cool below 35°C before removing parts."
+    },
+    {
+      "issue": "Extruder clicking and under-extrusion mid-print",
+      "rootCause": "Heat creep caused by running an enclosed chamber with bed temperatures at 78°C, softening PETG prematurely above the heatbreak.",
+      "exactFix": "Turn off the chamber heater entirely, vent the top enclosure cover, and increase auxiliary/part cooling threshold."
+    }
+  ],
+  "faq": [
+    {
+      "question": "Should I use the active chamber heater on the Qidi Plus 4 for Hatchbox PETG?",
+      "answer": "No, leave the active chamber heater powered off. PETG has a relatively low glass transition temperature (~75°C to 80°C), and heated chamber environments will cause premature softening in the cold zone resulting in clogs."
+    },
+    {
+      "question": "Why is the print speed limited to 167 mm/s on a high-speed printer?",
+      "answer": "Hatchbox standard PETG has a melt limit of roughly 14 mm³/s. Printing faster than 167 mm/s at standard 0.2mm layer heights and 0.42mm line widths will outrun the melt capacity, resulting in severe under-extrusion and matte, weak layer lines."
+    },
+    {
+      "question": "Can I print Hatchbox PETG directly onto bare textured PEI?",
+      "answer": "It is not recommended; PETG can bond aggressively to PEI and rip chunks off the coating. Always apply a thin layer of PVA glue stick or specialized release adhesive."
+    },
+    {
+      "question": "What temperature should I run for the stock hardened steel nozzle?",
+      "answer": "Hardened steel conducts heat slightly slower than brass. Run Hatchbox PETG at 238°C to ensure adequate thermal transfer into the melt pool at higher flow rates."
+    }
+  ]
+}

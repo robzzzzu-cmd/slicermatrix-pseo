@@ -1,0 +1,88 @@
+{
+  "slug": "qidi-plus-4-elegoo-rapid-petg-settings",
+  "status": "completed",
+  "printer": {
+    "name": "Qidi Plus 4",
+    "slug": "qidi-plus-4",
+    "vendor": "Qidi Tech",
+    "maxNozzleTempC": 370,
+    "maxBedTempC": 120,
+    "enclosed": true,
+    "extruderType": "Direct Drive",
+    "defaultNozzleMaterial": "Hardened Steel",
+    "maxVolumetricFlowBaseline": 30
+  },
+  "filament": {
+    "name": "Elegoo Rapid PETG",
+    "slug": "elegoo-rapid-petg",
+    "brand": "Elegoo",
+    "materialType": "PETG",
+    "minNozzleTempC": 230,
+    "maxNozzleTempC": 255,
+    "minBedTempC": 70,
+    "maxBedTempC": 85,
+    "volumetricFlowLimitMm3s": 20,
+    "isAbrasive": false,
+    "isHygroscopic": true,
+    "requiresEnclosure": false
+  },
+  "deterministicMath": {
+    "recommendedNozzleTempC": 243,
+    "recommendedBedTempC": 78,
+    "effectiveVolumetricFlowMm3s": 20,
+    "calculatedMaxPrintSpeedMmS": 238,
+    "requiresHardenedNozzleUpgrade": false,
+    "requiresFilamentDryer": true,
+    "enclosureWarning": false
+  },
+  "generatedAt": "2026-12-19T11:59:15.567Z",
+  "compatibilityVerdict": "Optimal Match",
+  "heroSummary": "The Qidi Plus 4 handles Elegoo Rapid PETG out of the box with zero modifications, comfortably achieving print speeds up to 238 mm/s at its maximum 20 mm³/s volumetric flow. To prevent heat creep in the enclosed frame, ensure the chamber heater remains off and the top lid or door is vented during high-speed runs.",
+  "retractionDistanceMm": 0.6,
+  "retractionSpeedMmS": 35,
+  "coolingFanMinPct": 30,
+  "coolingFanMaxPct": 60,
+  "firstLayerSpeedMmS": 35,
+  "bedSurfaceRecommendation": "Textured PEI Plate + PVP glue stick (acting as a release agent)",
+  "slicerTweaks": [
+    "Set Max Volumetric Speed to 20 mm³/s in OrcaSlicer to prevent flow bottlenecks at high travel velocities.",
+    "Target Nozzle Temperature at 243°C and Bed Temperature at 78°C to compensate for the thermal inertia of the stock hardened steel nozzle.",
+    "Disable Active Chamber Heating and configure the auxiliary exhaust fan to maintain internal chamber ambient temperature below 40°C.",
+    "Enable 'Avoid Crossing Walls' and set a 0.2 mm spiral Z-hop to eliminate nozzle scuffing and string drags across perimeter perimeters."
+  ],
+  "troubleshootingMatrix": [
+    {
+      "issue": "Severe wispy stringing and surface blobbing during rapid travels",
+      "rootCause": "PETG is hygroscopic and oozes significantly when moisture boils in the melt zone at 240°C+.",
+      "exactFix": "Dehydrate the spool at 65°C for 6 to 8 hours, then increase retraction distance to 0.8 mm at 40 mm/s in OrcaSlicer."
+    },
+    {
+      "issue": "First layer permanently bonding and ripping the textured PEI surface",
+      "rootCause": "PETG exhibits excessive chemical cross-adhesion to hot PEI film when printed without a sacrificial barrier.",
+      "exactFix": "Apply a uniform layer of PVP glue stick as a release agent, and wait until the bed cools under 30°C before removing parts."
+    },
+    {
+      "issue": "Extruder clicking and feed starvation 30-45 minutes into the print",
+      "rootCause": "Enclosed chamber heat build-up causes the filament to soften prematurely in the cold zone (heat creep).",
+      "exactFix": "Turn off the chamber heater, open the top chamber lid or front door, and keep the internal exhaust fan running."
+    }
+  ],
+  "faq": [
+    {
+      "question": "Should the Qidi Plus 4 active chamber heater be turned on for Elegoo Rapid PETG?",
+      "answer": "No. PETG has a relatively low glass transition temperature of approximately 75°C to 80°C. Chamber heating increases ambient cold-end temperatures, leading to heat creep jams in the direct drive extruder."
+    },
+    {
+      "question": "Do I need to adjust nozzle temperature due to the stock hardened steel nozzle?",
+      "answer": "Yes. Hardened steel conducts heat less efficiently than brass or copper. Running at the targeted 243°C ensures the melt core stays liquid enough to support 20 mm³/s flow rates."
+    },
+    {
+      "question": "Why is glue stick required on a textured PEI sheet for PETG?",
+      "answer": "Unlike with PLA where glue improves adhesion, with PETG on PEI, glue stick serves as a release agent to prevent the plastic from fusing indelibly to the PEI coating."
+    },
+    {
+      "question": "Can I hit the full 238 mm/s without layer delamination?",
+      "answer": "Yes, provided you keep the part cooling fan capped around 50-60%. Excess cooling at high speeds quenches PETG too fast, severely weakening inter-layer strength."
+    }
+  ]
+}

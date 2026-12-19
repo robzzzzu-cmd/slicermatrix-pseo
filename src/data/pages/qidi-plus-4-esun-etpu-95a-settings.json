@@ -1,0 +1,88 @@
+{
+  "slug": "qidi-plus-4-esun-etpu-95a-settings",
+  "status": "completed",
+  "printer": {
+    "name": "Qidi Plus 4",
+    "slug": "qidi-plus-4",
+    "vendor": "Qidi Tech",
+    "maxNozzleTempC": 370,
+    "maxBedTempC": 120,
+    "enclosed": true,
+    "extruderType": "Direct Drive",
+    "defaultNozzleMaterial": "Hardened Steel",
+    "maxVolumetricFlowBaseline": 30
+  },
+  "filament": {
+    "name": "eSUN eTPU-95A",
+    "slug": "esun-etpu-95a",
+    "brand": "eSUN",
+    "materialType": "TPU",
+    "minNozzleTempC": 210,
+    "maxNozzleTempC": 230,
+    "minBedTempC": 45,
+    "maxBedTempC": 60,
+    "volumetricFlowLimitMm3s": 4.5,
+    "isAbrasive": false,
+    "isHygroscopic": true,
+    "requiresEnclosure": false
+  },
+  "deterministicMath": {
+    "recommendedNozzleTempC": 220,
+    "recommendedBedTempC": 53,
+    "effectiveVolumetricFlowMm3s": 4.5,
+    "calculatedMaxPrintSpeedMmS": 54,
+    "requiresHardenedNozzleUpgrade": false,
+    "requiresFilamentDryer": true,
+    "enclosureWarning": false
+  },
+  "generatedAt": "2026-12-19T11:44:36.877Z",
+  "compatibilityVerdict": "Optimal Match",
+  "heroSummary": "The Qidi Plus 4 handles eSUN eTPU-95A straight out of the box with its dual-gear direct drive extruder, capping safe speeds at 54 mm/s to honor the 4.5 mm³/s volumetric flow limit. Keep the top lid vented or door ajar during printing to prevent chamber heat buildup and subsequent filament softening in the drive gears.",
+  "retractionDistanceMm": 0.8,
+  "retractionSpeedMmS": 30,
+  "coolingFanMinPct": 40,
+  "coolingFanMaxPct": 80,
+  "firstLayerSpeedMmS": 25,
+  "bedSurfaceRecommendation": "Textured PEI Plate + Glue Stick release agent",
+  "slicerTweaks": [
+    "Cap Max Volumetric Speed at 4.5 mm³/s in the filament settings to automatically throttle print speeds to the safe 54 mm/s limit.",
+    "Set Retraction Length to 0.8 mm at 30 mm/s and Deretraction Speed to 20 mm/s to avoid buckling flexible filament in the extruder.",
+    "Disable Chamber Heater and set Chamber Fan to 60-80% to keep internal temperatures below 35°C and prevent heat creep.",
+    "Enable 'Avoid Crossing Walls' and set Max Detour Length to 0 to minimize visible stringing and oozing across perimeter perimeters."
+  ],
+  "troubleshootingMatrix": [
+    {
+      "issue": "Filament wrapping around direct drive gears / Extruder clicking",
+      "rootCause": "Excessive volumetric flow, excessive chamber heat causing TPU softening, or overly high extruder idler tension.",
+      "exactFix": "Leave the printer top cover propped open, verify max volumetric speed is clamped at 4.5 mm³/s, and slightly loosen the extruder tensioner screw."
+    },
+    {
+      "issue": "Excessive stringing and wisps between travel paths",
+      "rootCause": "Moisture absorption in hygroscopic TPU or lack of travel wiping.",
+      "exactFix": "Dry the filament spool at 65°C for 6 hours in a blast dryer or active dry box, enable 'Wipe While Retracting', and set wipe distance to 1.5 mm."
+    },
+    {
+      "issue": "Permanent adhesion / Tearing of PEI coating on print removal",
+      "rootCause": "Direct bonding of molten polyurethane to smooth or clean PEI without an interface boundary.",
+      "exactFix": "Apply a uniform layer of PVP glue stick or liquid adhesive barrier to the textured PEI plate before starting the print, and allow the bed to cool below 30°C before part release."
+    }
+  ],
+  "faq": [
+    {
+      "question": "Can I feed eSUN eTPU-95A through the Qidi Plus 4 standard reverse Bowden tube or external spool holder?",
+      "answer": "Yes, but to avoid excessive friction along the PTFE path, feed it directly from a top-mounted spool holder or position a dry box directly above the toolhead inlet for minimal resistance."
+    },
+    {
+      "question": "Should the Qidi Plus 4 active chamber heater be used when printing eSUN eTPU-95A?",
+      "answer": "No, completely disable the chamber heater. High chamber temperatures will cause the 95A filament to soften prematurely before the heat break, leading to immediate extruder jams."
+    },
+    {
+      "question": "Why is glue stick required on the textured PEI bed if TPU sticks well on its own?",
+      "answer": "TPU bonds excessively well to clean PEI, which can permanently fuse and rip the coating off the spring steel sheet. Glue stick functions primarily as a release agent to allow safe part removal."
+    },
+    {
+      "question": "What Pressure Advance value should I set for eSUN eTPU-95A on the Qidi Plus 4?",
+      "answer": "A baseline Pressure Advance of 0.045 to 0.065 seconds is typical for 95A TPU on the Qidi direct drive system; calibrate using the OrcaSlicer line method for optimal corner sharpness."
+    }
+  ]
+}

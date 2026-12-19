@@ -1,0 +1,88 @@
+{
+  "slug": "qidi-plus-4-sunlu-asa-settings",
+  "status": "completed",
+  "printer": {
+    "name": "Qidi Plus 4",
+    "slug": "qidi-plus-4",
+    "vendor": "Qidi Tech",
+    "maxNozzleTempC": 370,
+    "maxBedTempC": 120,
+    "enclosed": true,
+    "extruderType": "Direct Drive",
+    "defaultNozzleMaterial": "Hardened Steel",
+    "maxVolumetricFlowBaseline": 30
+  },
+  "filament": {
+    "name": "Sunlu ASA",
+    "slug": "sunlu-asa",
+    "brand": "Sunlu",
+    "materialType": "ASA",
+    "minNozzleTempC": 245,
+    "maxNozzleTempC": 265,
+    "minBedTempC": 90,
+    "maxBedTempC": 105,
+    "volumetricFlowLimitMm3s": 17,
+    "isAbrasive": false,
+    "isHygroscopic": true,
+    "requiresEnclosure": true
+  },
+  "deterministicMath": {
+    "recommendedNozzleTempC": 255,
+    "recommendedBedTempC": 98,
+    "effectiveVolumetricFlowMm3s": 17,
+    "calculatedMaxPrintSpeedMmS": 202,
+    "requiresHardenedNozzleUpgrade": false,
+    "requiresFilamentDryer": true,
+    "enclosureWarning": false
+  },
+  "generatedAt": "2026-12-19T11:49:52.728Z",
+  "compatibilityVerdict": "Optimal Match",
+  "heroSummary": "The Qidi Plus 4 handles Sunlu ASA effortlessly out of the box thanks to its fully enclosed build chamber, active chamber heating, and high-temp hardened steel nozzle. It safely reaches print speeds up to 202 mm/s constrained by Sunlu ASA's effective volumetric flow limit of 17 mm³/s.",
+  "retractionDistanceMm": 0.8,
+  "retractionSpeedMmS": 35,
+  "coolingFanMinPct": 10,
+  "coolingFanMaxPct": 25,
+  "firstLayerSpeedMmS": 30,
+  "bedSurfaceRecommendation": "Textured PEI Plate with PVP Glue Stick (applied as a release agent)",
+  "slicerTweaks": [
+    "Set Chamber Temperature target to 55°C-60°C in the OrcaSlicer filament profile to eliminate warping and promote layer bonding.",
+    "Cap Maximum Volumetric Speed at 17 mm³/s under Filament Settings > Advanced to prevent under-extrusion at high velocities.",
+    "Disable part cooling fan for the first 4 layers and limit fan speed to 10-25% for standard perimeters, kicking to 40% only on overhangs shorter than 25 seconds.",
+    "Configure Retraction to 0.8 mm at 35 mm/s with 0.4 mm Z-hop on retraction (Auto/Normal) to prevent nozzle collisions across warping-prone perimeters."
+  ],
+  "troubleshootingMatrix": [
+    {
+      "issue": "Corner lifting and base warping",
+      "rootCause": "Chamber ambient temperature too low or draft exposure during the early phase of the print.",
+      "exactFix": "Preheat the bed to 100°C with the chamber heater set to 60°C for 15 minutes before printing; use a 5mm outer brim with 0.0mm gap in OrcaSlicer."
+    },
+    {
+      "issue": "Delamination / poor layer adhesion",
+      "rootCause": "Excessive part cooling fan speed or nozzle temperature running too low for the speed.",
+      "exactFix": "Increase nozzle temperature to 260°C, ensure the active chamber heater maintains at least 55°C, and reduce maximum part cooling fan speed to 20%."
+    },
+    {
+      "issue": "Fine stringing and rough surface finish",
+      "rootCause": "Sunlu ASA absorbing atmospheric moisture (hygroscopic nature) creating steam voids during extrusion.",
+      "exactFix": "Dry the spool at 70°C for 6 to 8 hours in an active filament dryer before printing, and verify retraction is set to 0.8 mm at 35 mm/s."
+    }
+  ],
+  "faq": [
+    {
+      "question": "Does the Qidi Plus 4 need any hardware upgrades to print Sunlu ASA?",
+      "answer": "No upgrades are needed. The Qidi Plus 4 comes standard with a 370°C capable hardened steel nozzle, a heated chamber, and an enclosed frame ideal for ASA."
+    },
+    {
+      "question": "Why is print speed capped at 202 mm/s on a printer capable of higher acceleration?",
+      "answer": "At a standard 0.2mm layer height and 0.42mm line width, Sunlu ASA reaches its melt-rate ceiling at 17 mm³/s volumetric flow, making 202 mm/s the safe maximum printing speed without risking under-extrusion."
+    },
+    {
+      "question": "Can I print Sunlu ASA with the chamber door open or top cover removed?",
+      "answer": "No. ASA requires stable, high ambient temperatures to prevent warping, cracking, and corner detachment. Always keep the enclosure fully closed."
+    },
+    {
+      "question": "Why use glue stick on a textured PEI sheet for ASA?",
+      "answer": "Glue stick acts as a release agent. ASA adheres aggressively to bare PEI at 100°C and can tear the PEI coating off the spring steel plate upon removal if no interface layer is used."
+    }
+  ]
+}

@@ -1,0 +1,88 @@
+{
+  "slug": "qidi-plus-4-elegoo-rapid-pla-plus-settings",
+  "status": "completed",
+  "printer": {
+    "name": "Qidi Plus 4",
+    "slug": "qidi-plus-4",
+    "vendor": "Qidi Tech",
+    "maxNozzleTempC": 370,
+    "maxBedTempC": 120,
+    "enclosed": true,
+    "extruderType": "Direct Drive",
+    "defaultNozzleMaterial": "Hardened Steel",
+    "maxVolumetricFlowBaseline": 30
+  },
+  "filament": {
+    "name": "Elegoo Rapid PLA+",
+    "slug": "elegoo-rapid-pla-plus",
+    "brand": "Elegoo",
+    "materialType": "HS-PLA+",
+    "minNozzleTempC": 210,
+    "maxNozzleTempC": 230,
+    "minBedTempC": 55,
+    "maxBedTempC": 65,
+    "volumetricFlowLimitMm3s": 25,
+    "isAbrasive": false,
+    "isHygroscopic": false,
+    "requiresEnclosure": false
+  },
+  "deterministicMath": {
+    "recommendedNozzleTempC": 220,
+    "recommendedBedTempC": 60,
+    "effectiveVolumetricFlowMm3s": 25,
+    "calculatedMaxPrintSpeedMmS": 298,
+    "requiresHardenedNozzleUpgrade": false,
+    "requiresFilamentDryer": false,
+    "enclosureWarning": false
+  },
+  "generatedAt": "2026-12-19T11:57:26.228Z",
+  "compatibilityVerdict": "Optimal Match",
+  "heroSummary": "The Qidi Plus 4 handles Elegoo Rapid PLA+ natively with exceptional performance, sustaining print speeds up to 298 mm/s backed by a 25 mm³/s max volumetric flow rate. Keep the chamber venting open or lid off during prolonged high-speed printing to prevent heat creep in the fully enclosed frame.",
+  "retractionDistanceMm": 0.6,
+  "retractionSpeedMmS": 35,
+  "coolingFanMinPct": 80,
+  "coolingFanMaxPct": 100,
+  "firstLayerSpeedMmS": 40,
+  "bedSurfaceRecommendation": "Textured PEI Plate (clean with isopropyl alcohol or warm soapy water, no adhesive required)",
+  "slicerTweaks": [
+    "Set Max Volumetric Speed cap to 25 mm³/s under the Filament Settings to ensure line speeds do not exceed the hotend melt zone capacity.",
+    "Disable active chamber heating and enable the rear exhaust auxiliary fan at 60-80% to vent excess heat when running inside the enclosed Qidi Plus 4.",
+    "Enable Pressure Advance calibration with an initial direct-drive baseline value of 0.022s to prevent corner bulging at 298 mm/s velocity changes.",
+    "Configure Bridge Fan Speed to 100% and reduce bridging speed to 50 mm/s to eliminate sagging with this low-viscosity high-speed polymer."
+  ],
+  "troubleshootingMatrix": [
+    {
+      "issue": "Extruder clicking and cold-end clogging midway through print",
+      "rootCause": "Heat creep caused by running low-temperature PLA+ in a sealed heated chamber.",
+      "exactFix": "Keep the top lid vented or partially open, ensure chamber heating is turned off, and run the chamber exhaust fan at 70%."
+    },
+    {
+      "issue": "Corner bulging and uneven extrusion during rapid accelerations",
+      "rootCause": "Pressure Advance setting is uncalibrated for high volumetric flow rates.",
+      "exactFix": "Run the OrcaSlicer PA Line calibration test and set PA to the optimal value (typically between 0.018 and 0.024 for direct drive)."
+    },
+    {
+      "issue": "Poor overhang definition and curling on small features",
+      "rootCause": "Insufficient part cooling while depositing high-flow material at fast layer times.",
+      "exactFix": "Set minimum layer time to 4 seconds and engage auxiliary part cooling fan to 70% in the cooling tab."
+    }
+  ],
+  "faq": [
+    {
+      "question": "Do I need to leave the Qidi Plus 4 door or top lid open when printing Elegoo Rapid PLA+?",
+      "answer": "Yes, it is strongly advised to prop open the top lid or crack the door to keep internal chamber temperatures below 35°C and prevent heat creep."
+    },
+    {
+      "question": "Can I print Elegoo Rapid PLA+ using the stock hardened steel nozzle?",
+      "answer": "Yes, the stock hardened steel nozzle handles this material perfectly, though setting the hotend temp to 220°C ensures optimal thermal transfer."
+    },
+    {
+      "question": "What is the maximum practical volumetric speed for Elegoo Rapid PLA+ on this machine?",
+      "answer": "The reliable volumetric flow cap is 25 mm³/s, allowing standard 0.4mm nozzle lines (0.2mm layer height, 0.42mm width) to reliably reach 298 mm/s."
+    },
+    {
+      "question": "Do I need glue stick on the textured PEI sheet for this filament?",
+      "answer": "No, Elegoo Rapid PLA+ adheres securely to a clean textured PEI plate at 60°C and releases automatically once cooled down below 35°C."
+    }
+  ]
+}

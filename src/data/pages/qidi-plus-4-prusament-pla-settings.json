@@ -1,0 +1,88 @@
+{
+  "slug": "qidi-plus-4-prusament-pla-settings",
+  "status": "completed",
+  "printer": {
+    "name": "Qidi Plus 4",
+    "slug": "qidi-plus-4",
+    "vendor": "Qidi Tech",
+    "maxNozzleTempC": 370,
+    "maxBedTempC": 120,
+    "enclosed": true,
+    "extruderType": "Direct Drive",
+    "defaultNozzleMaterial": "Hardened Steel",
+    "maxVolumetricFlowBaseline": 30
+  },
+  "filament": {
+    "name": "Prusament PLA",
+    "slug": "prusament-pla",
+    "brand": "Prusament",
+    "materialType": "PLA",
+    "minNozzleTempC": 205,
+    "maxNozzleTempC": 220,
+    "minBedTempC": 55,
+    "maxBedTempC": 60,
+    "volumetricFlowLimitMm3s": 20,
+    "isAbrasive": false,
+    "isHygroscopic": false,
+    "requiresEnclosure": false
+  },
+  "deterministicMath": {
+    "recommendedNozzleTempC": 213,
+    "recommendedBedTempC": 58,
+    "effectiveVolumetricFlowMm3s": 20,
+    "calculatedMaxPrintSpeedMmS": 238,
+    "requiresHardenedNozzleUpgrade": false,
+    "requiresFilamentDryer": false,
+    "enclosureWarning": false
+  },
+  "generatedAt": "2026-12-19T11:50:15.767Z",
+  "compatibilityVerdict": "Optimal Match",
+  "heroSummary": "The Qidi Plus 4 handles Prusament PLA effortlessly out of the box, reaching a calculated safe print speed of up to 238 mm/s backed by a 20 mm³/s volumetric flow limit. While the printer features an actively heated enclosure, PLA requires the chamber heater to remain off and the top lid or front door opened to prevent heat creep.",
+  "retractionDistanceMm": 0.8,
+  "retractionSpeedMmS": 40,
+  "coolingFanMinPct": 80,
+  "coolingFanMaxPct": 100,
+  "firstLayerSpeedMmS": 35,
+  "bedSurfaceRecommendation": "Textured PEI Plate (clean with warm water and dish soap, no adhesive required)",
+  "slicerTweaks": [
+    "Set Max Volumetric Speed to 20 mm³/s in the filament profile to cap print speeds safely at 238 mm/s for a 0.42mm line width and 0.2mm layer height.",
+    "Disable Chamber Heater completely and activate the auxiliary cooling fan at 60-80% to ensure overhang stability at high speeds.",
+    "Set the nozzle temperature to 215°C for first layer and 213°C for subsequent layers to compensate for the thermal conductivity of the stock hardened steel nozzle.",
+    "Tune Pressure Advance to approximately 0.022 s in OrcaSlicer to prevent bulging at corners during fast directional transitions."
+  ],
+  "troubleshootingMatrix": [
+    {
+      "issue": "Extruder clicking and under-extrusion mid-print (Heat Creep)",
+      "rootCause": "Enclosed chamber traps hot air, softening low-Tg PLA prematurely in the direct drive cold zone.",
+      "exactFix": "Keep the top glass lid propped open or remove it, leave the front door ajar, and confirm the chamber heater is disabled."
+    },
+    {
+      "issue": "Rough outer surface and matte finish banding at variable speeds",
+      "rootCause": "Hardened steel nozzle has lower thermal transfer than brass, causing inconsistent melt temperatures when transitioning between fast infill and slow perimeters.",
+      "exactFix": "Increase nozzle temperature by 5°C to 218°C or unify outer wall speed to match inner wall speeds closely within the 20 mm³/s flow boundary."
+    },
+    {
+      "issue": "Curling edges on sharp corners or small perimeters",
+      "rootCause": "Inadequate part cooling due to enclosed air circulation or insufficient layer dwell time.",
+      "exactFix": "Enable the auxiliary side fan at 70% in OrcaSlicer cooling settings and enforce a minimum layer time of 4 seconds."
+    }
+  ],
+  "faq": [
+    {
+      "question": "Should I use the Qidi Plus 4 chamber heater when printing Prusament PLA?",
+      "answer": "No. PLA has a low glass transition temperature of approximately 55-60°C. Turning on the chamber heater will cause immediate filament softening, heat creep, and extruder clogs."
+    },
+    {
+      "question": "Does the stock hardened steel nozzle on the Qidi Plus 4 affect PLA printing temperature?",
+      "answer": "Yes. Hardened steel conducts heat less efficiently than standard brass nozzles, so printing at the upper end of Prusament's range (213°C-218°C) is ideal to maintain melt integrity at higher flow rates."
+    },
+    {
+      "question": "Can I reach the advertised 600 mm/s printer speed with Prusament PLA?",
+      "answer": "No. Based on standard Prusament PLA's 20 mm³/s maximum flow limit, the safe reliable print speed is capped at 238 mm/s at 0.2mm layer height and 0.42mm extrusion width."
+    },
+    {
+      "question": "Do I need glue stick on the textured PEI sheet for Prusament PLA?",
+      "answer": "No release agent is needed. Prusament PLA adheres strongly to clean textured PEI at 58°C and releases naturally once the bed cools below 35°C."
+    }
+  ]
+}

@@ -1,0 +1,88 @@
+{
+  "slug": "qidi-plus-4-sunlu-high-speed-pla-settings",
+  "status": "completed",
+  "printer": {
+    "name": "Qidi Plus 4",
+    "slug": "qidi-plus-4",
+    "vendor": "Qidi Tech",
+    "maxNozzleTempC": 370,
+    "maxBedTempC": 120,
+    "enclosed": true,
+    "extruderType": "Direct Drive",
+    "defaultNozzleMaterial": "Hardened Steel",
+    "maxVolumetricFlowBaseline": 30
+  },
+  "filament": {
+    "name": "Sunlu High Speed PLA",
+    "slug": "sunlu-high-speed-pla",
+    "brand": "Sunlu",
+    "materialType": "HS-PLA",
+    "minNozzleTempC": 210,
+    "maxNozzleTempC": 235,
+    "minBedTempC": 55,
+    "maxBedTempC": 65,
+    "volumetricFlowLimitMm3s": 26,
+    "isAbrasive": false,
+    "isHygroscopic": false,
+    "requiresEnclosure": false
+  },
+  "deterministicMath": {
+    "recommendedNozzleTempC": 223,
+    "recommendedBedTempC": 60,
+    "effectiveVolumetricFlowMm3s": 26,
+    "calculatedMaxPrintSpeedMmS": 310,
+    "requiresHardenedNozzleUpgrade": false,
+    "requiresFilamentDryer": false,
+    "enclosureWarning": false
+  },
+  "generatedAt": "2026-12-19T11:48:41.936Z",
+  "compatibilityVerdict": "Optimal Match",
+  "heroSummary": "The Qidi Plus 4 pairs seamlessly with Sunlu High Speed PLA out of the box, reliably achieving print speeds up to 310 mm/s backed by a 26 mm³/s maximum volumetric flow rate. Keep the top lid vented or door ajar during high-speed printing to prevent heat creep within the enclosed chamber.",
+  "retractionDistanceMm": 0.6,
+  "retractionSpeedMmS": 40,
+  "coolingFanMinPct": 80,
+  "coolingFanMaxPct": 100,
+  "firstLayerSpeedMmS": 40,
+  "bedSurfaceRecommendation": "Textured PEI Plate cleaned with isopropyl alcohol (no adhesive required)",
+  "slicerTweaks": [
+    "Set Max Volumetric Speed cap to 26 mm³/s in OrcaSlicer filament settings to prevent under-extrusion at high velocities.",
+    "Set target nozzle temperature to 223°C and bed temperature to 60°C to balance rapid melt rate and bed adhesion.",
+    "Configure Retraction Distance to 0.6 mm at 40 mm/s with 0.4 mm Z-hop when retracting to eliminate fine wisps during rapid travels.",
+    "Enable Chamber Exhaust Fan or keep chamber heating turned OFF, maintaining chamber temp below 35°C to avoid throat softening."
+  ],
+  "troubleshootingMatrix": [
+    {
+      "issue": "Extruder clicking and mid-print under-extrusion",
+      "rootCause": "Heat creep caused by printing low-melt PLA inside a fully sealed heated chamber, softening filament prior to the meltzone.",
+      "exactFix": "Keep the top cover tilted or front door cracked open, ensure the Qidi active chamber heater is off, and set chamber exhaust to 100%."
+    },
+    {
+      "issue": "Corner curling and rough overhangs on high-speed layers",
+      "rootCause": "Insufficient rapid cooling time on small perimeters before the next layer is deposited.",
+      "exactFix": "Set auxiliary part cooling fan to 70% and raise Part Cooling Fan to 100% with a minimum layer time threshold of 4 seconds in OrcaSlicer."
+    },
+    {
+      "issue": "Visible ringing or ghosting artifacts along sharp directional changes",
+      "rootCause": "Excessive acceleration demands at 310 mm/s exceeding current input shaper calibration dampening.",
+      "exactFix": "Rerun the Qidi Plus 4 internal Klipper input shaper routine from the touchscreen and reduce outer wall acceleration to 5000 mm/s² in OrcaSlicer."
+    }
+  ],
+  "faq": [
+    {
+      "question": "Can I print Sunlu HS-PLA with the Qidi Plus 4 chamber fully closed?",
+      "answer": "It is not recommended; PLA has a low glass transition temperature (~55-60°C), and an enclosed chamber can easily induce heat creep and extruder clogging. Vent the top glass or leave the door slightly ajar."
+    },
+    {
+      "question": "Do I need to change the stock hardened steel nozzle for regular PLA?",
+      "answer": "No, the stock hardened steel nozzle handles non-abrasive filaments like Sunlu HS-PLA cleanly, though bumping the nozzle temperature to 223°C compensates for the lower thermal conductivity of steel compared to brass."
+    },
+    {
+      "question": "Why is my maximum print speed capped at 310 mm/s?",
+      "answer": "At a standard 0.20 mm layer height and 0.42 mm line width, 310 mm/s utilizes the material's maximum stable flow capacity of 26 mm³/s without risking extruder skipping."
+    },
+    {
+      "question": "Do I need glue stick on the Qidi Plus 4 textured PEI sheet for Sunlu HS-PLA?",
+      "answer": "No, Sunlu HS-PLA adheres firmly to clean textured PEI at 60°C and self-releases once the bed cools down below 35°C without needing glue or adhesives."
+    }
+  ]
+}

@@ -1,0 +1,88 @@
+{
+  "slug": "qidi-q1-pro-sainsmart-glow-tpu-settings",
+  "status": "completed",
+  "printer": {
+    "name": "Qidi Q1 Pro",
+    "slug": "qidi-q1-pro",
+    "vendor": "Qidi Tech",
+    "maxNozzleTempC": 350,
+    "maxBedTempC": 120,
+    "enclosed": true,
+    "extruderType": "Direct Drive",
+    "defaultNozzleMaterial": "Hardened Steel",
+    "maxVolumetricFlowBaseline": 28
+  },
+  "filament": {
+    "name": "Sainsmart Glow TPU",
+    "slug": "sainsmart-glow-tpu",
+    "brand": "SainSmart",
+    "materialType": "Glow TPU",
+    "minNozzleTempC": 215,
+    "maxNozzleTempC": 230,
+    "minBedTempC": 45,
+    "maxBedTempC": 60,
+    "volumetricFlowLimitMm3s": 4,
+    "isAbrasive": true,
+    "isHygroscopic": true,
+    "requiresEnclosure": false
+  },
+  "deterministicMath": {
+    "recommendedNozzleTempC": 223,
+    "recommendedBedTempC": 53,
+    "effectiveVolumetricFlowMm3s": 4,
+    "calculatedMaxPrintSpeedMmS": 48,
+    "requiresHardenedNozzleUpgrade": false,
+    "requiresFilamentDryer": true,
+    "enclosureWarning": false
+  },
+  "generatedAt": "2026-12-19T12:11:20.407Z",
+  "compatibilityVerdict": "Optimal Match",
+  "heroSummary": "The Qidi Q1 Pro handles Sainsmart Glow TPU exceptionally well out of the box thanks to its standard hardened steel nozzle and tight direct drive extruder. Print speeds must be capped at 48 mm/s to strictly adhere to the filament's 4 mm³/s maximum volumetric flow rate and prevent extruder jams.",
+  "retractionDistanceMm": 0.8,
+  "retractionSpeedMmS": 30,
+  "coolingFanMinPct": 40,
+  "coolingFanMaxPct": 80,
+  "firstLayerSpeedMmS": 20,
+  "bedSurfaceRecommendation": "Textured PEI Plate with glue stick or PVP release agent",
+  "slicerTweaks": [
+    "Set Maximum Volumetric Speed to 4.0 mm³/s in the filament profile to prevent over-pressurizing the hotend.",
+    "Disable chamber heating and keep top lid vented to prevent premature TPU softening and heat creep in the direct drive gears.",
+    "Limit maximum printing speed to 48 mm/s across outer walls, inner walls, and infill for consistent extrusion.",
+    "Enable 'Wipe while retracting' and set 'Wipe distance' to 2 mm to mitigate persistent TPU stringing without aggressive retractions."
+  ],
+  "troubleshootingMatrix": [
+    {
+      "issue": "Filament wrapping around dual-gear extruder drive",
+      "rootCause": "Excessive backpressure from printing too fast or high friction in the feed path causing flexible filament to buckle.",
+      "exactFix": "Reduce print speed below 48 mm/s, ensure volumetric limit is 4 mm³/s, and feed filament directly without tight PTFE tube bends."
+    },
+    {
+      "issue": "Severe stringing and surface bubbling",
+      "rootCause": "Moisture absorption by the hygroscopic TPU matrix boiling inside the hotend.",
+      "exactFix": "Dry the spool at 55°C for 6 to 8 hours in an active filament dryer and print directly from a sealed dry box."
+    },
+    {
+      "issue": "Print permanently fused to the build plate / PEI tearing",
+      "rootCause": "TPU forms an excessively strong molecular bond to bare PEI surfaces when heated.",
+      "exactFix": "Apply a thin, uniform layer of glue stick or hairspray across the build plate to act as a release interface."
+    }
+  ],
+  "faq": [
+    {
+      "question": "Can the Qidi Q1 Pro print Sainsmart Glow TPU with the stock nozzle?",
+      "answer": "Yes, the Qidi Q1 Pro comes standard with a hardened steel nozzle which resists the severe abrasiveness of glow-in-the-dark phosphor/aluminate particles."
+    },
+    {
+      "question": "Should I run the active chamber heater for Sainsmart Glow TPU?",
+      "answer": "No, turn off the chamber heater entirely and leave the top cover or front door vented to avoid heat creep that causes flexible filaments to buckle in the extruder."
+    },
+    {
+      "question": "Why must print speeds be limited to 48 mm/s?",
+      "answer": "Flexible TPUs have high melt viscosity and elastic deformation; exceeding 4 mm³/s volumetric flow (equivalent to 48 mm/s with standard 0.4mm line widths) causes slippage, grinding, and feed jams."
+    },
+    {
+      "question": "Can I feed this filament through the rear spool holder and standard PTFE runout route?",
+      "answer": "To minimize friction resistance, it is recommended to mount the spool directly above the toolhead or use an external drybox with a short, gentle PTFE path."
+    }
+  ]
+}

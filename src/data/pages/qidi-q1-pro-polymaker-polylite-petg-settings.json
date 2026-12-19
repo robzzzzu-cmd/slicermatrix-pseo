@@ -1,0 +1,88 @@
+{
+  "slug": "qidi-q1-pro-polymaker-polylite-petg-settings",
+  "status": "completed",
+  "printer": {
+    "name": "Qidi Q1 Pro",
+    "slug": "qidi-q1-pro",
+    "vendor": "Qidi Tech",
+    "maxNozzleTempC": 350,
+    "maxBedTempC": 120,
+    "enclosed": true,
+    "extruderType": "Direct Drive",
+    "defaultNozzleMaterial": "Hardened Steel",
+    "maxVolumetricFlowBaseline": 28
+  },
+  "filament": {
+    "name": "Polymaker PolyLite PETG",
+    "slug": "polymaker-polylite-petg",
+    "brand": "Polymaker",
+    "materialType": "PETG",
+    "minNozzleTempC": 230,
+    "maxNozzleTempC": 250,
+    "minBedTempC": 70,
+    "maxBedTempC": 80,
+    "volumetricFlowLimitMm3s": 14,
+    "isAbrasive": false,
+    "isHygroscopic": true,
+    "requiresEnclosure": false
+  },
+  "deterministicMath": {
+    "recommendedNozzleTempC": 240,
+    "recommendedBedTempC": 75,
+    "effectiveVolumetricFlowMm3s": 14,
+    "calculatedMaxPrintSpeedMmS": 167,
+    "requiresHardenedNozzleUpgrade": false,
+    "requiresFilamentDryer": true,
+    "enclosureWarning": false
+  },
+  "generatedAt": "2026-12-19T12:03:02.764Z",
+  "compatibilityVerdict": "Optimal Match",
+  "heroSummary": "The Qidi Q1 Pro handles Polymaker PolyLite PETG exceptionally well straight out of the box using its stock direct drive extruder and hardened steel nozzle. Given the material volumetric limit of 14 mm³/s, the safe maximum print speed caps out at 167 mm/s while running with the chamber heater turned off and the top lid propped open.",
+  "retractionDistanceMm": 0.8,
+  "retractionSpeedMmS": 35,
+  "coolingFanMinPct": 20,
+  "coolingFanMaxPct": 50,
+  "firstLayerSpeedMmS": 30,
+  "bedSurfaceRecommendation": "Textured PEI Plate with PVP glue stick or liquid release agent",
+  "slicerTweaks": [
+    "Cap 'Max volumetric speed' at 14.0 mm³/s in the Filament settings to prevent under-extrusion at high feedrates.",
+    "Set active chamber temperature control to 0°C (Off) and keep the printer door ajar or lid vented to prevent heat creep.",
+    "Enable 'Wipe while retracting' with a 1.0 mm wipe distance to reduce fine wisps and nozzle boogers typical of PETG.",
+    "Lower outer wall acceleration to 3000 mm/s² and outer wall speed to 100 mm/s to preserve glossy surface finish and dimensional accuracy."
+  ],
+  "troubleshootingMatrix": [
+    {
+      "issue": "Severe stringing and fine hair-like webbing across travel moves",
+      "rootCause": "Wet filament oozing under residual nozzle pressure or insufficient travel retract settings.",
+      "exactFix": "Dry the filament spool at 65°C for 6 hours; set retraction to 0.8 mm at 35 mm/s and enable 'Avoid Crossing Walls'."
+    },
+    {
+      "issue": "Permanent surface damage / chunk tear-out on PEI sheet during removal",
+      "rootCause": "PETG chemically fuses to smooth and lightly-textured PEI sheets when printed without an interface layer.",
+      "exactFix": "Apply a thin layer of washable glue stick to act as a sacrificial release barrier, and wait until the bed cools to under 30°C."
+    },
+    {
+      "issue": "Extruder clicking and clogs 30-45 minutes into the print",
+      "rootCause": "Chamber heat buildup inside the enclosed frame causing low-Tg PETG to soften premature in the cold block (heat creep).",
+      "exactFix": "Turn off the Qidi Q1 Pro active chamber heater, remove the top acrylic cover, and keep the front door slightly open."
+    }
+  ],
+  "faq": [
+    {
+      "question": "Should I use the Qidi Q1 Pro chamber heater when printing Polymaker PolyLite PETG?",
+      "answer": "No. PETG has a low glass transition temperature of approximately 80°C. Using the chamber heater causes premature filament softening and hotend clogging; keep the chamber unheated and vent the enclosure."
+    },
+    {
+      "question": "Can I print PolyLite PETG faster than 167 mm/s on the Q1 Pro?",
+      "answer": "Not reliably with standard layer geometries (0.2mm layer height, 0.42mm line width). The volumetric flow ceiling is 14 mm³/s; pushing beyond 167 mm/s causes under-extrusion and weak layer bonding."
+    },
+    {
+      "question": "Why is glue stick required on a textured PEI plate if adhesion is already strong?",
+      "answer": "For PETG, glue stick functions as a release agent rather than an adhesion promoter, preventing the filament from chemically bonding to and tearing off the PEI coating."
+    },
+    {
+      "question": "Does the stock hardened steel nozzle on the Q1 Pro require temperature compensation for PETG?",
+      "answer": "Yes, hardened steel has lower thermal conductivity than brass. Printing PolyLite PETG at 240°C compensates for this drop, ensuring sufficient melt pool homogeneity at high flow rates."
+    }
+  ]
+}

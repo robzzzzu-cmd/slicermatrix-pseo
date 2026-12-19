@@ -1,0 +1,88 @@
+{
+  "slug": "qidi-plus-4-hatchbox-pla-settings",
+  "status": "completed",
+  "printer": {
+    "name": "Qidi Plus 4",
+    "slug": "qidi-plus-4",
+    "vendor": "Qidi Tech",
+    "maxNozzleTempC": 370,
+    "maxBedTempC": 120,
+    "enclosed": true,
+    "extruderType": "Direct Drive",
+    "defaultNozzleMaterial": "Hardened Steel",
+    "maxVolumetricFlowBaseline": 30
+  },
+  "filament": {
+    "name": "Hatchbox PLA",
+    "slug": "hatchbox-pla",
+    "brand": "Hatchbox",
+    "materialType": "PLA",
+    "minNozzleTempC": 195,
+    "maxNozzleTempC": 215,
+    "minBedTempC": 50,
+    "maxBedTempC": 60,
+    "volumetricFlowLimitMm3s": 19,
+    "isAbrasive": false,
+    "isHygroscopic": false,
+    "requiresEnclosure": false
+  },
+  "deterministicMath": {
+    "recommendedNozzleTempC": 205,
+    "recommendedBedTempC": 55,
+    "effectiveVolumetricFlowMm3s": 19,
+    "calculatedMaxPrintSpeedMmS": 226,
+    "requiresHardenedNozzleUpgrade": false,
+    "requiresFilamentDryer": false,
+    "enclosureWarning": false
+  },
+  "generatedAt": "2026-12-19T11:52:23.879Z",
+  "compatibilityVerdict": "Optimal Match",
+  "heroSummary": "The Qidi Plus 4 handles Hatchbox PLA effortlessly straight out of the box, reaching safe print speeds up to 226 mm/s backed by a 19 mm³/s volumetric flow limit. While the printer features an actively heated chamber and hardened steel nozzle, the chamber heater must remain off and the top lid propped open to avoid heat creep with standard PLA.",
+  "retractionDistanceMm": 0.8,
+  "retractionSpeedMmS": 40,
+  "coolingFanMinPct": 80,
+  "coolingFanMaxPct": 100,
+  "firstLayerSpeedMmS": 35,
+  "bedSurfaceRecommendation": "Textured PEI Plate washed with dish soap and warm water (no glue required)",
+  "slicerTweaks": [
+    "Set Max Volumetric Speed to 19 mm³/s in OrcaSlicer filament settings to prevent high-speed underextrusion.",
+    "Disable Active Chamber Heating and keep chamber target set to 0°C to eliminate the risk of PLA softening in the cold zone.",
+    "Configure Part Cooling Fan to 100% after layer 3 and enable auxiliary cooling at 50% for high-speed overhangs.",
+    "Set Pressure Advance to 0.024s with Smooth Time at 0.03s for the direct drive dual-gear extruder."
+  ],
+  "troubleshootingMatrix": [
+    {
+      "issue": "Extruder clicking and clogs after 20 minutes of printing",
+      "rootCause": "Heat creep caused by printing low-glass-transition PLA inside a completely closed chamber.",
+      "exactFix": "Remove or prop open the top lid and crack the front door open; ensure chamber heater is turned off."
+    },
+    {
+      "issue": "First layer elephant's foot or bed detachment",
+      "rootCause": "Incorrect bed temperature causing thermal expansion or surface contamination on PEI.",
+      "exactFix": "Set bed temperature to precisely 55°C, clean the textured PEI sheet with dish soap, and set first layer line width to 0.5mm."
+    },
+    {
+      "issue": "Fine stringing and zits on outer perimeters",
+      "rootCause": "Retraction distance too low or nozzle temperature elevated relative to print speed.",
+      "exactFix": "Increase retraction to 0.8mm at 40 mm/s, enable 'Wipe while retracting' (2mm), and ensure target nozzle temperature stays near 205°C."
+    }
+  ],
+  "faq": [
+    {
+      "question": "Should I keep the Qidi Plus 4 door and top cover closed when printing Hatchbox PLA?",
+      "answer": "No, keep the top lid removed or propped open and optionally crack the front door to prevent heat buildup and hotend clogs."
+    },
+    {
+      "question": "Do I need to compensate temperature for the stock hardened steel nozzle?",
+      "answer": "Hardened steel conducts heat slightly slower than brass; running Hatchbox PLA at 205°C-210°C maintains proper melting performance at high speeds."
+    },
+    {
+      "question": "Why cap print speed at 226 mm/s when the Qidi Plus 4 can move faster?",
+      "answer": "At standard 0.2mm layer height and 0.42mm line width, 226 mm/s perfectly saturates the 19 mm³/s melt rate limit of Hatchbox PLA without causing underextrusion."
+    },
+    {
+      "question": "Does Hatchbox PLA require drying before printing on the Qidi Plus 4?",
+      "answer": "Standard PLA is not strongly hygroscopic and usually prints well right from the vacuum bag, though drying at 45°C for 4 hours resolves popping if exposed to high ambient humidity."
+    }
+  ]
+}
