@@ -1,0 +1,88 @@
+{
+  "slug": "qidi-q1-pro-overture-rock-pla-settings",
+  "status": "completed",
+  "printer": {
+    "name": "Qidi Q1 Pro",
+    "slug": "qidi-q1-pro",
+    "vendor": "Qidi Tech",
+    "maxNozzleTempC": 350,
+    "maxBedTempC": 120,
+    "enclosed": true,
+    "extruderType": "Direct Drive",
+    "defaultNozzleMaterial": "Hardened Steel",
+    "maxVolumetricFlowBaseline": 28
+  },
+  "filament": {
+    "name": "Overture Rock PLA",
+    "slug": "overture-rock-pla",
+    "brand": "Overture",
+    "materialType": "Matte PLA",
+    "minNozzleTempC": 195,
+    "maxNozzleTempC": 220,
+    "minBedTempC": 50,
+    "maxBedTempC": 60,
+    "volumetricFlowLimitMm3s": 16,
+    "isAbrasive": true,
+    "isHygroscopic": false,
+    "requiresEnclosure": false
+  },
+  "deterministicMath": {
+    "recommendedNozzleTempC": 208,
+    "recommendedBedTempC": 55,
+    "effectiveVolumetricFlowMm3s": 16,
+    "calculatedMaxPrintSpeedMmS": 190,
+    "requiresHardenedNozzleUpgrade": false,
+    "requiresFilamentDryer": false,
+    "enclosureWarning": false
+  },
+  "generatedAt": "2026-12-20T12:24:44.124Z",
+  "compatibilityVerdict": "Optimal Match",
+  "heroSummary": "The Qidi Q1 Pro handles Overture Rock PLA right out of the box thanks to its factory-installed hardened steel nozzle and responsive direct drive extruder. You can reliably achieve print speeds up to 190 mm/s at a 16 mm³/s volumetric flow limit provided the active chamber heating remains disabled to prevent heat creep.",
+  "retractionDistanceMm": 0.8,
+  "retractionSpeedMmS": 35,
+  "coolingFanMinPct": 80,
+  "coolingFanMaxPct": 100,
+  "firstLayerSpeedMmS": 35,
+  "bedSurfaceRecommendation": "Textured PEI Plate (clean with warm water and dish soap, no adhesive required)",
+  "slicerTweaks": [
+    "Set the Filament Max Volumetric Speed to 16 mm³/s to automatically prevent over-extrusion and under-melting at high speeds.",
+    "Disable Active Chamber Heating (set chamber target to 0°C) and crack the top lid open to maintain internal temps below 35°C.",
+    "Set printing temperature to 208°C (212°C first layer) to compensate for the lower thermal conductivity of the hardened steel nozzle.",
+    "Calibrate Pressure Advance to approximately 0.024s and enable 'Scarf Joint Seams' to virtually eliminate visible start/stop points on matte surfaces."
+  ],
+  "troubleshootingMatrix": [
+    {
+      "issue": "Extruder clicking and mid-print under-extrusion (Heat Creep)",
+      "rootCause": "The fully enclosed Q1 Pro chamber traps ambient heat from the bed, softening low-Tg PLA in the direct drive cold zone.",
+      "exactFix": "Keep the active chamber heater off, vent the top glass cover, and keep the front door cracked during long prints."
+    },
+    {
+      "issue": "Intermittent nozzle blockages or partial clogs",
+      "rootCause": "Mineral speckle additives in the Rock PLA clumping when printed at layer heights below 0.12mm or at low melt temps.",
+      "exactFix": "Maintain layer heights of at least 0.16mm, increase nozzle temperature to 212°C, and ensure you are using a 0.4mm or larger nozzle."
+    },
+    {
+      "issue": "Brittle parts and poor layer-to-layer cohesion",
+      "rootCause": "Matte additives reduce inter-layer bonding if cooled excessively or extruded below optimal melt temperature at high volumetric rates.",
+      "exactFix": "Reduce part cooling fan to 80% maximum, drop outer wall speed to 120 mm/s, and increase nozzle temp by 5°C."
+    }
+  ],
+  "faq": [
+    {
+      "question": "Will Overture Rock PLA wear out the Qidi Q1 Pro stock nozzle?",
+      "answer": "No. The Qidi Q1 Pro comes standard with a hardened steel nozzle capable of handling abrasive mineral and composite additives without premature bore wear."
+    },
+    {
+      "question": "Should I turn on the active chamber heater for Rock PLA?",
+      "answer": "No. PLA has a low glass transition temperature (~55°C-60°C). Active chamber heating will soften the filament prematurely in the extruder gears and cause severe jams."
+    },
+    {
+      "question": "Can I print Overture Rock PLA with a 0.2mm nozzle on the Q1 Pro?",
+      "answer": "It is not recommended. The micro-particle rock composite particulates can bridge and clog a 0.2mm orifice. Stick to 0.4mm or 0.6mm nozzles."
+    },
+    {
+      "question": "What is the best bed temperature to prevent corner warping on large parts?",
+      "answer": "Run the heated bed at 55°C on the textured PEI sheet with a thoroughly clean, oil-free surface; avoid exceeding 60°C to prevent elephant's foot."
+    }
+  ]
+}

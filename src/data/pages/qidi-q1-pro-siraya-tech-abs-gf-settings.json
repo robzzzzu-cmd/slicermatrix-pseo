@@ -1,0 +1,88 @@
+{
+  "slug": "qidi-q1-pro-siraya-tech-abs-gf-settings",
+  "status": "completed",
+  "printer": {
+    "name": "Qidi Q1 Pro",
+    "slug": "qidi-q1-pro",
+    "vendor": "Qidi Tech",
+    "maxNozzleTempC": 350,
+    "maxBedTempC": 120,
+    "enclosed": true,
+    "extruderType": "Direct Drive",
+    "defaultNozzleMaterial": "Hardened Steel",
+    "maxVolumetricFlowBaseline": 28
+  },
+  "filament": {
+    "name": "Siraya Tech ABS-GF",
+    "slug": "siraya-tech-abs-gf",
+    "brand": "Siraya Tech",
+    "materialType": "ABS-GF",
+    "minNozzleTempC": 250,
+    "maxNozzleTempC": 270,
+    "minBedTempC": 95,
+    "maxBedTempC": 110,
+    "volumetricFlowLimitMm3s": 15,
+    "isAbrasive": true,
+    "isHygroscopic": true,
+    "requiresEnclosure": true
+  },
+  "deterministicMath": {
+    "recommendedNozzleTempC": 260,
+    "recommendedBedTempC": 103,
+    "effectiveVolumetricFlowMm3s": 15,
+    "calculatedMaxPrintSpeedMmS": 179,
+    "requiresHardenedNozzleUpgrade": false,
+    "requiresFilamentDryer": true,
+    "enclosureWarning": false
+  },
+  "generatedAt": "2026-12-20T12:08:18.639Z",
+  "compatibilityVerdict": "Advanced Setup",
+  "heroSummary": "The Qidi Q1 Pro handles Siraya Tech ABS-GF exceptionally well out of the box thanks to its stock hardened steel nozzle and actively heated chamber, reliably reaching print speeds up to 179 mm/s capped by a 15 mm³/s volumetric limit. Utilizing the active chamber heater at 50-60°C is essential to prevent warping and maximize interlayer bonding with this glass-fiber composite.",
+  "retractionDistanceMm": 0.6,
+  "retractionSpeedMmS": 35,
+  "coolingFanMinPct": 0,
+  "coolingFanMaxPct": 20,
+  "firstLayerSpeedMmS": 30,
+  "bedSurfaceRecommendation": "Textured PEI Plate with PVP glue stick or Magigoo as a release and adhesion agent",
+  "slicerTweaks": [
+    "Set Max Volumetric Speed to 15 mm³/s in the filament profile to prevent extrusion grinding and under-extrusion at high linear speeds.",
+    "Configure Chamber Temperature to 55°C in OrcaSlicer to leverage the Q1 Pro active chamber heating and eliminate thermal shock.",
+    "Calibrate Pressure Advance specifically for this composite (typically 0.025-0.035 s on the Q1 Pro direct drive) to stop seam bulging.",
+    "Disable part cooling for the first 4 layers, keeping standard fan speed at 0% and setting max fan speed to 20% only for overhangs shorter than 25 seconds."
+  ],
+  "troubleshootingMatrix": [
+    {
+      "issue": "Corner lifting or bed delamination",
+      "rootCause": "Insufficient ambient heat or bed surface contamination causing high thermal stress and differential shrinkage.",
+      "exactFix": "Preheat the bed to 105°C and active chamber to 55°C for 15 minutes before printing; clean the PEI plate with hot water/dish soap and reapply a thin coat of glue stick."
+    },
+    {
+      "issue": "Nozzle clogging or intermittent extrusion",
+      "rootCause": "Glass fiber accumulation at the nozzle orifice during high-retraction segments or printing below 250°C.",
+      "exactFix": "Increase nozzle temperature to 260°C, reduce retraction distance to 0.5-0.6 mm, and maintain minimum outer wall line width at 0.42 mm or higher."
+    },
+    {
+      "issue": "Poor interlayer bonding and brittle parts",
+      "rootCause": "Excessive part cooling airflow freezing the glass-filled ABS matrix before polymer chains can interdiffuse.",
+      "exactFix": "Turn off regular part cooling (0%) and cap auxiliary/overhang fan speed at 15-20% max."
+    }
+  ],
+  "faq": [
+    {
+      "question": "Does Siraya Tech ABS-GF require drying before printing on the Q1 Pro?",
+      "answer": "Yes, ABS-GF is hygroscopic and absorbed moisture causes steam voids, brittle layer bonds, and rough surface finish; dry at 70-80°C for at least 6 to 8 hours before printing."
+    },
+    {
+      "question": "Can I print Siraya Tech ABS-GF using the stock 0.4mm nozzle on the Qidi Q1 Pro?",
+      "answer": "Yes, the Q1 Pro comes equipped with a hardened steel nozzle capable of handling abrasive glass fibers, though a 0.6mm nozzle is recommended for long-duration production prints to further reduce clog risks."
+    },
+    {
+      "question": "What active chamber temperature should be set in OrcaSlicer for the Q1 Pro?",
+      "answer": "Set the chamber target temperature between 50°C and 55°C; this completely eliminates layer separation and corner curling without risking motor or hotend heat creep."
+    },
+    {
+      "question": "Why is a release agent recommended on the textured PEI sheet?",
+      "answer": "ABS-GF adheres aggressively to bare PEI at 100°C+; using a thin layer of PVA glue stick or dedicated bed adhesive prevents tearing the PEI coating upon part removal."
+    }
+  ]
+}

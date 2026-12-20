@@ -1,0 +1,88 @@
+{
+  "slug": "qidi-plus-4-amolen-glow-in-the-dark-pla-settings",
+  "status": "completed",
+  "printer": {
+    "name": "Qidi Plus 4",
+    "slug": "qidi-plus-4",
+    "vendor": "Qidi Tech",
+    "maxNozzleTempC": 370,
+    "maxBedTempC": 120,
+    "enclosed": true,
+    "extruderType": "Direct Drive",
+    "defaultNozzleMaterial": "Hardened Steel",
+    "maxVolumetricFlowBaseline": 30
+  },
+  "filament": {
+    "name": "Amolen Glow in the Dark PLA",
+    "slug": "amolen-glow-in-the-dark-pla",
+    "brand": "Amolen",
+    "materialType": "Glow PLA",
+    "minNozzleTempC": 205,
+    "maxNozzleTempC": 225,
+    "minBedTempC": 55,
+    "maxBedTempC": 65,
+    "volumetricFlowLimitMm3s": 14,
+    "isAbrasive": true,
+    "isHygroscopic": true,
+    "requiresEnclosure": false
+  },
+  "deterministicMath": {
+    "recommendedNozzleTempC": 215,
+    "recommendedBedTempC": 60,
+    "effectiveVolumetricFlowMm3s": 14,
+    "calculatedMaxPrintSpeedMmS": 167,
+    "requiresHardenedNozzleUpgrade": false,
+    "requiresFilamentDryer": true,
+    "enclosureWarning": false
+  },
+  "generatedAt": "2026-12-20T11:51:39.253Z",
+  "compatibilityVerdict": "Optimal Match",
+  "heroSummary": "The Qidi Plus 4 handles Amolen Glow in the Dark PLA out of the box thanks to its factory-installed hardened steel nozzle and direct-drive extruder. Governed by a maximum volumetric flow rate of 14 mm³/s, the safe operational speed tops out at 167 mm/s while keeping the chamber vented to prevent heat creep.",
+  "retractionDistanceMm": 0.8,
+  "retractionSpeedMmS": 35,
+  "coolingFanMinPct": 80,
+  "coolingFanMaxPct": 100,
+  "firstLayerSpeedMmS": 30,
+  "bedSurfaceRecommendation": "Textured PEI Plate (clean with Isopropyl Alcohol or warm soapy water, no release agent needed)",
+  "slicerTweaks": [
+    "Set Max Volumetric Speed to 14 mm³/s in the filament profile to prevent extrusion bottlenecking past 167 mm/s.",
+    "Open the chamber top lid or front door during printing to keep chamber ambient temperature below 35°C and eliminate PLA heat creep.",
+    "Enable Wipe While Retracting (set to 1.5 mm) and Retract on Layer Change to control stringing caused by luminous phosphorescent particle viscosity.",
+    "Set outer wall speed to 100 mm/s and inner walls to 160 mm/s to ensure optimal surface finish and dimensional accuracy with abrasive additives."
+  ],
+  "troubleshootingMatrix": [
+    {
+      "issue": "Extruder clicking and under-extrusion mid-print",
+      "rootCause": "Heat creep in the enclosed chamber softening PLA in the cold zone before the heat break.",
+      "exactFix": "Keep the top cover open, crack the front door, and verify the auxiliary/part cooling fans are functioning properly."
+    },
+    {
+      "issue": "Intermittent nozzle clogging during fine details",
+      "rootCause": "Inorganic phosphorescent particles accumulating in the nozzle orifice under low flow or excessive retraction cycles.",
+      "exactFix": "Reduce retraction distance to 0.6-0.8 mm, limit maximum retraction count, or step up to a 0.6 mm hardened nozzle if using high-concentration glow particles."
+    },
+    {
+      "issue": "Rough or brittle surface finish with popping sounds",
+      "rootCause": "Moisture absorption by the PLA base polymer boiling in the hotend.",
+      "exactFix": "Dry the filament spool in an active filament dryer at 45°C-50°C for 6 to 8 hours before printing."
+    }
+  ],
+  "faq": [
+    {
+      "question": "Does Amolen Glow PLA wear down the stock Qidi Plus 4 nozzle?",
+      "answer": "No, the Qidi Plus 4 comes standard with a hardened steel nozzle which readily resists the abrasive strontium aluminate particles found in glow filaments."
+    },
+    {
+      "question": "Can I print this filament with the chamber fully closed on the Qidi Plus 4?",
+      "answer": "It is not recommended; PLA has a low glass transition temperature (~55°C-60°C), so an enclosed chamber can cause premature softening in the extruder gears and lead to jams."
+    },
+    {
+      "question": "Why cap the print speed at 167 mm/s instead of the printer's advertised max speeds?",
+      "answer": "The glow additive increases melt viscosity, limiting reliable flow to 14 mm³/s; 167 mm/s represents the volumetric limit at a standard 0.4 mm width and 0.2 mm layer height."
+    },
+    {
+      "question": "How can I maximize the glow effect of the printed model in OrcaSlicer?",
+      "answer": "Increase the wall loops to 3 or 4 and boost sparse infill density above 20%; more material mass directly increases phosphorescent light storage and brightness."
+    }
+  ]
+}

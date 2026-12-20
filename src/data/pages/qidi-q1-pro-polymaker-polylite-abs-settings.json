@@ -1,0 +1,88 @@
+{
+  "slug": "qidi-q1-pro-polymaker-polylite-abs-settings",
+  "status": "completed",
+  "printer": {
+    "name": "Qidi Q1 Pro",
+    "slug": "qidi-q1-pro",
+    "vendor": "Qidi Tech",
+    "maxNozzleTempC": 350,
+    "maxBedTempC": 120,
+    "enclosed": true,
+    "extruderType": "Direct Drive",
+    "defaultNozzleMaterial": "Hardened Steel",
+    "maxVolumetricFlowBaseline": 28
+  },
+  "filament": {
+    "name": "Polymaker PolyLite ABS",
+    "slug": "polymaker-polylite-abs",
+    "brand": "Polymaker",
+    "materialType": "ABS",
+    "minNozzleTempC": 245,
+    "maxNozzleTempC": 265,
+    "minBedTempC": 90,
+    "maxBedTempC": 105,
+    "volumetricFlowLimitMm3s": 18,
+    "isAbrasive": false,
+    "isHygroscopic": true,
+    "requiresEnclosure": true
+  },
+  "deterministicMath": {
+    "recommendedNozzleTempC": 255,
+    "recommendedBedTempC": 98,
+    "effectiveVolumetricFlowMm3s": 18,
+    "calculatedMaxPrintSpeedMmS": 214,
+    "requiresHardenedNozzleUpgrade": false,
+    "requiresFilamentDryer": true,
+    "enclosureWarning": false
+  },
+  "generatedAt": "2026-12-20T12:08:55.724Z",
+  "compatibilityVerdict": "Optimal Match",
+  "heroSummary": "The Qidi Q1 Pro handles Polymaker PolyLite ABS natively with its active chamber heater and enclosed build volume, comfortably achieving a safe maximum print speed of 214 mm/s at 18 mm³/s volumetric flow. Equipped with a stock hardened steel nozzle reaching up to 350°C and a 120°C bed, this setup requires no hardware upgrades to produce warp-free, high-strength structural parts.",
+  "retractionDistanceMm": 0.8,
+  "retractionSpeedMmS": 40,
+  "coolingFanMinPct": 10,
+  "coolingFanMaxPct": 30,
+  "firstLayerSpeedMmS": 35,
+  "bedSurfaceRecommendation": "Textured PEI Plate with PVP glue stick or Magigoo as an interface/release agent",
+  "slicerTweaks": [
+    "Enable the active chamber heater in OrcaSlicer machine/filament start G-code and set the target to 55°C-60°C to eliminate delamination.",
+    "Set Max Volumetric Speed cap to 18 mm³/s in the filament profile to prevent under-extrusion at high speeds.",
+    "Configure Part Cooling Fan to 0% for the first 3 layers, ramping to a static 15-20% for standard layers, with 35% on overhangs under 25 degrees.",
+    "Set Pressure Advance to 0.032s and calibrate via OrcaSlicer line method for sharp, non-bulging corners."
+  ],
+  "troubleshootingMatrix": [
+    {
+      "issue": "Corner Lifting / Bed Warping",
+      "rootCause": "Thermal gradient contraction caused by insufficient chamber temperature or drafts during the initial layers.",
+      "exactFix": "Preheat the Q1 Pro active chamber to 55°C for 15 minutes prior to printing, set bed temperature to 100°C, and apply a thin layer of PVP glue stick."
+    },
+    {
+      "issue": "Interlayer Separation / Delamination",
+      "rootCause": "Excessive auxiliary or part cooling fan speeds chilling the extruded bead before full molecular cross-linking occurs.",
+      "exactFix": "Disable the auxiliary side-fan completely and cap the primary part cooling fan between 10% and 25% max in OrcaSlicer cooling settings."
+    },
+    {
+      "issue": "Rough Surface Finish / Extruder Popping",
+      "rootCause": "PolyLite ABS has absorbed atmospheric moisture, creating micro-steam explosions in the melt zone.",
+      "exactFix": "Dry the spool in a filament dryer or inside the Q1 Pro heated chamber at 70°C for 6 to 8 hours before printing."
+    }
+  ],
+  "faq": [
+    {
+      "question": "Does the Qidi Q1 Pro require an upgraded hotend or nozzle for Polymaker PolyLite ABS?",
+      "answer": "No. The Qidi Q1 Pro comes standard with a high-temperature hotend capable of 350°C and a hardened steel nozzle, well exceeding the 255°C requirement for PolyLite ABS."
+    },
+    {
+      "question": "What active chamber heater temperature should I set for PolyLite ABS?",
+      "answer": "Set the active chamber heater to 55°C or 60°C. This keeps the internal ambient temperature well above the critical shrinkage threshold without exceeding the machine's thermal limits."
+    },
+    {
+      "question": "Can I reach the advertised 600 mm/s print speed with this material?",
+      "answer": "No. Based on PolyLite ABS's safe volumetric flow limit of 18 mm³/s with a standard 0.4mm nozzle and 0.2mm layer height, the realistic safe top print speed is capped at 214 mm/s to avoid under-extrusion."
+    },
+    {
+      "question": "Why is glue stick recommended on a textured PEI plate for ABS?",
+      "answer": "PolyLite ABS bonds aggressively to PEI at high bed temperatures. The glue stick acts as a necessary release agent to prevent tearing or damaging the PEI coating upon print removal."
+    }
+  ]
+}

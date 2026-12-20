@@ -1,0 +1,88 @@
+{
+  "slug": "qidi-q1-pro-bambu-petg-hf-settings",
+  "status": "completed",
+  "printer": {
+    "name": "Qidi Q1 Pro",
+    "slug": "qidi-q1-pro",
+    "vendor": "Qidi Tech",
+    "maxNozzleTempC": 350,
+    "maxBedTempC": 120,
+    "enclosed": true,
+    "extruderType": "Direct Drive",
+    "defaultNozzleMaterial": "Hardened Steel",
+    "maxVolumetricFlowBaseline": 28
+  },
+  "filament": {
+    "name": "Bambu PETG HF",
+    "slug": "bambu-petg-hf",
+    "brand": "Bambu Lab",
+    "materialType": "PETG",
+    "minNozzleTempC": 230,
+    "maxNozzleTempC": 260,
+    "minBedTempC": 65,
+    "maxBedTempC": 75,
+    "volumetricFlowLimitMm3s": 21,
+    "isAbrasive": false,
+    "isHygroscopic": true,
+    "requiresEnclosure": false
+  },
+  "deterministicMath": {
+    "recommendedNozzleTempC": 245,
+    "recommendedBedTempC": 70,
+    "effectiveVolumetricFlowMm3s": 21,
+    "calculatedMaxPrintSpeedMmS": 250,
+    "requiresHardenedNozzleUpgrade": false,
+    "requiresFilamentDryer": true,
+    "enclosureWarning": false
+  },
+  "generatedAt": "2026-12-20T12:10:39.334Z",
+  "compatibilityVerdict": "Optimal Match",
+  "heroSummary": "The Qidi Q1 Pro handles Bambu PETG HF exceptionally well right out of the box, reaching safe print speeds up to 250 mm/s driven by a 21 mm³/s volumetric flow limit. Thanks to the stock hardened steel nozzle and stable direct drive extruder, no hardware modifications are necessary, though keeping the top chamber vented is recommended to avoid heat creep.",
+  "retractionDistanceMm": 0.8,
+  "retractionSpeedMmS": 40,
+  "coolingFanMinPct": 30,
+  "coolingFanMaxPct": 60,
+  "firstLayerSpeedMmS": 35,
+  "bedSurfaceRecommendation": "Textured PEI Plate with PVP glue stick or liquid release agent",
+  "slicerTweaks": [
+    "Set Maximum Volumetric Speed to 21 mm³/s in the Bambu PETG HF filament profile to safely sustain speeds up to 250 mm/s.",
+    "Enable Wipe While Retracting (set to 2 mm) and Retract on Layer Change to suppress PETG oozing and stringing.",
+    "Turn off active chamber heating (0°C) and leave the top lid vented to prevent ambient chamber temperatures from exceeding 45°C.",
+    "Configure Pressure Advance to approximately 0.034 s (calibrate via OrcaSlicer line method for exact batch)."
+  ],
+  "troubleshootingMatrix": [
+    {
+      "issue": "Stringing, oozing, and fine web-like hairs across travel moves",
+      "rootCause": "Bambu PETG HF is highly hygroscopic and absorbs ambient moisture rapidly, causing steam expansion and ooze at the nozzle tip.",
+      "exactFix": "Dry the spool at 65°C for 6 to 8 hours in an active filament dryer, and increase OrcaSlicer travel speed to 350 mm/s."
+    },
+    {
+      "issue": "First layer tearing or permanently bonding to smooth PEI sheet",
+      "rootCause": "PETG exhibits aggressive chemical bonding to bare PEI surfaces and excess nozzle squish causes surface damage upon release.",
+      "exactFix": "Apply a uniform layer of PVP glue stick as a release barrier, set first layer height to 0.24 mm, and increase Z-offset by +0.02 mm."
+    },
+    {
+      "issue": "Under-extrusion or clicking extruder after extended print duration",
+      "rootCause": "Chamber heat buildup inside the enclosed Q1 Pro softens PETG in the cold zone before the heat break, causing heat creep.",
+      "exactFix": "Ensure the active chamber heater is turned off, crack open the top lid or front door during printing, and keep the hotend fan clean."
+    }
+  ],
+  "faq": [
+    {
+      "question": "Should I use the Qidi Q1 Pro active chamber heater with Bambu PETG HF?",
+      "answer": "No. PETG has a relatively low glass transition temperature (~75°C), and running the active chamber heater will cause premature softening in the extruder drive gears, resulting in heat creep jams."
+    },
+    {
+      "question": "Does Bambu PETG HF wear down the Qidi Q1 Pro stock nozzle?",
+      "answer": "No. Bambu PETG HF contains high-flow processing additives rather than abrasive carbon or glass fibers, and the Qidi Q1 Pro already includes a durable hardened steel nozzle as stock."
+    },
+    {
+      "question": "Why is a release agent mandatory on PEI plates when printing PETG?",
+      "answer": "PETG has high molecular adhesion to PEI coatings; without a barrier like glue stick, removing the part can rip the PEI coating directly off the spring steel sheet."
+    },
+    {
+      "question": "What is the recommended drying protocol for Bambu PETG HF?",
+      "answer": "Dry in a dedicated filament dryer or the Q1 Pro heated bed using a perforated enclosure at 65°C for 6 to 8 hours prior to high-speed printing."
+    }
+  ]
+}

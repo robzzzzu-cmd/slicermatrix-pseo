@@ -1,0 +1,88 @@
+{
+  "slug": "qidi-q1-pro-eryone-silk-pla-settings",
+  "status": "completed",
+  "printer": {
+    "name": "Qidi Q1 Pro",
+    "slug": "qidi-q1-pro",
+    "vendor": "Qidi Tech",
+    "maxNozzleTempC": 350,
+    "maxBedTempC": 120,
+    "enclosed": true,
+    "extruderType": "Direct Drive",
+    "defaultNozzleMaterial": "Hardened Steel",
+    "maxVolumetricFlowBaseline": 28
+  },
+  "filament": {
+    "name": "Eryone Silk PLA",
+    "slug": "eryone-silk-pla",
+    "brand": "Eryone",
+    "materialType": "Silk PLA",
+    "minNozzleTempC": 205,
+    "maxNozzleTempC": 225,
+    "minBedTempC": 55,
+    "maxBedTempC": 65,
+    "volumetricFlowLimitMm3s": 12,
+    "isAbrasive": false,
+    "isHygroscopic": false,
+    "requiresEnclosure": false
+  },
+  "deterministicMath": {
+    "recommendedNozzleTempC": 215,
+    "recommendedBedTempC": 60,
+    "effectiveVolumetricFlowMm3s": 12,
+    "calculatedMaxPrintSpeedMmS": 143,
+    "requiresHardenedNozzleUpgrade": false,
+    "requiresFilamentDryer": false,
+    "enclosureWarning": false
+  },
+  "generatedAt": "2026-12-20T12:04:01.695Z",
+  "compatibilityVerdict": "Optimal Match",
+  "heroSummary": "The Qidi Q1 Pro handles Eryone Silk PLA exceptionally well out of the box, achieving a safe maximum print speed of 143 mm/s capped by its 12 mm³/s volumetric flow limit. While the printer features an active chamber heater and hardened nozzle, printing silk PLA requires leaving the top lid vented and keeping chamber heating disabled to prevent heat creep.",
+  "retractionDistanceMm": 0.8,
+  "retractionSpeedMmS": 35,
+  "coolingFanMinPct": 80,
+  "coolingFanMaxPct": 100,
+  "firstLayerSpeedMmS": 30,
+  "bedSurfaceRecommendation": "Textured PEI Plate (no adhesive required; ensure clean surface with IPA or dish soap)",
+  "slicerTweaks": [
+    "Cap Maximum Volumetric Speed to 12 mm³/s in the Filament Profile to avoid under-extrusion and matte banding.",
+    "Set outer wall speed uniformly between 50-60 mm/s to ensure consistent surface sheen and high gloss across the entire model.",
+    "Disable Active Chamber Heating (set target to 0°C or off) and vent or remove the top lid to prevent cold-side heat creep in the direct drive extruder.",
+    "Adjust Pressure Advance to roughly 0.025-0.032 s for the hardened steel nozzle to eliminate corner bulging and stringing."
+  ],
+  "troubleshootingMatrix": [
+    {
+      "issue": "Inconsistent dull and shiny banding across print layers",
+      "rootCause": "Extrusion speed variations causing the polymer and elastomers to stretch and cool at differing rates.",
+      "exactFix": "Lock outer wall print speed to a fixed 50 mm/s and ensure consistent cooling fan speeds across all outer perimeters."
+    },
+    {
+      "issue": "Clogging or grinding in extruder during long prints",
+      "rootCause": "Heat creep in the fully enclosed chamber softening PLA above its glass transition temperature inside the cold zone.",
+      "exactFix": "Turn off active chamber heating, prop open the top lid or front door, and verify the auxiliary/extruder cooling fans are operational."
+    },
+    {
+      "issue": "Poor layer adhesion and fragile parts splitting along layer lines",
+      "rootCause": "Silk PLA additives reduce inter-layer bonding strength, especially when printed too cool or with excessive localized airflow.",
+      "exactFix": "Raise nozzle temperature from 210°C to 220°C-225°C and reduce the auxiliary part cooling fan to maintain higher layer contact temperature."
+    }
+  ],
+  "faq": [
+    {
+      "question": "Can I use the Qidi Q1 Pro active chamber heater with Eryone Silk PLA?",
+      "answer": "No, active chamber heating should be kept completely off. PLA softens at low temperatures (~55-60°C), and heating the chamber will cause heat creep and severe direct drive extruder jams."
+    },
+    {
+      "question": "Why does my silk PLA look matte in some areas and shiny in others?",
+      "answer": "Silk additives reflect light based on extrusion temperature and print velocity. In OrcaSlicer, set your outer wall speed to a single fixed rate (e.g., 50 mm/s) so cooling and shear rates remain uniform."
+    },
+    {
+      "question": "Does Eryone Silk PLA require an upgraded nozzle on the Qidi Q1 Pro?",
+      "answer": "No, Eryone Silk PLA is non-abrasive. The stock hardened steel nozzle on the Qidi Q1 Pro handles it smoothly without causing premature wear."
+    },
+    {
+      "question": "Why is the calculated max speed limited to 143 mm/s when the Q1 Pro can move much faster?",
+      "answer": "The speed limit is constrained by Eryone Silk PLA's effective melt flow rate of 12 mm³/s. Printing faster than 143 mm/s at 0.2mm layer height and 0.42mm line width causes severe under-extrusion and matte patches."
+    }
+  ]
+}

@@ -1,0 +1,88 @@
+{
+  "slug": "qidi-q1-pro-bambu-petg-cf-settings",
+  "status": "completed",
+  "printer": {
+    "name": "Qidi Q1 Pro",
+    "slug": "qidi-q1-pro",
+    "vendor": "Qidi Tech",
+    "maxNozzleTempC": 350,
+    "maxBedTempC": 120,
+    "enclosed": true,
+    "extruderType": "Direct Drive",
+    "defaultNozzleMaterial": "Hardened Steel",
+    "maxVolumetricFlowBaseline": 28
+  },
+  "filament": {
+    "name": "Bambu PETG-CF",
+    "slug": "bambu-petg-cf",
+    "brand": "Bambu Lab",
+    "materialType": "PETG-CF",
+    "minNozzleTempC": 240,
+    "maxNozzleTempC": 270,
+    "minBedTempC": 65,
+    "maxBedTempC": 80,
+    "volumetricFlowLimitMm3s": 15,
+    "isAbrasive": true,
+    "isHygroscopic": true,
+    "requiresEnclosure": false
+  },
+  "deterministicMath": {
+    "recommendedNozzleTempC": 255,
+    "recommendedBedTempC": 73,
+    "effectiveVolumetricFlowMm3s": 15,
+    "calculatedMaxPrintSpeedMmS": 179,
+    "requiresHardenedNozzleUpgrade": false,
+    "requiresFilamentDryer": true,
+    "enclosureWarning": false
+  },
+  "generatedAt": "2026-12-20T12:11:19.541Z",
+  "compatibilityVerdict": "Optimal Match",
+  "heroSummary": "The Qidi Q1 Pro handles Bambu PETG-CF straight out of the box thanks to its standard factory-installed hardened steel nozzle and direct drive extruder. Operating within the safe 15 mm³/s volumetric flow limit yields a reliable maximum print speed of 179 mm/s without requiring active chamber heating.",
+  "retractionDistanceMm": 0.8,
+  "retractionSpeedMmS": 35,
+  "coolingFanMinPct": 20,
+  "coolingFanMaxPct": 50,
+  "firstLayerSpeedMmS": 30,
+  "bedSurfaceRecommendation": "Textured PEI Plate with PVP glue stick or liquid release agent",
+  "slicerTweaks": [
+    "Set Max Volumetric Speed to 15 mm³/s under Filament Settings to prevent extruder skipping at high travel rates.",
+    "Disable Active Chamber Heating and vent top cover or crack the front door slightly to keep chamber ambient under 40°C and prevent PETG heat creep.",
+    "Set Pressure Advance to 0.038 s and calibrate via OrcaSlicer line method for sharp, clean corners without carbon fiber oozing.",
+    "Enable 'Wipe while retracting' (2 mm) and set Seam Gap to 10% to eliminate surface zits from fiber-induced micro-clogs."
+  ],
+  "troubleshootingMatrix": [
+    {
+      "issue": "Severe bed surface tear-out upon part removal",
+      "rootCause": "Excessive molecular adhesion between raw PETG-CF copolymer and textured PEI coating.",
+      "exactFix": "Apply a uniform layer of PVP glue stick as a sacrificial release agent and allow the bed to cool below 30°C before flexing."
+    },
+    {
+      "issue": "Cold end extruder clogging / heat creep",
+      "rootCause": "Active chamber heater turned on or fully sealed enclosure causing ambient chamber temps to exceed the glass transition temperature of PETG (approx 70°C).",
+      "exactFix": "Turn off the chamber heater entirely, leave the top lid vented, and verify hotend heatsink fan is running at 100%."
+    },
+    {
+      "issue": "Brittle layer bonding and fuzzy surface finish",
+      "rootCause": "Excessive part cooling fan speed or moisture absorption within the carbon fiber matrix.",
+      "exactFix": "Cap part cooling fan at 40-50% maximum and dry the spool in an active filament dryer at 65°C for at least 8 hours."
+    }
+  ],
+  "faq": [
+    {
+      "question": "Does the Qidi Q1 Pro require an upgraded nozzle to print Bambu PETG-CF?",
+      "answer": "No. The Qidi Q1 Pro comes standard with a factory-installed hardened steel nozzle and dual-gear direct drive system rated for abrasive carbon-fiber filaments."
+    },
+    {
+      "question": "Should I enable the Qidi Q1 Pro chamber heater for PETG-CF?",
+      "answer": "No, keep the chamber heater powered off. PETG has a lower glass transition temperature than engineering filaments like ABS/PA, and elevated chamber temperatures will lead to heat creep and extruder jams."
+    },
+    {
+      "question": "Can I achieve 300+ mm/s print speeds with Bambu PETG-CF on this machine?",
+      "answer": "No. The carbon-fiber filler restricts the melt flow to approximately 15 mm³/s, capping your safe continuous print speed at 179 mm/s using a standard 0.4mm nozzle and 0.2mm layer height."
+    },
+    {
+      "question": "How should Bambu PETG-CF be dried and prepared before printing?",
+      "answer": "Bambu PETG-CF is hygroscopic. Dry it at 65°C for 8 to 12 hours prior to printing and store it in a sealed desiccant container or drybox during multi-hour prints."
+    }
+  ]
+}

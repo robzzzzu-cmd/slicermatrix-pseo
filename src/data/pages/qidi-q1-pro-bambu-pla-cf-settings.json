@@ -1,0 +1,88 @@
+{
+  "slug": "qidi-q1-pro-bambu-pla-cf-settings",
+  "status": "completed",
+  "printer": {
+    "name": "Qidi Q1 Pro",
+    "slug": "qidi-q1-pro",
+    "vendor": "Qidi Tech",
+    "maxNozzleTempC": 350,
+    "maxBedTempC": 120,
+    "enclosed": true,
+    "extruderType": "Direct Drive",
+    "defaultNozzleMaterial": "Hardened Steel",
+    "maxVolumetricFlowBaseline": 28
+  },
+  "filament": {
+    "name": "Bambu PLA-CF",
+    "slug": "bambu-pla-cf",
+    "brand": "Bambu Lab",
+    "materialType": "PLA-CF",
+    "minNozzleTempC": 210,
+    "maxNozzleTempC": 240,
+    "minBedTempC": 45,
+    "maxBedTempC": 65,
+    "volumetricFlowLimitMm3s": 16,
+    "isAbrasive": true,
+    "isHygroscopic": true,
+    "requiresEnclosure": false
+  },
+  "deterministicMath": {
+    "recommendedNozzleTempC": 225,
+    "recommendedBedTempC": 55,
+    "effectiveVolumetricFlowMm3s": 16,
+    "calculatedMaxPrintSpeedMmS": 190,
+    "requiresHardenedNozzleUpgrade": false,
+    "requiresFilamentDryer": true,
+    "enclosureWarning": false
+  },
+  "generatedAt": "2026-12-20T11:59:28.652Z",
+  "compatibilityVerdict": "Optimal Match",
+  "heroSummary": "The Qidi Q1 Pro handles Bambu PLA-CF natively out of the box thanks to its factory hardened steel nozzle and high-flow direct drive extruder. At a volumetric limit of 16 mm³/s, the machine safely sustains peak print speeds of 190 mm/s while requiring the chamber heater to remain disabled to prevent heat creep.",
+  "retractionDistanceMm": 0.6,
+  "retractionSpeedMmS": 35,
+  "coolingFanMinPct": 60,
+  "coolingFanMaxPct": 100,
+  "firstLayerSpeedMmS": 35,
+  "bedSurfaceRecommendation": "Textured PEI Plate cleaned with isopropyl alcohol or warm soapy water",
+  "slicerTweaks": [
+    "Cap Maximum Volumetric Speed to 16 mm³/s in OrcaSlicer filament settings to match hotend melt rate at 190 mm/s.",
+    "Set Chamber Temperature target to 0°C (OFF) and vent the top lid to prevent PLA softening in the extruder drive gears.",
+    "Tune Pressure Advance to approximately 0.028 to prevent corner bulging caused by the stiff carbon fiber matrix.",
+    "Set outer wall speed to 120 mm/s and inner wall speed to 190 mm/s to achieve a uniform matte carbon-fiber surface texture."
+  ],
+  "troubleshootingMatrix": [
+    {
+      "issue": "Extruder clicking and heat creep clogging during extended prints",
+      "rootCause": "Heat buildup in the enclosed Q1 Pro chamber raises ambient temperature above the 55°C glass transition point of PLA.",
+      "exactFix": "Keep active chamber heating switched off, crack open the front door or remove the top acrylic lid, and verify cold-block cooling fan is at 100%."
+    },
+    {
+      "issue": "Rough, uneven surface finish and sparse micro-stringing",
+      "rootCause": "Absorbed moisture inside the carbon fiber fill boiling into vapor inside the melt zone.",
+      "exactFix": "Dry the filament spool in an external dryer at 50°C to 55°C for 6 to 8 hours before printing."
+    },
+    {
+      "issue": "Weak Z-axis inter-layer adhesion on functional parts",
+      "rootCause": "Overcooling or excessive printing speed preventing proper thermal bonding of fiber-filled strands.",
+      "exactFix": "Increase nozzle temperature to 235°C, reduce maximum part cooling fan to 70%, and lower outer wall speed to 100 mm/s."
+    }
+  ],
+  "faq": [
+    {
+      "question": "Does the Qidi Q1 Pro require an aftermarket nozzle upgrade for Bambu PLA-CF?",
+      "answer": "No. The Qidi Q1 Pro comes standard with a factory-installed bimetallic hotend featuring a hardened steel tip, which resists abrasive wear from carbon fibers out of the box."
+    },
+    {
+      "question": "Should I turn on the Q1 Pro chamber heater when printing Bambu PLA-CF?",
+      "answer": "No. Active chamber heating should be kept completely disabled for PLA-CF. Operating an enclosed heated chamber will cause the PLA base polymer to soften prematurely in the direct drive cold zone and result in severe extruder jams."
+    },
+    {
+      "question": "Can I print Bambu PLA-CF with a 0.2mm nozzle on this machine?",
+      "answer": "No. Carbon fiber filaments contain chopped micro-fibers that quickly bridge and agglomerate in apertures below 0.4mm, causing instant clogs. Always use a 0.4mm or 0.6mm hardened nozzle."
+    },
+    {
+      "question": "Do I need glue stick on the Qidi Q1 Pro textured PEI sheet for PLA-CF?",
+      "answer": "No. Bambu PLA-CF adheres exceptionally well to clean textured PEI at 55°C without adhesive aids, and releases naturally once the bed cools below 35°C."
+    }
+  ]
+}

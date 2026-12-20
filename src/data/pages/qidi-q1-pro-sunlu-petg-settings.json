@@ -1,0 +1,88 @@
+{
+  "slug": "qidi-q1-pro-sunlu-petg-settings",
+  "status": "completed",
+  "printer": {
+    "name": "Qidi Q1 Pro",
+    "slug": "qidi-q1-pro",
+    "vendor": "Qidi Tech",
+    "maxNozzleTempC": 350,
+    "maxBedTempC": 120,
+    "enclosed": true,
+    "extruderType": "Direct Drive",
+    "defaultNozzleMaterial": "Hardened Steel",
+    "maxVolumetricFlowBaseline": 28
+  },
+  "filament": {
+    "name": "Sunlu PETG",
+    "slug": "sunlu-petg",
+    "brand": "Sunlu",
+    "materialType": "PETG",
+    "minNozzleTempC": 230,
+    "maxNozzleTempC": 250,
+    "minBedTempC": 70,
+    "maxBedTempC": 85,
+    "volumetricFlowLimitMm3s": 15,
+    "isAbrasive": false,
+    "isHygroscopic": true,
+    "requiresEnclosure": false
+  },
+  "deterministicMath": {
+    "recommendedNozzleTempC": 240,
+    "recommendedBedTempC": 78,
+    "effectiveVolumetricFlowMm3s": 15,
+    "calculatedMaxPrintSpeedMmS": 179,
+    "requiresHardenedNozzleUpgrade": false,
+    "requiresFilamentDryer": true,
+    "enclosureWarning": false
+  },
+  "generatedAt": "2026-12-20T12:01:13.420Z",
+  "compatibilityVerdict": "Optimal Match",
+  "heroSummary": "The Qidi Q1 Pro handles Sunlu PETG exceptionally well right out of the box, reaching safe print speeds up to 179 mm/s constrained by a 15 mm³/s max volumetric flow rate. With its stock hardened steel nozzle and stable enclosure, maintain chamber venting to prevent premature heat creep during extended PETG runs.",
+  "retractionDistanceMm": 0.8,
+  "retractionSpeedMmS": 40,
+  "coolingFanMinPct": 20,
+  "coolingFanMaxPct": 50,
+  "firstLayerSpeedMmS": 35,
+  "bedSurfaceRecommendation": "Textured PEI Plate with PVP glue stick or liquid release agent",
+  "slicerTweaks": [
+    "Set Maximum Volumetric Speed to 15 mm³/s in OrcaSlicer filament settings to prevent underextrusion at high speeds.",
+    "Enable 'Wipe while Retracting' with a 1-2 mm distance to mitigate PETG stringing and nozzle buildup.",
+    "Disable active chamber heating and keep top lid vented or front door ajar to avoid chamber temperatures exceeding 40°C.",
+    "Set First Layer Line Width to 0.5 mm and First Layer Height to 0.24 mm to lay down PETG cleanly without over-squishing."
+  ],
+  "troubleshootingMatrix": [
+    {
+      "issue": "Stringing and Whisker Artifacts",
+      "rootCause": "Sunlu PETG is hygroscopic and exhibits low melt viscosity, causing oozing across non-print moves.",
+      "exactFix": "Dry filament at 65°C for 6-8 hours, increase travel speed to 350 mm/s, and set retraction distance to 0.8 mm at 40 mm/s with 1 mm wipe."
+    },
+    {
+      "issue": "PEI Surface Tearing or Excessive Bed Adhesion",
+      "rootCause": "PETG chemically bonds with bare smooth or textured PEI coatings, tearing the coating off during part removal.",
+      "exactFix": "Apply a uniform layer of PVP glue stick as an interfacial sacrificial release agent, and allow the bed to cool below 35°C before removing parts."
+    },
+    {
+      "issue": "Cold End Jamming / Heat Creep Extruder Clog",
+      "rootCause": "Operating the Qidi Q1 Pro fully sealed with active chamber heating softens PETG inside the cold break.",
+      "exactFix": "Turn off active chamber heater, open the top lid or front door, and verify the cold-end heatsink cooling fan operates at 100%."
+    }
+  ],
+  "faq": [
+    {
+      "question": "Can I use the Qidi Q1 Pro active chamber heater with Sunlu PETG?",
+      "answer": "No. Sunlu PETG has a low glass transition temperature (~75°C-80°C). Active chamber heating will cause heat creep and motor gear clogs; keep the chamber heater off and prop the lid open."
+    },
+    {
+      "question": "Why does OrcaSlicer cap my print speed at 179 mm/s?",
+      "answer": "At a 0.2 mm layer height and 0.42 mm extrusion width, 179 mm/s represents the mechanical speed ceiling before exceeding Sunlu PETG's reliable 15 mm³/s melt volume limit."
+    },
+    {
+      "question": "Do I need to dry Sunlu PETG before printing on the Q1 Pro?",
+      "answer": "Yes. PETG absorbs atmospheric moisture quickly, causing severe stringing, popping at the nozzle, and reduced layer adhesion; dry at 65°C for 6 hours prior to printing."
+    },
+    {
+      "question": "Does the stock hardened steel nozzle on the Qidi Q1 Pro affect PETG print temperatures?",
+      "answer": "Yes. Hardened steel has lower thermal conductivity than brass, so printing Sunlu PETG at 240°C ensures consistent internal melt flow at high volumetric speeds."
+    }
+  ]
+}

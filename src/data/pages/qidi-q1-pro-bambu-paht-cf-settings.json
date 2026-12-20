@@ -1,0 +1,88 @@
+{
+  "slug": "qidi-q1-pro-bambu-paht-cf-settings",
+  "status": "completed",
+  "printer": {
+    "name": "Qidi Q1 Pro",
+    "slug": "qidi-q1-pro",
+    "vendor": "Qidi Tech",
+    "maxNozzleTempC": 350,
+    "maxBedTempC": 120,
+    "enclosed": true,
+    "extruderType": "Direct Drive",
+    "defaultNozzleMaterial": "Hardened Steel",
+    "maxVolumetricFlowBaseline": 28
+  },
+  "filament": {
+    "name": "Bambu PAHT-CF",
+    "slug": "bambu-paht-cf",
+    "brand": "Bambu Lab",
+    "materialType": "PAHT-CF",
+    "minNozzleTempC": 275,
+    "maxNozzleTempC": 295,
+    "minBedTempC": 90,
+    "maxBedTempC": 105,
+    "volumetricFlowLimitMm3s": 11,
+    "isAbrasive": true,
+    "isHygroscopic": true,
+    "requiresEnclosure": true
+  },
+  "deterministicMath": {
+    "recommendedNozzleTempC": 285,
+    "recommendedBedTempC": 98,
+    "effectiveVolumetricFlowMm3s": 11,
+    "calculatedMaxPrintSpeedMmS": 131,
+    "requiresHardenedNozzleUpgrade": false,
+    "requiresFilamentDryer": true,
+    "enclosureWarning": false
+  },
+  "generatedAt": "2026-12-20T12:12:31.810Z",
+  "compatibilityVerdict": "Advanced Setup",
+  "heroSummary": "The Qidi Q1 Pro handles Bambu PAHT-CF exceptionally well out of the box thanks to its standard hardened steel nozzle and actively heated chamber, reliably sustaining speeds up to 131 mm/s at an 11 mm³/s volumetric limit. Because PAHT-CF requires strict chamber preheating and zero-moisture handling, treating this engineering workflow as an advanced process ensures defect-free, structurally sound parts.",
+  "retractionDistanceMm": 0.6,
+  "retractionSpeedMmS": 30,
+  "coolingFanMinPct": 10,
+  "coolingFanMaxPct": 25,
+  "firstLayerSpeedMmS": 30,
+  "bedSurfaceRecommendation": "Textured PEI Plate coated with Magigoo PA or PVP glue stick as an adhesion promoter and release agent",
+  "slicerTweaks": [
+    "Cap Maximum Volumetric Speed to 11 mm³/s in filament settings to prevent under-extrusion and internal voids.",
+    "Enable Chamber Temperature control and set to 60°C to minimize thermal gradients and prevent warping.",
+    "Set Retraction Wipe Distance to 1 mm and enable 'Wipe While Retracting' to prevent CF-ooze seams.",
+    "Lower Part Cooling Fan to 10% min and 25% max with a 20-second threshold to maximize layer-to-layer weld strength."
+  ],
+  "troubleshootingMatrix": [
+    {
+      "issue": "Interlayer delamination or micro-cracking across vertical walls",
+      "rootCause": "Excessive part cooling or insufficient ambient enclosure temperature during crystallization.",
+      "exactFix": "Set Q1 Pro active chamber heater to 60°C, turn cooling fan to 0% for small sections, and ensure ambient soak for 15 minutes before printing."
+    },
+    {
+      "issue": "Severe stringing, rough fuzzy surface, and audible nozzle popping",
+      "rootCause": "Moisture absorption in the polyamide matrix, which occurs rapidly even during medium-length prints.",
+      "exactFix": "Dry the filament spool at 80°C for 8 to 12 hours in a blast oven or active filament dryer, and feed directly from a sealed dry box."
+    },
+    {
+      "issue": "Corner lifting or localized PEI coating tear-out upon removal",
+      "rootCause": "High thermal contraction stress combined with direct polymer bonding to bare PEI without a sacrificial release interface.",
+      "exactFix": "Apply an even layer of liquid Magigoo PA or PVP glue stick, set bed temperature to 98°C, and allow plate to cool below 35°C before part release."
+    }
+  ],
+  "faq": [
+    {
+      "question": "Does the Qidi Q1 Pro require any hardware upgrades to print Bambu PAHT-CF?",
+      "answer": "No. The Qidi Q1 Pro comes equipped with a stock hardened steel nozzle and a 60°C actively heated chamber, both of which satisfy the exact thermal and abrasion requirements for PAHT-CF."
+    },
+    {
+      "question": "What active chamber temperature should be targeted for Bambu PAHT-CF on the Q1 Pro?",
+      "answer": "Set the active chamber heater to 55°C to 60°C in OrcaSlicer to significantly reduce internal residual stresses and prevent warping in thick-walled mechanical components."
+    },
+    {
+      "question": "Why is the maximum recommended speed capped at 131 mm/s?",
+      "answer": "PAHT-CF has a safe volumetric melt flow threshold of 11 mm³/s in this hotend; exceeding 131 mm/s at standard 0.42mm line width and 0.2mm layer height leads to severe under-extrusion and matte structural weakness."
+    },
+    {
+      "question": "Is it safe to print PAHT-CF directly without drying if the spool is fresh out of the foil bag?",
+      "answer": "No. Vacuum-sealed factory spools frequently retain enough moisture to compromise PAHT-CF. It must be actively baked at 80°C for 8 to 12 hours prior to use for structural integrity."
+    }
+  ]
+}

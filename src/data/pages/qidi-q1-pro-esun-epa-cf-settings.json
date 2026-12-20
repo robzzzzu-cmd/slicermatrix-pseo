@@ -1,0 +1,88 @@
+{
+  "slug": "qidi-q1-pro-esun-epa-cf-settings",
+  "status": "completed",
+  "printer": {
+    "name": "Qidi Q1 Pro",
+    "slug": "qidi-q1-pro",
+    "vendor": "Qidi Tech",
+    "maxNozzleTempC": 350,
+    "maxBedTempC": 120,
+    "enclosed": true,
+    "extruderType": "Direct Drive",
+    "defaultNozzleMaterial": "Hardened Steel",
+    "maxVolumetricFlowBaseline": 28
+  },
+  "filament": {
+    "name": "eSUN ePA-CF",
+    "slug": "esun-epa-cf",
+    "brand": "eSUN",
+    "materialType": "PA-CF",
+    "minNozzleTempC": 265,
+    "maxNozzleTempC": 285,
+    "minBedTempC": 75,
+    "maxBedTempC": 90,
+    "volumetricFlowLimitMm3s": 11,
+    "isAbrasive": true,
+    "isHygroscopic": true,
+    "requiresEnclosure": true
+  },
+  "deterministicMath": {
+    "recommendedNozzleTempC": 275,
+    "recommendedBedTempC": 83,
+    "effectiveVolumetricFlowMm3s": 11,
+    "calculatedMaxPrintSpeedMmS": 131,
+    "requiresHardenedNozzleUpgrade": false,
+    "requiresFilamentDryer": true,
+    "enclosureWarning": false
+  },
+  "generatedAt": "2026-12-20T12:20:50.997Z",
+  "compatibilityVerdict": "Advanced Setup",
+  "heroSummary": "The Qidi Q1 Pro handles eSUN ePA-CF exceptionally well out of the box thanks to its factory hardened steel nozzle and actively heated chamber, capping out at a safe print speed of 131 mm/s based on an 11 mm³/s volumetric flow limit. Due to nylon's intense hygroscopic nature and warping tendencies, reliable engineering-grade prints require active chamber soaking at 50-60°C and prior filament dehydration.",
+  "retractionDistanceMm": 0.8,
+  "retractionSpeedMmS": 35,
+  "coolingFanMinPct": 0,
+  "coolingFanMaxPct": 20,
+  "firstLayerSpeedMmS": 30,
+  "bedSurfaceRecommendation": "Textured PEI Plate with PVP glue stick or specialized Magigoo PA release agent",
+  "slicerTweaks": [
+    "Set the active chamber heater temperature to 55°C in OrcaSlicer machine/filament start gcode and heat soak for 15 minutes before printing.",
+    "Cap the maximum volumetric speed at 11 mm³/s in the filament profile to prevent severe under-extrusion at print speeds up to 131 mm/s.",
+    "Reduce part cooling to 0% for standard printing and a hard maximum of 20% exclusively for overhangs and short layer times to preserve interlayer bonding.",
+    "Enable a 5mm outer brim with 0.1mm brim-object gap to guarantee bed adhesion and counteract nylon corner warping forces."
+  ],
+  "troubleshootingMatrix": [
+    {
+      "issue": "Severe stringing and rough surface pimples",
+      "rootCause": "High moisture content absorbed by the polyamide matrix boiling off at the 275°C nozzle.",
+      "exactFix": "Dry the spool in an active filament dryer at 80°C for 8 to 12 hours before printing, and print directly from a sealed dry box."
+    },
+    {
+      "issue": "Layer delamination or weak Z-strength",
+      "rootCause": "Excessive auxiliary/part cooling airflow or insufficient chamber temperature freezing the extruded beads before polymer chain inter-diffusion.",
+      "exactFix": "Turn off auxiliary fans completely, set part cooling fan to 0%, and ensure chamber temperature is locked at 55-60°C throughout the print."
+    },
+    {
+      "issue": "Corner lifting and warping off the build plate",
+      "rootCause": "Thermal shrinkage differential combined with inadequate adhesion or lack of release/adhesion interface on PEI.",
+      "exactFix": "Clean plate with warm soapy water, apply an even coat of Magigoo PA or PVP glue, bump bed temp to 85°C, and use a 5-8mm brim."
+    }
+  ],
+  "faq": [
+    {
+      "question": "Does the Qidi Q1 Pro require a nozzle upgrade to print eSUN ePA-CF?",
+      "answer": "No, the Qidi Q1 Pro comes standard with a high-durability hardened steel nozzle capable of handling abrasive carbon fiber composite filaments without premature bore erosion."
+    },
+    {
+      "question": "Can I print eSUN ePA-CF with the chamber door open?",
+      "answer": "No, printing PA-CF with an open door or top cover causes rapid uneven cooling, leading to extreme corner lifting and layer separation; keep the enclosure fully sealed with active chamber heating."
+    },
+    {
+      "question": "What is the real-world flow ceiling for eSUN ePA-CF on this machine?",
+      "answer": "The material has an effective flow ceiling of 11 mm³/s on the Qidi Q1 Pro hotend, translating to a maximum practical print speed of 131 mm/s at 0.2mm layer height and 0.42mm line width."
+    },
+    {
+      "question": "Why is glue stick required on a textured PEI plate for PA-CF?",
+      "answer": "Polyamide can bond too aggressively to clean PEI coatings or tear chunks upon cooling; glue stick acts as both an adhesion promoter and a critical sacrificial release agent."
+    }
+  ]
+}

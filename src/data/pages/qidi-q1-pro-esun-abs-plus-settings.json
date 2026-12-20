@@ -1,0 +1,88 @@
+{
+  "slug": "qidi-q1-pro-esun-abs-plus-settings",
+  "status": "completed",
+  "printer": {
+    "name": "Qidi Q1 Pro",
+    "slug": "qidi-q1-pro",
+    "vendor": "Qidi Tech",
+    "maxNozzleTempC": 350,
+    "maxBedTempC": 120,
+    "enclosed": true,
+    "extruderType": "Direct Drive",
+    "defaultNozzleMaterial": "Hardened Steel",
+    "maxVolumetricFlowBaseline": 28
+  },
+  "filament": {
+    "name": "eSUN ABS+",
+    "slug": "esun-abs-plus",
+    "brand": "eSUN",
+    "materialType": "ABS+",
+    "minNozzleTempC": 240,
+    "maxNozzleTempC": 260,
+    "minBedTempC": 90,
+    "maxBedTempC": 105,
+    "volumetricFlowLimitMm3s": 18,
+    "isAbrasive": false,
+    "isHygroscopic": true,
+    "requiresEnclosure": true
+  },
+  "deterministicMath": {
+    "recommendedNozzleTempC": 250,
+    "recommendedBedTempC": 98,
+    "effectiveVolumetricFlowMm3s": 18,
+    "calculatedMaxPrintSpeedMmS": 214,
+    "requiresHardenedNozzleUpgrade": false,
+    "requiresFilamentDryer": true,
+    "enclosureWarning": false
+  },
+  "generatedAt": "2026-12-20T12:18:10.455Z",
+  "compatibilityVerdict": "Optimal Match",
+  "heroSummary": "The Qidi Q1 Pro handles eSUN ABS+ effortlessly out of the box thanks to its fully enclosed build chamber with active heating and standard hardened steel nozzle. Tuned for a maximum volumetric flow rate of 18 mm³/s, it reliably reaches safe sustained print speeds up to 214 mm/s at a 0.2mm layer height without layer delamination.",
+  "retractionDistanceMm": 0.6,
+  "retractionSpeedMmS": 35,
+  "coolingFanMinPct": 10,
+  "coolingFanMaxPct": 30,
+  "firstLayerSpeedMmS": 30,
+  "bedSurfaceRecommendation": "Textured PEI Plate with PVP glue stick or liquid adhesive as a thermal bonding and release interface",
+  "slicerTweaks": [
+    "Enable Active Chamber Heating in the printer/filament profile and set the target chamber temperature to 50°C-55°C to eliminate warping.",
+    "Cap the Max Volumetric Speed at 18.0 mm³/s in the Filament Profile to prevent high-speed under-extrusion and cold extrusion grinding.",
+    "Set Part Cooling Fan threshold to 0% for the first 3 layers, ramping smoothly to 10% min and 30% max only for overhangs and bridging over 50%.",
+    "Configure Pressure Advance to 0.024s with Direct Drive retraction set to 0.6mm at 35mm/s and wipe distance to 1.0mm."
+  ],
+  "troubleshootingMatrix": [
+    {
+      "issue": "Corner Lifting and Bed Delamination",
+      "rootCause": "Insufficient ambient heat causing differential thermal contraction, or residual oils on the build plate.",
+      "exactFix": "Wash the PEI sheet with dish soap and warm water, apply a thin PVP glue stick layer, increase bed temp to 100°C, and ensure chamber heater is active at 55°C before printing."
+    },
+    {
+      "issue": "Weak Layer Bonding / Horizontal Z-Cracking",
+      "rootCause": "Excessive cooling fan speeds blowing directly on extruded ABS+ tracks or printing below the optimal extrusion temperature.",
+      "exactFix": "Increase nozzle temperature to 255°C, lower max part cooling fan to 20%, and ensure the chamber door and top lid remain fully sealed during the entire print."
+    },
+    {
+      "issue": "Fine Surface Stringing and Oozing on Non-Print Travel Moves",
+      "rootCause": "eSUN ABS+ has absorbed atmospheric moisture, lowering melt strength and increasing internal nozzle pressure.",
+      "exactFix": "Dry the filament spool in a dedicated filament dryer at 65°C for 6 hours, set retraction to 0.6mm at 35mm/s, and activate 'Wipe on Loops' in OrcaSlicer."
+    }
+  ],
+  "faq": [
+    {
+      "question": "Can the Qidi Q1 Pro print eSUN ABS+ without an external chamber heater or tent?",
+      "answer": "Yes, the Qidi Q1 Pro includes an integrated 60W active chamber heater and enclosed structure natively, which easily maintains the 50°C-60°C environment needed to prevent ABS+ warping."
+    },
+    {
+      "question": "Why does eSUN ABS+ print at 250°C when standard ABS often needs 260°C+?",
+      "answer": "eSUN ABS+ is formulated with specialized modifiers that increase melt flow and reduce internal shrinkage stresses, enabling optimal layer adhesion and flow at 245°C-255°C."
+    },
+    {
+      "question": "Do I need to leave the top cover open when printing ABS+ on the Qidi Q1 Pro?",
+      "answer": "No. Keep the front door closed and top lid firmly sealed to retain heat inside the chamber. Opening the enclosure causes cold drafts, inducing immediate layer splitting and warping."
+    },
+    {
+      "question": "How do I maintain the 214 mm/s print speed safely without sacrificing mechanical strength?",
+      "answer": "Set the Max Volumetric Flow limit in OrcaSlicer to 18 mm³/s with a 250°C nozzle temperature, which automatically keeps the extrusion rate within safe melting bounds at 214 mm/s for a 0.4mm nozzle."
+    }
+  ]
+}

@@ -1,0 +1,88 @@
+{
+  "slug": "qidi-q1-pro-overture-tpu-95a-settings",
+  "status": "completed",
+  "printer": {
+    "name": "Qidi Q1 Pro",
+    "slug": "qidi-q1-pro",
+    "vendor": "Qidi Tech",
+    "maxNozzleTempC": 350,
+    "maxBedTempC": 120,
+    "enclosed": true,
+    "extruderType": "Direct Drive",
+    "defaultNozzleMaterial": "Hardened Steel",
+    "maxVolumetricFlowBaseline": 28
+  },
+  "filament": {
+    "name": "Overture TPU 95A",
+    "slug": "overture-tpu-95a",
+    "brand": "Overture",
+    "materialType": "TPU",
+    "minNozzleTempC": 215,
+    "maxNozzleTempC": 235,
+    "minBedTempC": 40,
+    "maxBedTempC": 60,
+    "volumetricFlowLimitMm3s": 4.5,
+    "isAbrasive": false,
+    "isHygroscopic": true,
+    "requiresEnclosure": false
+  },
+  "deterministicMath": {
+    "recommendedNozzleTempC": 225,
+    "recommendedBedTempC": 50,
+    "effectiveVolumetricFlowMm3s": 4.5,
+    "calculatedMaxPrintSpeedMmS": 54,
+    "requiresHardenedNozzleUpgrade": false,
+    "requiresFilamentDryer": true,
+    "enclosureWarning": false
+  },
+  "generatedAt": "2026-12-20T12:00:02.169Z",
+  "compatibilityVerdict": "Optimal Match",
+  "heroSummary": "The Qidi Q1 Pro handles Overture TPU 95A exceptionally well straight out of the box thanks to its close-tolerance direct drive extruder and factory hardened steel nozzle. To prevent buckling and under-extrusion, cap printing speeds at 54 mm/s to respect the filament's 4.5 mm³/s maximum volumetric flow rate while keeping the active chamber heater completely off.",
+  "retractionDistanceMm": 0.8,
+  "retractionSpeedMmS": 30,
+  "coolingFanMinPct": 40,
+  "coolingFanMaxPct": 80,
+  "firstLayerSpeedMmS": 25,
+  "bedSurfaceRecommendation": "Textured PEI Plate with a generous layer of PVP glue stick as a release agent",
+  "slicerTweaks": [
+    "Set Maximum Volumetric Speed to 4.5 mm³/s under Filament Settings to automatically throttle extrusion speeds safely below 54 mm/s.",
+    "Disable Chamber Temperature control entirely (set to 0°C) and keep the top lid vented to prevent premature softening in the drive gears.",
+    "Set Pressure Advance to 0.040 s and enable 'Avoid Crossing Walls' to minimize stringing and surface scarring.",
+    "Set Retraction Length to 0.8 mm at 30 mm/s with Z-hop disabled to prevent nozzle oozing and filament grinding."
+  ],
+  "troubleshootingMatrix": [
+    {
+      "issue": "Filament wrapping around drive gears or jamming above the heatbreak",
+      "rootCause": "Extruder heat creep or backpressure caused by printing too fast or running the active chamber heater.",
+      "exactFix": "Ensure the chamber heater is off, prop open the top lid, reduce max volumetric speed to 4.5 mm³/s, and confirm print speed does not exceed 54 mm/s."
+    },
+    {
+      "issue": "Excessive stringing, bubbling surface, and spitting nozzle sounds",
+      "rootCause": "Severe moisture absorption within the TPU filament causing rapid steam expansion in the melt zone.",
+      "exactFix": "Dry the filament spool in an active filament dryer at 55°C for 6 to 8 hours before printing, and print directly from a sealed dry box."
+    },
+    {
+      "issue": "Bed surface tear-out or permanent fusion to the PEI sheet",
+      "rootCause": "Direct bonding of molten polyurethane to smooth or textured PEI without a sacrificial release boundary.",
+      "exactFix": "Apply a uniform coat of washable glue stick or liquid bed adhesive before heating the bed, and allow the plate to cool to room temperature before part removal."
+    }
+  ],
+  "faq": [
+    {
+      "question": "Can I use the Qidi Q1 Pro's active chamber heater when printing Overture TPU?",
+      "answer": "No. Active chamber heating will elevate internal temperatures above TPU's low glass transition point, causing filament softening, feed gear wrapping, and catastrophic clogs."
+    },
+    {
+      "question": "Why is a release agent mandatory on the textured PEI build plate?",
+      "answer": "TPU chemically adheres to PEI with high bond strength, often pulling off the PEI coating upon part removal; a glue stick layer acts as a mechanical release agent."
+    },
+    {
+      "question": "Can I print Overture TPU 95A via the external spool holder or reverse Bowden tube?",
+      "answer": "Yes, but route the filament with minimal friction directly into the top direct-drive inlet, avoiding tight bends in the PTFE tube to prevent feed resistance."
+    },
+    {
+      "question": "What is the recommended drying procedure for Overture TPU on the Q1 Pro?",
+      "answer": "Dry the spool at 55°C for 6 to 8 hours using a dedicated filament dryer or the Q1 Pro bed dry function with the cover vented, maintaining relative humidity under 15%."
+    }
+  ]
+}

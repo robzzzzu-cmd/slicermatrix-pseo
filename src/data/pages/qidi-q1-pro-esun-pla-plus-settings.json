@@ -1,0 +1,88 @@
+{
+  "slug": "qidi-q1-pro-esun-pla-plus-settings",
+  "status": "completed",
+  "printer": {
+    "name": "Qidi Q1 Pro",
+    "slug": "qidi-q1-pro",
+    "vendor": "Qidi Tech",
+    "maxNozzleTempC": 350,
+    "maxBedTempC": 120,
+    "enclosed": true,
+    "extruderType": "Direct Drive",
+    "defaultNozzleMaterial": "Hardened Steel",
+    "maxVolumetricFlowBaseline": 28
+  },
+  "filament": {
+    "name": "eSUN PLA+",
+    "slug": "esun-pla-plus",
+    "brand": "eSUN",
+    "materialType": "PLA+",
+    "minNozzleTempC": 205,
+    "maxNozzleTempC": 225,
+    "minBedTempC": 55,
+    "maxBedTempC": 65,
+    "volumetricFlowLimitMm3s": 22,
+    "isAbrasive": false,
+    "isHygroscopic": false,
+    "requiresEnclosure": false
+  },
+  "deterministicMath": {
+    "recommendedNozzleTempC": 215,
+    "recommendedBedTempC": 60,
+    "effectiveVolumetricFlowMm3s": 22,
+    "calculatedMaxPrintSpeedMmS": 262,
+    "requiresHardenedNozzleUpgrade": false,
+    "requiresFilamentDryer": false,
+    "enclosureWarning": false
+  },
+  "generatedAt": "2026-12-20T11:58:12.100Z",
+  "compatibilityVerdict": "Optimal Match",
+  "heroSummary": "The Qidi Q1 Pro handles eSUN PLA+ effortlessly out of the box, reaching a calculated safe maximum print speed of 262 mm/s sustained by an effective volumetric flow rate of 22 mm³/s. Because the printer is fully enclosed, you must keep the top lid or front door propped open and the active chamber heater disabled to avoid heat creep during PLA+ printing.",
+  "retractionDistanceMm": 0.8,
+  "retractionSpeedMmS": 40,
+  "coolingFanMinPct": 80,
+  "coolingFanMaxPct": 100,
+  "firstLayerSpeedMmS": 40,
+  "bedSurfaceRecommendation": "Textured PEI Plate (clean with warm water and dish soap, no adhesive required)",
+  "slicerTweaks": [
+    "Set Maximum Volumetric Speed to 22 mm³/s under Filament Settings > Basic Information to safely cap high-speed moves and prevent underextrusion.",
+    "Ensure Chamber Temperature is set to 0°C (off) in the filament profile and activate the auxiliary fan at 60-80% for high-speed overhangs.",
+    "Tune Pressure Advance to roughly 0.024-0.028 s for the stock direct drive extruder using the built-in OrcaSlicer PA line or tower calibration.",
+    "Enable 'Slow down for overhangs' and keep minimum layer time at 4 seconds with 100% cooling to prevent corner curling on small features."
+  ],
+  "troubleshootingMatrix": [
+    {
+      "issue": "Extruder clicking, sudden underextrusion, or hotend clogging mid-print",
+      "rootCause": "Heat creep caused by running PLA inside a sealed enclosure with high bed temperatures, softening the filament above the heat break.",
+      "exactFix": "Keep the top lid removed or propped open, leave the front door cracked open, and verify active chamber heating is fully turned off."
+    },
+    {
+      "issue": "First layer poor adhesion or edge lifting on long prints",
+      "rootCause": "Bed temperature set below the PLA+ glass transition point, or oils/fingerprints contaminating the PEI textured sheet.",
+      "exactFix": "Wash the PEI sheet with warm water and isopropyl-free dish soap, and bump the initial bed temperature to 60°C in OrcaSlicer."
+    },
+    {
+      "issue": "Fine stringing and zits on travel moves across open cavities",
+      "rootCause": "Slight over-temperature combined with default retraction settings or filament taking on ambient moisture over time.",
+      "exactFix": "Lower nozzle temperature to 210°C, set retraction to 0.8 mm at 40 mm/s, and turn on 'Wipe while retracting' (2 mm distance)."
+    }
+  ],
+  "faq": [
+    {
+      "question": "Do I need to run the active chamber heater on the Q1 Pro when printing eSUN PLA+?",
+      "answer": "No, never enable the chamber heater for PLA+. PLA has a low glass transition temperature (~55-60°C), and heating the chamber will cause instant heat creep and severe extruder clogs."
+    },
+    {
+      "question": "Can I print eSUN PLA+ with the Qidi Q1 Pro door and top cover completely closed?",
+      "answer": "It is strongly advised to crack the front door or prop open the top lid during long prints to vent hot air and keep ambient internal temps below 35°C."
+    },
+    {
+      "question": "Does the stock hardened steel nozzle on the Qidi Q1 Pro affect PLA+ print temperatures?",
+      "answer": "Hardened steel conducts heat slightly slower than brass; targeting 215°C provides optimal melting performance and layer adhesion at speeds approaching 260 mm/s."
+    },
+    {
+      "question": "What max volumetric flow should I use for eSUN PLA+ in OrcaSlicer?",
+      "answer": "Set OrcaSlicer's max volumetric speed limit to 22 mm³/s, which supports safe print speeds up to approximately 262 mm/s on a standard 0.4mm nozzle with 0.2mm layer height."
+    }
+  ]
+}

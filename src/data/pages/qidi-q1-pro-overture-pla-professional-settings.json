@@ -1,0 +1,88 @@
+{
+  "slug": "qidi-q1-pro-overture-pla-professional-settings",
+  "status": "completed",
+  "printer": {
+    "name": "Qidi Q1 Pro",
+    "slug": "qidi-q1-pro",
+    "vendor": "Qidi Tech",
+    "maxNozzleTempC": 350,
+    "maxBedTempC": 120,
+    "enclosed": true,
+    "extruderType": "Direct Drive",
+    "defaultNozzleMaterial": "Hardened Steel",
+    "maxVolumetricFlowBaseline": 28
+  },
+  "filament": {
+    "name": "Overture PLA Professional",
+    "slug": "overture-pla-professional",
+    "brand": "Overture",
+    "materialType": "PLA+",
+    "minNozzleTempC": 200,
+    "maxNozzleTempC": 220,
+    "minBedTempC": 50,
+    "maxBedTempC": 65,
+    "volumetricFlowLimitMm3s": 21,
+    "isAbrasive": false,
+    "isHygroscopic": false,
+    "requiresEnclosure": false
+  },
+  "deterministicMath": {
+    "recommendedNozzleTempC": 210,
+    "recommendedBedTempC": 58,
+    "effectiveVolumetricFlowMm3s": 21,
+    "calculatedMaxPrintSpeedMmS": 250,
+    "requiresHardenedNozzleUpgrade": false,
+    "requiresFilamentDryer": false,
+    "enclosureWarning": false
+  },
+  "generatedAt": "2026-12-20T12:22:07.319Z",
+  "compatibilityVerdict": "Optimal Match",
+  "heroSummary": "The Qidi Q1 Pro handles Overture PLA Professional effortlessly right out of the box, sustaining print speeds up to 250 mm/s supported by an effective volumetric flow rate of 21 mm³/s. Its direct-drive extruder and factory-installed hardened steel nozzle require no hardware modifications, though keeping the chamber ventilated or the top lid vented is advised to avoid PLA heat creep.",
+  "retractionDistanceMm": 0.6,
+  "retractionSpeedMmS": 40,
+  "coolingFanMinPct": 80,
+  "coolingFanMaxPct": 100,
+  "firstLayerSpeedMmS": 35,
+  "bedSurfaceRecommendation": "Textured PEI Plate (clean with Isopropyl Alcohol, no adhesive required)",
+  "slicerTweaks": [
+    "Set Max Volumetric Speed to 21 mm³/s under the Filament profile to prevent under-extrusion at high speeds.",
+    "Keep Chamber Temperature Control disabled or set to 0°C to prevent early softening of PLA filament in the cold zone.",
+    "Tune Pressure Advance to 0.024 s in OrcaSlicer to ensure sharp, clean corners at 250 mm/s.",
+    "Enable 'Slow down for overhangs' and configure bridge fan speed to 100% to maximize overhang quality on rapid layer times."
+  ],
+  "troubleshootingMatrix": [
+    {
+      "issue": "Extruder clicking and cold-zone clogging (Heat Creep)",
+      "rootCause": "The fully enclosed heated chamber traps excess ambient heat, softening PLA before it reaches the melt zone.",
+      "exactFix": "Keep the top lid vented or front door propped slightly open during printing, and ensure active chamber heating is turned off."
+    },
+    {
+      "issue": "Corner lifting and edge warping on large flat models",
+      "rootCause": "Excessive cooling fan on bottom layers or residual grease/finger oils on the textured PEI sheet.",
+      "exactFix": "Scrub the build plate with warm water and dish soap, set bed temperature to 60°C, and turn off part cooling fan for the first 3 layers."
+    },
+    {
+      "issue": "Fine stringing across travel moves",
+      "rootCause": "Printing at higher temperatures without wiping, or retraction distance too short for high-speed direct drive.",
+      "exactFix": "Enable 'Wipe while retracting' (set wipe distance to 2 mm) and verify retraction distance is tuned to 0.6 mm at 40 mm/s."
+    }
+  ],
+  "faq": [
+    {
+      "question": "Do I need to run the active chamber heater for Overture PLA Professional on the Qidi Q1 Pro?",
+      "answer": "No, do not turn on the active chamber heater for PLA Professional. PLA requires low ambient temperatures to prevent heat creep and nozzle jams."
+    },
+    {
+      "question": "Can the Q1 Pro reach 250 mm/s with Overture PLA Professional reliably?",
+      "answer": "Yes, with the volumetric flow set to 21 mm³/s and nozzle temperature at 215°C–220°C, the high-flow hotend easily maintains consistent extrusion at 250 mm/s."
+    },
+    {
+      "question": "Does the stock hardened steel nozzle hinder PLA heat transfer?",
+      "answer": "While hardened steel has slightly lower thermal conductivity than brass, the Q1 Pro ceramic heater compensates effectively; raising the print temperature by 5°C (to 215°C) yields identical melt behavior."
+    },
+    {
+      "question": "Should I print Overture PLA Professional with the printer door closed or open?",
+      "answer": "It is best practice to keep the top lid removed or prop the front door slightly open to maintain an enclosure temperature below 35°C."
+    }
+  ]
+}

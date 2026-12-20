@@ -1,0 +1,88 @@
+{
+  "slug": "qidi-q1-pro-polymaker-fiberon-pa612-cf15-settings",
+  "status": "completed",
+  "printer": {
+    "name": "Qidi Q1 Pro",
+    "slug": "qidi-q1-pro",
+    "vendor": "Qidi Tech",
+    "maxNozzleTempC": 350,
+    "maxBedTempC": 120,
+    "enclosed": true,
+    "extruderType": "Direct Drive",
+    "defaultNozzleMaterial": "Hardened Steel",
+    "maxVolumetricFlowBaseline": 28
+  },
+  "filament": {
+    "name": "Polymaker Fiberon PA612-CF15",
+    "slug": "polymaker-fiberon-pa612-cf15",
+    "brand": "Polymaker",
+    "materialType": "PA612-CF",
+    "minNozzleTempC": 275,
+    "maxNozzleTempC": 295,
+    "minBedTempC": 45,
+    "maxBedTempC": 55,
+    "volumetricFlowLimitMm3s": 12,
+    "isAbrasive": true,
+    "isHygroscopic": true,
+    "requiresEnclosure": true
+  },
+  "deterministicMath": {
+    "recommendedNozzleTempC": 285,
+    "recommendedBedTempC": 50,
+    "effectiveVolumetricFlowMm3s": 12,
+    "calculatedMaxPrintSpeedMmS": 143,
+    "requiresHardenedNozzleUpgrade": false,
+    "requiresFilamentDryer": true,
+    "enclosureWarning": false
+  },
+  "generatedAt": "2026-12-20T12:09:57.998Z",
+  "compatibilityVerdict": "Advanced Setup",
+  "heroSummary": "The Qidi Q1 Pro handles Polymaker Fiberon PA612-CF15 exceptionally well right out of the box thanks to its stock hardened steel nozzle and heated chamber, reaching print speeds up to 143 mm/s capped by a 12 mm³/s volumetric flow limit. While no physical hardware upgrades are required, achieving structural perfection demands rigorous filament drying and dialed nylon-specific adhesion protocols.",
+  "retractionDistanceMm": 0.6,
+  "retractionSpeedMmS": 35,
+  "coolingFanMinPct": 0,
+  "coolingFanMaxPct": 20,
+  "firstLayerSpeedMmS": 30,
+  "bedSurfaceRecommendation": "Textured PEI Plate with PVP Glue Stick or Magigoo PA",
+  "slicerTweaks": [
+    "Cap Maximum Volumetric Speed at 12 mm³/s under Filament Settings to ensure steady melt-zone pressure and prevent under-extrusion at high speeds.",
+    "Set Chamber Temperature target to 50°C in OrcaSlicer to leverage the Q1 Pro active chamber heater and eliminate internal thermal stress.",
+    "Enable Pressure Advance and calibrate to approximately 0.032 to sharpen corners and suppress ooze seams typical of carbon-fiber filled nylons.",
+    "Reduce overall part cooling fan speed to 0% nominal and 20% maximum only on overhangs shorter than 25 seconds to preserve interlayer strength."
+  ],
+  "troubleshootingMatrix": [
+    {
+      "issue": "Severe stringing, rough fuzzy surface finish, and popping sounds at the nozzle",
+      "rootCause": "PA612-CF matrix absorbs ambient moisture rapidly, causing steam expansion and micro-voids during extrusion.",
+      "exactFix": "Dry the filament in a dedicated blast oven or active dryer at 80°C for at least 8 to 12 hours before printing, and feed directly from a sealed dry box."
+    },
+    {
+      "issue": "Corner lifting and bed warping on large footprint components",
+      "rootCause": "Inadequate bed temperature or premature thermal contraction in the lower layers.",
+      "exactFix": "Preheat the Q1 Pro bed to 50°C and chamber to 50°C for 15 minutes before printing, apply a thin coat of PVP glue stick, and use a 5mm outer brim."
+    },
+    {
+      "issue": "Interlayer delamination under moderate mechanical shear loads",
+      "rootCause": "Excessive part cooling or printing below the optimal polymer transition temperature.",
+      "exactFix": "Increase nozzle temperature to 285°C, disable auxiliary cooling entirely, and limit the part fan to 0% for all continuous perimeter loops."
+    }
+  ],
+  "faq": [
+    {
+      "question": "Does the Qidi Q1 Pro require an upgraded nozzle to run Polymaker PA612-CF15?",
+      "answer": "No, the Qidi Q1 Pro comes standard with a factory-installed hardened steel nozzle assembly that safely resists the severe abrasion of 15% chopped carbon fibers."
+    },
+    {
+      "question": "Can I print Fiberon PA612-CF with the Q1 Pro chamber completely closed?",
+      "answer": "Yes, printing with the door closed and top cover on is required to maintain a stable 45-50°C ambient environment, preventing rapid cooling and layer separation."
+    },
+    {
+      "question": "Why is the recommended bed temperature set to only 50°C for a nylon filament?",
+      "answer": "Polymaker formulated Fiberon PA612-CF with lower crystallization shrinkage, and running the bed at 45-55°C provides peak mechanical adhesion on coated PEI without thermal softening."
+    },
+    {
+      "question": "How does PA612-CF compare to standard PA6-CF on this printer?",
+      "answer": "PA612-CF exhibits significantly lower moisture absorption and superior dimensional stability compared to PA6-CF, making it less prone to ambient degradation during longer continuous prints."
+    }
+  ]
+}

@@ -1,0 +1,88 @@
+{
+  "slug": "qidi-q1-pro-prusament-pc-blend-settings",
+  "status": "completed",
+  "printer": {
+    "name": "Qidi Q1 Pro",
+    "slug": "qidi-q1-pro",
+    "vendor": "Qidi Tech",
+    "maxNozzleTempC": 350,
+    "maxBedTempC": 120,
+    "enclosed": true,
+    "extruderType": "Direct Drive",
+    "defaultNozzleMaterial": "Hardened Steel",
+    "maxVolumetricFlowBaseline": 28
+  },
+  "filament": {
+    "name": "Prusament PC Blend",
+    "slug": "prusament-pc-blend",
+    "brand": "Prusament",
+    "materialType": "PC",
+    "minNozzleTempC": 265,
+    "maxNozzleTempC": 285,
+    "minBedTempC": 105,
+    "maxBedTempC": 115,
+    "volumetricFlowLimitMm3s": 12,
+    "isAbrasive": false,
+    "isHygroscopic": true,
+    "requiresEnclosure": true
+  },
+  "deterministicMath": {
+    "recommendedNozzleTempC": 275,
+    "recommendedBedTempC": 110,
+    "effectiveVolumetricFlowMm3s": 12,
+    "calculatedMaxPrintSpeedMmS": 143,
+    "requiresHardenedNozzleUpgrade": false,
+    "requiresFilamentDryer": true,
+    "enclosureWarning": false
+  },
+  "generatedAt": "2026-12-20T12:06:26.724Z",
+  "compatibilityVerdict": "Advanced Setup",
+  "heroSummary": "The Qidi Q1 Pro handles Prusament PC Blend exceptionally well thanks to its fully enclosed build volume and 60°C active chamber heater, enabling reliable printing at a calculated safe max speed of 143 mm/s (12 mm³/s volumetric flow). The stock hardened steel nozzle easily sustains the target 275°C hotend temperature, though careful chamber thermal management and build plate release agents are essential.",
+  "retractionDistanceMm": 0.8,
+  "retractionSpeedMmS": 35,
+  "coolingFanMinPct": 0,
+  "coolingFanMaxPct": 20,
+  "firstLayerSpeedMmS": 30,
+  "bedSurfaceRecommendation": "Textured PEI Plate with PVP Glue Stick or Magigoo PC as an essential release agent to prevent PEI damage",
+  "slicerTweaks": [
+    "Set Maximum Volumetric Speed to 12 mm³/s in the filament profile to cap line speed automatically at 143 mm/s.",
+    "Set Chamber Temperature to 60°C in OrcaSlicer to leverage the Qidi Q1 Pro active heater and minimize internal part stress.",
+    "Configure Part Cooling Fan to 0% nominal and cap at 20% exclusively for overhangs shorter than 25 seconds, keeping the fan off for the first 4 layers.",
+    "Enable an outer brim of 6 mm to 8 mm width with a 0.05 mm brim-object gap to guarantee sharp corner adhesion on high-shrink prints."
+  ],
+  "troubleshootingMatrix": [
+    {
+      "issue": "Layer Delamination and Splitting",
+      "rootCause": "Excessive part cooling or steep thermal gradient inside the build volume preventing proper inter-layer bonding.",
+      "exactFix": "Set active chamber heating to 60°C, reduce part cooling fan to 0% for standard perimeters, and increase nozzle temperature to 280°C."
+    },
+    {
+      "issue": "Build Plate Tearing / Over-Adhesion",
+      "rootCause": "Polycarbonate molecularly bonds directly to the PEI sheet coating upon cooling without an interface barrier.",
+      "exactFix": "Apply an even layer of PVP glue stick before printing to serve as a sacrificial release agent, and wait until the bed cools below 35°C before removing parts."
+    },
+    {
+      "issue": "Ooze, Stringing, and Brittle Extrusion",
+      "rootCause": "Moisture absorption in the hygroscopic polycarbonate matrix causing steam cavitation during extrusion.",
+      "exactFix": "Dehydrate the filament spool in an active dryer at 80°C for 8 to 12 hours prior to printing and feed directly from a sealed dry box."
+    }
+  ],
+  "faq": [
+    {
+      "question": "Why does PC Blend require a release agent on the Qidi Q1 Pro PEI plate?",
+      "answer": "PC Blend has extreme chemical adhesion to PEI; without a PVA/PVP glue layer acting as a release barrier, removing the part can permanently delaminate or tear the PEI coating."
+    },
+    {
+      "question": "What chamber temperature should be set for Prusament PC Blend on the Qidi Q1 Pro?",
+      "answer": "Set the active chamber heater to 60°C, which is the hardware maximum for the Q1 Pro, to eliminate thermal contraction and prevent catastrophic warp."
+    },
+    {
+      "question": "Can I increase print speed past 143 mm/s for PC Blend?",
+      "answer": "Exceeding 143 mm/s at standard 0.2mm layer height pushes extrusion beyond the safe 12 mm³/s volumetric limit, resulting in severe under-extrusion and weakened layer adhesion."
+    },
+    {
+      "question": "How should Prusament PC Blend be dried and stored?",
+      "answer": "Bake the spool at 80°C for at least 8 hours in an active filament dryer before printing, and store it below 15% relative humidity to avoid hydro-degradation."
+    }
+  ]
+}

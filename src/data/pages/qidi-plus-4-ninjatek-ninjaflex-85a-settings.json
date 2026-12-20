@@ -1,0 +1,88 @@
+{
+  "slug": "qidi-plus-4-ninjatek-ninjaflex-85a-settings",
+  "status": "completed",
+  "printer": {
+    "name": "Qidi Plus 4",
+    "slug": "qidi-plus-4",
+    "vendor": "Qidi Tech",
+    "maxNozzleTempC": 370,
+    "maxBedTempC": 120,
+    "enclosed": true,
+    "extruderType": "Direct Drive",
+    "defaultNozzleMaterial": "Hardened Steel",
+    "maxVolumetricFlowBaseline": 30
+  },
+  "filament": {
+    "name": "NinjaTek NinjaFlex 85A",
+    "slug": "ninjatek-ninjaflex-85a",
+    "brand": "NinjaTek",
+    "materialType": "TPU 85A",
+    "minNozzleTempC": 225,
+    "maxNozzleTempC": 240,
+    "minBedTempC": 40,
+    "maxBedTempC": 55,
+    "volumetricFlowLimitMm3s": 2.8,
+    "isAbrasive": false,
+    "isHygroscopic": true,
+    "requiresEnclosure": false
+  },
+  "deterministicMath": {
+    "recommendedNozzleTempC": 233,
+    "recommendedBedTempC": 48,
+    "effectiveVolumetricFlowMm3s": 2.8,
+    "calculatedMaxPrintSpeedMmS": 33,
+    "requiresHardenedNozzleUpgrade": false,
+    "requiresFilamentDryer": true,
+    "enclosureWarning": false
+  },
+  "generatedAt": "2026-12-20T11:54:52.932Z",
+  "compatibilityVerdict": "Optimal Match",
+  "heroSummary": "The Qidi Plus 4 handles NinjaTek NinjaFlex 85A reliably using its tight direct-drive extruder, reaching a calculated safe print speed of 33 mm/s capped by an effective max volumetric flow rate of 2.8 mm³/s. Successful printing requires turning off active chamber heating and venting the enclosure to prevent heat creep while extruding through the stock hardened steel nozzle.",
+  "retractionDistanceMm": 0.6,
+  "retractionSpeedMmS": 25,
+  "coolingFanMinPct": 40,
+  "coolingFanMaxPct": 80,
+  "firstLayerSpeedMmS": 20,
+  "bedSurfaceRecommendation": "Textured PEI Plate with PVA glue stick applied as a release agent",
+  "slicerTweaks": [
+    "Set Max Volumetric Speed to 2.8 mm³/s in Filament Settings to strictly cap toolhead velocity and prevent flexible filament buckling.",
+    "Disable Chamber Temperature control (set target to 0°C) and prop the top lid open to avoid softening 85A filament before the meltzone.",
+    "Enable 'Wipe while retracting' with a 1.0mm wipe distance and activate 'Avoid crossing walls' to mitigate stringing without relying on excessive retraction.",
+    "Set Pressure Advance to a low baseline of 0.04s and calibrate via smooth line test; high PA values cause aggressive pressure pulsing that binds soft 85A TPU."
+  ],
+  "troubleshootingMatrix": [
+    {
+      "issue": "Filament wrapping around dual drive gears and clogging the cold section",
+      "rootCause": "Extrusion resistance exceeding filament column stiffness due to printing above 2.8 mm³/s flow or heat creep from an enclosed hot chamber.",
+      "exactFix": "Ensure active chamber heating is set to 0°C with the door/lid vented, cap print speed to 33 mm/s, and loosen extruder tension screw slightly if over-compressing."
+    },
+    {
+      "issue": "Severe stringing, hairy cobwebs, and surface popping",
+      "rootCause": "High ambient moisture absorbed by the hygroscopic TPU boiling off inside the nozzle during travel moves.",
+      "exactFix": "Dehydrate filament at 55°C for 8 to 12 hours in a dedicated filament dryer, print directly from the dry box, and set retraction distance to 0.6mm at 25 mm/s."
+    },
+    {
+      "issue": "Permanent bonding and tearing of the PEI build surface upon part removal",
+      "rootCause": "Direct chemical bonding between molten polyurethane and textured PEI coating without a sacrificial boundary layer.",
+      "exactFix": "Apply a uniform layer of washable glue stick to the build plate prior to printing at 48°C bed temperature, and allow the bed to cool below 30°C before gentle part removal."
+    }
+  ],
+  "faq": [
+    {
+      "question": "Can I feed NinjaFlex 85A through the stock rear reverse-Bowden tube on the Qidi Plus 4?",
+      "answer": "No. The severe friction across long PTFE tubing will stretch flexible 85A filament, leading to severe under-extrusion. Mount the spool directly above the toolhead or feed downward via an overhead dry box."
+    },
+    {
+      "question": "Should the Qidi Plus 4 active chamber heater be turned on for NinjaFlex 85A?",
+      "answer": "No. Active chamber heating must remain completely off, and the top lid or front door should be cracked open to avoid premature softening and gear jams in the cold block."
+    },
+    {
+      "question": "How should NinjaTek NinjaFlex 85A be dried and stored?",
+      "answer": "Dry the spool in a heated filament dryer at 50°C to 55°C for 8-12 hours before printing, and always feed directly from a dry box with active desiccant during multi-hour prints."
+    },
+    {
+      "question": "Why does the print suffer from gaps and under-extrusion after layer travels?",
+      "answer": "High elasticity causes 85A TPU to lag during unretraction. Reduce retraction distance to 0.5-0.6mm at 25 mm/s and add an Extra Prime Amount of 0.05 to 0.1 mm³ in OrcaSlicer."
+    }
+  ]
+}

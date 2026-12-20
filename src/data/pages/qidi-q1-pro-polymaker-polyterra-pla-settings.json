@@ -1,0 +1,88 @@
+{
+  "slug": "qidi-q1-pro-polymaker-polyterra-pla-settings",
+  "status": "completed",
+  "printer": {
+    "name": "Qidi Q1 Pro",
+    "slug": "qidi-q1-pro",
+    "vendor": "Qidi Tech",
+    "maxNozzleTempC": 350,
+    "maxBedTempC": 120,
+    "enclosed": true,
+    "extruderType": "Direct Drive",
+    "defaultNozzleMaterial": "Hardened Steel",
+    "maxVolumetricFlowBaseline": 28
+  },
+  "filament": {
+    "name": "Polymaker PolyTerra PLA",
+    "slug": "polymaker-polyterra-pla",
+    "brand": "Polymaker",
+    "materialType": "PLA",
+    "minNozzleTempC": 195,
+    "maxNozzleTempC": 225,
+    "minBedTempC": 50,
+    "maxBedTempC": 60,
+    "volumetricFlowLimitMm3s": 21,
+    "isAbrasive": false,
+    "isHygroscopic": false,
+    "requiresEnclosure": false
+  },
+  "deterministicMath": {
+    "recommendedNozzleTempC": 210,
+    "recommendedBedTempC": 55,
+    "effectiveVolumetricFlowMm3s": 21,
+    "calculatedMaxPrintSpeedMmS": 250,
+    "requiresHardenedNozzleUpgrade": false,
+    "requiresFilamentDryer": false,
+    "enclosureWarning": false
+  },
+  "generatedAt": "2026-12-20T11:56:20.457Z",
+  "compatibilityVerdict": "Optimal Match",
+  "heroSummary": "The Qidi Q1 Pro delivers exceptional performance with Polymaker PolyTerra PLA, reaching safe speeds up to 250 mm/s constrained by a 21 mm³/s volumetric flow rate. The factory-installed hardened steel nozzle and direct drive extruder require zero hardware modifications, provided the chamber heater remains off and ventilation is maintained.",
+  "retractionDistanceMm": 0.6,
+  "retractionSpeedMmS": 30,
+  "coolingFanMinPct": 80,
+  "coolingFanMaxPct": 100,
+  "firstLayerSpeedMmS": 35,
+  "bedSurfaceRecommendation": "Textured PEI Plate (clean with Isopropyl Alcohol, no adhesive required)",
+  "slicerTweaks": [
+    "Set Max Volumetric Speed to 21 mm³/s in the filament settings to automatically throttle outer wall and infill speeds within safe melt zone limits.",
+    "Disable the active chamber heater by setting Chamber Temperature to 0°C and vent the top lid to prevent heat creep in the enclosed chassis.",
+    "Calibrate Pressure Advance to approximately 0.024 s to eliminate corner bulging on sharp transitions with this flexible matte composite.",
+    "Cap outer wall speed to 120 mm/s to preserve the characteristic chalky matte finish and avoid high-speed glossy banding."
+  ],
+  "troubleshootingMatrix": [
+    {
+      "issue": "Extruder Clogging / Heat Creep",
+      "rootCause": "Chamber is fully sealed with active chamber heating engaged, softening low-Tg PLA in the cold zone.",
+      "exactFix": "Turn off chamber heating, prop the top lid open or crack the front door, and verify auxiliary fan cooling is active."
+    },
+    {
+      "issue": "Inconsistent Matte Finish / Shiny Stripes",
+      "rootCause": "Print speed variations causing uneven melt temperatures and crystalline structures on external surfaces.",
+      "exactFix": "Standardize outer wall speeds between 100 mm/s and 120 mm/s and lower printing temperature to 205°C."
+    },
+    {
+      "issue": "Corner Lifting / Poor First Layer Adhesion",
+      "rootCause": "Contamination on the PEI surface or bed temperature falling below the 55°C thermal transition point.",
+      "exactFix": "Wash the textured PEI sheet with dish soap and warm water, set initial layer bed temperature to 60°C, and lower first layer speed to 35 mm/s."
+    }
+  ],
+  "faq": [
+    {
+      "question": "Should I use the Qidi Q1 Pro chamber heater when printing PolyTerra PLA?",
+      "answer": "No. PolyTerra PLA has a low glass transition temperature of approximately 56-60°C; running the chamber heater will cause premature filament softening in the drive gears, leading to extrusion failure."
+    },
+    {
+      "question": "Does PolyTerra PLA cause rapid wear on the Q1 Pro nozzle?",
+      "answer": "PolyTerra uses organic mineral fillers rather than abrasive carbon or glass fiber, but the Q1 Pro already includes a stock hardened steel nozzle which eliminates any wear concerns entirely."
+    },
+    {
+      "question": "How can I ensure a completely matte surface finish at 250 mm/s?",
+      "answer": "Matte filaments gain sheen at higher melt temperatures. To preserve the matte effect at high speeds, maintain print temperatures around 205-210°C and ensure 100% part cooling."
+    },
+    {
+      "question": "What pressure advance value is optimal for PolyTerra PLA on this direct drive system?",
+      "answer": "Because of the mineral fillers in PolyTerra, it behaves slightly softer than standard PLA; a calibrated pressure advance between 0.022 and 0.026 s yields the sharpest corners without stringing."
+    }
+  ]
+}

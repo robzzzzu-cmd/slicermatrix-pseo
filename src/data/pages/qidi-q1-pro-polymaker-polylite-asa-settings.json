@@ -1,0 +1,88 @@
+{
+  "slug": "qidi-q1-pro-polymaker-polylite-asa-settings",
+  "status": "completed",
+  "printer": {
+    "name": "Qidi Q1 Pro",
+    "slug": "qidi-q1-pro",
+    "vendor": "Qidi Tech",
+    "maxNozzleTempC": 350,
+    "maxBedTempC": 120,
+    "enclosed": true,
+    "extruderType": "Direct Drive",
+    "defaultNozzleMaterial": "Hardened Steel",
+    "maxVolumetricFlowBaseline": 28
+  },
+  "filament": {
+    "name": "Polymaker PolyLite ASA",
+    "slug": "polymaker-polylite-asa",
+    "brand": "Polymaker",
+    "materialType": "ASA",
+    "minNozzleTempC": 240,
+    "maxNozzleTempC": 260,
+    "minBedTempC": 90,
+    "maxBedTempC": 105,
+    "volumetricFlowLimitMm3s": 17,
+    "isAbrasive": false,
+    "isHygroscopic": true,
+    "requiresEnclosure": true
+  },
+  "deterministicMath": {
+    "recommendedNozzleTempC": 250,
+    "recommendedBedTempC": 98,
+    "effectiveVolumetricFlowMm3s": 17,
+    "calculatedMaxPrintSpeedMmS": 202,
+    "requiresHardenedNozzleUpgrade": false,
+    "requiresFilamentDryer": true,
+    "enclosureWarning": false
+  },
+  "generatedAt": "2026-12-20T12:08:36.722Z",
+  "compatibilityVerdict": "Optimal Match",
+  "heroSummary": "The Qidi Q1 Pro handles Polymaker PolyLite ASA out of the box with exceptional thermal stability due to its fully enclosed build chamber and actively heated interior. Tuned to its 17 mm³/s volumetric flow limit, the machine reliably prints this material at a safe maximum speed of 202 mm/s using the stock hardened steel nozzle.",
+  "retractionDistanceMm": 0.8,
+  "retractionSpeedMmS": 40,
+  "coolingFanMinPct": 10,
+  "coolingFanMaxPct": 25,
+  "firstLayerSpeedMmS": 30,
+  "bedSurfaceRecommendation": "Textured PEI Plate with PVP glue stick or Magigoo as an interface release agent",
+  "slicerTweaks": [
+    "Set Chamber Temperature control to 55°C–60°C to eliminate warping stresses and maximize layer bonding strength.",
+    "Cap Maximum Volumetric Speed at 17 mm³/s in OrcaSlicer filament settings to prevent extruder skipping at high printing feeds.",
+    "Set Part Cooling Fan to 0% for the first 4 layers, ramping to a 10–25% threshold only for short layer times below 20 seconds.",
+    "Enable a 5mm outer brim with a 0.1mm brim-object gap for large parts to maintain edge adhesion against shrinkage."
+  ],
+  "troubleshootingMatrix": [
+    {
+      "issue": "Corner lifting and print warping off the build plate",
+      "rootCause": "Chamber air ambient temperature is too low or drafty, inducing severe thermal contraction before the resin relaxes.",
+      "exactFix": "Preheat the active chamber heater to 55°C–60°C for 15 minutes before printing and raise bed temperature to 100°C."
+    },
+    {
+      "issue": "Weak interlayer bonding or parts splitting along Z-seams",
+      "rootCause": "Excessive part cooling fan airflow cooling deposited plastic below its glass transition temperature prior to fusion.",
+      "exactFix": "Reduce cooling fan maximum speed to 15–20% and set nozzle temperature to 255°C to enhance polymer interdiffusion."
+    },
+    {
+      "issue": "Fine stringing and rough surface finish on travels",
+      "rootCause": "ASA absorbs ambient atmospheric moisture rapidly, causing micro-boiling inside the melt zone during extrusion.",
+      "exactFix": "Dry the filament in a dedicated dryer at 70°C for 6 to 8 hours prior to printing and verify retraction distance is 0.8mm."
+    }
+  ],
+  "faq": [
+    {
+      "question": "Can I print PolyLite ASA on the Qidi Q1 Pro without an active chamber heater?",
+      "answer": "While passive heating will work for tiny parts, turning on the Q1 Pro's active chamber heater to 55°C–60°C is critical for medium-to-large prints to prevent severe corner warping and delamination."
+    },
+    {
+      "question": "Do I need glue stick on the textured PEI sheet for PolyLite ASA?",
+      "answer": "Yes, apply a thin layer of PVP glue stick; ASA bonds aggressively to PEI at 100°C, and the glue functions primarily as a release agent to prevent tearing off the PEI coating upon removal."
+    },
+    {
+      "question": "What is the true maximum speed I can print Polymaker ASA on this setup?",
+      "answer": "With a 0.4mm nozzle, 0.2mm layer height, and 0.42mm line width, the maximum reliable print speed is 202 mm/s based on the hotend's 17 mm³/s maximum volumetric flow rate."
+    },
+    {
+      "question": "Does printing ASA release harmful fumes when enclosed in the Q1 Pro?",
+      "answer": "Yes, ASA emits styrene fumes and ultrafine particles during printing; ensure the Q1 Pro's internal carbon air filter is running and vent or operate the printer in a well-ventilated area."
+    }
+  ]
+}
