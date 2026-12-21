@@ -21965,7 +21965,7 @@
   },
   {
     "slug": "qidi-q1-pro-bambu-asa-cf-settings",
-    "status": "pending",
+    "status": "completed",
     "printer": {
       "name": "Qidi Q1 Pro",
       "slug": "qidi-q1-pro",
@@ -22269,7 +22269,7 @@
   },
   {
     "slug": "qidi-q1-pro-sunlu-pla-plus-2-0-settings",
-    "status": "pending",
+    "status": "completed",
     "printer": {
       "name": "Qidi Q1 Pro",
       "slug": "qidi-q1-pro",

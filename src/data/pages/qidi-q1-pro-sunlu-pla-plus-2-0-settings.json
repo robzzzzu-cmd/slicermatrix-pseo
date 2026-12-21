@@ -1,0 +1,88 @@
+{
+  "slug": "qidi-q1-pro-sunlu-pla-plus-2-0-settings",
+  "status": "completed",
+  "printer": {
+    "name": "Qidi Q1 Pro",
+    "slug": "qidi-q1-pro",
+    "vendor": "Qidi Tech",
+    "maxNozzleTempC": 350,
+    "maxBedTempC": 120,
+    "enclosed": true,
+    "extruderType": "Direct Drive",
+    "defaultNozzleMaterial": "Hardened Steel",
+    "maxVolumetricFlowBaseline": 28
+  },
+  "filament": {
+    "name": "Sunlu PLA+ 2.0",
+    "slug": "sunlu-pla-plus-2-0",
+    "brand": "Sunlu",
+    "materialType": "PLA+",
+    "minNozzleTempC": 205,
+    "maxNozzleTempC": 230,
+    "minBedTempC": 55,
+    "maxBedTempC": 65,
+    "volumetricFlowLimitMm3s": 24,
+    "isAbrasive": false,
+    "isHygroscopic": false,
+    "requiresEnclosure": false
+  },
+  "deterministicMath": {
+    "recommendedNozzleTempC": 218,
+    "recommendedBedTempC": 60,
+    "effectiveVolumetricFlowMm3s": 24,
+    "calculatedMaxPrintSpeedMmS": 286,
+    "requiresHardenedNozzleUpgrade": false,
+    "requiresFilamentDryer": false,
+    "enclosureWarning": false
+  },
+  "generatedAt": "2026-12-21T14:50:01.251Z",
+  "compatibilityVerdict": "Optimal Match",
+  "heroSummary": "The Qidi Q1 Pro handles Sunlu PLA+ 2.0 with exceptional performance out of the box, reaching safe operational print speeds up to 286 mm/s bounded by a 24 mm³/s volumetric flow limit. Because the Q1 Pro is fully enclosed, you must keep the top lid off or the front door vented and leave the chamber heater turned off to avoid heat creep clogs.",
+  "retractionDistanceMm": 0.6,
+  "retractionSpeedMmS": 35,
+  "coolingFanMinPct": 80,
+  "coolingFanMaxPct": 100,
+  "firstLayerSpeedMmS": 35,
+  "bedSurfaceRecommendation": "Textured PEI Plate washed with dish soap and water (no adhesive required)",
+  "slicerTweaks": [
+    "Cap Filament > Max Volumetric Speed at 24 mm³/s to automatically prevent hotend throttling and underextrusion during high-speed moves.",
+    "Set Chamber Temperature to 0°C (OFF) in the filament profile and physically prop open the door or remove the top lid to prevent heat creep.",
+    "Calibrate Pressure Advance in OrcaSlicer (standard baseline is 0.022–0.026) to maintain sharp corners at 286 mm/s.",
+    "Set the Auxiliary Cooling Fan to 60% for steep overhangs while maintaining the primary toolhead part fan at 100%."
+  ],
+  "troubleshootingMatrix": [
+    {
+      "issue": "Extruder clicking and hotend clogging after 30-45 minutes of printing",
+      "rootCause": "Heat creep caused by printing low-glass-transition PLA inside a sealed enclosure with passive heat buildup.",
+      "exactFix": "Remove the top transparent acrylic cover, keep the front door slightly cracked, and ensure the chamber heater is disabled."
+    },
+    {
+      "issue": "Bulging corners and swollen seams at outer wall transitions",
+      "rootCause": "High extrusion pressure building up behind the nozzle during rapid decelerations at speeds up to 286 mm/s.",
+      "exactFix": "Run the OrcaSlicer Pressure Advance calibration test and tune the PA value (target ~0.024) and set outer wall speed to 200 mm/s."
+    },
+    {
+      "issue": "Edge warping or first layer peeling off the textured plate",
+      "rootCause": "Surface contamination from skin oils or insufficient initial thermal hold.",
+      "exactFix": "Wash the textured PEI sheet with warm water and plain dish soap, increase initial bed temperature to 62°C, and ensure first layer speed is capped at 35 mm/s."
+    }
+  ],
+  "faq": [
+    {
+      "question": "Should I turn on the active chamber heater for Sunlu PLA+ 2.0 on the Qidi Q1 Pro?",
+      "answer": "No. The active chamber heater must remain set to 0°C. Heating the chamber will elevate ambient air beyond the 55°C glass transition point of PLA+, causing immediate extruder jamming."
+    },
+    {
+      "question": "Can the stock hardened steel nozzle maintain 286 mm/s without underextrusion?",
+      "answer": "Yes, provided the nozzle temperature is set to 218°C–225°C to compensate for the lower thermal conductivity of hardened steel compared to brass, sustaining the 24 mm³/s volumetric ceiling."
+    },
+    {
+      "question": "Does Sunlu PLA+ 2.0 require drying before printing?",
+      "answer": "While PLA+ is not aggressively hygroscopic like nylon or PETG, fresh rolls typically print best at under 20% relative humidity; dry at 45°C–50°C for 4 hours if you observe stringing or popping sounds."
+    },
+    {
+      "question": "Do I need glue stick on the Qidi dual-sided textured PEI sheet for this filament?",
+      "answer": "No glue stick is necessary. Sunlu PLA+ 2.0 adheres firmly to clean textured PEI at 60°C and naturally releases once the build plate cools below 35°C."
+    }
+  ]
+}

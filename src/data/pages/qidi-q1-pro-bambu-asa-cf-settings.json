@@ -1,0 +1,88 @@
+{
+  "slug": "qidi-q1-pro-bambu-asa-cf-settings",
+  "status": "completed",
+  "printer": {
+    "name": "Qidi Q1 Pro",
+    "slug": "qidi-q1-pro",
+    "vendor": "Qidi Tech",
+    "maxNozzleTempC": 350,
+    "maxBedTempC": 120,
+    "enclosed": true,
+    "extruderType": "Direct Drive",
+    "defaultNozzleMaterial": "Hardened Steel",
+    "maxVolumetricFlowBaseline": 28
+  },
+  "filament": {
+    "name": "Bambu ASA-CF",
+    "slug": "bambu-asa-cf",
+    "brand": "Bambu Lab",
+    "materialType": "ASA-CF",
+    "minNozzleTempC": 255,
+    "maxNozzleTempC": 280,
+    "minBedTempC": 90,
+    "maxBedTempC": 105,
+    "volumetricFlowLimitMm3s": 15,
+    "isAbrasive": true,
+    "isHygroscopic": true,
+    "requiresEnclosure": true
+  },
+  "deterministicMath": {
+    "recommendedNozzleTempC": 268,
+    "recommendedBedTempC": 98,
+    "effectiveVolumetricFlowMm3s": 15,
+    "calculatedMaxPrintSpeedMmS": 179,
+    "requiresHardenedNozzleUpgrade": false,
+    "requiresFilamentDryer": true,
+    "enclosureWarning": false
+  },
+  "generatedAt": "2026-12-21T14:46:06.300Z",
+  "compatibilityVerdict": "Optimal Match",
+  "heroSummary": "The Qidi Q1 Pro handles Bambu ASA-CF out of the box with its stock hardened steel nozzle and active chamber heater, safely reaching speeds up to 179 mm/s at a 15 mm³/s volumetric flow limit. Thanks to the fully enclosed 60°C heated chamber, high-temp bed, and direct drive extruder, structural warpage is virtually eliminated.",
+  "retractionDistanceMm": 0.8,
+  "retractionSpeedMmS": 35,
+  "coolingFanMinPct": 10,
+  "coolingFanMaxPct": 25,
+  "firstLayerSpeedMmS": 30,
+  "bedSurfaceRecommendation": "Textured PEI Plate + PVP Glue Stick or Liquid Adhesive (as a release agent)",
+  "slicerTweaks": [
+    "Set Maximum Volumetric Speed to 15 mm³/s under the Filament > Advanced tab to strictly enforce the safe 179 mm/s flow limit at 0.2mm layer height.",
+    "Configure Active Chamber Temperature to 55-60°C to minimize thermal contraction, prevent edge curl, and improve layer bonding.",
+    "Set Nozzle Temperature to 268°C and Bed Temperature to 98°C for optimal melt flow and strong initial layer adhesion without thermal degradation.",
+    "Enable 1mm Brim with a 0.1mm Brim-object gap and set Part Cooling Fan to 10% base, maxing at 25% only for overhangs shorter than 4 seconds."
+  ],
+  "troubleshootingMatrix": [
+    {
+      "issue": "Interlayer delamination or cracking during large prints",
+      "rootCause": "Excessive cooling fan speed combined with insufficient internal chamber heat, creating steep thermal gradients.",
+      "exactFix": "Ensure the active chamber heater is set to 60°C, keep the front door and lid closed, and cap the maximum part cooling fan speed to 20%."
+    },
+    {
+      "issue": "Severe stringing, oozing, and fuzzy surface artifacts",
+      "rootCause": "Moisture absorption by the ASA-CF matrix causing steam micro-explosions at 268°C.",
+      "exactFix": "Dry the spool at 75-80°C for at least 8 hours in an active blast filament dryer prior to printing, and print directly from a sealed dry box."
+    },
+    {
+      "issue": "Corner lifting and warping on large flat geometries",
+      "rootCause": "PEI bed surface under-temperature or lack of an adhesive interface layer.",
+      "exactFix": "Increase the bed temperature to 100°C for the first layer, apply a thin, uniform coat of PVP glue stick, and add a 5mm outer brim."
+    }
+  ],
+  "faq": [
+    {
+      "question": "Does the Qidi Q1 Pro require an upgraded nozzle to run Bambu ASA-CF?",
+      "answer": "No. The Qidi Q1 Pro comes standard with a factory-installed hardened steel nozzle rated for high temperatures and abrasive carbon fiber composites."
+    },
+    {
+      "question": "Can I reach the advertised 600 mm/s print speeds with Bambu ASA-CF?",
+      "answer": "No. Due to the high melt viscosity of ASA-CF, the maximum reliable volumetric flow rate is 15 mm³/s, which restricts your safe printing speed to approximately 179 mm/s at standard 0.2mm layer heights."
+    },
+    {
+      "question": "Why is glue stick required on the Textured PEI sheet?",
+      "answer": "ASA forms an extremely aggressive chemical bond with PEI at temperatures near 100°C; the glue stick acts primarily as a sacrificial release agent to prevent tearing the PEI coating upon part removal."
+    },
+    {
+      "question": "Should I keep the Q1 Pro enclosure top lid on during printing?",
+      "answer": "Yes, always keep the lid on and front door shut with the active chamber heater set to 55-60°C to prevent drafts and suppress warp stresses."
+    }
+  ]
+}
