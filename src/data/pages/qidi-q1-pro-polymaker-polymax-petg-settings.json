@@ -1,0 +1,88 @@
+{
+  "slug": "qidi-q1-pro-polymaker-polymax-petg-settings",
+  "status": "completed",
+  "printer": {
+    "name": "Qidi Q1 Pro",
+    "slug": "qidi-q1-pro",
+    "vendor": "Qidi Tech",
+    "maxNozzleTempC": 350,
+    "maxBedTempC": 120,
+    "enclosed": true,
+    "extruderType": "Direct Drive",
+    "defaultNozzleMaterial": "Hardened Steel",
+    "maxVolumetricFlowBaseline": 28
+  },
+  "filament": {
+    "name": "Polymaker PolyMax PETG",
+    "slug": "polymaker-polymax-petg",
+    "brand": "Polymaker",
+    "materialType": "PETG",
+    "minNozzleTempC": 235,
+    "maxNozzleTempC": 250,
+    "minBedTempC": 70,
+    "maxBedTempC": 80,
+    "volumetricFlowLimitMm3s": 14,
+    "isAbrasive": false,
+    "isHygroscopic": true,
+    "requiresEnclosure": false
+  },
+  "deterministicMath": {
+    "recommendedNozzleTempC": 243,
+    "recommendedBedTempC": 75,
+    "effectiveVolumetricFlowMm3s": 14,
+    "calculatedMaxPrintSpeedMmS": 167,
+    "requiresHardenedNozzleUpgrade": false,
+    "requiresFilamentDryer": true,
+    "enclosureWarning": false
+  },
+  "generatedAt": "2026-12-22T13:46:25.900Z",
+  "compatibilityVerdict": "Optimal Match",
+  "heroSummary": "The Qidi Q1 Pro handles Polymaker PolyMax PETG seamlessly out of the box using its stock hardened steel nozzle and direct-drive extruder. With a maximum volumetric flow rate capped at 14 mm³/s, it reliably achieves safe print speeds up to 167 mm/s without requiring active chamber heating.",
+  "retractionDistanceMm": 0.8,
+  "retractionSpeedMmS": 35,
+  "coolingFanMinPct": 20,
+  "coolingFanMaxPct": 50,
+  "firstLayerSpeedMmS": 30,
+  "bedSurfaceRecommendation": "Textured PEI Plate with PVP glue stick or Magigoo as a mandatory release agent",
+  "slicerTweaks": [
+    "Set Max Volumetric Speed to 14 mm³/s in OrcaSlicer to prevent under-extrusion at print speeds up to 167 mm/s.",
+    "Keep active chamber heating turned OFF and crack the top lid or front door slightly to prevent heat creep in the enclosed Q1 Pro.",
+    "Enable Z-hop on retraction with a 0.2 mm spiral lift to prevent nozzle collision with curling PETG perimeters.",
+    "Set outer wall speed to 100 mm/s and inner walls to 167 mm/s to balance surface finish with peak volumetric efficiency."
+  ],
+  "troubleshootingMatrix": [
+    {
+      "issue": "Severe stringing and fine cobwebbing across travel paths",
+      "rootCause": "PolyMax PETG is hygroscopic and absorbed ambient moisture, lowering melt elasticity and causing oozing.",
+      "exactFix": "Dry the filament spool in a dedicated dryer at 65°C for 6 to 8 hours, and set wipe on retract to 2 mm in OrcaSlicer."
+    },
+    {
+      "issue": "Extruder clicking and heat creep jamming during long prints",
+      "rootCause": "Fully enclosed chamber trapped hot air while printing low-Tg PETG, softening filament before the cold block.",
+      "exactFix": "Ensure chamber heater is disabled, open the printer top lid or door, and ensure cooling fan threshold drops minimum speed to avoid heat soak."
+    },
+    {
+      "issue": "Chunks of PEI coating tearing off during part removal",
+      "rootCause": "PETG chemically bonds excessively to bare PEI surfaces when bed temperatures exceed 70°C.",
+      "exactFix": "Apply a uniform layer of PVP glue stick as a sacrificial release interface, and let the bed cool below 35°C before removing parts."
+    }
+  ],
+  "faq": [
+    {
+      "question": "Should I turn on the Qidi Q1 Pro active chamber heater for PolyMax PETG?",
+      "answer": "No, do not turn on the chamber heater. PolyMax PETG has a heat deflection temperature around 70°C; active chamber heating risks heat creep and nozzle clogging in the direct-drive extruder."
+    },
+    {
+      "question": "Can I use the stock 0.4mm hardened steel nozzle for PolyMax PETG?",
+      "answer": "Yes, the stock hardened steel nozzle is completely suitable, though you may need to run hotend temperatures about 3-5°C higher than brass to account for steel's lower thermal conductivity."
+    },
+    {
+      "question": "Why is my print speed capped at 167 mm/s?",
+      "answer": "The 167 mm/s limit is calculated from the filament's safe 14 mm³/s volumetric flow limit at standard 0.2mm layer height and 0.42mm line width to prevent under-extrusion and layer delamination."
+    },
+    {
+      "question": "Do I need to dry Polymaker PolyMax PETG straight out of the box?",
+      "answer": "Yes, PETG is inherently hygroscopic. For optimal mechanical strength and zero surface stringing, dry the spool at 65°C for 6 hours prior to high-speed printing."
+    }
+  ]
+}

@@ -1,0 +1,88 @@
+{
+  "slug": "qidi-q1-pro-esun-etpu-95a-settings",
+  "status": "completed",
+  "printer": {
+    "name": "Qidi Q1 Pro",
+    "slug": "qidi-q1-pro",
+    "vendor": "Qidi Tech",
+    "maxNozzleTempC": 350,
+    "maxBedTempC": 120,
+    "enclosed": true,
+    "extruderType": "Direct Drive",
+    "defaultNozzleMaterial": "Hardened Steel",
+    "maxVolumetricFlowBaseline": 28
+  },
+  "filament": {
+    "name": "eSUN eTPU-95A",
+    "slug": "esun-etpu-95a",
+    "brand": "eSUN",
+    "materialType": "TPU",
+    "minNozzleTempC": 210,
+    "maxNozzleTempC": 230,
+    "minBedTempC": 45,
+    "maxBedTempC": 60,
+    "volumetricFlowLimitMm3s": 4.5,
+    "isAbrasive": false,
+    "isHygroscopic": true,
+    "requiresEnclosure": false
+  },
+  "deterministicMath": {
+    "recommendedNozzleTempC": 220,
+    "recommendedBedTempC": 53,
+    "effectiveVolumetricFlowMm3s": 4.5,
+    "calculatedMaxPrintSpeedMmS": 54,
+    "requiresHardenedNozzleUpgrade": false,
+    "requiresFilamentDryer": true,
+    "enclosureWarning": false
+  },
+  "generatedAt": "2026-12-22T13:52:40.291Z",
+  "compatibilityVerdict": "Optimal Match",
+  "heroSummary": "The Qidi Q1 Pro handles eSUN eTPU-95A straight out of the box with its tight-tolerance dual-gear direct drive extruder. Print speeds should be capped at 54 mm/s to strictly respect the 4.5 mm³/s maximum volumetric flow rate while keeping the chamber heater off.",
+  "retractionDistanceMm": 0.8,
+  "retractionSpeedMmS": 30,
+  "coolingFanMinPct": 40,
+  "coolingFanMaxPct": 80,
+  "firstLayerSpeedMmS": 25,
+  "bedSurfaceRecommendation": "Textured PEI Plate with PVP glue stick applied as a release agent to prevent permanent bonding",
+  "slicerTweaks": [
+    "Set Max Volumetric Speed to 4.5 mm³/s under the Filament Settings to automatically govern maximum linear speeds safely under 54 mm/s.",
+    "Disable Chamber Heating in the machine/filament profile and prop the top lid or front door open to prevent heat creep inside the direct drive assembly.",
+    "Set Retraction Length to 0.8 mm and Retraction Speed to 30 mm/s, enabling 'Wipe while Retracting' to reduce TPU stringing across open travels.",
+    "Set Pressure Advance to 0.05 s (calibration baseline) and disable 'Reduce infill retraction' to prevent filament jamming or oozing during transitions."
+  ],
+  "troubleshootingMatrix": [
+    {
+      "issue": "Filament buckling around extruder drive gears",
+      "rootCause": "Excessive backpressure from attempting to print beyond 4.5 mm³/s volumetric speed or printing with too much idler tension.",
+      "exactFix": "Loosen extruder idler tension slightly, clamp Max Volumetric Speed to 4.5 mm³/s in OrcaSlicer, and ensure nozzle temperature is not below 220°C."
+    },
+    {
+      "issue": "Severe stringing and fine webbing between parts",
+      "rootCause": "Moisture absorption in the hygroscopic eTPU-95A filament or sub-optimal retraction distance and travel speeds.",
+      "exactFix": "Dehydrate the filament at 65°C for at least 6-8 hours in an active dryer, set retraction distance to 0.8 mm, and raise non-print travel speed to 300 mm/s."
+    },
+    {
+      "issue": "Print permanently fusing to the build plate and tearing the PEI coating",
+      "rootCause": "Extremely high molecular affinity and chemical adhesion between molten polyurethane and textured PEI sheet.",
+      "exactFix": "Always apply an even barrier layer of PVP glue stick or liquid bed adhesive before printing, and allow the bed to cool below 30°C before part removal."
+    }
+  ],
+  "faq": [
+    {
+      "question": "Can I feed eSUN eTPU-95A directly through the stock reverse Bowden tube on the Q1 Pro?",
+      "answer": "Yes, but ensure the PTFE tube path has no tight bends; for reliable high-speed printing, mounting the spool directly overhead on a top bracket or using a drybox positioned above the printer provides the lowest feeding resistance."
+    },
+    {
+      "question": "Should I use the active chamber heater on the Qidi Q1 Pro when printing TPU?",
+      "answer": "No. The chamber heater should remain completely off, and the top lid or front door should be cracked open to maintain cool ambient temperatures and avoid filament softening inside the direct drive gears."
+    },
+    {
+      "question": "Why is the maximum print speed limited to 54 mm/s?",
+      "answer": "At standard 0.2 mm layer height and 0.42 mm line width, 54 mm/s corresponds exactly to the 4.5 mm³/s volumetric flow limit of eTPU-95A, preventing extruder slippage, jamming, and under-extrusion."
+    },
+    {
+      "question": "Does eSUN eTPU-95A require drying out of the sealed vacuum bag?",
+      "answer": "Yes, TPU is highly hygroscopic and factory packaging frequently contains residual moisture. Drying at 65°C for 6 to 8 hours before printing is mandatory for clean, bubble-free, and string-free extrusion."
+    }
+  ]
+}

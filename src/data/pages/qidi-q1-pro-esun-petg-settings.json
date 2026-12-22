@@ -1,0 +1,88 @@
+{
+  "slug": "qidi-q1-pro-esun-petg-settings",
+  "status": "completed",
+  "printer": {
+    "name": "Qidi Q1 Pro",
+    "slug": "qidi-q1-pro",
+    "vendor": "Qidi Tech",
+    "maxNozzleTempC": 350,
+    "maxBedTempC": 120,
+    "enclosed": true,
+    "extruderType": "Direct Drive",
+    "defaultNozzleMaterial": "Hardened Steel",
+    "maxVolumetricFlowBaseline": 28
+  },
+  "filament": {
+    "name": "eSUN PETG",
+    "slug": "esun-petg",
+    "brand": "eSUN",
+    "materialType": "PETG",
+    "minNozzleTempC": 230,
+    "maxNozzleTempC": 250,
+    "minBedTempC": 70,
+    "maxBedTempC": 85,
+    "volumetricFlowLimitMm3s": 14,
+    "isAbrasive": false,
+    "isHygroscopic": true,
+    "requiresEnclosure": false
+  },
+  "deterministicMath": {
+    "recommendedNozzleTempC": 240,
+    "recommendedBedTempC": 78,
+    "effectiveVolumetricFlowMm3s": 14,
+    "calculatedMaxPrintSpeedMmS": 167,
+    "requiresHardenedNozzleUpgrade": false,
+    "requiresFilamentDryer": true,
+    "enclosureWarning": false
+  },
+  "generatedAt": "2026-12-22T13:49:52.949Z",
+  "compatibilityVerdict": "Optimal Match",
+  "heroSummary": "The Qidi Q1 Pro handles eSUN PETG exceptionally well straight out of the box, reaching safe print speeds up to 167 mm/s constrained by a 14 mm³/s volumetric flow limit. Thanks to its direct-drive extruder and stock hardened nozzle, high-reliability printing is achieved provided the active chamber heater is turned off to prevent heat creep.",
+  "retractionDistanceMm": 0.8,
+  "retractionSpeedMmS": 35,
+  "coolingFanMinPct": 20,
+  "coolingFanMaxPct": 50,
+  "firstLayerSpeedMmS": 30,
+  "bedSurfaceRecommendation": "Textured PEI Plate with glue stick or dedicated release agent to prevent permanent surface bonding.",
+  "slicerTweaks": [
+    "Cap the Max Volumetric Speed at 14 mm³/s in OrcaSlicer filament settings to ensure consistent extrusion without skipping.",
+    "Set Chamber Temperature target to 0°C (heater off) and vent the top lid slightly to prevent enclosure heat buildup.",
+    "Enable 'Wipe while Retracting' with a 1.5 mm wipe distance to minimize PETG nozzle accumulation and fine stringing.",
+    "Calibrate Pressure Advance in OrcaSlicer to approximately 0.038 to eliminate corner bulging at high travel speeds."
+  ],
+  "troubleshootingMatrix": [
+    {
+      "issue": "Severe stringing and fine hair webbing across travel moves",
+      "rootCause": "PETG is hygroscopic and highly prone to oozing when moisture content is high or nozzle temperature exceeds optimal flow equilibrium.",
+      "exactFix": "Dry filament at 65°C for 6 hours; set nozzle temperature to 240°C and enable OrcaSlicer Avoid Crossing Walls with a 0.8 mm retraction."
+    },
+    {
+      "issue": "Print tearing chunks out of the PEI build plate upon removal",
+      "rootCause": "PETG chemically cross-adheres aggressively to smooth or unconditioned PEI surfaces under high bed temperatures.",
+      "exactFix": "Apply a thin layer of PVA glue stick or specialized release interface before printing, and allow the bed to cool below 35°C before removing the part."
+    },
+    {
+      "issue": "Extruder clicking and under-extrusion mid-print due to heat creep",
+      "rootCause": "Active chamber heating or fully sealed enclosure trapped heat softens PETG in the cold zone before the heatbreak.",
+      "exactFix": "Ensure the chamber heater is disabled in the filament profile and prop the top lid or front door slightly open during extended prints."
+    }
+  ],
+  "faq": [
+    {
+      "question": "Should I run the Qidi Q1 Pro active chamber heater with eSUN PETG?",
+      "answer": "No. The active chamber heater should remain turned off for PETG, as a hot enclosed environment can cause heat creep and pre-extruder filament softening."
+    },
+    {
+      "question": "Why is the print speed capped at 167 mm/s?",
+      "answer": "At standard layer settings (0.2mm height, 0.42mm line width), 167 mm/s matches eSUN PETG's reliable melting throughput limit of 14 mm³/s."
+    },
+    {
+      "question": "Does the stock hardened steel nozzle impact PETG temperature requirements?",
+      "answer": "Hardened steel conducts heat slightly slower than brass; targeting 240°C ensures adequate thermal transfer without degrading print speed."
+    },
+    {
+      "question": "How should I dry eSUN PETG if it starts popping or oozing?",
+      "answer": "Bake the spool in a dedicated filament dryer or the Q1 Pro heated bed using drying mode at 65°C for 6 to 8 hours prior to printing."
+    }
+  ]
+}

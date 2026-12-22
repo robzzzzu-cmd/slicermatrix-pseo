@@ -1,0 +1,88 @@
+{
+  "slug": "anycubic-kobra-3-siraya-tech-abs-gf-settings",
+  "status": "completed",
+  "printer": {
+    "name": "Anycubic Kobra 3",
+    "slug": "anycubic-kobra-3",
+    "vendor": "Anycubic",
+    "maxNozzleTempC": 300,
+    "maxBedTempC": 110,
+    "enclosed": false,
+    "extruderType": "Direct Drive",
+    "defaultNozzleMaterial": "Brass",
+    "maxVolumetricFlowBaseline": 24
+  },
+  "filament": {
+    "name": "Siraya Tech ABS-GF",
+    "slug": "siraya-tech-abs-gf",
+    "brand": "Siraya Tech",
+    "materialType": "ABS-GF",
+    "minNozzleTempC": 250,
+    "maxNozzleTempC": 270,
+    "minBedTempC": 95,
+    "maxBedTempC": 110,
+    "volumetricFlowLimitMm3s": 15,
+    "isAbrasive": true,
+    "isHygroscopic": true,
+    "requiresEnclosure": true
+  },
+  "deterministicMath": {
+    "recommendedNozzleTempC": 260,
+    "recommendedBedTempC": 103,
+    "effectiveVolumetricFlowMm3s": 15,
+    "calculatedMaxPrintSpeedMmS": 179,
+    "requiresHardenedNozzleUpgrade": true,
+    "requiresFilamentDryer": true,
+    "enclosureWarning": true
+  },
+  "generatedAt": "2026-12-22T14:47:19.397Z",
+  "compatibilityVerdict": "Requires Upgrade",
+  "heroSummary": "The Anycubic Kobra 3 can achieve reliable prints with Siraya Tech ABS-GF up to 179 mm/s at a 15 mm³/s volumetric flow limit once fitted with a hardened steel nozzle. However, an external enclosure is mandatory to prevent severe warping and delamination on this open-frame bed slinger.",
+  "retractionDistanceMm": 0.8,
+  "retractionSpeedMmS": 40,
+  "coolingFanMinPct": 0,
+  "coolingFanMaxPct": 15,
+  "firstLayerSpeedMmS": 25,
+  "bedSurfaceRecommendation": "Textured PEI Plate with a thin layer of PVA glue stick or Magigoo as a release agent",
+  "slicerTweaks": [
+    "Set Maximum Volumetric Speed to 15 mm³/s under the Filament > Advanced tab to automatically constrain feedrates below 179 mm/s.",
+    "Lower Part Cooling Fan to 0% baseline and cap maximum threshold at 15% with a 35-second layer time trigger to preserve interlayer adhesion.",
+    "Enable a 5mm to 8mm Outer Brim with a 0.1mm Brim-to-Object Gap to counteract edge lifting in ambient drafts.",
+    "Set Pressure Advance to 0.045s (PA Tower calibration recommended) and tune retraction to 0.8mm at 40 mm/s for direct-drive control."
+  ],
+  "troubleshootingMatrix": [
+    {
+      "issue": "Rapid nozzle orifice wear and severe extrusion inconsistency",
+      "rootCause": "Glass fibers in Siraya Tech ABS-GF rapidly erode the stock brass nozzle on the Kobra 3 within a single spool.",
+      "exactFix": "Install a hardened steel or bi-metal hardened nozzle rated for abrasive filaments and bump nozzle temperature up by 5°C to compensate for lower thermal conductivity."
+    },
+    {
+      "issue": "Corner lifting and severe layer splitting (delamination)",
+      "rootCause": "Open-frame draft exposure causing excessive thermal contraction and poor inter-layer bonding of the ABS matrix.",
+      "exactFix": "Place the printer inside an external enclosure holding at least 40-50°C passive chamber temperature, keep cooling fans under 15%, and set the bed to 105°C."
+    },
+    {
+      "issue": "Rough outer surface, popping sounds, and stringing blobs",
+      "rootCause": "Moisture absorption by the hygroscopic ABS polymer during storage or extended exposure to ambient humidity.",
+      "exactFix": "Dry the filament in an active convection dryer or Anycubic ACE Pro unit at 70°C for 6 to 8 hours prior to printing, and print directly from a dry box."
+    }
+  ],
+  "faq": [
+    {
+      "question": "Can I print Siraya Tech ABS-GF on the Anycubic Kobra 3 without an enclosure?",
+      "answer": "Small parts under 30mm may succeed with a draft shield, but medium to large functional parts will warp and delaminate due to the open-frame design and bed movement unless placed in an enclosure."
+    },
+    {
+      "question": "Why is a hardened nozzle strictly required for this filament?",
+      "answer": "Siraya Tech ABS-GF contains micro glass fibers that act as an abrasive paste under high pressure, quickly boring out the stock brass nozzle and ruining dimensional accuracy."
+    },
+    {
+      "question": "What is the maximum safe printing speed for this setup?",
+      "answer": "Based on a reliable hotend volumetric flow limit of 15 mm³/s and standard 0.4mm line parameters (0.2mm layer, 0.42mm width), the maximum safe print speed is 179 mm/s."
+    },
+    {
+      "question": "Why is glue stick recommended on a textured PEI sheet?",
+      "answer": "ABS adheres aggressively to hot PEI; glass-filled variants can bond excessively and pull PEI coatings off the spring steel sheet during part removal without a dedicated release barrier."
+    }
+  ]
+}

@@ -21775,7 +21775,7 @@
   },
   {
     "slug": "qidi-q1-pro-polymaker-polymax-petg-settings",
-    "status": "pending",
+    "status": "completed",
     "printer": {
       "name": "Qidi Q1 Pro",
       "slug": "qidi-q1-pro",
@@ -22003,7 +22003,7 @@
   },
   {
     "slug": "qidi-q1-pro-esun-petg-settings",
-    "status": "pending",
+    "status": "completed",
     "printer": {
       "name": "Qidi Q1 Pro",
       "slug": "qidi-q1-pro",
@@ -22117,7 +22117,7 @@
   },
   {
     "slug": "qidi-q1-pro-esun-etpu-95a-settings",
-    "status": "pending",
+    "status": "completed",
     "printer": {
       "name": "Qidi Q1 Pro",
       "slug": "qidi-q1-pro",
@@ -23181,7 +23181,7 @@
   },
   {
     "slug": "anycubic-kobra-3-siraya-tech-abs-gf-settings",
-    "status": "pending",
+    "status": "completed",
     "printer": {
       "name": "Anycubic Kobra 3",
       "slug": "anycubic-kobra-3",
