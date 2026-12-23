@@ -1,0 +1,88 @@
+{
+  "slug": "qidi-q1-pro-prusament-pla-settings",
+  "status": "completed",
+  "printer": {
+    "name": "Qidi Q1 Pro",
+    "slug": "qidi-q1-pro",
+    "vendor": "Qidi Tech",
+    "maxNozzleTempC": 350,
+    "maxBedTempC": 120,
+    "enclosed": true,
+    "extruderType": "Direct Drive",
+    "defaultNozzleMaterial": "Hardened Steel",
+    "maxVolumetricFlowBaseline": 28
+  },
+  "filament": {
+    "name": "Prusament PLA",
+    "slug": "prusament-pla",
+    "brand": "Prusament",
+    "materialType": "PLA",
+    "minNozzleTempC": 205,
+    "maxNozzleTempC": 220,
+    "minBedTempC": 55,
+    "maxBedTempC": 60,
+    "volumetricFlowLimitMm3s": 20,
+    "isAbrasive": false,
+    "isHygroscopic": false,
+    "requiresEnclosure": false
+  },
+  "deterministicMath": {
+    "recommendedNozzleTempC": 213,
+    "recommendedBedTempC": 58,
+    "effectiveVolumetricFlowMm3s": 20,
+    "calculatedMaxPrintSpeedMmS": 238,
+    "requiresHardenedNozzleUpgrade": false,
+    "requiresFilamentDryer": false,
+    "enclosureWarning": false
+  },
+  "generatedAt": "2026-12-23T13:42:07.310Z",
+  "compatibilityVerdict": "Optimal Match",
+  "heroSummary": "The Qidi Q1 Pro handles Prusament PLA effortlessly out of the box, reaching safe print speeds up to 238 mm/s backed by a 20 mm³/s volumetric flow limit. Because the Q1 Pro is fully enclosed, you must keep the top lid removed or the front door vented to prevent PLA heat creep during high-speed extrusion.",
+  "retractionDistanceMm": 0.8,
+  "retractionSpeedMmS": 40,
+  "coolingFanMinPct": 80,
+  "coolingFanMaxPct": 100,
+  "firstLayerSpeedMmS": 35,
+  "bedSurfaceRecommendation": "Textured PEI Plate (clean with warm water and dish soap; no adhesive needed)",
+  "slicerTweaks": [
+    "Set Max Volumetric Speed to 20 mm³/s in the filament profile to cap print speed automatically at 238 mm/s for a 0.42mm line width and 0.2mm layer height.",
+    "Disable Chamber Temperature Control (set to 0°C) and uncheck active chamber heating to avoid premature glass transition.",
+    "Set Nozzle Temperature to 215°C for first layer and 213°C for subsequent layers to compensate for the thermal inertia of the stock hardened steel nozzle.",
+    "Enable Wipe While Retracting with a 1.0mm wipe distance to eliminate micro-stringing characteristic of high-purity PLA resins."
+  ],
+  "troubleshootingMatrix": [
+    {
+      "issue": "Cold end clogs / Extruder clicking mid-print",
+      "rootCause": "Heat creep caused by running PLA inside a sealed heated chamber, softening filament above the heat break.",
+      "exactFix": "Keep the top cover off or front door cracked open, ensure chamber heating is turned off, and verify the hotend heatsink cooling fan operates at 100%."
+    },
+    {
+      "issue": "Poor overhang cooling and curling edges",
+      "rootCause": "Insufficient directional cooling at high linear printing speeds.",
+      "exactFix": "Set part cooling fan to 100%, set auxiliary side fan to 50-70%, and enforce a minimum layer time of 4 seconds in OrcaSlicer cooling settings."
+    },
+    {
+      "issue": "Corner lifting or warping on dense prints",
+      "rootCause": "Bed temperature set outside optimal range or thermal drafts from the auxiliary fan.",
+      "exactFix": "Maintain bed temperature strictly at 58°C, clean the textured PEI sheet with dish soap, and turn off the auxiliary fan for the first 3 layers."
+    }
+  ],
+  "faq": [
+    {
+      "question": "Can I keep the Qidi Q1 Pro chamber closed while printing Prusament PLA?",
+      "answer": "No. PLA has a low glass transition temperature (~55-60°C). Printing PLA in a sealed enclosure leads to heat creep and severe extruder jams; keep the top lid or front door open."
+    },
+    {
+      "question": "Does the stock hardened steel nozzle on the Q1 Pro affect PLA print temperatures?",
+      "answer": "Yes, hardened steel has lower thermal conductivity than brass. Printing at 213°C-215°C ensures sufficient melt flow at speeds up to 238 mm/s without under-extrusion."
+    },
+    {
+      "question": "What pressure advance value should I configure for Prusament PLA in OrcaSlicer?",
+      "answer": "For the Qidi Q1 Pro direct-drive extruder, standard PA for Prusament PLA typically falls between 0.022 and 0.028 s. Run OrcaSlicer's built-in PA line calibration for exact tuning."
+    },
+    {
+      "question": "Should I use glue stick on the textured PEI sheet for Prusament PLA?",
+      "answer": "No glue is needed. Prusament PLA adheres firmly to clean textured PEI at 58°C and self-releases cleanly once the plate cools below 35°C."
+    }
+  ]
+}

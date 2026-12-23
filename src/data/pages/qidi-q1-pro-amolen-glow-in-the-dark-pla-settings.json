@@ -1,0 +1,88 @@
+{
+  "slug": "qidi-q1-pro-amolen-glow-in-the-dark-pla-settings",
+  "status": "completed",
+  "printer": {
+    "name": "Qidi Q1 Pro",
+    "slug": "qidi-q1-pro",
+    "vendor": "Qidi Tech",
+    "maxNozzleTempC": 350,
+    "maxBedTempC": 120,
+    "enclosed": true,
+    "extruderType": "Direct Drive",
+    "defaultNozzleMaterial": "Hardened Steel",
+    "maxVolumetricFlowBaseline": 28
+  },
+  "filament": {
+    "name": "Amolen Glow in the Dark PLA",
+    "slug": "amolen-glow-in-the-dark-pla",
+    "brand": "Amolen",
+    "materialType": "Glow PLA",
+    "minNozzleTempC": 205,
+    "maxNozzleTempC": 225,
+    "minBedTempC": 55,
+    "maxBedTempC": 65,
+    "volumetricFlowLimitMm3s": 14,
+    "isAbrasive": true,
+    "isHygroscopic": true,
+    "requiresEnclosure": false
+  },
+  "deterministicMath": {
+    "recommendedNozzleTempC": 215,
+    "recommendedBedTempC": 60,
+    "effectiveVolumetricFlowMm3s": 14,
+    "calculatedMaxPrintSpeedMmS": 167,
+    "requiresHardenedNozzleUpgrade": false,
+    "requiresFilamentDryer": true,
+    "enclosureWarning": false
+  },
+  "generatedAt": "2026-12-23T13:58:41.472Z",
+  "compatibilityVerdict": "Optimal Match",
+  "heroSummary": "The Qidi Q1 Pro handles Amolen Glow in the Dark PLA natively out of the box thanks to its factory-installed hardened steel nozzle and high-precision direct drive extruder. You can reliably achieve print speeds up to 167 mm/s capped by the filament's safe volumetric flow rate of 14 mm³/s, provided the chamber door or top lid is vented to prevent heat creep.",
+  "retractionDistanceMm": 0.8,
+  "retractionSpeedMmS": 35,
+  "coolingFanMinPct": 80,
+  "coolingFanMaxPct": 100,
+  "firstLayerSpeedMmS": 30,
+  "bedSurfaceRecommendation": "Textured PEI Plate cleaned thoroughly with isopropyl alcohol; no adhesive or release agent required.",
+  "slicerTweaks": [
+    "Cap 'Max volumetric speed' at 14 mm³/s in the Filament settings to prevent under-extrusion at high travel velocities.",
+    "Set Chamber Temperature control to OFF and prop the top lid or front door open to keep internal chamber ambient below 35°C.",
+    "Increase Pressure Advance slightly (nominal 0.032s to 0.038s) to account for the phosphorescent particulate viscosity.",
+    "Enable 'Wipe while retracting' (1 mm distance) and set Z-hop to 'Normal' (0.2 mm) to prevent abrasive nozzle drag across top surfaces."
+  ],
+  "troubleshootingMatrix": [
+    {
+      "issue": "Extruder clicking and severe under-extrusion midway through long prints",
+      "rootCause": "Heat creep caused by running PLA inside a fully enclosed Qidi Q1 Pro chamber, softening the filament prematurely above the heatbreak.",
+      "exactFix": "Keep the top cover tilted or front door cracked open, and ensure the chamber heater is strictly turned off in the slicer profile."
+    },
+    {
+      "issue": "Brittle, spongy layers and severe fine stringing",
+      "rootCause": "Moisture absorption by the PLA base polymer and hygroscopic glow-in-the-dark mineral additives.",
+      "exactFix": "Dry the filament spool in a dedicated dryer at 45°C–50°C for at least 6 hours before printing, and store with active desiccant."
+    },
+    {
+      "issue": "Intermittent nozzle clogging during fine detail or high-retraction segments",
+      "rootCause": "Agglomeration of inorganic phosphorescent particles accumulating in the 0.4mm nozzle orifice during rapid, successive retractions.",
+      "exactFix": "Increase nozzle temperature by 5°C (to 220°C), reduce retraction count by enabling 'Retract only when crossing perimeters', or switch to a 0.6mm hardened steel nozzle."
+    }
+  ],
+  "faq": [
+    {
+      "question": "Will Amolen Glow in the Dark PLA wear down the stock nozzle on my Qidi Q1 Pro?",
+      "answer": "No, the Qidi Q1 Pro comes equipped with a bimetal hotend featuring a hardened steel nozzle tip, which fully resists the abrasiveness of glow-in-the-dark inorganic phosphors."
+    },
+    {
+      "question": "Should I run the active chamber heater on the Q1 Pro for Glow PLA?",
+      "answer": "No, keep the chamber heater disabled. PLA has a low glass transition temperature (~60°C), and heating the chamber will lead to severe heat creep and extruder jams."
+    },
+    {
+      "question": "Can I print faster than 167 mm/s with this material?",
+      "answer": "While the Q1 Pro motion system can exceed 167 mm/s, the flow limit of 14 mm³/s prevents pushing more melted glow filament through a 0.4mm nozzle without causing severe under-extrusion and matte patchiness."
+    },
+    {
+      "question": "How can I achieve the strongest luminescence in my printed parts?",
+      "answer": "Increase the wall loops (3 to 4 perimeters) and infill density (at least 20-25%); thicker solid walls provide more physical mass of phosphorescent particles to capture and emit light."
+    }
+  ]
+}

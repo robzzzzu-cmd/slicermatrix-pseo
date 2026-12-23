@@ -1,0 +1,88 @@
+{
+  "slug": "qidi-q1-pro-hatchbox-petg-settings",
+  "status": "completed",
+  "printer": {
+    "name": "Qidi Q1 Pro",
+    "slug": "qidi-q1-pro",
+    "vendor": "Qidi Tech",
+    "maxNozzleTempC": 350,
+    "maxBedTempC": 120,
+    "enclosed": true,
+    "extruderType": "Direct Drive",
+    "defaultNozzleMaterial": "Hardened Steel",
+    "maxVolumetricFlowBaseline": 28
+  },
+  "filament": {
+    "name": "Hatchbox PETG",
+    "slug": "hatchbox-petg",
+    "brand": "Hatchbox",
+    "materialType": "PETG",
+    "minNozzleTempC": 230,
+    "maxNozzleTempC": 245,
+    "minBedTempC": 70,
+    "maxBedTempC": 85,
+    "volumetricFlowLimitMm3s": 14,
+    "isAbrasive": false,
+    "isHygroscopic": true,
+    "requiresEnclosure": false
+  },
+  "deterministicMath": {
+    "recommendedNozzleTempC": 238,
+    "recommendedBedTempC": 78,
+    "effectiveVolumetricFlowMm3s": 14,
+    "calculatedMaxPrintSpeedMmS": 167,
+    "requiresHardenedNozzleUpgrade": false,
+    "requiresFilamentDryer": true,
+    "enclosureWarning": false
+  },
+  "generatedAt": "2026-12-23T13:43:18.920Z",
+  "compatibilityVerdict": "Optimal Match",
+  "heroSummary": "The Qidi Q1 Pro handles Hatchbox PETG natively out of the box with exceptional thermal stability and direct-drive extrusion. Operating within the filament's 14 mm³/s volumetric flow limit allows reliable, artifact-free printing up to 167 mm/s without requiring hardware upgrades.",
+  "retractionDistanceMm": 0.8,
+  "retractionSpeedMmS": 35,
+  "coolingFanMinPct": 20,
+  "coolingFanMaxPct": 50,
+  "firstLayerSpeedMmS": 35,
+  "bedSurfaceRecommendation": "Textured PEI Plate + Glue Stick (as a release agent)",
+  "slicerTweaks": [
+    "Cap Maximum Volumetric Speed to 14 mm³/s in the Hatchbox PETG filament profile to prevent extrusion starvation.",
+    "Enable 'Wipe while retracting' set to 1.5 mm and 'Retract amount before wipe' at 70% to eliminate PETG oozing and stringing.",
+    "Set active chamber heating to OFF and leave the top cover or front door vented to prevent heat creep in the direct drive cold end.",
+    "Set the Pressure Advance (PA) value in OrcaSlicer to 0.038 s for the direct drive hardened steel nozzle assembly."
+  ],
+  "troubleshootingMatrix": [
+    {
+      "issue": "Severe stringing and fine hair-like webbing across travel moves",
+      "rootCause": "PETG absorbs ambient moisture quickly, coupled with insufficient travel wipe settings and excess residual nozzle pressure.",
+      "exactFix": "Dry filament at 65°C for 6 hours, lower nozzle printing temperature to 235°C, and enable Z-hop with a 1.5 mm retraction wipe in OrcaSlicer."
+    },
+    {
+      "issue": "Torn PEI coating upon print removal or excessive bed adhesion",
+      "rootCause": "PETG forms an overly aggressive molecular bond directly with smooth or textured PEI surfaces without an interface barrier.",
+      "exactFix": "Apply a uniform thin layer of PVP glue stick or liquid bed adhesive to serve as a sacrificial release agent before printing."
+    },
+    {
+      "issue": "Cold-end jamming and extruder gear clicking mid-print",
+      "rootCause": "Heat creep caused by running an enclosed chamber without ventilation for a low-softening-temperature filament like PETG.",
+      "exactFix": "Turn off the active chamber heater, prop open the Q1 Pro top lid or front door, and verify auxiliary fan cooling is limited."
+    }
+  ],
+  "faq": [
+    {
+      "question": "Should I run the Qidi Q1 Pro active chamber heater when printing Hatchbox PETG?",
+      "answer": "No, do not turn on the chamber heater for PETG. Hatchbox PETG has a relatively low glass transition temperature (~75°C–80°C), and keeping the chamber sealed and heated will induce heat creep and extruder clogging."
+    },
+    {
+      "question": "Why does Hatchbox PETG require a glue stick on the Qidi textured PEI plate?",
+      "answer": "PETG bonds intensely to PEI surfaces and can tear the coating off the spring steel plate during removal; glue stick acts as a release barrier rather than an adhesive."
+    },
+    {
+      "question": "Can I print Hatchbox PETG faster than 167 mm/s on the Q1 Pro?",
+      "answer": "Not reliably at standard 0.2mm layer heights, because the melt flow limit of Hatchbox PETG is 14 mm³/s, which bottlenecks the linear speed to roughly 167 mm/s."
+    },
+    {
+      "question": "How do I dry Hatchbox PETG filament for optimal print quality?",
+      "answer": "Bake the spool in a dedicated filament dryer or the Q1 Pro chamber at 65°C for at least 6 hours prior to printing to prevent oozing, popping, and surface blemishes."
+    }
+  ]
+}

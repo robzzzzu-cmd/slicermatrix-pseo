@@ -1,0 +1,88 @@
+{
+  "slug": "qidi-q1-pro-hatchbox-wood-pla-settings",
+  "status": "completed",
+  "printer": {
+    "name": "Qidi Q1 Pro",
+    "slug": "qidi-q1-pro",
+    "vendor": "Qidi Tech",
+    "maxNozzleTempC": 350,
+    "maxBedTempC": 120,
+    "enclosed": true,
+    "extruderType": "Direct Drive",
+    "defaultNozzleMaterial": "Hardened Steel",
+    "maxVolumetricFlowBaseline": 28
+  },
+  "filament": {
+    "name": "Hatchbox Wood PLA",
+    "slug": "hatchbox-wood-pla",
+    "brand": "Hatchbox",
+    "materialType": "Wood PLA",
+    "minNozzleTempC": 195,
+    "maxNozzleTempC": 220,
+    "minBedTempC": 50,
+    "maxBedTempC": 60,
+    "volumetricFlowLimitMm3s": 11,
+    "isAbrasive": true,
+    "isHygroscopic": true,
+    "requiresEnclosure": false
+  },
+  "deterministicMath": {
+    "recommendedNozzleTempC": 208,
+    "recommendedBedTempC": 55,
+    "effectiveVolumetricFlowMm3s": 11,
+    "calculatedMaxPrintSpeedMmS": 131,
+    "requiresHardenedNozzleUpgrade": false,
+    "requiresFilamentDryer": true,
+    "enclosureWarning": false
+  },
+  "generatedAt": "2026-12-23T13:48:42.202Z",
+  "compatibilityVerdict": "Optimal Match",
+  "heroSummary": "The Qidi Q1 Pro handles Hatchbox Wood PLA out of the box thanks to its factory hardened steel nozzle and direct drive extruder. Print speeds cap at a safe 131 mm/s to remain within the 11 mm³/s volumetric flow limit and prevent organic fiber clogging.",
+  "retractionDistanceMm": 0.6,
+  "retractionSpeedMmS": 35,
+  "coolingFanMinPct": 80,
+  "coolingFanMaxPct": 100,
+  "firstLayerSpeedMmS": 30,
+  "bedSurfaceRecommendation": "Textured PEI Plate clean with isopropyl alcohol (no adhesive required)",
+  "slicerTweaks": [
+    "Set Max Volumetric Speed to 11 mm³/s in the Filament Settings to cap speeds safely under 131 mm/s and avoid clogs.",
+    "Disable Active Chamber Heating and vent or keep the top cover slightly cracked to avoid heat creep with low-Tg PLA.",
+    "Increase Line Width to 0.45 mm or 0.5 mm to provide easier clearance for wood particulate passage through the nozzle.",
+    "Enable Wipe While Retracting (2 mm) to prevent stringing and nozzle oozing inherent to organic particle filaments."
+  ],
+  "troubleshootingMatrix": [
+    {
+      "issue": "Mid-print nozzle clogging / partial extrusion",
+      "rootCause": "Wood fibers accumulating and charring in the nozzle bore during high thermal exposure or chamber heat creep.",
+      "exactFix": "Perform a cold pull to clear particles, ensure chamber heating is turned off, and reduce nozzle temperature to 205°C."
+    },
+    {
+      "issue": "Severe stringing and fine hairy wisps across travels",
+      "rootCause": "Moisture absorption by hydrophilic wood fibers or unoptimized travel z-hop settings.",
+      "exactFix": "Dry filament in a dedicated dryer at 50°C for 6-8 hours and lower retraction hop to 0 mm or use spiral z-hop."
+    },
+    {
+      "issue": "First layer peeling or dragging",
+      "rootCause": "First layer printing too fast or residue on the textured PEI sheet.",
+      "exactFix": "Reduce first layer print speed to 30 mm/s, set first layer bed temperature to 60°C, and clean the build plate with warm soapy water."
+    }
+  ],
+  "faq": [
+    {
+      "question": "Does Hatchbox Wood PLA wear down the stock Qidi Q1 Pro nozzle?",
+      "answer": "No. The Qidi Q1 Pro comes standard with a hardened steel nozzle, which resists the natural abrasion caused by wood particle fibers."
+    },
+    {
+      "question": "Should I use the Qidi Q1 Pro chamber heater for Wood PLA?",
+      "answer": "No, chamber heating should remain completely off. PLA has a low glass transition temperature, and added chamber heat will cause premature softening and extruder jams."
+    },
+    {
+      "question": "Can I print Hatchbox Wood PLA faster than 131 mm/s on the Q1 Pro?",
+      "answer": "Exceeding 131 mm/s with standard 0.2mm layers pushes beyond the material's 11 mm³/s flow threshold, increasing extrusion pressure and risk of fiber clogs."
+    },
+    {
+      "question": "Can this wood filament be stained and sanded after printing?",
+      "answer": "Yes. Hatchbox Wood PLA contains real wood flour, allowing prints to be sanded with standard sandpaper and treated with wood stain or mineral oil."
+    }
+  ]
+}

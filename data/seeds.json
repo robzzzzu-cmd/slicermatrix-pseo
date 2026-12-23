@@ -22307,7 +22307,7 @@
   },
   {
     "slug": "qidi-q1-pro-sunlu-high-speed-pla-settings",
-    "status": "pending",
+    "status": "completed",
     "printer": {
       "name": "Qidi Q1 Pro",
       "slug": "qidi-q1-pro",
@@ -22345,7 +22345,7 @@
   },
   {
     "slug": "qidi-q1-pro-sunlu-asa-settings",
-    "status": "pending",
+    "status": "completed",
     "printer": {
       "name": "Qidi Q1 Pro",
       "slug": "qidi-q1-pro",
@@ -22383,7 +22383,7 @@
   },
   {
     "slug": "qidi-q1-pro-prusament-pla-settings",
-    "status": "pending",
+    "status": "completed",
     "printer": {
       "name": "Qidi Q1 Pro",
       "slug": "qidi-q1-pro",
@@ -22421,7 +22421,7 @@
   },
   {
     "slug": "qidi-q1-pro-prusament-petg-settings",
-    "status": "pending",
+    "status": "completed",
     "printer": {
       "name": "Qidi Q1 Pro",
       "slug": "qidi-q1-pro",
@@ -22459,7 +22459,7 @@
   },
   {
     "slug": "qidi-q1-pro-hatchbox-pla-settings",
-    "status": "pending",
+    "status": "completed",
     "printer": {
       "name": "Qidi Q1 Pro",
       "slug": "qidi-q1-pro",
@@ -22497,7 +22497,7 @@
   },
   {
     "slug": "qidi-q1-pro-hatchbox-petg-settings",
-    "status": "pending",
+    "status": "completed",
     "printer": {
       "name": "Qidi Q1 Pro",
       "slug": "qidi-q1-pro",
@@ -22535,7 +22535,7 @@
   },
   {
     "slug": "qidi-q1-pro-hatchbox-wood-pla-settings",
-    "status": "pending",
+    "status": "completed",
     "printer": {
       "name": "Qidi Q1 Pro",
       "slug": "qidi-q1-pro",
@@ -22573,7 +22573,7 @@
   },
   {
     "slug": "qidi-q1-pro-elegoo-rapid-pla-plus-settings",
-    "status": "pending",
+    "status": "completed",
     "printer": {
       "name": "Qidi Q1 Pro",
       "slug": "qidi-q1-pro",
@@ -22649,7 +22649,7 @@
   },
   {
     "slug": "qidi-q1-pro-amolen-glow-in-the-dark-pla-settings",
-    "status": "pending",
+    "status": "completed",
     "printer": {
       "name": "Qidi Q1 Pro",
       "slug": "qidi-q1-pro",
@@ -22725,7 +22725,7 @@
   },
   {
     "slug": "qidi-q1-pro-colorfabb-xt-cf20-settings",
-    "status": "pending",
+    "status": "completed",
     "printer": {
       "name": "Qidi Q1 Pro",
       "slug": "qidi-q1-pro",

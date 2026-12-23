@@ -1,0 +1,88 @@
+{
+  "slug": "qidi-q1-pro-elegoo-rapid-pla-plus-settings",
+  "status": "completed",
+  "printer": {
+    "name": "Qidi Q1 Pro",
+    "slug": "qidi-q1-pro",
+    "vendor": "Qidi Tech",
+    "maxNozzleTempC": 350,
+    "maxBedTempC": 120,
+    "enclosed": true,
+    "extruderType": "Direct Drive",
+    "defaultNozzleMaterial": "Hardened Steel",
+    "maxVolumetricFlowBaseline": 28
+  },
+  "filament": {
+    "name": "Elegoo Rapid PLA+",
+    "slug": "elegoo-rapid-pla-plus",
+    "brand": "Elegoo",
+    "materialType": "HS-PLA+",
+    "minNozzleTempC": 210,
+    "maxNozzleTempC": 230,
+    "minBedTempC": 55,
+    "maxBedTempC": 65,
+    "volumetricFlowLimitMm3s": 25,
+    "isAbrasive": false,
+    "isHygroscopic": false,
+    "requiresEnclosure": false
+  },
+  "deterministicMath": {
+    "recommendedNozzleTempC": 220,
+    "recommendedBedTempC": 60,
+    "effectiveVolumetricFlowMm3s": 25,
+    "calculatedMaxPrintSpeedMmS": 298,
+    "requiresHardenedNozzleUpgrade": false,
+    "requiresFilamentDryer": false,
+    "enclosureWarning": false
+  },
+  "generatedAt": "2026-12-23T13:52:24.858Z",
+  "compatibilityVerdict": "Optimal Match",
+  "heroSummary": "The Qidi Q1 Pro handles Elegoo Rapid PLA+ natively with exceptional performance, reaching a calculated safe max print speed of 298 mm/s backed by a 25 mm³/s volumetric flow limit. Thanks to the integrated direct drive extruder and stock hardened steel nozzle, no hardware upgrades are needed, though the chamber must be vented to prevent heat creep.",
+  "retractionDistanceMm": 0.8,
+  "retractionSpeedMmS": 40,
+  "coolingFanMinPct": 80,
+  "coolingFanMaxPct": 100,
+  "firstLayerSpeedMmS": 35,
+  "bedSurfaceRecommendation": "Textured PEI Plate (clean with Isopropyl Alcohol, no adhesive required)",
+  "slicerTweaks": [
+    "Set Maximum Volumetric Speed to 25 mm³/s under Filament Settings > Basic Information to automatically cap movement speed at the safe flow boundary.",
+    "Disable Active Chamber Heating and keep the top lid or front door propped open to avoid chamber temperatures exceeding 35°C.",
+    "Enable Pressure Advance in OrcaSlicer and set the PA value to approximately 0.022 for the Qidi direct-drive extruder with HS-PLA+.",
+    "Set auxiliary part cooling fan to 60-80% to ensure overhang stability during high-speed directional changes."
+  ],
+  "troubleshootingMatrix": [
+    {
+      "issue": "Extruder clicking and under-extrusion 20-40 minutes into printing",
+      "rootCause": "Heat creep caused by printing low-softening PLA inside a fully sealed heated chamber.",
+      "exactFix": "Keep the top lid vented or front door ajar, turn off the active chamber heater, and ensure the cold block fan is functioning."
+    },
+    {
+      "issue": "Corner lifting and warping on large flat models",
+      "rootCause": "Bed surface contamination or excessive draft from auxiliary cooling fan cooling the lower layers too fast.",
+      "exactFix": "Wash PEI sheet thoroughly with warm water and dish soap, set bed temperature to 60°C, and keep auxiliary fan off for the first 3-5 layers."
+    },
+    {
+      "issue": "Fine stringing and rough surface finish on steep overhangs",
+      "rootCause": "Nozzle temperature slightly too high for rapid cooling or retraction recovery delay.",
+      "exactFix": "Reduce nozzle temperature to 215°C, calibrate retraction to 0.8mm at 40mm/s, and increase minimum layer time to 4 seconds."
+    }
+  ],
+  "faq": [
+    {
+      "question": "Should I use the active chamber heater on the Q1 Pro for Elegoo Rapid PLA+?",
+      "answer": "No, never turn on the active chamber heater when printing PLA+. High ambient chamber temperatures will quickly soften the filament before the meltzone, leading to severe extruder jams."
+    },
+    {
+      "question": "Can the stock hardened steel nozzle on the Q1 Pro melt Rapid PLA+ fast enough?",
+      "answer": "Yes, the high-flow ceramic heater block on the Q1 Pro easily melts Rapid PLA+ up to 25 mm³/s even with a hardened steel nozzle, though raising the temp to 220°C ensures consistent fluidity."
+    },
+    {
+      "question": "Do I need to dry Elegoo Rapid PLA+ straight out of the box?",
+      "answer": "While standard PLA+ is not aggressively hygroscopic, drying it at 45°C for 4 hours before use can minimize microscopic stringing and ensure optimal surface finish at 298 mm/s."
+    },
+    {
+      "question": "What is the recommended Z-hop type in OrcaSlicer for this setup?",
+      "answer": "Use Spiral or Normal Z-hop with a height of 0.2mm to prevent the nozzle from clipping curled overhangs during ultra-fast non-print travels."
+    }
+  ]
+}

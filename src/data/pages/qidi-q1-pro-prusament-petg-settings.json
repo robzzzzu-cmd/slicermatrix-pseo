@@ -1,0 +1,88 @@
+{
+  "slug": "qidi-q1-pro-prusament-petg-settings",
+  "status": "completed",
+  "printer": {
+    "name": "Qidi Q1 Pro",
+    "slug": "qidi-q1-pro",
+    "vendor": "Qidi Tech",
+    "maxNozzleTempC": 350,
+    "maxBedTempC": 120,
+    "enclosed": true,
+    "extruderType": "Direct Drive",
+    "defaultNozzleMaterial": "Hardened Steel",
+    "maxVolumetricFlowBaseline": 28
+  },
+  "filament": {
+    "name": "Prusament PETG",
+    "slug": "prusament-petg",
+    "brand": "Prusament",
+    "materialType": "PETG",
+    "minNozzleTempC": 240,
+    "maxNozzleTempC": 255,
+    "minBedTempC": 75,
+    "maxBedTempC": 90,
+    "volumetricFlowLimitMm3s": 15,
+    "isAbrasive": false,
+    "isHygroscopic": true,
+    "requiresEnclosure": false
+  },
+  "deterministicMath": {
+    "recommendedNozzleTempC": 248,
+    "recommendedBedTempC": 83,
+    "effectiveVolumetricFlowMm3s": 15,
+    "calculatedMaxPrintSpeedMmS": 179,
+    "requiresHardenedNozzleUpgrade": false,
+    "requiresFilamentDryer": true,
+    "enclosureWarning": false
+  },
+  "generatedAt": "2026-12-23T13:42:23.466Z",
+  "compatibilityVerdict": "Optimal Match",
+  "heroSummary": "The Qidi Q1 Pro handles Prusament PETG exceptionally well right out of the box, reaching safe print speeds up to 179 mm/s based on its 15 mm³/s volumetric flow limit. Its direct drive extruder and hardened steel nozzle effortlessly manage this material, though printing should occur with the chamber unheated or the lid vented to avoid heat creep.",
+  "retractionDistanceMm": 0.8,
+  "retractionSpeedMmS": 35,
+  "coolingFanMinPct": 20,
+  "coolingFanMaxPct": 50,
+  "firstLayerSpeedMmS": 30,
+  "bedSurfaceRecommendation": "Textured PEI Plate with PVP glue stick or liquid release agent to prevent permanent bonding.",
+  "slicerTweaks": [
+    "Set Max Volumetric Speed to 15 mm³/s under Filament Settings to prevent under-extrusion at high print speeds.",
+    "Disable Active Chamber Heating and keep chamber target set to 0°C or room ambient to prevent extruder jamming from heat creep.",
+    "Enable Wipe While Retracting (set to 1.5 mm) to minimize fine PETG stringing during non-print travel moves.",
+    "Increase Z-hop Type to 'Spiral' or 'Normal' at 0.2 mm to avoid knocking over delicate perimeters or accumulating PETG blobs on the nozzle."
+  ],
+  "troubleshootingMatrix": [
+    {
+      "issue": "Severe stringing and fine cobwebs across open gaps",
+      "rootCause": "Prusament PETG is hygroscopic and oozes significantly when moisture expands in the melt zone, exacerbated by insufficient retraction wipe.",
+      "exactFix": "Dry the spool at 65°C for 6 hours; in OrcaSlicer, increase retraction distance to 0.8 mm and enable 1.5 mm retraction wipe with 35 mm/s retraction speed."
+    },
+    {
+      "issue": "PEI coating delamination or chunks torn off bed",
+      "rootCause": "PETG bonds aggressively to smooth or bare PEI surfaces via chemical cross-adhesion at temperatures above 80°C.",
+      "exactFix": "Apply a uniform layer of PVP glue stick or specialized bed release agent on the Textured PEI plate before starting the print."
+    },
+    {
+      "issue": "Extruder clicking and under-extrusion mid-print",
+      "rootCause": "Heat creep caused by running an enclosed chamber heated above the glass transition temperature (Tg ~80°C) softening the filament in the direct-drive drive gears.",
+      "exactFix": "Turn off active chamber heating, crack open the top cover or front door of the Qidi Q1 Pro, and ensure the hotend heatsink fan runs at 100%."
+    }
+  ],
+  "faq": [
+    {
+      "question": "Should I turn on the active chamber heater for Prusament PETG on the Q1 Pro?",
+      "answer": "No. PETG has a glass transition temperature around 75-80°C, and using active chamber heating can cause heat creep inside the direct drive assembly, resulting in clogs."
+    },
+    {
+      "question": "Does the hardened steel nozzle on the Qidi Q1 Pro affect PETG thermal performance?",
+      "answer": "Hardened steel conducts heat slightly slower than brass; running Prusament PETG at the targeted 248°C compensates for this thermal differential effectively."
+    },
+    {
+      "question": "Do I need to dry Prusament PETG right out of the vacuum-sealed pouch?",
+      "answer": "Prusament is sealed with desiccant, but for critical surface finish and zero stringing, pre-drying at 65°C for 4 to 6 hours is strongly recommended."
+    },
+    {
+      "question": "What Pressure Advance value should I start with in OrcaSlicer for this setup?",
+      "answer": "For the Qidi Q1 Pro direct drive extruder with Prusament PETG, start with a Pressure Advance value between 0.035 and 0.045 s."
+    }
+  ]
+}

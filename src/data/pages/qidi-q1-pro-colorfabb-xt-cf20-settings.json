@@ -1,0 +1,88 @@
+{
+  "slug": "qidi-q1-pro-colorfabb-xt-cf20-settings",
+  "status": "completed",
+  "printer": {
+    "name": "Qidi Q1 Pro",
+    "slug": "qidi-q1-pro",
+    "vendor": "Qidi Tech",
+    "maxNozzleTempC": 350,
+    "maxBedTempC": 120,
+    "enclosed": true,
+    "extruderType": "Direct Drive",
+    "defaultNozzleMaterial": "Hardened Steel",
+    "maxVolumetricFlowBaseline": 28
+  },
+  "filament": {
+    "name": "ColorFabb XT-CF20",
+    "slug": "colorfabb-xt-cf20",
+    "brand": "ColorFabb",
+    "materialType": "PETG-CF",
+    "minNozzleTempC": 245,
+    "maxNozzleTempC": 265,
+    "minBedTempC": 70,
+    "maxBedTempC": 80,
+    "volumetricFlowLimitMm3s": 12,
+    "isAbrasive": true,
+    "isHygroscopic": true,
+    "requiresEnclosure": false
+  },
+  "deterministicMath": {
+    "recommendedNozzleTempC": 255,
+    "recommendedBedTempC": 75,
+    "effectiveVolumetricFlowMm3s": 12,
+    "calculatedMaxPrintSpeedMmS": 143,
+    "requiresHardenedNozzleUpgrade": false,
+    "requiresFilamentDryer": true,
+    "enclosureWarning": false
+  },
+  "generatedAt": "2026-12-23T14:02:32.024Z",
+  "compatibilityVerdict": "Optimal Match",
+  "heroSummary": "The Qidi Q1 Pro handles ColorFabb XT-CF20 natively out of the box thanks to its standard hardened steel nozzle and direct drive extruder. Operating within the safe volumetric limit of 12 mm³/s, this setup achieves reliable print speeds up to 143 mm/s without requiring hardware modifications.",
+  "retractionDistanceMm": 0.8,
+  "retractionSpeedMmS": 35,
+  "coolingFanMinPct": 20,
+  "coolingFanMaxPct": 50,
+  "firstLayerSpeedMmS": 30,
+  "bedSurfaceRecommendation": "Textured PEI Plate with PVP Glue Stick (used as a release agent to prevent PETG over-adhesion)",
+  "slicerTweaks": [
+    "Cap the Max Volumetric Speed at 12 mm³/s under Filament Settings to prevent under-extrusion at high travel rates.",
+    "Set Active Chamber Heating to OFF or a maximum of 40°C to avoid heat creep in the cold block during extended PETG-CF prints.",
+    "Enable 'Wipe while retracting' (2 mm distance) and activate 'Avoid Crossing Walls' to control stringing and nozzle buildup.",
+    "Increase extrusion width to 0.45 mm for perimeters and 0.50 mm for infill to optimize carbon fiber alignment and mechanical layer bonding."
+  ],
+  "troubleshootingMatrix": [
+    {
+      "issue": "Severe stringing, surface whisker formation, and rough perimeter finish",
+      "rootCause": "ColorFabb XT-CF20 is hygroscopic and absorbed ambient moisture, causing micro-steam bursts inside the melt zone.",
+      "exactFix": "Dry the filament in a dedicated spool dryer at 65°C for 6 to 8 hours prior to printing and feed from a dry box."
+    },
+    {
+      "issue": "Bed surface tear-out or chunking of PEI sheet on part removal",
+      "rootCause": "PETG-based polymer bonds chemically to the PEI film, creating excessive adhesion upon cooling.",
+      "exactFix": "Apply an even layer of PVP glue stick or liquid release agent before heating, and allow the bed to cool below 30°C before part removal."
+    },
+    {
+      "issue": "Intermittent clicking from extruder and sudden under-extrusion on long print jobs",
+      "rootCause": "Excessive chamber heat causing early softening of the filament above the heat break (heat creep).",
+      "exactFix": "Disable active chamber heating, vent the top cover slightly, and ensure the cold-side heatsink fan is running at 100%."
+    }
+  ],
+  "faq": [
+    {
+      "question": "Does the Qidi Q1 Pro require an upgraded nozzle to print ColorFabb XT-CF20?",
+      "answer": "No. The Qidi Q1 Pro comes standard with a factory-installed hardened steel nozzle, which is fully abrasion-resistant and ready for 20% carbon fiber composite filaments."
+    },
+    {
+      "question": "Should I turn on the active chamber heater for ColorFabb XT-CF20?",
+      "answer": "No, keep active chamber heating turned off or set to a maximum of 35-40°C. High chamber temperatures risk filament softening in the extruder drive gears, resulting in heat creep jams."
+    },
+    {
+      "question": "Can I use the stock 0.4mm nozzle or should I swap to a 0.6mm nozzle?",
+      "answer": "While ColorFabb XT-CF20 contains milled micro-fibers that pass safely through the stock 0.4mm hardened nozzle, a 0.6mm nozzle is recommended for long continuous jobs to completely eliminate clog risks."
+    },
+    {
+      "question": "Why is my maximum print speed limited to 143 mm/s?",
+      "answer": "The 143 mm/s limit matches the material's reliable melt flow rate of 12 mm³/s at standard layer heights (0.2mm) and line widths (0.42mm); exceeding this threshold results in severe under-extrusion and reduced layer adhesion."
+    }
+  ]
+}

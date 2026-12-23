@@ -1,0 +1,88 @@
+{
+  "slug": "qidi-q1-pro-sunlu-asa-settings",
+  "status": "completed",
+  "printer": {
+    "name": "Qidi Q1 Pro",
+    "slug": "qidi-q1-pro",
+    "vendor": "Qidi Tech",
+    "maxNozzleTempC": 350,
+    "maxBedTempC": 120,
+    "enclosed": true,
+    "extruderType": "Direct Drive",
+    "defaultNozzleMaterial": "Hardened Steel",
+    "maxVolumetricFlowBaseline": 28
+  },
+  "filament": {
+    "name": "Sunlu ASA",
+    "slug": "sunlu-asa",
+    "brand": "Sunlu",
+    "materialType": "ASA",
+    "minNozzleTempC": 245,
+    "maxNozzleTempC": 265,
+    "minBedTempC": 90,
+    "maxBedTempC": 105,
+    "volumetricFlowLimitMm3s": 17,
+    "isAbrasive": false,
+    "isHygroscopic": true,
+    "requiresEnclosure": true
+  },
+  "deterministicMath": {
+    "recommendedNozzleTempC": 255,
+    "recommendedBedTempC": 98,
+    "effectiveVolumetricFlowMm3s": 17,
+    "calculatedMaxPrintSpeedMmS": 202,
+    "requiresHardenedNozzleUpgrade": false,
+    "requiresFilamentDryer": true,
+    "enclosureWarning": false
+  },
+  "generatedAt": "2026-12-23T13:41:52.442Z",
+  "compatibilityVerdict": "Optimal Match",
+  "heroSummary": "The Qidi Q1 Pro handles Sunlu ASA out of the box with zero hardware upgrades thanks to its actively heated enclosure and hardened steel nozzle. It reliably achieves up to 202 mm/s at a 17 mm³/s maximum volumetric flow rate while maintaining exceptional layer bonding and dimensional accuracy.",
+  "retractionDistanceMm": 0.8,
+  "retractionSpeedMmS": 40,
+  "coolingFanMinPct": 10,
+  "coolingFanMaxPct": 25,
+  "firstLayerSpeedMmS": 30,
+  "bedSurfaceRecommendation": "Textured PEI Plate with PVP glue stick or liquid adhesive as an interface and release agent",
+  "slicerTweaks": [
+    "Enable Active Chamber Heating in OrcaSlicer machine/filament profiles and set to 55°C to eliminate warping and delamination.",
+    "Set Maximum Volumetric Speed to 17 mm³/s in the filament settings to automatically cap linear extrusion speed around 202 mm/s.",
+    "Configure Part Cooling Fan threshold to 10% min and 25% max, forcing fan off for the first 4 layers and keeping auxiliary fan completely disabled.",
+    "Set Pressure Advance to 0.038 s and enable a 5mm outer brim with 0.1mm brim-object gap for optimal footprint stability."
+  ],
+  "troubleshootingMatrix": [
+    {
+      "issue": "Corner lifting and print edge warping",
+      "rootCause": "Chamber ambient temperature too low or uneven cooling causing steep thermal contraction gradients in the ASA polymer.",
+      "exactFix": "Preheat the Qidi Q1 Pro chamber to 55°C for 15 minutes before printing, ensure auxiliary cooling fan is at 0%, and apply a thin layer of PVP glue to the textured PEI sheet."
+    },
+    {
+      "issue": "Brittle inter-layer delamination or layer separation",
+      "rootCause": "Excessive part cooling fan airflow or insufficient nozzle extrusion temperature preventing polymer chain diffusion across layer interfaces.",
+      "exactFix": "Raise nozzle temperature from 255°C to 265°C, cap the part cooling fan strictly at 15-20%, and verify the active chamber heater maintains 50-60°C."
+    },
+    {
+      "issue": "Severe stringing, surface zits, and popping noises during extrusion",
+      "rootCause": "Filament moisture saturation; ASA absorbs atmospheric moisture, vaporizing instantly in the 255°C hotend melt zone.",
+      "exactFix": "Dry the Sunlu ASA spool in a dedicated filament dryer or the heated Q1 Pro chamber at 70°C for 6 to 8 hours prior to printing."
+    }
+  ],
+  "faq": [
+    {
+      "question": "Does Sunlu ASA emit dangerous VOCs or odors on the Qidi Q1 Pro?",
+      "answer": "Yes, ASA releases styrene fumes and ultrafine particles during extrusion. While the Qidi Q1 Pro features an internal active carbon filtration system, it should ideally be run in a well-ventilated room or vented externally."
+    },
+    {
+      "question": "Can I print Sunlu ASA on the Qidi Q1 Pro without using glue on the bed?",
+      "answer": "Using an adhesive interface like glue stick or Magigoo on the textured PEI sheet is highly recommended not just for adhesion, but as a release agent to prevent permanent bonding and PEI tear-out."
+    },
+    {
+      "question": "Why should the auxiliary side fan be turned off for Sunlu ASA?",
+      "answer": "Large directional airflow from auxiliary cooling fans causes sudden uneven thermal contraction in high-temperature styrenics, immediately triggering severe warping, split layers, and bed detachment."
+    },
+    {
+      "question": "What is the optimal chamber preheat sequence on the Q1 Pro for ASA?",
+      "answer": "Set the heated bed to 100°C and active chamber heater to 55°C via the front panel or OrcaSlicer, then let the printer soak closed for 15-20 minutes before starting the print."
+    }
+  ]
+}

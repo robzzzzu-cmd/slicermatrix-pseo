@@ -1,0 +1,88 @@
+{
+  "slug": "qidi-q1-pro-hatchbox-pla-settings",
+  "status": "completed",
+  "printer": {
+    "name": "Qidi Q1 Pro",
+    "slug": "qidi-q1-pro",
+    "vendor": "Qidi Tech",
+    "maxNozzleTempC": 350,
+    "maxBedTempC": 120,
+    "enclosed": true,
+    "extruderType": "Direct Drive",
+    "defaultNozzleMaterial": "Hardened Steel",
+    "maxVolumetricFlowBaseline": 28
+  },
+  "filament": {
+    "name": "Hatchbox PLA",
+    "slug": "hatchbox-pla",
+    "brand": "Hatchbox",
+    "materialType": "PLA",
+    "minNozzleTempC": 195,
+    "maxNozzleTempC": 215,
+    "minBedTempC": 50,
+    "maxBedTempC": 60,
+    "volumetricFlowLimitMm3s": 19,
+    "isAbrasive": false,
+    "isHygroscopic": false,
+    "requiresEnclosure": false
+  },
+  "deterministicMath": {
+    "recommendedNozzleTempC": 205,
+    "recommendedBedTempC": 55,
+    "effectiveVolumetricFlowMm3s": 19,
+    "calculatedMaxPrintSpeedMmS": 226,
+    "requiresHardenedNozzleUpgrade": false,
+    "requiresFilamentDryer": false,
+    "enclosureWarning": false
+  },
+  "generatedAt": "2026-12-23T13:43:00.201Z",
+  "compatibilityVerdict": "Optimal Match",
+  "heroSummary": "The Qidi Q1 Pro handles Hatchbox PLA exceptionally well out of the box, achieving a safe maximum printing speed of 226 mm/s backed by a 19 mm³/s volumetric flow limit. Because the Q1 Pro is fully enclosed, ensure the chamber heater is disabled and the top lid or front door remains vented to prevent heat creep with PLA.",
+  "retractionDistanceMm": 0.8,
+  "retractionSpeedMmS": 40,
+  "coolingFanMinPct": 100,
+  "coolingFanMaxPct": 100,
+  "firstLayerSpeedMmS": 35,
+  "bedSurfaceRecommendation": "Textured PEI Plate washed with dish soap and warm water (no adhesive required)",
+  "slicerTweaks": [
+    "Set Maximum Volumetric Speed to 19 mm³/s under Filament Settings > Advanced to prevent under-extrusion at high linear velocities.",
+    "Ensure Chamber Temperature is set to 0°C (Off) and enable Exhaust Fan to prevent ambient heat accumulation inside the enclosed chassis.",
+    "Tune Pressure Advance to approximately 0.024 s in OrcaSlicer to sharpen corners and eliminate bulges caused by the direct drive extruder.",
+    "Set Outer Wall Speed to 150 mm/s and Inner Wall Speed to 226 mm/s to balance surface finish quality with high-speed infill capability."
+  ],
+  "troubleshootingMatrix": [
+    {
+      "issue": "Extruder clicking and mid-print clogging (Heat Creep)",
+      "rootCause": "Chamber air temperature exceeding 35°C due to printing PLA in a sealed enclosure, softening the filament above the heatbreak.",
+      "exactFix": "Keep the top cover off or front door cracked open, and verify the Q1 Pro chamber heater is set to 0°C."
+    },
+    {
+      "issue": "Stringing and fine wisps across open travels",
+      "rootCause": "Retraction distance too low or nozzle temperature running too hot for standard Hatchbox PLA viscosity.",
+      "exactFix": "Lower nozzle temperature to 200-205°C and ensure direct drive retraction is set between 0.6 mm and 0.8 mm at 40 mm/s."
+    },
+    {
+      "issue": "Corner lifting or warping on large footprints",
+      "rootCause": "Build plate contaminated with skin oils or auxiliary part cooling fan causing localized draft shocks.",
+      "exactFix": "Thoroughly clean the PEI plate with hot water and dawn dish soap, increase bed temp to 60°C, and limit auxiliary side cooling to 40%."
+    }
+  ],
+  "faq": [
+    {
+      "question": "Should I print Hatchbox PLA with the Qidi Q1 Pro door closed or open?",
+      "answer": "Keep the top lid vented or front door propped open. Printing PLA inside a sealed enclosure traps heat, easily exceeding PLA's low glass transition temperature (~55°C) and causing extruder clogs."
+    },
+    {
+      "question": "Does printing PLA wear down the stock hardened steel nozzle on the Qidi Q1 Pro?",
+      "answer": "No. Hatchbox standard PLA is non-abrasive, and the Q1 Pro stock hardened steel nozzle will easily last thousands of hours printing this material without bore enlargement."
+    },
+    {
+      "question": "Do I need to run the active chamber heater for Hatchbox PLA?",
+      "answer": "No, the active chamber heater must remain turned off. Active heating is strictly reserved for high-temperature engineering filaments like ABS, ASA, and nylon."
+    },
+    {
+      "question": "Why does OrcaSlicer cap my print speeds below 300 mm/s on Hatchbox PLA?",
+      "answer": "The maximum volumetric flow rate is set to 19 mm³/s, which mathematically limits safe line speeds to 226 mm/s at 0.2mm layer height and 0.42mm line width to maintain adequate melting and layer bonding."
+    }
+  ]
+}
