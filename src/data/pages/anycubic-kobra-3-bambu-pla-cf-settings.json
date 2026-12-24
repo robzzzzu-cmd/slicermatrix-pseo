@@ -1,0 +1,88 @@
+{
+  "slug": "anycubic-kobra-3-bambu-pla-cf-settings",
+  "status": "completed",
+  "printer": {
+    "name": "Anycubic Kobra 3",
+    "slug": "anycubic-kobra-3",
+    "vendor": "Anycubic",
+    "maxNozzleTempC": 300,
+    "maxBedTempC": 110,
+    "enclosed": false,
+    "extruderType": "Direct Drive",
+    "defaultNozzleMaterial": "Brass",
+    "maxVolumetricFlowBaseline": 24
+  },
+  "filament": {
+    "name": "Bambu PLA-CF",
+    "slug": "bambu-pla-cf",
+    "brand": "Bambu Lab",
+    "materialType": "PLA-CF",
+    "minNozzleTempC": 210,
+    "maxNozzleTempC": 240,
+    "minBedTempC": 45,
+    "maxBedTempC": 65,
+    "volumetricFlowLimitMm3s": 16,
+    "isAbrasive": true,
+    "isHygroscopic": true,
+    "requiresEnclosure": false
+  },
+  "deterministicMath": {
+    "recommendedNozzleTempC": 225,
+    "recommendedBedTempC": 55,
+    "effectiveVolumetricFlowMm3s": 16,
+    "calculatedMaxPrintSpeedMmS": 190,
+    "requiresHardenedNozzleUpgrade": true,
+    "requiresFilamentDryer": true,
+    "enclosureWarning": false
+  },
+  "generatedAt": "2026-12-24T13:51:09.171Z",
+  "compatibilityVerdict": "Requires Upgrade",
+  "heroSummary": "The Anycubic Kobra 3 can achieve high-quality prints with Bambu PLA-CF at safe speeds up to 190 mm/s capped by a 16 mm³/s volumetric limit, but it demands an immediate swap to a hardened steel nozzle to prevent rapid bore erosion. With the proper hardened nozzle installed, its direct-drive extruder and open-frame design handle this abrasive carbon-fiber composite with ease.",
+  "retractionDistanceMm": 0.8,
+  "retractionSpeedMmS": 40,
+  "coolingFanMinPct": 60,
+  "coolingFanMaxPct": 100,
+  "firstLayerSpeedMmS": 35,
+  "bedSurfaceRecommendation": "Textured PEI Plate cleaned with isopropyl alcohol or warm soapy water (no adhesive required)",
+  "slicerTweaks": [
+    "Set Maximum Volumetric Speed to 16 mm³/s in the Bambu PLA-CF filament profile to prevent extrusion clipping at high speeds.",
+    "Adjust retraction length to 0.8 mm at 40 mm/s with wipe distance set to 1.0 mm to mitigate CF-induced nozzle drool and stringing.",
+    "Increase extrusion width slightly to 0.45 mm on walls to promote better carbon fiber alignment and interlayer bonding.",
+    "Enable Slow Down for Overhangs and set threshold speeds from 15 to 30 mm/s to prevent CF roughness along severe overhang geometries."
+  ],
+  "troubleshootingMatrix": [
+    {
+      "issue": "Rapid nozzle wear and inconsistent wall thickness",
+      "rootCause": "The chopped carbon fibers in Bambu PLA-CF rapidly abrade the stock brass nozzle, widening the orifice unevenly.",
+      "exactFix": "Install a hardened steel or bi-metal hardened nozzle on the Kobra 3 printhead before processing this filament."
+    },
+    {
+      "issue": "Nozzle clogging or partial extrusion clicks",
+      "rootCause": "Carbon fiber agglomeration in small diameter tips or heat creep caused by excessive retractions during detailed layers.",
+      "exactFix": "Ensure minimum nozzle diameter is 0.4 mm, limit retraction distance to 0.8 mm, and raise print temperature to 225°C."
+    },
+    {
+      "issue": "Poor layer adhesion and brittle Z-axis seams",
+      "rootCause": "Over-cooling or printing at excessive speeds exceeding the 16 mm³/s melt rate, preventing adequate CF matrix melting.",
+      "exactFix": "Lower maximum part cooling fan to 80%, maintain nozzle temp at 225-230°C, and cap outer wall speed to 120 mm/s."
+    }
+  ],
+  "faq": [
+    {
+      "question": "Can I print Bambu PLA-CF using the stock brass nozzle on the Anycubic Kobra 3?",
+      "answer": "No, the carbon fibers will quickly erode the brass nozzle bore within a single spool, resulting in poor dimensional accuracy and ruined flow control. You must upgrade to a hardened steel nozzle."
+    },
+    {
+      "question": "Does Bambu PLA-CF require drying before printing on the Kobra 3?",
+      "answer": "Yes, PLA-CF contains chopped carbon fibers that draw moisture deep into the filament matrix. Dry the spool at 50°C-55°C for 6 to 8 hours prior to use to prevent bubbling and brittle layer lines."
+    },
+    {
+      "question": "Is an enclosure required to print PLA-CF on the open-frame Kobra 3?",
+      "answer": "No, an enclosure is not required. PLA-CF retains the low thermal shrinkage of standard PLA and prints reliably in open-air ambient environments with bed temperatures set to 55°C."
+    },
+    {
+      "question": "Why cap the speed at 190 mm/s if the Kobra 3 can move much faster?",
+      "answer": "At standard 0.2mm layer height and 0.42mm line width, 190 mm/s reaches the safe 16 mm³/s maximum volumetric flow rate of Bambu PLA-CF. Printing faster risks severe under-extrusion and reduced layer strength."
+    }
+  ]
+}

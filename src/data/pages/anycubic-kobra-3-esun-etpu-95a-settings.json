@@ -1,0 +1,88 @@
+{
+  "slug": "anycubic-kobra-3-esun-etpu-95a-settings",
+  "status": "completed",
+  "printer": {
+    "name": "Anycubic Kobra 3",
+    "slug": "anycubic-kobra-3",
+    "vendor": "Anycubic",
+    "maxNozzleTempC": 300,
+    "maxBedTempC": 110,
+    "enclosed": false,
+    "extruderType": "Direct Drive",
+    "defaultNozzleMaterial": "Brass",
+    "maxVolumetricFlowBaseline": 24
+  },
+  "filament": {
+    "name": "eSUN eTPU-95A",
+    "slug": "esun-etpu-95a",
+    "brand": "eSUN",
+    "materialType": "TPU",
+    "minNozzleTempC": 210,
+    "maxNozzleTempC": 230,
+    "minBedTempC": 45,
+    "maxBedTempC": 60,
+    "volumetricFlowLimitMm3s": 4.5,
+    "isAbrasive": false,
+    "isHygroscopic": true,
+    "requiresEnclosure": false
+  },
+  "deterministicMath": {
+    "recommendedNozzleTempC": 220,
+    "recommendedBedTempC": 53,
+    "effectiveVolumetricFlowMm3s": 4.5,
+    "calculatedMaxPrintSpeedMmS": 54,
+    "requiresHardenedNozzleUpgrade": false,
+    "requiresFilamentDryer": true,
+    "enclosureWarning": false
+  },
+  "generatedAt": "2026-12-24T14:07:49.135Z",
+  "compatibilityVerdict": "Optimal Match",
+  "heroSummary": "The Anycubic Kobra 3 handles eSUN eTPU-95A directly out of the box using its direct drive extruder and stock brass nozzle without requiring an enclosure. To prevent extruder jamming and buckled filament, maintain a conservative volumetric flow cap of 4.5 mm³/s, corresponding to a safe maximum print speed of 54 mm/s.",
+  "retractionDistanceMm": 0.8,
+  "retractionSpeedMmS": 30,
+  "coolingFanMinPct": 40,
+  "coolingFanMaxPct": 80,
+  "firstLayerSpeedMmS": 25,
+  "bedSurfaceRecommendation": "Textured PEI Plate + PVA Glue Stick (as a release barrier)",
+  "slicerTweaks": [
+    "Set Maximum Volumetric Speed to 4.5 mm³/s in the filament profile to cap travel speed safely under 54 mm/s.",
+    "Enable 'Avoid Crossing Walls' and set 'Wipe while Retracting' to 1 mm to reduce stringing and messy travel moves.",
+    "Disable Pressure Advance or set it to 0.0 mm/s, as standard Klipper PA algorithms cause excessive pressure oscillations on elastic 95A TPU.",
+    "Set Retraction Distance to 0.8 mm with Retraction Speed at 30 mm/s, ensuring Deretraction Speed is reduced to 20 mm/s to prevent filament buckling."
+  ],
+  "troubleshootingMatrix": [
+    {
+      "issue": "Filament tangling or buckling around the direct drive extruder gears",
+      "rootCause": "Excessive backpressure inside the hotend caused by attempting to print beyond 4.5 mm³/s or excessively rapid retraction speeds.",
+      "exactFix": "Enforce a maximum speed of 50-54 mm/s, lower retraction speed to 25-30 mm/s, and loosen the extruder idler tension slightly."
+    },
+    {
+      "issue": "Permanent fusion and bed damage upon print removal",
+      "rootCause": "TPU creates an aggressive molecular bond directly with smooth or textured PEI coatings at temperatures above 50°C.",
+      "exactFix": "Apply a uniform layer of PVA glue stick or blue painter's tape across the PEI sheet to serve as a sacrificial release agent before printing."
+    },
+    {
+      "issue": "Porous surfaces, persistent fine stringing, and popping sounds during extrusion",
+      "rootCause": "eSUN eTPU-95A is highly hygroscopic and absorbs ambient moisture rapidly, boiling into steam within the meltzone.",
+      "exactFix": "Dry the spool in a filament dryer at 55°C for 6 to 8 hours before printing, and feed directly from an active drybox."
+    }
+  ],
+  "faq": [
+    {
+      "question": "Can I feed eSUN eTPU-95A through the Anycubic Color Engine Pro (ACE Pro)?",
+      "answer": "No, flexible filaments like eTPU-95A will bind and jam in the long multi-material PTFE tubes and feeding gears; print exclusively from an external spool holder mounted close to the direct drive extruder."
+    },
+    {
+      "question": "Do I need a hardened steel nozzle to print eSUN eTPU-95A on the Kobra 3?",
+      "answer": "No, eSUN eTPU-95A is non-abrasive, so the stock Kobra 3 brass nozzle provides superior thermal conductivity and ideal performance without premature wear."
+    },
+    {
+      "question": "Why is the print speed capped at 54 mm/s when the Kobra 3 can achieve much higher speeds?",
+      "answer": "Flexible filament compresses inside the drive path under resistance; capping speed at 54 mm/s limits volumetric flow to 4.5 mm³/s, preventing the filament from looping out of the drive gears."
+    },
+    {
+      "question": "What is the optimal bed temperature for eSUN eTPU-95A on the Kobra 3?",
+      "answer": "A target bed temperature of 53°C combined with a PVA glue barrier ensures reliable first-layer adhesion while preventing the print from over-adhering and damaging the build plate."
+    }
+  ]
+}

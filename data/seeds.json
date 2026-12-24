@@ -22193,7 +22193,7 @@
   },
   {
     "slug": "qidi-q1-pro-overture-petg-settings",
-    "status": "pending",
+    "status": "completed",
     "printer": {
       "name": "Qidi Q1 Pro",
       "slug": "qidi-q1-pro",
@@ -22915,7 +22915,7 @@
   },
   {
     "slug": "anycubic-kobra-3-bambu-pla-cf-settings",
-    "status": "pending",
+    "status": "completed",
     "printer": {
       "name": "Anycubic Kobra 3",
       "slug": "anycubic-kobra-3",
@@ -22953,7 +22953,7 @@
   },
   {
     "slug": "anycubic-kobra-3-overture-tpu-95a-settings",
-    "status": "pending",
+    "status": "completed",
     "printer": {
       "name": "Anycubic Kobra 3",
       "slug": "anycubic-kobra-3",
@@ -23637,7 +23637,7 @@
   },
   {
     "slug": "anycubic-kobra-3-esun-etpu-95a-settings",
-    "status": "pending",
+    "status": "completed",
     "printer": {
       "name": "Anycubic Kobra 3",
       "slug": "anycubic-kobra-3",

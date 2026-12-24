@@ -1,0 +1,88 @@
+{
+  "slug": "qidi-q1-pro-overture-petg-settings",
+  "status": "completed",
+  "printer": {
+    "name": "Qidi Q1 Pro",
+    "slug": "qidi-q1-pro",
+    "vendor": "Qidi Tech",
+    "maxNozzleTempC": 350,
+    "maxBedTempC": 120,
+    "enclosed": true,
+    "extruderType": "Direct Drive",
+    "defaultNozzleMaterial": "Hardened Steel",
+    "maxVolumetricFlowBaseline": 28
+  },
+  "filament": {
+    "name": "Overture PETG",
+    "slug": "overture-petg",
+    "brand": "Overture",
+    "materialType": "PETG",
+    "minNozzleTempC": 230,
+    "maxNozzleTempC": 250,
+    "minBedTempC": 75,
+    "maxBedTempC": 85,
+    "volumetricFlowLimitMm3s": 14,
+    "isAbrasive": false,
+    "isHygroscopic": true,
+    "requiresEnclosure": false
+  },
+  "deterministicMath": {
+    "recommendedNozzleTempC": 240,
+    "recommendedBedTempC": 80,
+    "effectiveVolumetricFlowMm3s": 14,
+    "calculatedMaxPrintSpeedMmS": 167,
+    "requiresHardenedNozzleUpgrade": false,
+    "requiresFilamentDryer": true,
+    "enclosureWarning": false
+  },
+  "generatedAt": "2026-12-24T13:38:01.512Z",
+  "compatibilityVerdict": "Optimal Match",
+  "heroSummary": "The Qidi Q1 Pro handles Overture PETG straight out of the box with exceptional thermal stability and direct-drive feeding. Printing within its 14 mm³/s volumetric flow limit achieves a reliable maximum speed of 167 mm/s without requiring hardware modifications.",
+  "retractionDistanceMm": 0.8,
+  "retractionSpeedMmS": 35,
+  "coolingFanMinPct": 20,
+  "coolingFanMaxPct": 50,
+  "firstLayerSpeedMmS": 30,
+  "bedSurfaceRecommendation": "Textured PEI Plate with PVP glue stick or liquid release agent to prevent permanent bonding",
+  "slicerTweaks": [
+    "Set Max Volumetric Speed to 14 mm³/s in the filament profile to automatically cap printing speeds near 167 mm/s.",
+    "Disable the active chamber heater and leave the top lid vented to prevent heat creep and nozzle clogging in the direct drive extruder.",
+    "Enable 'Wipe while retracting' with a 2 mm wipe distance to minimize fine PETG stringing and nozzle oozing.",
+    "Set the First Layer Flow Ratio to 0.96 to avoid PETG over-squish, buildup around the hardened nozzle, and rough layer textures."
+  ],
+  "troubleshootingMatrix": [
+    {
+      "issue": "Severe stringing and fine hair-like wisps between travel moves",
+      "rootCause": "PETG is highly hygroscopic and absorbs ambient humidity, resulting in micro-boiling in the melt zone.",
+      "exactFix": "Dry the filament in a dedicated dryer at 65°C for 6 to 8 hours and increase retraction distance to 0.8 mm at 35 mm/s."
+    },
+    {
+      "issue": "Chunk of PEI coating torn off the build plate upon part removal",
+      "rootCause": "PETG chemically welds to bare PEI surfaces when heated above its glass transition temperature.",
+      "exactFix": "Apply a uniform layer of glue stick or dedicated release agent before printing, and allow the bed to cool below 35°C before removing."
+    },
+    {
+      "issue": "Extruder clicking and under-extrusion midway through long prints",
+      "rootCause": "Heat creep caused by active chamber heating or fully sealed enclosure exceeding PETG softening temperature.",
+      "exactFix": "Turn off the chamber heater completely and prop open the top lid or front door during printing."
+    }
+  ],
+  "faq": [
+    {
+      "question": "Should I use the Qidi Q1 Pro active chamber heater when printing Overture PETG?",
+      "answer": "No, do not turn on the active chamber heater. PETG softens at around 75°C to 80°C, and an enclosed heated chamber increases the risk of heat creep and direct drive extruder jams."
+    },
+    {
+      "question": "Why is a release agent mandatory on the textured PEI plate?",
+      "answer": "PETG forms an extremely strong molecular bond with PEI surfaces when printing. Applying glue stick or release agent creates a necessary interface barrier to prevent peeling off the coating during part removal."
+    },
+    {
+      "question": "Can I print Overture PETG faster than 167 mm/s on this machine?",
+      "answer": "While the Qidi Q1 Pro kinematics can move much faster, the melt capacity for standard Overture PETG safely limits volumetric flow to 14 mm³/s, which mathematically caps standard 0.2mm layer prints to 167 mm/s to avoid under-extrusion."
+    },
+    {
+      "question": "Does printing PETG wear down the stock Qidi Q1 Pro hardened steel nozzle?",
+      "answer": "No, standard Overture PETG is non-abrasive and will not wear down the hardened steel nozzle. Hardened steel conducts heat slightly slower than brass, which is accounted for by the recommended 240°C target temperature."
+    }
+  ]
+}

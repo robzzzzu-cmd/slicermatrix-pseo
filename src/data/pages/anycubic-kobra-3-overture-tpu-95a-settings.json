@@ -1,0 +1,88 @@
+{
+  "slug": "anycubic-kobra-3-overture-tpu-95a-settings",
+  "status": "completed",
+  "printer": {
+    "name": "Anycubic Kobra 3",
+    "slug": "anycubic-kobra-3",
+    "vendor": "Anycubic",
+    "maxNozzleTempC": 300,
+    "maxBedTempC": 110,
+    "enclosed": false,
+    "extruderType": "Direct Drive",
+    "defaultNozzleMaterial": "Brass",
+    "maxVolumetricFlowBaseline": 24
+  },
+  "filament": {
+    "name": "Overture TPU 95A",
+    "slug": "overture-tpu-95a",
+    "brand": "Overture",
+    "materialType": "TPU",
+    "minNozzleTempC": 215,
+    "maxNozzleTempC": 235,
+    "minBedTempC": 40,
+    "maxBedTempC": 60,
+    "volumetricFlowLimitMm3s": 4.5,
+    "isAbrasive": false,
+    "isHygroscopic": true,
+    "requiresEnclosure": false
+  },
+  "deterministicMath": {
+    "recommendedNozzleTempC": 225,
+    "recommendedBedTempC": 50,
+    "effectiveVolumetricFlowMm3s": 4.5,
+    "calculatedMaxPrintSpeedMmS": 54,
+    "requiresHardenedNozzleUpgrade": false,
+    "requiresFilamentDryer": true,
+    "enclosureWarning": false
+  },
+  "generatedAt": "2026-12-24T13:51:44.558Z",
+  "compatibilityVerdict": "Optimal Match",
+  "heroSummary": "The Anycubic Kobra 3 handles Overture TPU 95A out of the box using its direct drive extruder and stock brass nozzle without requiring an enclosure. To maintain melt consistency and prevent bucking, printing is capped at a safe speed of 54 mm/s based on an effective max volumetric flow limit of 4.5 mm³/s.",
+  "retractionDistanceMm": 0.8,
+  "retractionSpeedMmS": 30,
+  "coolingFanMinPct": 40,
+  "coolingFanMaxPct": 80,
+  "firstLayerSpeedMmS": 25,
+  "bedSurfaceRecommendation": "Textured PEI Plate with PVP glue stick or hairspray as a release agent",
+  "slicerTweaks": [
+    "Set Max Volumetric Speed to 4.5 mm³/s in the OrcaSlicer Filament Settings to automatically cap print speeds at 54 mm/s for a 0.2mm layer height.",
+    "Enable 'Avoid Crossing Walls' to keep nozzle travel inside the perimeter boundaries and reduce surface stringing.",
+    "Deactivate Pressure Advance or set it to a thoroughly calibrated low baseline (typically 0.02 - 0.04s) to prevent extruder stuttering with elastic filament.",
+    "Set the First Layer Speed to 25 mm/s with zero fan cooling for the initial layer to ensure uniform bed tack."
+  ],
+  "troubleshootingMatrix": [
+    {
+      "issue": "Severe stringing and fine webbing between travel paths",
+      "rootCause": "Excess moisture absorption in hygroscopic TPU and excessive hotend temperatures reducing melt viscosity.",
+      "exactFix": "Dehydrate the filament spool at 55°C for 6 hours in a filament dryer, and reduce nozzle temperature from 235°C to 220°C."
+    },
+    {
+      "issue": "Filament wrapping around the extruder gears or jamming before the heatbreak",
+      "rootCause": "Extruder backpressure caused by attempting to print beyond the 4.5 mm³/s volumetric throughput ceiling or excessive retraction distance.",
+      "exactFix": "Enforce a strict 4.5 mm³/s max volumetric speed limit in OrcaSlicer and keep retraction distance between 0.6mm and 0.8mm."
+    },
+    {
+      "issue": "Build plate surface damage or permanent bonding to the PEI sheet",
+      "rootCause": "TPU creates an excessively strong molecular bond directly with heated PEI surfaces during cooling.",
+      "exactFix": "Apply a uniform layer of washable glue stick to act as an essential sacrificial release agent before initiating the print."
+    }
+  ],
+  "faq": [
+    {
+      "question": "Can I feed Overture TPU 95A through the Anycubic Color Engine Pro (ACE Pro)?",
+      "answer": "No, flexible filaments like TPU 95A cannot be reliably pushed and pulled through multi-material Bowden paths such as the ACE Pro; mount the spool externally and feed it directly into the toolhead."
+    },
+    {
+      "question": "Do I need to upgrade to a hardened steel nozzle to print Overture TPU 95A on the Kobra 3?",
+      "answer": "No, standard Overture TPU 95A contains no abrasive additives such as carbon fiber or glass fiber, making the stock brass nozzle entirely suitable."
+    },
+    {
+      "question": "Why is the print speed capped at 54 mm/s when the Kobra 3 can achieve much higher speeds?",
+      "answer": "Flexible filaments stretch and buckle under high pressure; capping flow at 4.5 mm³/s (54 mm/s at standard 0.4mm nozzle/0.2mm layer dimensions) ensures the direct drive gears do not grind or slip."
+    },
+    {
+      "question": "Does Overture TPU 95A require an enclosed chamber on the Kobra 3?",
+      "answer": "No, TPU 95A exhibits very low thermal shrinkage and does not require an enclosure, making the open-frame Anycubic Kobra 3 ideal for this material."
+    }
+  ]
+}
