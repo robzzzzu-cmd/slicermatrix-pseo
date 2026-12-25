@@ -1,0 +1,88 @@
+{
+  "slug": "anycubic-kobra-3-bambu-petg-cf-settings",
+  "status": "completed",
+  "printer": {
+    "name": "Anycubic Kobra 3",
+    "slug": "anycubic-kobra-3",
+    "vendor": "Anycubic",
+    "maxNozzleTempC": 300,
+    "maxBedTempC": 110,
+    "enclosed": false,
+    "extruderType": "Direct Drive",
+    "defaultNozzleMaterial": "Brass",
+    "maxVolumetricFlowBaseline": 24
+  },
+  "filament": {
+    "name": "Bambu PETG-CF",
+    "slug": "bambu-petg-cf",
+    "brand": "Bambu Lab",
+    "materialType": "PETG-CF",
+    "minNozzleTempC": 240,
+    "maxNozzleTempC": 270,
+    "minBedTempC": 65,
+    "maxBedTempC": 80,
+    "volumetricFlowLimitMm3s": 15,
+    "isAbrasive": true,
+    "isHygroscopic": true,
+    "requiresEnclosure": false
+  },
+  "deterministicMath": {
+    "recommendedNozzleTempC": 255,
+    "recommendedBedTempC": 73,
+    "effectiveVolumetricFlowMm3s": 15,
+    "calculatedMaxPrintSpeedMmS": 179,
+    "requiresHardenedNozzleUpgrade": true,
+    "requiresFilamentDryer": true,
+    "enclosureWarning": false
+  },
+  "generatedAt": "2026-12-25T15:01:46.616Z",
+  "compatibilityVerdict": "Requires Upgrade",
+  "heroSummary": "The Anycubic Kobra 3 can achieve up to 179 mm/s at a 15 mm³/s volumetric flow limit with Bambu PETG-CF, delivering rigid, high-detail structural parts. However, a hardened steel nozzle upgrade is mandatory prior to printing, as carbon fibers will quickly erode the stock brass nozzle.",
+  "retractionDistanceMm": 0.8,
+  "retractionSpeedMmS": 40,
+  "coolingFanMinPct": 20,
+  "coolingFanMaxPct": 50,
+  "firstLayerSpeedMmS": 35,
+  "bedSurfaceRecommendation": "Textured PEI Plate + Glue Stick (as a release agent)",
+  "slicerTweaks": [
+    "Cap Maximum Volumetric Speed at 15 mm³/s in the filament profile to prevent extrusion grinding during high-speed moves.",
+    "Enable Wipe While Retracting (set to 2 mm) and Retract on Layer Change to suppress PETG oozing and stringing.",
+    "Increase Flow Ratio to 0.98 and set seam gap to 10% to eliminate micro-voids at the layer seam caused by fiber stiffness.",
+    "Set outer wall speed to 100 mm/s and inner walls/infill to 160-175 mm/s to ensure structural bonding without exceeding thermal melt capacity."
+  ],
+  "troubleshootingMatrix": [
+    {
+      "issue": "Severe nozzle wear and inconsistent line width over time",
+      "rootCause": "Abrasive chopped carbon fibers rapidly enlarge and deform the factory brass nozzle orifice.",
+      "exactFix": "Install a hardened steel or bi-metal Kobra 3 compatible nozzle before running carbon-filled filaments."
+    },
+    {
+      "issue": "Brittle inter-layer adhesion or delamination under stress",
+      "rootCause": "Excessive part cooling or printing below the optimal melt temperature preventing polymer chain diffusion.",
+      "exactFix": "Raise hotend temperature to 255°C-260°C and limit maximum cooling fan speed to 40% (20% for continuous layers)."
+    },
+    {
+      "issue": "Excessive stringing and rough surface blob accumulation",
+      "rootCause": "Moisture absorption by the hygroscopic PETG base polymer causing steam micro-explosions at the melt zone.",
+      "exactFix": "Dry the filament spool in a dedicated dryer at 65°C for 6 to 8 hours before printing, and enable Z-hop at 0.2mm (spiral mode)."
+    }
+  ],
+  "faq": [
+    {
+      "question": "Can I print Bambu PETG-CF using the stock Anycubic Kobra 3 brass nozzle?",
+      "answer": "No. The chopped carbon fibers will erode the standard brass nozzle within a few hundred grams of printing, ruining print tolerances and bore geometry. Upgrade to a hardened steel nozzle first."
+    },
+    {
+      "question": "Does printing Bambu PETG-CF on the Kobra 3 require an enclosed chamber?",
+      "answer": "No. PETG-CF displays minimal thermal shrinkage compared to ABS or PA-CF, allowing it to print reliably on the open-frame Kobra 3 provided drafty room conditions are minimized."
+    },
+    {
+      "question": "Why is glue stick recommended on the textured PEI sheet for PETG-CF?",
+      "answer": "Standard PETG adheres aggressively to PEI coatings and can rip the coating off during part removal; glue stick acts as a necessary sacrificial release interface."
+    },
+    {
+      "question": "How do I prevent clogs when using a 0.4mm nozzle with PETG-CF?",
+      "answer": "Ensure the hotend maintains at least 250°C during extrusion, avoid idle cooking in the hot block, and keep volumetric flow within the 15 mm³/s threshold."
+    }
+  ]
+}

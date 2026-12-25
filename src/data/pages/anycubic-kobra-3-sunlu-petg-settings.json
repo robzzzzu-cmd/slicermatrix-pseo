@@ -1,0 +1,88 @@
+{
+  "slug": "anycubic-kobra-3-sunlu-petg-settings",
+  "status": "completed",
+  "printer": {
+    "name": "Anycubic Kobra 3",
+    "slug": "anycubic-kobra-3",
+    "vendor": "Anycubic",
+    "maxNozzleTempC": 300,
+    "maxBedTempC": 110,
+    "enclosed": false,
+    "extruderType": "Direct Drive",
+    "defaultNozzleMaterial": "Brass",
+    "maxVolumetricFlowBaseline": 24
+  },
+  "filament": {
+    "name": "Sunlu PETG",
+    "slug": "sunlu-petg",
+    "brand": "Sunlu",
+    "materialType": "PETG",
+    "minNozzleTempC": 230,
+    "maxNozzleTempC": 250,
+    "minBedTempC": 70,
+    "maxBedTempC": 85,
+    "volumetricFlowLimitMm3s": 15,
+    "isAbrasive": false,
+    "isHygroscopic": true,
+    "requiresEnclosure": false
+  },
+  "deterministicMath": {
+    "recommendedNozzleTempC": 240,
+    "recommendedBedTempC": 78,
+    "effectiveVolumetricFlowMm3s": 15,
+    "calculatedMaxPrintSpeedMmS": 179,
+    "requiresHardenedNozzleUpgrade": false,
+    "requiresFilamentDryer": true,
+    "enclosureWarning": false
+  },
+  "generatedAt": "2026-12-25T14:20:11.884Z",
+  "compatibilityVerdict": "Optimal Match",
+  "heroSummary": "The Anycubic Kobra 3 handles Sunlu PETG exceptionally well right out of the box using its stock direct drive extruder and brass nozzle. By respecting a volumetric flow limit of 15 mm³/s, the machine safely reaches print speeds up to 179 mm/s without requiring an enclosure or nozzle upgrade.",
+  "retractionDistanceMm": 0.8,
+  "retractionSpeedMmS": 40,
+  "coolingFanMinPct": 20,
+  "coolingFanMaxPct": 50,
+  "firstLayerSpeedMmS": 35,
+  "bedSurfaceRecommendation": "Textured PEI Plate with PVP Glue Stick (used as a release agent to prevent PEI tearing)",
+  "slicerTweaks": [
+    "Set Max Volumetric Speed to 15 mm³/s in the filament profile to cap print speeds safely at 179 mm/s and avoid underextrusion.",
+    "Enable 'Avoid Crossing Walls' (travel settings) to prevent stringing and nozzle wiping across outer visible perimeters.",
+    "Configure Z-hop when retracting to 0.2 mm with a Spiral Z-hop type to eliminate nozzle dragging over sticky PETG infill.",
+    "Set the First Layer Bed Temperature to 80°C and drop to 75°C for subsequent layers to minimize bottom-layer warping while ensuring release."
+  ],
+  "troubleshootingMatrix": [
+    {
+      "issue": "Severe stringing and fine hair-like wisps between features",
+      "rootCause": "Sunlu PETG is highly hygroscopic and absorbs moisture quickly, causing steam-induced oozing at 240°C.",
+      "exactFix": "Dry filament spool at 65°C for 6 hours in an active filament dryer, and increase retraction speed to 45 mm/s with 0.8 mm distance."
+    },
+    {
+      "issue": "Torn PEI coating or print welded permanently to the bed",
+      "rootCause": "PETG bonds chemically to raw PEI surfaces at 78°C, creating excessive adhesion exceeding the coating strength.",
+      "exactFix": "Apply a uniform layer of washable glue stick to serve as a sacrificial release barrier, and allow the bed to cool below 30°C before part removal."
+    },
+    {
+      "issue": "Rough surface finish and matte blobbing on high-speed outer perimeters",
+      "rootCause": "Extruder attempting to exceed the 15 mm³/s volumetric melt rate capability of the hotend during rapid acceleration.",
+      "exactFix": "Clamp Outer Wall Speed to 120 mm/s and reduce acceleration on outer perimeters to 3000 mm/s² in OrcaSlicer speed settings."
+    }
+  ],
+  "faq": [
+    {
+      "question": "Can I print Sunlu PETG on the Kobra 3 using its maximum advertised 500 mm/s speed?",
+      "answer": "No; standard Sunlu PETG has an effective volumetric limit around 15 mm³/s on the Kobra 3 stock hotend, which mechanically limits safe continuous extrusion to roughly 179 mm/s at 0.2mm layer height."
+    },
+    {
+      "question": "Do I need an enclosure to print Sunlu PETG on the Anycubic Kobra 3?",
+      "answer": "No, an enclosure is not necessary. PETG prints reliably in open-air environments as long as ambient drafts are minimized and bed temperatures remain around 75°C to 80°C."
+    },
+    {
+      "question": "Why is PETG sticking too much to the textured PEI sheet?",
+      "answer": "PETG forms aggressive molecular bonds with PEI when hot; always coat the bed with glue stick or hairspray to act as a release agent to prevent permanently damaging the PEI sheet."
+    },
+    {
+      "question": "What fan speed settings provide the best balance of layer adhesion and detail?",
+      "answer": "Set the part cooling fan to a minimum of 20% and a maximum of 50%, keeping the fan off for the first 3 layers to guarantee high inter-layer strength without inducing warping."
+    }
+  ]
+}

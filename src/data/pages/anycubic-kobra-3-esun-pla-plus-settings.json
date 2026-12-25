@@ -1,0 +1,88 @@
+{
+  "slug": "anycubic-kobra-3-esun-pla-plus-settings",
+  "status": "completed",
+  "printer": {
+    "name": "Anycubic Kobra 3",
+    "slug": "anycubic-kobra-3",
+    "vendor": "Anycubic",
+    "maxNozzleTempC": 300,
+    "maxBedTempC": 110,
+    "enclosed": false,
+    "extruderType": "Direct Drive",
+    "defaultNozzleMaterial": "Brass",
+    "maxVolumetricFlowBaseline": 24
+  },
+  "filament": {
+    "name": "eSUN PLA+",
+    "slug": "esun-pla-plus",
+    "brand": "eSUN",
+    "materialType": "PLA+",
+    "minNozzleTempC": 205,
+    "maxNozzleTempC": 225,
+    "minBedTempC": 55,
+    "maxBedTempC": 65,
+    "volumetricFlowLimitMm3s": 22,
+    "isAbrasive": false,
+    "isHygroscopic": false,
+    "requiresEnclosure": false
+  },
+  "deterministicMath": {
+    "recommendedNozzleTempC": 215,
+    "recommendedBedTempC": 60,
+    "effectiveVolumetricFlowMm3s": 22,
+    "calculatedMaxPrintSpeedMmS": 262,
+    "requiresHardenedNozzleUpgrade": false,
+    "requiresFilamentDryer": false,
+    "enclosureWarning": false
+  },
+  "generatedAt": "2026-12-25T14:17:42.610Z",
+  "compatibilityVerdict": "Optimal Match",
+  "heroSummary": "The Anycubic Kobra 3 is an optimal match out of the box for eSUN PLA+, reaching reliable print speeds up to 262 mm/s bounded by its 22 mm³/s max volumetric flow. It achieves top-tier surface quality and strength without requiring an enclosure or hardened nozzle upgrade.",
+  "retractionDistanceMm": 0.8,
+  "retractionSpeedMmS": 40,
+  "coolingFanMinPct": 100,
+  "coolingFanMaxPct": 100,
+  "firstLayerSpeedMmS": 35,
+  "bedSurfaceRecommendation": "Textured PEI Plate cleaned with isopropyl alcohol (no adhesive required)",
+  "slicerTweaks": [
+    "Set Max Volumetric Speed to 22 mm³/s in the OrcaSlicer filament profile to prevent underextrusion at high speeds.",
+    "Tune Pressure Advance to approximately 0.038 s in the filament settings to maintain crisp corners on high-acceleration runs.",
+    "Set outer wall speed to 150 mm/s and inner walls to 260 mm/s to balance surface finish with maximum throughput.",
+    "Keep Part Cooling Fan at 100% with fan threshold layer time set to 4 seconds to eliminate overhang curling."
+  ],
+  "troubleshootingMatrix": [
+    {
+      "issue": "Fine wispy stringing during rapid travel moves",
+      "rootCause": "Extruder temperature running slightly too hot for rapid non-print moves or insufficient travel acceleration.",
+      "exactFix": "Reduce nozzle temperature by 5°C (to 210°C), enable wipe on retract (1 mm), and increase travel speed to 350 mm/s."
+    },
+    {
+      "issue": "First layer peeling or corner lifting on large prints",
+      "rootCause": "Fingerprint oil contamination on the textured PEI surface or bed temperature set below the PLA+ glass transition point.",
+      "exactFix": "Wash the build plate with warm water and dish soap, and set initial layer bed temperature to 65°C dropping to 60°C for remaining layers."
+    },
+    {
+      "issue": "Matte finish and weak layer bonding at maximum speeds",
+      "rootCause": "Exceeding the melt capacity of the hotend, leading to an effective extrusion temperature drop.",
+      "exactFix": "Increase nozzle temperature to 220°C-225°C when pushing above 200 mm/s, or cap the max volumetric flow rate to 20 mm³/s."
+    }
+  ],
+  "faq": [
+    {
+      "question": "Can I print eSUN PLA+ at 600 mm/s on the Anycubic Kobra 3?",
+      "answer": "No. The hotend volumetric limit of 22 mm³/s caps your real-world speed at roughly 262 mm/s with a standard 0.4mm nozzle and 0.2mm layer height."
+    },
+    {
+      "question": "Do I need an enclosure to print eSUN PLA+ on this machine?",
+      "answer": "No, an enclosure is not required and is actually discouraged, as excessive ambient heat can cause heat creep and clogging with PLA+."
+    },
+    {
+      "question": "Does eSUN PLA+ require a hardened steel nozzle on the Kobra 3?",
+      "answer": "No, eSUN PLA+ is non-abrasive and performs exceptionally well with the stock brass nozzle without causing premature wear."
+    },
+    {
+      "question": "What is the best bed temperature for eSUN PLA+ on the Kobra 3 PEI sheet?",
+      "answer": "Set the bed temperature to 60°C (65°C for the first layer) for optimal adhesion and easy self-release once cooled below 35°C."
+    }
+  ]
+}

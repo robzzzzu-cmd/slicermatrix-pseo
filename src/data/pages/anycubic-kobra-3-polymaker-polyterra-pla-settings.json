@@ -1,0 +1,88 @@
+{
+  "slug": "anycubic-kobra-3-polymaker-polyterra-pla-settings",
+  "status": "completed",
+  "printer": {
+    "name": "Anycubic Kobra 3",
+    "slug": "anycubic-kobra-3",
+    "vendor": "Anycubic",
+    "maxNozzleTempC": 300,
+    "maxBedTempC": 110,
+    "enclosed": false,
+    "extruderType": "Direct Drive",
+    "defaultNozzleMaterial": "Brass",
+    "maxVolumetricFlowBaseline": 24
+  },
+  "filament": {
+    "name": "Polymaker PolyTerra PLA",
+    "slug": "polymaker-polyterra-pla",
+    "brand": "Polymaker",
+    "materialType": "PLA",
+    "minNozzleTempC": 195,
+    "maxNozzleTempC": 225,
+    "minBedTempC": 50,
+    "maxBedTempC": 60,
+    "volumetricFlowLimitMm3s": 21,
+    "isAbrasive": false,
+    "isHygroscopic": false,
+    "requiresEnclosure": false
+  },
+  "deterministicMath": {
+    "recommendedNozzleTempC": 210,
+    "recommendedBedTempC": 55,
+    "effectiveVolumetricFlowMm3s": 21,
+    "calculatedMaxPrintSpeedMmS": 250,
+    "requiresHardenedNozzleUpgrade": false,
+    "requiresFilamentDryer": false,
+    "enclosureWarning": false
+  },
+  "generatedAt": "2026-12-25T14:11:07.493Z",
+  "compatibilityVerdict": "Optimal Match",
+  "heroSummary": "The Anycubic Kobra 3 is an optimal match for Polymaker PolyTerra PLA, reaching speeds up to 250 mm/s within its 21 mm³/s maximum volumetric flow rate. This open-frame setup requires no enclosure or hardened nozzle upgrades, running reliably out of the box with the stock brass nozzle.",
+  "retractionDistanceMm": 0.8,
+  "retractionSpeedMmS": 40,
+  "coolingFanMinPct": 100,
+  "coolingFanMaxPct": 100,
+  "firstLayerSpeedMmS": 35,
+  "bedSurfaceRecommendation": "Textured PEI Plate cleaned with isopropyl alcohol (no adhesive required)",
+  "slicerTweaks": [
+    "Cap Max Volumetric Speed at 21 mm³/s in the Filament Profile to prevent high-speed under-extrusion.",
+    "Calibrate Pressure Advance to approximately 0.030 to prevent corner bulging at 250 mm/s print speeds.",
+    "Set Part Cooling Fan to 100% starting on layer 4 to solidify the matte composite rapidly.",
+    "Enable Wipe While Retracting with a 1 mm wipe distance to eliminate tiny travel stringing."
+  ],
+  "troubleshootingMatrix": [
+    {
+      "issue": "Fine stringing and cobwebbing across travel paths",
+      "rootCause": "PolyTerra composite mineral additives lower melt-fracture resistance, leading to oozing at high nozzle temperatures.",
+      "exactFix": "Reduce print temperature to 205°C, increase retraction speed to 45 mm/s, and enable Avoid Crossing Walls in OrcaSlicer."
+    },
+    {
+      "issue": "First layer corner lifting on wide prints",
+      "rootCause": "Part cooling fan engaging too early or finger oils contaminating the textured PEI sheet.",
+      "exactFix": "Clean bed with hot water and dish soap, set initial bed temperature to 60°C, and keep the part cooling fan off for the first 3 layers."
+    },
+    {
+      "issue": "Sheen variation and striping across exterior perimeters",
+      "rootCause": "Drastic speed differentials between outer wall acceleration and infill, changing the cooling dynamics of the matte finish.",
+      "exactFix": "Standardize outer wall speed to 120-150 mm/s and maintain outer wall acceleration at or below 5000 mm/s²."
+    }
+  ],
+  "faq": [
+    {
+      "question": "Does PolyTerra PLA require a hardened steel nozzle on the Kobra 3?",
+      "answer": "No, PolyTerra utilizes organic mineral fillers rather than abrasive glass or carbon fibers, making it completely safe for the stock brass nozzle."
+    },
+    {
+      "question": "Should I use an enclosure when printing PolyTerra PLA on the Kobra 3?",
+      "answer": "No, printing PLA inside an enclosure can cause heat creep and extruder clogging in the Kobra 3 direct drive system; open air is recommended."
+    },
+    {
+      "question": "What is the ideal Pressure Advance setting for this pairing in OrcaSlicer?",
+      "answer": "The typical Pressure Advance range for PolyTerra on the Kobra 3 direct drive extruder is between 0.028 and 0.034."
+    },
+    {
+      "question": "How can I prevent brittle layer adhesion when printing at 250 mm/s?",
+      "answer": "Increase nozzle temperature toward the upper limit of 220°C to ensure complete polymer chain melting at the high 21 mm³/s volumetric flow rate."
+    }
+  ]
+}

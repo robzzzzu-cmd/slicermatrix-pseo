@@ -1,0 +1,88 @@
+{
+  "slug": "anycubic-kobra-3-polymaker-pa6-cf-settings",
+  "status": "completed",
+  "printer": {
+    "name": "Anycubic Kobra 3",
+    "slug": "anycubic-kobra-3",
+    "vendor": "Anycubic",
+    "maxNozzleTempC": 300,
+    "maxBedTempC": 110,
+    "enclosed": false,
+    "extruderType": "Direct Drive",
+    "defaultNozzleMaterial": "Brass",
+    "maxVolumetricFlowBaseline": 24
+  },
+  "filament": {
+    "name": "Polymaker PA6-CF",
+    "slug": "polymaker-pa6-cf",
+    "brand": "Polymaker",
+    "materialType": "PA6-CF",
+    "minNozzleTempC": 280,
+    "maxNozzleTempC": 300,
+    "minBedTempC": 40,
+    "maxBedTempC": 50,
+    "volumetricFlowLimitMm3s": 11,
+    "isAbrasive": true,
+    "isHygroscopic": true,
+    "requiresEnclosure": true
+  },
+  "deterministicMath": {
+    "recommendedNozzleTempC": 290,
+    "recommendedBedTempC": 45,
+    "effectiveVolumetricFlowMm3s": 11,
+    "calculatedMaxPrintSpeedMmS": 131,
+    "requiresHardenedNozzleUpgrade": true,
+    "requiresFilamentDryer": true,
+    "enclosureWarning": true
+  },
+  "generatedAt": "2026-12-25T14:29:18.537Z",
+  "compatibilityVerdict": "Requires Upgrade",
+  "heroSummary": "The Anycubic Kobra 3 can achieve reliable prints with Polymaker PA6-CF at speeds up to 131 mm/s governed by an 11 mm³/s volumetric flow limit. However, successful printing requires upgrading the stock brass nozzle to hardened steel and using a draft-shield enclosure to manage severe warping on this open-frame bed slinger.",
+  "retractionDistanceMm": 0.8,
+  "retractionSpeedMmS": 40,
+  "coolingFanMinPct": 0,
+  "coolingFanMaxPct": 15,
+  "firstLayerSpeedMmS": 25,
+  "bedSurfaceRecommendation": "Textured PEI Plate with PVP Glue Stick (or Magigoo PA) as a bonding/release agent",
+  "slicerTweaks": [
+    "Set Max Volumetric Speed to 11 mm³/s in OrcaSlicer filament settings to prevent under-extrusion at high print speeds.",
+    "Configure Part Cooling Fan Min/Max to 0-15% and disable fan for the first 5 layers to ensure strong inter-layer bonding.",
+    "Enable a 10 mm wide brim with 0 mm brim-object gap to combat corner lifting on the open-frame bed.",
+    "Set Retraction Distance to 0.8 mm at 40 mm/s with Wipe on Retract enabled (2 mm) to prevent stringing without introducing extruder jams."
+  ],
+  "troubleshootingMatrix": [
+    {
+      "issue": "Severe corner lifting and warping off the build plate",
+      "rootCause": "Thermal contraction due to the open-frame chassis and lack of ambient chamber heat.",
+      "exactFix": "Apply a dedicated nylon adhesive (PVP glue or Magigoo PA) to a clean textured PEI plate, enable an OrcaSlicer draft shield, and shield the printer from external ambient drafts."
+    },
+    {
+      "issue": "Nozzle aperture enlargement and extrusion inconsistency after a few hundred grams",
+      "rootCause": "The abrasive carbon fibers rapidly bore out the stock soft brass nozzle of the Kobra 3.",
+      "exactFix": "Replace the stock brass nozzle with an official Anycubic or compatible hardened steel / bi-metal nozzle before starting prints."
+    },
+    {
+      "issue": "Popping noises, extreme stringing, and weak porous layer adhesion",
+      "rootCause": "PA6-CF is aggressively hygroscopic and absorbs ambient moisture within hours of exposure.",
+      "exactFix": "Dry the spool in an active filament dryer at 80°C for at least 8-12 hours before printing, and feed directly from an active dry box during the print."
+    }
+  ],
+  "faq": [
+    {
+      "question": "Can I print Polymaker PA6-CF using the stock Anycubic Kobra 3 nozzle?",
+      "answer": "No. The stock nozzle is brass, which will erode severely within a few hours of printing abrasive carbon fiber, ruining dimensional accuracy and extrusion consistency. You must install a hardened steel nozzle."
+    },
+    {
+      "question": "Why is the recommended bed temperature only 45°C for Polymaker PA6-CF?",
+      "answer": "Polymaker formulated PA6-CF with special crystallization behavior requiring a lower bed temperature (40°C–50°C) alongside a specialized adhesive to prevent thermal stress release that causes severe warping at higher temperatures."
+    },
+    {
+      "question": "Do I need to enclose the Anycubic Kobra 3 for PA6-CF?",
+      "answer": "While small functional parts can be printed with an OrcaSlicer draft shield, larger structural parts strongly benefit from a passive tent enclosure to prevent ambient room air drafts from causing layer splitting and bed detachment."
+    },
+    {
+      "question": "Why is my print speed capped at 131 mm/s on a high-speed printer?",
+      "answer": "The high viscosity and filler content of PA6-CF restrict its maximum volumetric flow to roughly 11 mm³/s on standard hotends. At a 0.2 mm layer height and 0.42 mm line width, 131 mm/s is the maximum speed the hotend can reliably melt and extrude."
+    }
+  ]
+}

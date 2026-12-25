@@ -1,0 +1,88 @@
+{
+  "slug": "anycubic-kobra-3-polymaker-polylite-petg-settings",
+  "status": "completed",
+  "printer": {
+    "name": "Anycubic Kobra 3",
+    "slug": "anycubic-kobra-3",
+    "vendor": "Anycubic",
+    "maxNozzleTempC": 300,
+    "maxBedTempC": 110,
+    "enclosed": false,
+    "extruderType": "Direct Drive",
+    "defaultNozzleMaterial": "Brass",
+    "maxVolumetricFlowBaseline": 24
+  },
+  "filament": {
+    "name": "Polymaker PolyLite PETG",
+    "slug": "polymaker-polylite-petg",
+    "brand": "Polymaker",
+    "materialType": "PETG",
+    "minNozzleTempC": 230,
+    "maxNozzleTempC": 250,
+    "minBedTempC": 70,
+    "maxBedTempC": 80,
+    "volumetricFlowLimitMm3s": 14,
+    "isAbrasive": false,
+    "isHygroscopic": true,
+    "requiresEnclosure": false
+  },
+  "deterministicMath": {
+    "recommendedNozzleTempC": 240,
+    "recommendedBedTempC": 75,
+    "effectiveVolumetricFlowMm3s": 14,
+    "calculatedMaxPrintSpeedMmS": 167,
+    "requiresHardenedNozzleUpgrade": false,
+    "requiresFilamentDryer": true,
+    "enclosureWarning": false
+  },
+  "generatedAt": "2026-12-25T13:48:34.234Z",
+  "compatibilityVerdict": "Optimal Match",
+  "heroSummary": "The Anycubic Kobra 3 handles Polymaker PolyLite PETG exceptionally well out of the box with its direct-drive extruder and brass nozzle, requiring no enclosure. By capping your maximum volumetric flow to 14 mm³/s, the system reliably achieves a safe max print speed of 167 mm/s at standard 0.2mm layer heights.",
+  "retractionDistanceMm": 0.8,
+  "retractionSpeedMmS": 40,
+  "coolingFanMinPct": 20,
+  "coolingFanMaxPct": 50,
+  "firstLayerSpeedMmS": 30,
+  "bedSurfaceRecommendation": "Textured PEI Plate with a thin layer of PVA glue stick or Magigoo as a release agent",
+  "slicerTweaks": [
+    "Set Maximum Volumetric Speed to 14 mm³/s in the OrcaSlicer filament profile to prevent extrusion grinding above 167 mm/s.",
+    "Enable 'Wipe while retracting' with a 2mm wipe distance to mitigate PETG oozing and stringing over travel moves.",
+    "Configure Fan Speed to 0% for the first 3 layers, ramping up to 20% minimum and 50% maximum on subsequent layers for optimal layer bonding.",
+    "Set the Pressure Advance value to 0.042 s (calibrated for the Kobra 3 direct drive toolhead) to eliminate corner bulging."
+  ],
+  "troubleshootingMatrix": [
+    {
+      "issue": "Excessive stringing and fine cobwebs between travel moves",
+      "rootCause": "PolyLite PETG is hygroscopic and tends to ooze if moisture is absorbed or if travel moves lack z-hop/wiping.",
+      "exactFix": "Dry the filament at 65°C for 6 hours; in OrcaSlicer, enable 'Avoid crossing walls' and set retraction to 0.8mm at 40 mm/s with 2mm wipe."
+    },
+    {
+      "issue": "PEI sheet damage or part tear-out during removal",
+      "rootCause": "PETG bonds aggressively to smooth or unconditioned PEI surfaces, causing mechanical fusion during cooldown.",
+      "exactFix": "Always apply a thin layer of glue stick or specialized bed adhesive to act as a release interface, and let the bed cool to under 30°C before removing parts."
+    },
+    {
+      "issue": "Poor layer adhesion and brittle parts along the Z-axis",
+      "rootCause": "Excessive part cooling fan speeds exceeding 50% quenching the extruded plastic too quickly.",
+      "exactFix": "Lower the part cooling fan speed to 20-30% for general printing, and increase hotend temperature to 245°C."
+    }
+  ],
+  "faq": [
+    {
+      "question": "Can I print Polymaker PolyLite PETG on the Anycubic Kobra 3 without an enclosure?",
+      "answer": "Yes, PETG does not require a heated enclosure and prints reliably in open-air environments as long as there are no direct, cold drafts."
+    },
+    {
+      "question": "Why shouldn't I print PETG directly onto a clean PEI build plate?",
+      "answer": "PETG forms an extremely strong molecular bond with PEI that can permanently tear off the coating upon removal; a glue stick or liquid adhesive acts as a necessary sacrificial release agent."
+    },
+    {
+      "question": "Why is the print speed capped at 167 mm/s despite the Kobra 3 claiming higher speeds?",
+      "answer": "PolyLite PETG has a melt flow limit of approximately 14 mm³/s in standard hotends; printing faster than 167 mm/s at 0.2mm layer height and 0.42mm line width causes severe under-extrusion."
+    },
+    {
+      "question": "Does PolyLite PETG require a hardened steel nozzle on the Kobra 3?",
+      "answer": "No, standard PolyLite PETG is non-abrasive, so the stock brass nozzle on the Kobra 3 will experience no premature wear."
+    }
+  ]
+}

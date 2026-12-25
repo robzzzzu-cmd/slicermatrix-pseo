@@ -1,0 +1,88 @@
+{
+  "slug": "qidi-q1-pro-proto-pasta-high-temp-carbon-fiber-pla-settings",
+  "status": "completed",
+  "printer": {
+    "name": "Qidi Q1 Pro",
+    "slug": "qidi-q1-pro",
+    "vendor": "Qidi Tech",
+    "maxNozzleTempC": 350,
+    "maxBedTempC": 120,
+    "enclosed": true,
+    "extruderType": "Direct Drive",
+    "defaultNozzleMaterial": "Hardened Steel",
+    "maxVolumetricFlowBaseline": 28
+  },
+  "filament": {
+    "name": "Proto-pasta High Temp Carbon Fiber PLA",
+    "slug": "proto-pasta-high-temp-carbon-fiber-pla",
+    "brand": "Proto-pasta",
+    "materialType": "PLA-CF",
+    "minNozzleTempC": 210,
+    "maxNozzleTempC": 230,
+    "minBedTempC": 55,
+    "maxBedTempC": 65,
+    "volumetricFlowLimitMm3s": 13,
+    "isAbrasive": true,
+    "isHygroscopic": true,
+    "requiresEnclosure": false
+  },
+  "deterministicMath": {
+    "recommendedNozzleTempC": 220,
+    "recommendedBedTempC": 60,
+    "effectiveVolumetricFlowMm3s": 13,
+    "calculatedMaxPrintSpeedMmS": 155,
+    "requiresHardenedNozzleUpgrade": false,
+    "requiresFilamentDryer": true,
+    "enclosureWarning": false
+  },
+  "generatedAt": "2026-12-25T13:38:49.038Z",
+  "compatibilityVerdict": "Optimal Match",
+  "heroSummary": "The Qidi Q1 Pro handles Proto-pasta High Temp Carbon Fiber PLA seamlessly out of the box thanks to its standard factory hardened steel nozzle and direct-drive toolhead. Tuned for a maximum volumetric flow of 13 mm³/s, the machine safely achieves print speeds up to 155 mm/s at standard layer heights without risking extruder stalls or under-extrusion.",
+  "retractionDistanceMm": 0.6,
+  "retractionSpeedMmS": 35,
+  "coolingFanMinPct": 40,
+  "coolingFanMaxPct": 80,
+  "firstLayerSpeedMmS": 30,
+  "bedSurfaceRecommendation": "Textured PEI Plate with thin layer of PVP glue stick or clean PEI washed with dish soap",
+  "slicerTweaks": [
+    "Cap Max Volumetric Speed at exactly 13 mm³/s in the filament profile to cap continuous line speed to roughly 155 mm/s and avoid grinding.",
+    "Keep Active Chamber Heating turned OFF and crack open the top lid or front door during printing to prevent PLA heat creep and extruder clogging.",
+    "Set Retraction Distance to 0.6 mm and Retraction Speed to 35 mm/s to minimize carbon fiber whisker stringing without causing heat-break air ingestion.",
+    "Adjust Line Width for outer walls to 0.45 mm and enable 100% fan speed for overhangs exceeding 50 degrees to retain sharp edge definition."
+  ],
+  "troubleshootingMatrix": [
+    {
+      "issue": "Extruder clicking and heat creep jamming during longer prints",
+      "rootCause": "Enclosed chamber heat accumulation softening the low glass-transition temperature PLA base inside the dual-gear drive.",
+      "exactFix": "Keep the active chamber heater off, vent the top cover, and ensure the auxiliary and cold-end cooling fans run uninhibited."
+    },
+    {
+      "issue": "Fuzzy stringing or fine carbon fiber whiskers across non-print travels",
+      "rootCause": "Residual moisture absorbed by the PLA polymer matrix lowering viscosity, or insufficient wipe distance during travel moves.",
+      "exactFix": "Dry the filament spool at 55°C for 6 hours in a dedicated filament dryer and enable 'Wipe while Retracting' (2.0 mm) in OrcaSlicer."
+    },
+    {
+      "issue": "Poor layer adhesion and brittle structural parts",
+      "rootCause": "Part cooling fan running excessively high (100% continuous) or printing below the optimal crystallization thermal window.",
+      "exactFix": "Raise hotend temperature to 225°C-230°C and constrain normal part cooling between 40% and 60% for non-bridging perimeters."
+    }
+  ],
+  "faq": [
+    {
+      "question": "Does Proto-pasta High Temp Carbon Fiber PLA require a hardened nozzle upgrade on the Qidi Q1 Pro?",
+      "answer": "No. The Qidi Q1 Pro comes standard with a factory-installed bimetallic hardened steel nozzle, allowing you to run abrasive carbon-fiber-filled filaments immediately."
+    },
+    {
+      "question": "Should I use the Qidi Q1 Pro's active chamber heating feature for Proto-pasta HTPLA-CF?",
+      "answer": "No, turn active chamber heating off. HTPLA-CF is a PLA-based polymer, so keeping the chamber heated above 35°C will cause throat softening, heat creep, and catastrophic extruder jams."
+    },
+    {
+      "question": "Why is the print speed capped at 155 mm/s on a high-speed machine like the Q1 Pro?",
+      "answer": "Proto-pasta HTPLA-CF contains milled carbon fibers that limit melt flow rate; locking the volumetric speed to 13 mm³/s ensures uniform extrusion and layer bonding, equating to ~155 mm/s at 0.2 mm layer height."
+    },
+    {
+      "question": "How do I anneal Proto-pasta HTPLA-CF using the Qidi Q1 Pro?",
+      "answer": "You can use the heated chamber or bed after printing: place the finished part inside, heat the bed or chamber to 110°C for 30–60 minutes to trigger full crystallization, and let it cool slowly to maximize thermal resistance up to 140°C."
+    }
+  ]
+}

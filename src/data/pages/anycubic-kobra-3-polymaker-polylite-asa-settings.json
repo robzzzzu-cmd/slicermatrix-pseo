@@ -1,0 +1,88 @@
+{
+  "slug": "anycubic-kobra-3-polymaker-polylite-asa-settings",
+  "status": "completed",
+  "printer": {
+    "name": "Anycubic Kobra 3",
+    "slug": "anycubic-kobra-3",
+    "vendor": "Anycubic",
+    "maxNozzleTempC": 300,
+    "maxBedTempC": 110,
+    "enclosed": false,
+    "extruderType": "Direct Drive",
+    "defaultNozzleMaterial": "Brass",
+    "maxVolumetricFlowBaseline": 24
+  },
+  "filament": {
+    "name": "Polymaker PolyLite ASA",
+    "slug": "polymaker-polylite-asa",
+    "brand": "Polymaker",
+    "materialType": "ASA",
+    "minNozzleTempC": 240,
+    "maxNozzleTempC": 260,
+    "minBedTempC": 90,
+    "maxBedTempC": 105,
+    "volumetricFlowLimitMm3s": 17,
+    "isAbrasive": false,
+    "isHygroscopic": true,
+    "requiresEnclosure": true
+  },
+  "deterministicMath": {
+    "recommendedNozzleTempC": 250,
+    "recommendedBedTempC": 98,
+    "effectiveVolumetricFlowMm3s": 17,
+    "calculatedMaxPrintSpeedMmS": 202,
+    "requiresHardenedNozzleUpgrade": false,
+    "requiresFilamentDryer": true,
+    "enclosureWarning": true
+  },
+  "generatedAt": "2026-12-25T14:46:11.994Z",
+  "compatibilityVerdict": "Advanced Setup",
+  "heroSummary": "The Anycubic Kobra 3 possesses the thermal capabilities to print Polymaker PolyLite ASA at up to 202 mm/s based on its 17 mm³/s flow limit. However, successful printing requires an external enclosure or draft shield due to the printer's open-frame architecture and ASA's high susceptibility to warping.",
+  "retractionDistanceMm": 0.8,
+  "retractionSpeedMmS": 40,
+  "coolingFanMinPct": 0,
+  "coolingFanMaxPct": 20,
+  "firstLayerSpeedMmS": 30,
+  "bedSurfaceRecommendation": "Textured PEI Plate + PVP Glue Stick or Magigoo release agent",
+  "slicerTweaks": [
+    "Cap Maximum Volumetric Speed at 17 mm³/s in the filament profile to prevent under-extrusion at high print velocities.",
+    "Enable a 10 mm outer brim and enable Draft Shield mode to insulate parts against ambient air currents on this open-bed printer.",
+    "Set the Part Cooling Fan to 0% for the first 4 layers and limit maximum fan speed to 20% only for overhangs and layer times under 15 seconds.",
+    "Increase First Layer Flow to 105% and line width to 0.5 mm to ensure optimal bed squish and counteract thermal shrinkage."
+  ],
+  "troubleshootingMatrix": [
+    {
+      "issue": "Severe bed warping and corner lifting",
+      "rootCause": "Open-frame draft exposure causing rapid anisotropic thermal contraction of ASA at the build plate edges.",
+      "exactFix": "Apply PVP glue stick to the textured PEI sheet, raise bed temperature to 100°C, and place an external thermal tent/enclosure over the Kobra 3."
+    },
+    {
+      "issue": "Inter-layer delamination and split perimeters",
+      "rootCause": "Excessive part cooling or low ambient chamber temperatures causing poor molecular bonding between consecutive layers.",
+      "exactFix": "Reduce cooling fan speed to 0-10% in OrcaSlicer and increase nozzle temperature from 240°C to 255°C."
+    },
+    {
+      "issue": "Extruder stringing, popping, and surface roughness",
+      "rootCause": "Polymaker PolyLite ASA has absorbed ambient moisture, generating steam pockets in the melt zone.",
+      "exactFix": "Dry the filament spool in a dedicated filament dryer at 70°C for 6 to 8 hours before printing."
+    }
+  ],
+  "faq": [
+    {
+      "question": "Can I print Polymaker PolyLite ASA on the Anycubic Kobra 3 without an enclosure?",
+      "answer": "Small parts under 40 mm with a wide brim may succeed using a draft shield, but an enclosure is strongly recommended for structural or larger prints to avoid severe warping and cracking."
+    },
+    {
+      "question": "Do I need to upgrade to a hardened steel nozzle for Polymaker PolyLite ASA?",
+      "answer": "No, standard PolyLite ASA is non-abrasive, so the stock brass nozzle on the Kobra 3 is completely safe to use."
+    },
+    {
+      "question": "What is the maximum printing speed I can achieve with this profile?",
+      "answer": "Using a standard 0.4 mm nozzle and 0.2 mm layer height, the safe maximum speed is 202 mm/s, constrained by the 17 mm³/s volumetric flow limit."
+    },
+    {
+      "question": "Are the fumes from printing ASA dangerous with an open printer?",
+      "answer": "Yes, ASA emits styrene fumes and volatile organic compounds (VOCs); you should operate the printer in a well-ventilated space, ideally inside an enclosure equipped with HEPA and activated carbon filtration."
+    }
+  ]
+}

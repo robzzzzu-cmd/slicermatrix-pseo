@@ -1,0 +1,88 @@
+{
+  "slug": "anycubic-kobra-3-sainsmart-glow-tpu-settings",
+  "status": "completed",
+  "printer": {
+    "name": "Anycubic Kobra 3",
+    "slug": "anycubic-kobra-3",
+    "vendor": "Anycubic",
+    "maxNozzleTempC": 300,
+    "maxBedTempC": 110,
+    "enclosed": false,
+    "extruderType": "Direct Drive",
+    "defaultNozzleMaterial": "Brass",
+    "maxVolumetricFlowBaseline": 24
+  },
+  "filament": {
+    "name": "Sainsmart Glow TPU",
+    "slug": "sainsmart-glow-tpu",
+    "brand": "SainSmart",
+    "materialType": "Glow TPU",
+    "minNozzleTempC": 215,
+    "maxNozzleTempC": 230,
+    "minBedTempC": 45,
+    "maxBedTempC": 60,
+    "volumetricFlowLimitMm3s": 4,
+    "isAbrasive": true,
+    "isHygroscopic": true,
+    "requiresEnclosure": false
+  },
+  "deterministicMath": {
+    "recommendedNozzleTempC": 223,
+    "recommendedBedTempC": 53,
+    "effectiveVolumetricFlowMm3s": 4,
+    "calculatedMaxPrintSpeedMmS": 48,
+    "requiresHardenedNozzleUpgrade": true,
+    "requiresFilamentDryer": true,
+    "enclosureWarning": false
+  },
+  "generatedAt": "2026-12-25T14:40:19.720Z",
+  "compatibilityVerdict": "Requires Upgrade",
+  "heroSummary": "The Anycubic Kobra 3 handles flexible filaments reliably via its direct drive extruder, reaching a safe printing speed of 48 mm/s constrained by a 4 mm³/s volumetric flow limit. However, Sainsmart Glow TPU contains highly abrasive phosphorescent additives that require upgrading the stock brass nozzle to hardened steel before printing.",
+  "retractionDistanceMm": 0.8,
+  "retractionSpeedMmS": 30,
+  "coolingFanMinPct": 40,
+  "coolingFanMaxPct": 80,
+  "firstLayerSpeedMmS": 25,
+  "bedSurfaceRecommendation": "Textured PEI Plate with PVP Glue Stick (mandatory release agent)",
+  "slicerTweaks": [
+    "Cap Maximum Volumetric Speed to 4 mm³/s in the filament profile to prevent extruder motor skipping and filament buckling.",
+    "Disable 'Reduce infill retraction' and enable 'Avoid crossing walls' with a max detour length to minimize stringing and travel moves across perimeters.",
+    "Set Retraction Distance to 0.8 mm at 30 mm/s; ensure Z-hop is disabled or set to 'Spiral' to avoid thin wisps of TPU stringing.",
+    "Lower Pressure Advance to 0.04-0.06 s (or disable K-factor compensation) to avoid excessive backpressure surges inside the melt zone."
+  ],
+  "troubleshootingMatrix": [
+    {
+      "issue": "Filament wrapping or jamming around extruder drive gears",
+      "rootCause": "Excessive volumetric speed exceeding 4 mm³/s or high backpressure caused by printing too cold through a narrow nozzle path.",
+      "exactFix": "Strictly clamp OrcaSlicer volumetric speed to 4.0 mm³/s and loosen the extruder idler tension screw slightly to prevent pinching soft TPU."
+    },
+    {
+      "issue": "Severe stringing and heavy cobweb-like hairy artifacts",
+      "rootCause": "TPU moisture absorption causing steam expansion inside the hotend, paired with unoptimized travel paths.",
+      "exactFix": "Dry the spool at 55°C for at least 8 hours in an active filament dryer, set retraction speed to 30 mm/s, and enable 'Avoid Crossing Walls'."
+    },
+    {
+      "issue": "PEI sheet damage or permanent tearing of the coating",
+      "rootCause": "Excessive molecular adhesion between the molten polyurethane and hot PEI surface.",
+      "exactFix": "Apply a uniform layer of PVP glue stick or liquid release agent across the textured PEI plate before heating the bed to 53°C."
+    }
+  ],
+  "faq": [
+    {
+      "question": "Can I print Sainsmart Glow TPU using the Anycubic Kobra 3 stock brass nozzle?",
+      "answer": "No. Glow-in-the-dark TPU relies on strontium aluminate particles that quickly erode brass nozzles within a few hundred grams of printing, drastically widening the bore and ruining extrusion consistency. A hardened steel nozzle upgrade is required."
+    },
+    {
+      "question": "Can I feed this filament through the Anycubic Color Engine Pro (ACE Pro)?",
+      "answer": "No. TPU is extremely flexible and abrasive particles can damage motorized multi-material switchers. Mount the spool externally directly to the printhead via a short PTFE path."
+    },
+    {
+      "question": "Why is the print speed capped at 48 mm/s when the Kobra 3 is rated for high-speed printing?",
+      "answer": "Flexible materials buckle under high feed pressures. A volumetric flow limit of 4 mm³/s ensures continuous feeding without gear grinding, which limits linear speed to 48 mm/s at standard 0.2mm layer height and 0.42mm line width."
+    },
+    {
+      "question": "How should I dry and store Sainsmart Glow TPU?",
+      "answer": "Dry the filament in a dedicated filament dryer at 55°C for 6 to 8 hours prior to printing, and print directly from a sealed dry box to prevent mid-print foaming and bubbling."
+    }
+  ]
+}

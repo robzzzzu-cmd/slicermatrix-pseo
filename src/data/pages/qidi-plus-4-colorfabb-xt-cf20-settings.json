@@ -1,0 +1,88 @@
+{
+  "slug": "qidi-plus-4-colorfabb-xt-cf20-settings",
+  "status": "completed",
+  "printer": {
+    "name": "Qidi Plus 4",
+    "slug": "qidi-plus-4",
+    "vendor": "Qidi Tech",
+    "maxNozzleTempC": 370,
+    "maxBedTempC": 120,
+    "enclosed": true,
+    "extruderType": "Direct Drive",
+    "defaultNozzleMaterial": "Hardened Steel",
+    "maxVolumetricFlowBaseline": 30
+  },
+  "filament": {
+    "name": "ColorFabb XT-CF20",
+    "slug": "colorfabb-xt-cf20",
+    "brand": "ColorFabb",
+    "materialType": "PETG-CF",
+    "minNozzleTempC": 245,
+    "maxNozzleTempC": 265,
+    "minBedTempC": 70,
+    "maxBedTempC": 80,
+    "volumetricFlowLimitMm3s": 12,
+    "isAbrasive": true,
+    "isHygroscopic": true,
+    "requiresEnclosure": false
+  },
+  "deterministicMath": {
+    "recommendedNozzleTempC": 255,
+    "recommendedBedTempC": 75,
+    "effectiveVolumetricFlowMm3s": 12,
+    "calculatedMaxPrintSpeedMmS": 143,
+    "requiresHardenedNozzleUpgrade": false,
+    "requiresFilamentDryer": true,
+    "enclosureWarning": false
+  },
+  "generatedAt": "2026-12-25T13:28:08.855Z",
+  "compatibilityVerdict": "Optimal Match",
+  "heroSummary": "The Qidi Plus 4 handles ColorFabb XT-CF20 out of the box thanks to its stock hardened steel nozzle and high-temperature direct drive extruder. Print speeds cap at a reliable 143 mm/s based on the material's maximum volumetric flow limit of 12 mm³/s.",
+  "retractionDistanceMm": 0.8,
+  "retractionSpeedMmS": 35,
+  "coolingFanMinPct": 20,
+  "coolingFanMaxPct": 40,
+  "firstLayerSpeedMmS": 30,
+  "bedSurfaceRecommendation": "Textured PEI Plate with PVP glue stick or Magigoo as a release agent",
+  "slicerTweaks": [
+    "Cap Max Volumetric Speed at 12 mm³/s in the filament profile to prevent under-extrusion and extruder grinding at higher speeds.",
+    "Set Chamber Heater to 40°C or leave passive enclosure door closed with top lid cracked to maintain ambient stability without causing heat creep.",
+    "Increase Seam Gap to 15% and enable Wipe on Loop retracts to mitigate zits caused by carbon fiber agglomeration during layer transitions.",
+    "Configure Part Cooling Fan threshold to keep fan off for the first 3 layers, ramping between 20% and 40% only for layer times under 25 seconds."
+  ],
+  "troubleshootingMatrix": [
+    {
+      "issue": "Extruder clicking and severe under-extrusion at infill lines",
+      "rootCause": "Volumetric flow rate exceeding the melt capacity of ColorFabb XT-CF20 when infill speeds surpass 143 mm/s.",
+      "exactFix": "Enforce a strict 12 mm³/s Max Volumetric Speed limit in OrcaSlicer and drop infill print speed to match the outer wall speed."
+    },
+    {
+      "issue": "Bed adhesion failure or PEI surface tearing during part removal",
+      "rootCause": "Amphora/PETG base chemically fusing directly to smooth or textured PEI coating without an intermediary interface.",
+      "exactFix": "Apply a uniform layer of PVP glue stick or dedicated release agent before heating the bed to 75°C, and allow full cooling to room temperature before part removal."
+    },
+    {
+      "issue": "Rough outer surface finish with fuzzy, brittle layer bonding",
+      "rootCause": "Excess moisture absorption in the hygroscopic copolyester base interacting with molten carbon fibers during extrusion.",
+      "exactFix": "Dry the filament spool in a dedicated active dryer at 70°C for at least 6 to 8 hours prior to printing, and print directly from a drybox."
+    }
+  ],
+  "faq": [
+    {
+      "question": "Does the Qidi Plus 4 require a nozzle swap to print ColorFabb XT-CF20 safely?",
+      "answer": "No, the Qidi Plus 4 comes factory-equipped with a hardened steel nozzle capable of handling the 20% carbon fiber abrasive content without rapid bore degradation."
+    },
+    {
+      "question": "Can I use the active chamber heating feature of the Plus 4 for this filament?",
+      "answer": "Keep active chamber heating low (around 35-40°C) or turned off; excessive chamber heat can exceed the glass transition temperature of the copolyester base (~75°C) and trigger cold-end heat creep in the direct drive toolhead."
+    },
+    {
+      "question": "Why is the print speed limited to 143 mm/s on a printer capable of 600 mm/s?",
+      "answer": "The mechanical motion system is capable of high accelerations, but ColorFabb XT-CF20 has a viscous melt pool with a reliable volumetric limit of 12 mm³/s; pushing past 143 mm/s at 0.2mm layer height results in extrusion starvation."
+    },
+    {
+      "question": "Is a 0.4mm nozzle safe against clogs with 20% carbon fiber content?",
+      "answer": "Yes, ColorFabb XT-CF20 uses micro-milled carbon fibers designed for 0.4mm nozzles, though maintaining a minimum layer height of 0.15mm and avoiding cold pulls is recommended."
+    }
+  ]
+}

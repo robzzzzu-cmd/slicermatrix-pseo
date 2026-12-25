@@ -1,0 +1,88 @@
+{
+  "slug": "anycubic-kobra-3-polymaker-polymax-petg-settings",
+  "status": "completed",
+  "printer": {
+    "name": "Anycubic Kobra 3",
+    "slug": "anycubic-kobra-3",
+    "vendor": "Anycubic",
+    "maxNozzleTempC": 300,
+    "maxBedTempC": 110,
+    "enclosed": false,
+    "extruderType": "Direct Drive",
+    "defaultNozzleMaterial": "Brass",
+    "maxVolumetricFlowBaseline": 24
+  },
+  "filament": {
+    "name": "Polymaker PolyMax PETG",
+    "slug": "polymaker-polymax-petg",
+    "brand": "Polymaker",
+    "materialType": "PETG",
+    "minNozzleTempC": 235,
+    "maxNozzleTempC": 250,
+    "minBedTempC": 70,
+    "maxBedTempC": 80,
+    "volumetricFlowLimitMm3s": 14,
+    "isAbrasive": false,
+    "isHygroscopic": true,
+    "requiresEnclosure": false
+  },
+  "deterministicMath": {
+    "recommendedNozzleTempC": 243,
+    "recommendedBedTempC": 75,
+    "effectiveVolumetricFlowMm3s": 14,
+    "calculatedMaxPrintSpeedMmS": 167,
+    "requiresHardenedNozzleUpgrade": false,
+    "requiresFilamentDryer": true,
+    "enclosureWarning": false
+  },
+  "generatedAt": "2026-12-25T14:51:45.093Z",
+  "compatibilityVerdict": "Optimal Match",
+  "heroSummary": "The Anycubic Kobra 3 handles Polymaker PolyMax PETG natively with its stock brass nozzle and direct drive extruder, reaching safe print speeds up to 167 mm/s capped by a 14 mm³/s volumetric flow limit. An enclosure is not required for this impact-modified PETG, but applying a release agent to the bed is essential to prevent surface damage.",
+  "retractionDistanceMm": 0.8,
+  "retractionSpeedMmS": 35,
+  "coolingFanMinPct": 20,
+  "coolingFanMaxPct": 50,
+  "firstLayerSpeedMmS": 30,
+  "bedSurfaceRecommendation": "Textured PEI Plate with PVP glue stick or liquid release agent",
+  "slicerTweaks": [
+    "Set Max Volumetric Speed to 14 mm³/s in the filament profile to prevent extrusion bottlenecking above 167 mm/s.",
+    "Enable Wipe While Retracting (2 mm distance) and set Retraction Length to 0.8 mm to mitigate PolyMax PETG surface oozing.",
+    "Set Initial Layer Height to 0.24 mm with zero bed squish (avoid negative Z-offset) to prevent over-adhesion and plate tearing.",
+    "Configure Part Cooling Fan threshold: keep at 0% for layers 1-3, ramping to 20% min and 50% max for standard perimeters."
+  ],
+  "troubleshootingMatrix": [
+    {
+      "issue": "Severe PETG Stringing and Branching",
+      "rootCause": "PolyMax PETG is hygroscopic and exhibits low melt viscosity at 243°C, exacerbating oozing during open-air travel.",
+      "exactFix": "Dry spool at 65°C for 6 hours; in OrcaSlicer, set Retraction to 0.8 mm at 35 mm/s and enable 'Avoid Crossing Walls'."
+    },
+    {
+      "issue": "Build Plate Tearing or Permanent Fusion",
+      "rootCause": "PETG creates an aggressive chemical bond with the PEI coating when printed without an interface boundary.",
+      "exactFix": "Apply a uniform layer of PVP glue stick as a sacrificial barrier and allow the plate to cool below 30°C before part removal."
+    },
+    {
+      "issue": "Poor Layer Adhesion or Brittleness",
+      "rootCause": "Excessive cooling fan speed (above 50%) cooling the extruded bead too rapidly on the open-frame Kobra 3.",
+      "exactFix": "Lower maximum fan speed to 40% (except for bridges at 60%) and increase printing temperature from 240°C to 245°C."
+    }
+  ],
+  "faq": [
+    {
+      "question": "Can I print Polymaker PolyMax PETG at the Anycubic Kobra 3 advertised 500 mm/s limit?",
+      "answer": "No, because the filament's safe volumetric flow limit of 14 mm³/s limits maximum real-world print speed to roughly 167 mm/s with a standard 0.4 mm nozzle."
+    },
+    {
+      "question": "Do I need an enclosure to print PolyMax PETG on the Kobra 3?",
+      "answer": "No, PolyMax PETG is formulated to resist warping and prints reliably on the open-frame Kobra 3 provided drafty room conditions are minimized."
+    },
+    {
+      "question": "Why is glue stick required on a textured PEI sheet for PETG?",
+      "answer": "Unlike PLA where glue improves adhesion, with PETG on PEI it acts as a release barrier to prevent the plastic from fusing and destroying the plate coating."
+    },
+    {
+      "question": "Do I need to dry Polymaker PolyMax PETG straight out of the box?",
+      "answer": "Yes, PETG absorbs atmospheric moisture quickly, and even factory-sealed spools often need 6 hours of drying at 65°C to avoid crackling and fine stringing."
+    }
+  ]
+}
