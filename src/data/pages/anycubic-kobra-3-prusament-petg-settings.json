@@ -1,0 +1,88 @@
+{
+  "slug": "anycubic-kobra-3-prusament-petg-settings",
+  "status": "completed",
+  "printer": {
+    "name": "Anycubic Kobra 3",
+    "slug": "anycubic-kobra-3",
+    "vendor": "Anycubic",
+    "maxNozzleTempC": 300,
+    "maxBedTempC": 110,
+    "enclosed": false,
+    "extruderType": "Direct Drive",
+    "defaultNozzleMaterial": "Brass",
+    "maxVolumetricFlowBaseline": 24
+  },
+  "filament": {
+    "name": "Prusament PETG",
+    "slug": "prusament-petg",
+    "brand": "Prusament",
+    "materialType": "PETG",
+    "minNozzleTempC": 240,
+    "maxNozzleTempC": 255,
+    "minBedTempC": 75,
+    "maxBedTempC": 90,
+    "volumetricFlowLimitMm3s": 15,
+    "isAbrasive": false,
+    "isHygroscopic": true,
+    "requiresEnclosure": false
+  },
+  "deterministicMath": {
+    "recommendedNozzleTempC": 248,
+    "recommendedBedTempC": 83,
+    "effectiveVolumetricFlowMm3s": 15,
+    "calculatedMaxPrintSpeedMmS": 179,
+    "requiresHardenedNozzleUpgrade": false,
+    "requiresFilamentDryer": true,
+    "enclosureWarning": false
+  },
+  "generatedAt": "2026-12-26T13:32:19.789Z",
+  "compatibilityVerdict": "Optimal Match",
+  "heroSummary": "The Anycubic Kobra 3 effortlessly handles Prusament PETG straight out of the box using its direct drive extruder and 300°C capable hotend without requiring an enclosure or hardened nozzle. Capped by a 15 mm³/s volumetric flow limit, it delivers clean, dependable prints at speeds up to 179 mm/s.",
+  "retractionDistanceMm": 0.8,
+  "retractionSpeedMmS": 40,
+  "coolingFanMinPct": 20,
+  "coolingFanMaxPct": 50,
+  "firstLayerSpeedMmS": 30,
+  "bedSurfaceRecommendation": "Textured PEI Plate with a thin layer of PVA glue stick or Windex as a release agent to prevent surface tear-out",
+  "slicerTweaks": [
+    "Set Max Volumetric Speed to 15 mm³/s in OrcaSlicer filament settings to automatically cap linear moves to a safe 179 mm/s at standard line widths.",
+    "Enable 'Wipe while retracting' with a 1.5 mm distance to mitigate oozing and thin whisker stringing common to Prusament PETG.",
+    "Adjust Z-hop type to 'Spiral' or 'Normal' at 0.2 mm to stop the nozzle from colliding with previously laid PETG infill.",
+    "Set the First Layer Height to 0.24 mm and disable the part cooling fan for the first 3 layers to guarantee robust bed bonding without warping."
+  ],
+  "troubleshootingMatrix": [
+    {
+      "issue": "Severe stringing, hairy branching, or nozzle buildup during travel",
+      "rootCause": "PETG is hygroscopic and prone to oozing at 248°C, exacerbated by excessive travel times without retraction wipe",
+      "exactFix": "Dry the spool at 65°C for 6 hours; set OrcaSlicer retraction to 0.8 mm at 40 mm/s, enable wiping (1.5 mm), and set travel speed to 300 mm/s."
+    },
+    {
+      "issue": "Torn PEI coating upon removing finished parts",
+      "rootCause": "PETG molecularly fuses to bare smooth or textured PEI surfaces when bed temperatures exceed 80°C",
+      "exactFix": "Apply a thin, uniform coat of washable glue stick to serve as a sacrificial release interface, and let the bed cool below 35°C before removing."
+    },
+    {
+      "issue": "Brittle layer adhesion or part cracking across the Z-axis",
+      "rootCause": "Over-cooling from part fan running above 50% or printing too fast for the hotend melt zone",
+      "exactFix": "Cap the maximum cooling fan speed at 50% (keep min at 20%) and verify nozzle temperature is maintained at 248°C with volumetric flow locked to 15 mm³/s."
+    }
+  ],
+  "faq": [
+    {
+      "question": "Does printing Prusament PETG on the Anycubic Kobra 3 require an enclosure?",
+      "answer": "No, PETG does not suffer from extreme thermal contraction like ABS or ASA, so it prints reliably in the open-frame environment of the Kobra 3."
+    },
+    {
+      "question": "Can I use the stock brass nozzle on the Kobra 3 for Prusament PETG?",
+      "answer": "Yes, standard Prusament PETG is non-abrasive, so the stock brass nozzle is fully compatible and provides excellent thermal conductivity."
+    },
+    {
+      "question": "Why shouldn't I push the Kobra 3 past 179 mm/s with Prusament PETG?",
+      "answer": "Printing faster than 179 mm/s at a 0.2 mm layer height exceeds the 15 mm³/s volumetric melt rate, causing severe underextrusion, extruder clicking, and poor layer strength."
+    },
+    {
+      "question": "Why is my first layer ripping off the bed during printing?",
+      "answer": "PETG requires slightly less squish than PLA. Ensure your Z-offset is not dragging the nozzle into the plastic, raise your bed temperature to 83°C, and slow initial layer speed to 30 mm/s."
+    }
+  ]
+}

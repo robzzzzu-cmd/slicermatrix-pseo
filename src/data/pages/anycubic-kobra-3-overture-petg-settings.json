@@ -1,0 +1,88 @@
+{
+  "slug": "anycubic-kobra-3-overture-petg-settings",
+  "status": "completed",
+  "printer": {
+    "name": "Anycubic Kobra 3",
+    "slug": "anycubic-kobra-3",
+    "vendor": "Anycubic",
+    "maxNozzleTempC": 300,
+    "maxBedTempC": 110,
+    "enclosed": false,
+    "extruderType": "Direct Drive",
+    "defaultNozzleMaterial": "Brass",
+    "maxVolumetricFlowBaseline": 24
+  },
+  "filament": {
+    "name": "Overture PETG",
+    "slug": "overture-petg",
+    "brand": "Overture",
+    "materialType": "PETG",
+    "minNozzleTempC": 230,
+    "maxNozzleTempC": 250,
+    "minBedTempC": 75,
+    "maxBedTempC": 85,
+    "volumetricFlowLimitMm3s": 14,
+    "isAbrasive": false,
+    "isHygroscopic": true,
+    "requiresEnclosure": false
+  },
+  "deterministicMath": {
+    "recommendedNozzleTempC": 240,
+    "recommendedBedTempC": 80,
+    "effectiveVolumetricFlowMm3s": 14,
+    "calculatedMaxPrintSpeedMmS": 167,
+    "requiresHardenedNozzleUpgrade": false,
+    "requiresFilamentDryer": true,
+    "enclosureWarning": false
+  },
+  "generatedAt": "2026-12-26T13:11:24.048Z",
+  "compatibilityVerdict": "Optimal Match",
+  "heroSummary": "The Anycubic Kobra 3 handles Overture PETG natively out of the box with its direct drive extruder and 300°C hotend, reaching reliable print speeds up to 167 mm/s capped by a 14 mm³/s volumetric flow limit. An enclosure or hardened nozzle is not required, making this an ideal high-speed filament setup on the stock textured PEI sheet.",
+  "retractionDistanceMm": 0.8,
+  "retractionSpeedMmS": 40,
+  "coolingFanMinPct": 20,
+  "coolingFanMaxPct": 50,
+  "firstLayerSpeedMmS": 30,
+  "bedSurfaceRecommendation": "Textured PEI Plate with PVP glue stick or hairspray as a release agent to prevent permanent surface bonding.",
+  "slicerTweaks": [
+    "Cap the Max Volumetric Speed to 14 mm³/s in OrcaSlicer Filament Settings to prevent under-extrusion at high print speeds.",
+    "Enable Wipe While Retracting with a distance of 1.0 mm to reduce fine PETG stringing across open perimeters.",
+    "Set the First Layer Z-offset slightly higher by adding a +0.02 mm Z-hop or elephant foot compensation to prevent over-squishing the first layer.",
+    "Set Part Cooling Fan speed to 0% for the first 3 layers, ramping up to a baseline of 30% for optimal layer adhesion."
+  ],
+  "troubleshootingMatrix": [
+    {
+      "issue": "Severe stringing and fine cobwebs between travel paths",
+      "rootCause": "PETG is hygroscopic and absorbed ambient moisture, or retraction wiping settings are insufficient.",
+      "exactFix": "Dry filament at 65°C for 6 hours; set retraction to 0.8 mm at 40 mm/s and enable 'Avoid Crossing Perimeters' in OrcaSlicer."
+    },
+    {
+      "issue": "Bed surface tear-out or permanent fusion to the PEI sheet",
+      "rootCause": "PETG chemically bonds aggressively to bare PEI when squished at high bed temperatures (80°C).",
+      "exactFix": "Apply a thin layer of PVA glue stick or specialized bed release spray to act as a sacrificial release interface."
+    },
+    {
+      "issue": "Weak interlayer bonding or matte, brittle outer walls",
+      "rootCause": "Excessive auxiliary cooling or exceeding the 14 mm³/s flow capability of the hotend.",
+      "exactFix": "Lower maximum fan speed to 40%, disable the auxiliary part cooling fan, and maintain nozzle temperature at 240°C."
+    }
+  ],
+  "faq": [
+    {
+      "question": "Can I use the full 600 mm/s rated speed of the Anycubic Kobra 3 with Overture PETG?",
+      "answer": "No. Due to the melt rate limitation of standard PETG, flow is restricted to 14 mm³/s, capping practical printing speeds at roughly 167 mm/s with standard 0.2mm layer heights."
+    },
+    {
+      "question": "Does Overture PETG require an enclosed chamber on the Kobra 3?",
+      "answer": "No, PETG does not suffer from extreme thermal shrinkage like ABS or ASA, so it prints reliably in open-air environments without draft exposure."
+    },
+    {
+      "question": "Do I need to swap out the stock brass nozzle for a hardened steel nozzle?",
+      "answer": "No, standard Overture PETG is non-abrasive and will not degrade the stock brass nozzle on the Kobra 3."
+    },
+    {
+      "question": "Why is my first layer tearing or picking up behind the nozzle during extrusion?",
+      "answer": "PETG requires laying down rather than being squished flat like PLA; increase initial layer height to 0.24 mm or reduce Z-offset by +0.02 mm."
+    }
+  ]
+}

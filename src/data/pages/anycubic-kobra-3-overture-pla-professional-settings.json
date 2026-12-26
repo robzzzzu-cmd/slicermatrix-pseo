@@ -1,0 +1,88 @@
+{
+  "slug": "anycubic-kobra-3-overture-pla-professional-settings",
+  "status": "completed",
+  "printer": {
+    "name": "Anycubic Kobra 3",
+    "slug": "anycubic-kobra-3",
+    "vendor": "Anycubic",
+    "maxNozzleTempC": 300,
+    "maxBedTempC": 110,
+    "enclosed": false,
+    "extruderType": "Direct Drive",
+    "defaultNozzleMaterial": "Brass",
+    "maxVolumetricFlowBaseline": 24
+  },
+  "filament": {
+    "name": "Overture PLA Professional",
+    "slug": "overture-pla-professional",
+    "brand": "Overture",
+    "materialType": "PLA+",
+    "minNozzleTempC": 200,
+    "maxNozzleTempC": 220,
+    "minBedTempC": 50,
+    "maxBedTempC": 65,
+    "volumetricFlowLimitMm3s": 21,
+    "isAbrasive": false,
+    "isHygroscopic": false,
+    "requiresEnclosure": false
+  },
+  "deterministicMath": {
+    "recommendedNozzleTempC": 210,
+    "recommendedBedTempC": 58,
+    "effectiveVolumetricFlowMm3s": 21,
+    "calculatedMaxPrintSpeedMmS": 250,
+    "requiresHardenedNozzleUpgrade": false,
+    "requiresFilamentDryer": false,
+    "enclosureWarning": false
+  },
+  "generatedAt": "2026-12-26T13:05:29.611Z",
+  "compatibilityVerdict": "Optimal Match",
+  "heroSummary": "The Anycubic Kobra 3 handles Overture PLA Professional seamlessly out of the box using its stock direct drive extruder and brass nozzle. You can reliably achieve print speeds up to 250 mm/s capped at a safe 21 mm³/s volumetric flow rate without requiring an enclosure or hardware upgrades.",
+  "retractionDistanceMm": 0.8,
+  "retractionSpeedMmS": 40,
+  "coolingFanMinPct": 80,
+  "coolingFanMaxPct": 100,
+  "firstLayerSpeedMmS": 35,
+  "bedSurfaceRecommendation": "Textured PEI Plate cleaned with 99% IPA (no adhesive required)",
+  "slicerTweaks": [
+    "Set Max Volumetric Speed to 21 mm³/s under Filament Settings > Advanced to ensure speed auto-throttles safely during high-speed moves.",
+    "Enable Pressure Advance in OrcaSlicer and set the starting K-value to 0.035 for crisp corners at 250 mm/s.",
+    "Configure First Layer Height to 0.24 mm and First Layer Line Width to 0.45 mm for optimal squish and adhesion on textured PEI.",
+    "Set Seam Position to 'Aligned' or 'Scarf Joint' (Scarf Seam: Contour and Hole) to prevent surface pimples during rapid acceleration."
+  ],
+  "troubleshootingMatrix": [
+    {
+      "issue": "Corner lifting and edge warping on large flat bases",
+      "rootCause": "Bed temperature set too cool or premature draft cooling on low layers causing thermal stress.",
+      "exactFix": "Increase the bed temperature to 60°C for the first 3 layers and disable part cooling fans for the first 3 layers in OrcaSlicer Cooling settings."
+    },
+    {
+      "issue": "Under-extrusion and matte banding during high-speed infill runs",
+      "rootCause": "Volumetric flow bottleneck causing hotend temp drop when exceeding 21 mm³/s at 210°C.",
+      "exactFix": "Raise nozzle temperature to 215°C-220°C for high-speed profiles and strictly enforce the 21 mm³/s volumetric flow limit."
+    },
+    {
+      "issue": "Stringing and branching across open-air travel moves",
+      "rootCause": "Retraction distance too low or high residual nozzle pressure during non-print travel.",
+      "exactFix": "Set retraction distance to 0.8 mm at 40 mm/s, enable 'Wipe while retracting' (2 mm), and set travel speed to 300 mm/s."
+    }
+  ],
+  "faq": [
+    {
+      "question": "Can the stock brass nozzle on the Anycubic Kobra 3 handle Overture PLA Professional?",
+      "answer": "Yes. Overture PLA Professional is a non-abrasive modified PLA, meaning it will not wear down the stock brass nozzle unlike carbon-fiber or glow-in-the-dark filaments."
+    },
+    {
+      "question": "Does Overture PLA Pro require drying before printing on the Kobra 3?",
+      "answer": "PLA Professional has low hygroscopicity and prints fine straight out of the vacuum bag, though drying at 45°C for 4 hours can eliminate residual moisture stringing if the spool has been exposed to high humidity."
+    },
+    {
+      "question": "Why shouldn't I enclose the Anycubic Kobra 3 when printing this filament?",
+      "answer": "PLA and PLA+ have a low glass transition temperature (~55°C-60°C). Enclosing the printer can cause heat creep in the direct drive cold zone, leading to premature filament softening and hotend clogs."
+    },
+    {
+      "question": "What is the recommended volumetric flow rate for Overture PLA Pro on the Kobra 3?",
+      "answer": "A maximum volumetric flow rate of 21 mm³/s is optimal, allowing real-world print speeds up to 250 mm/s with a standard 0.4 mm nozzle and 0.2 mm layer height while maintaining strong layer adhesion."
+    }
+  ]
+}

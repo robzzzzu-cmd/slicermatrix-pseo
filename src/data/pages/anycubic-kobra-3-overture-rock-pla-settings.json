@@ -1,0 +1,88 @@
+{
+  "slug": "anycubic-kobra-3-overture-rock-pla-settings",
+  "status": "completed",
+  "printer": {
+    "name": "Anycubic Kobra 3",
+    "slug": "anycubic-kobra-3",
+    "vendor": "Anycubic",
+    "maxNozzleTempC": 300,
+    "maxBedTempC": 110,
+    "enclosed": false,
+    "extruderType": "Direct Drive",
+    "defaultNozzleMaterial": "Brass",
+    "maxVolumetricFlowBaseline": 24
+  },
+  "filament": {
+    "name": "Overture Rock PLA",
+    "slug": "overture-rock-pla",
+    "brand": "Overture",
+    "materialType": "Matte PLA",
+    "minNozzleTempC": 195,
+    "maxNozzleTempC": 220,
+    "minBedTempC": 50,
+    "maxBedTempC": 60,
+    "volumetricFlowLimitMm3s": 16,
+    "isAbrasive": true,
+    "isHygroscopic": false,
+    "requiresEnclosure": false
+  },
+  "deterministicMath": {
+    "recommendedNozzleTempC": 208,
+    "recommendedBedTempC": 55,
+    "effectiveVolumetricFlowMm3s": 16,
+    "calculatedMaxPrintSpeedMmS": 190,
+    "requiresHardenedNozzleUpgrade": true,
+    "requiresFilamentDryer": false,
+    "enclosureWarning": false
+  },
+  "generatedAt": "2026-12-26T13:16:56.848Z",
+  "compatibilityVerdict": "Requires Upgrade",
+  "heroSummary": "The Anycubic Kobra 3 can achieve up to 190 mm/s based on the filament's 16 mm³/s maximum volumetric flow rate. However, because Overture Rock PLA contains abrasive stone composite particles, you must upgrade the stock brass nozzle to hardened steel before production use.",
+  "retractionDistanceMm": 0.8,
+  "retractionSpeedMmS": 40,
+  "coolingFanMinPct": 80,
+  "coolingFanMaxPct": 100,
+  "firstLayerSpeedMmS": 35,
+  "bedSurfaceRecommendation": "Textured PEI Plate washed with dish soap and warm water; no adhesive required.",
+  "slicerTweaks": [
+    "Cap the Maximum Volumetric Speed at 16 mm³/s under the Filament > Advanced tab to prevent under-extrusion at high speeds.",
+    "Set outer wall speed to 100 mm/s and inner walls to 190 mm/s to preserve the uniform matte stone surface finish.",
+    "Enable Wipe While Retracting with a 1 mm wipe distance to eliminate stringing caused by particulate additives.",
+    "Increase nozzle printing temperature from 208°C to 215°C if switching to a hardened steel nozzle to compensate for reduced thermal conductivity."
+  ],
+  "troubleshootingMatrix": [
+    {
+      "issue": "Gradual severe under-extrusion and loss of dimensional accuracy across long prints",
+      "rootCause": "Abrasive particulate in Rock PLA erodes the stock brass nozzle bore rapidly, widening the aperture and altering flow geometry.",
+      "exactFix": "Install a hardened steel nozzle on the Kobra 3 print head and re-calibrate extrusion multiplier and Z-offset."
+    },
+    {
+      "issue": "Brittle layer bonding and premature part snapping across layer lines",
+      "rootCause": "Extruding too cold at higher flow rates or excessive part cooling fan causing poor inter-layer coalescence.",
+      "exactFix": "Increase nozzle temperature by 5-10°C (up to 218°C) and reduce minimum part cooling fan to 70%."
+    },
+    {
+      "issue": "Stringing and rough whisker formations across open travel moves",
+      "rootCause": "Matte and composite mineral fillers alter melt-pool rheology, making nozzle oozing more prevalent during non-print travels.",
+      "exactFix": "Enable retraction Z-hop (0.2 mm spiral), increase travel speed to 300 mm/s, and set direct drive retraction distance to 0.8 mm."
+    }
+  ],
+  "faq": [
+    {
+      "question": "Can I print Overture Rock PLA with the stock Kobra 3 brass nozzle?",
+      "answer": "You can print a small test part, but the abrasive stone micro-fillers will quickly wear out the stock brass nozzle, leading to inconsistent line widths and poor print quality. A hardened steel nozzle upgrade is strongly recommended."
+    },
+    {
+      "question": "Why cap the maximum speed at 190 mm/s if the Kobra 3 can go much faster?",
+      "answer": "Overture Rock PLA is constrained by a maximum volumetric flow rate of 16 mm³/s. Printing faster than 190 mm/s at standard 0.2mm layer height and 0.42mm line width causes severe hotend bottlenecking and skipped extruder steps."
+    },
+    {
+      "question": "Does Overture Rock PLA require a heated enclosure on the Kobra 3?",
+      "answer": "No, it is a PLA-based material that prints reliably in open-air environments without chamber heating or enclosure."
+    },
+    {
+      "question": "Do I need to dry Overture Rock PLA before running a print?",
+      "answer": "Overture Rock PLA is not inherently hygroscopic like nylon or PETG, but particulate-filled PLAs can pick up surface moisture over time; if crackling occurs, dry at 45°C for 4 to 6 hours."
+    }
+  ]
+}

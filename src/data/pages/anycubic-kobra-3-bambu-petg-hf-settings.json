@@ -1,0 +1,88 @@
+{
+  "slug": "anycubic-kobra-3-bambu-petg-hf-settings",
+  "status": "completed",
+  "printer": {
+    "name": "Anycubic Kobra 3",
+    "slug": "anycubic-kobra-3",
+    "vendor": "Anycubic",
+    "maxNozzleTempC": 300,
+    "maxBedTempC": 110,
+    "enclosed": false,
+    "extruderType": "Direct Drive",
+    "defaultNozzleMaterial": "Brass",
+    "maxVolumetricFlowBaseline": 24
+  },
+  "filament": {
+    "name": "Bambu PETG HF",
+    "slug": "bambu-petg-hf",
+    "brand": "Bambu Lab",
+    "materialType": "PETG",
+    "minNozzleTempC": 230,
+    "maxNozzleTempC": 260,
+    "minBedTempC": 65,
+    "maxBedTempC": 75,
+    "volumetricFlowLimitMm3s": 21,
+    "isAbrasive": false,
+    "isHygroscopic": true,
+    "requiresEnclosure": false
+  },
+  "deterministicMath": {
+    "recommendedNozzleTempC": 245,
+    "recommendedBedTempC": 70,
+    "effectiveVolumetricFlowMm3s": 21,
+    "calculatedMaxPrintSpeedMmS": 250,
+    "requiresHardenedNozzleUpgrade": false,
+    "requiresFilamentDryer": true,
+    "enclosureWarning": false
+  },
+  "generatedAt": "2026-12-26T12:47:39.942Z",
+  "compatibilityVerdict": "Optimal Match",
+  "heroSummary": "The Anycubic Kobra 3 is an optimal match for Bambu PETG HF, safely achieving speeds up to 250 mm/s supported by a 21 mm³/s max volumetric flow rate. As an open-frame printer with direct drive and standard brass nozzle capability, no hardware upgrades or enclosure additions are required to achieve reliable, high-speed prints.",
+  "retractionDistanceMm": 0.8,
+  "retractionSpeedMmS": 40,
+  "coolingFanMinPct": 20,
+  "coolingFanMaxPct": 50,
+  "firstLayerSpeedMmS": 40,
+  "bedSurfaceRecommendation": "Textured PEI Plate with a thin layer of glue stick or PVP-based release agent to prevent permanent bonding.",
+  "slicerTweaks": [
+    "Set Max Volumetric Speed to 21 mm³/s in the Filament Settings to cap the speed dynamically during heavy extrusion moves.",
+    "Enable Pressure Advance and calibrate the factor (typically between 0.035 and 0.055 s for Kobra 3 direct drive) to eliminate PETG seam bulging.",
+    "Reduce part cooling thresholds: set Min Fan Speed to 20% and Max Fan Speed to 50% to maintain layer adhesion without causing embrittlement.",
+    "Enable 'Wipe while retracting' (set to 2 mm) and apply a slight Z-hop (0.2 mm normal) to prevent nozzle buildup and whisker stringing."
+  ],
+  "troubleshootingMatrix": [
+    {
+      "issue": "Severe stringing and fine hair-like whisker formation",
+      "rootCause": "PETG HF absorbs ambient moisture rapidly, which flashes to steam in the hotend and forces molten plastic out during non-print travel moves.",
+      "exactFix": "Dry the filament spool in an active filament dryer at 65°C for 6 to 8 hours before printing, and ensure retraction distance is set to 0.8 mm with wipe enabled."
+    },
+    {
+      "issue": "Build plate surface damage or chunks torn from PEI sheet upon part removal",
+      "rootCause": "PETG forms an aggressive chemical bond directly to smooth or raw textured PEI coatings as it cools.",
+      "exactFix": "Apply a uniform thin layer of glue stick or liquid release agent prior to printing, and wait for the bed to fully drop below 35°C before removing parts."
+    },
+    {
+      "issue": "Matte finish streaks or weak interlayer bond strength at high travel speeds",
+      "rootCause": "Hotend heater cannot adequately melt plastic at top speeds when printing near or exceeding the 21 mm³/s flow boundary.",
+      "exactFix": "Raise hotend temperature to 250°C and limit outer wall speed to 160 mm/s in OrcaSlicer to allow complete melt-core equalization."
+    }
+  ],
+  "faq": [
+    {
+      "question": "Can I print Bambu PETG HF directly on the Kobra 3 textured PEI plate without glue?",
+      "answer": "It is not recommended. PETG adheres too aggressively to PEI and can rip off portions of the coating upon removal; using a PVP glue stick as an interface release agent protects the plate."
+    },
+    {
+      "question": "Does Bambu PETG HF require a hardened steel nozzle on the Kobra 3?",
+      "answer": "No. Despite the 'HF' designation denoting high-flow performance, Bambu PETG HF is non-abrasive and works perfectly with the stock brass nozzle on the Kobra 3."
+    },
+    {
+      "question": "Why does my Kobra 3 make popping noises and produce rough outer walls when printing this filament?",
+      "answer": "Popping noises and surface pits indicate that the filament has absorbed ambient moisture. Dehydrate the spool at 65°C for 6 to 8 hours to restore smooth extrusion."
+    },
+    {
+      "question": "Is an enclosure needed to print Bambu PETG HF successfully on the Kobra 3?",
+      "answer": "No, PETG does not suffer from high shrinkage rates like ABS or ASA. The open-frame design of the Kobra 3 is actually preferred to prevent chamber heat creep."
+    }
+  ]
+}

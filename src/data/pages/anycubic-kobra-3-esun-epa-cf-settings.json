@@ -1,0 +1,88 @@
+{
+  "slug": "anycubic-kobra-3-esun-epa-cf-settings",
+  "status": "completed",
+  "printer": {
+    "name": "Anycubic Kobra 3",
+    "slug": "anycubic-kobra-3",
+    "vendor": "Anycubic",
+    "maxNozzleTempC": 300,
+    "maxBedTempC": 110,
+    "enclosed": false,
+    "extruderType": "Direct Drive",
+    "defaultNozzleMaterial": "Brass",
+    "maxVolumetricFlowBaseline": 24
+  },
+  "filament": {
+    "name": "eSUN ePA-CF",
+    "slug": "esun-epa-cf",
+    "brand": "eSUN",
+    "materialType": "PA-CF",
+    "minNozzleTempC": 265,
+    "maxNozzleTempC": 285,
+    "minBedTempC": 75,
+    "maxBedTempC": 90,
+    "volumetricFlowLimitMm3s": 11,
+    "isAbrasive": true,
+    "isHygroscopic": true,
+    "requiresEnclosure": true
+  },
+  "deterministicMath": {
+    "recommendedNozzleTempC": 275,
+    "recommendedBedTempC": 83,
+    "effectiveVolumetricFlowMm3s": 11,
+    "calculatedMaxPrintSpeedMmS": 131,
+    "requiresHardenedNozzleUpgrade": true,
+    "requiresFilamentDryer": true,
+    "enclosureWarning": true
+  },
+  "generatedAt": "2026-12-26T13:03:10.488Z",
+  "compatibilityVerdict": "Requires Upgrade",
+  "heroSummary": "The Anycubic Kobra 3 can achieve quality eSUN ePA-CF prints at a safe max speed of 131 mm/s capped by an 11 mm³/s volumetric flow limit. However, successful printing strictly requires replacing the stock brass nozzle with a hardened steel nozzle and managing draft-induced warping on this open-frame platform.",
+  "retractionDistanceMm": 0.8,
+  "retractionSpeedMmS": 35,
+  "coolingFanMinPct": 0,
+  "coolingFanMaxPct": 20,
+  "firstLayerSpeedMmS": 25,
+  "bedSurfaceRecommendation": "Textured PEI Plate with PVP glue stick or Magigoo PA adhesive layer",
+  "slicerTweaks": [
+    "Cap 'Max volumetric speed' at 11 mm³/s in the Filament Settings to prevent under-extrusion at high print speeds.",
+    "Set 'Nozzle temperature' to 275°C initial/other layers and 'Bed temperature' to 85°C to maximize layer adhesion and minimize shrinkage.",
+    "Enable an 'Outer brim only' with a width of 8-10 mm and 0.0 mm brim-object gap to combat aggressive PA corner lifting.",
+    "Set part cooling fan speed to 0% for standard layers, allowing a dynamic max of 20% strictly for short layer times under 15 seconds."
+  ],
+  "troubleshootingMatrix": [
+    {
+      "issue": "Severe bed warping and corner lifting",
+      "rootCause": "High thermal shrinkage coefficient of PA matrix interacting with cold ambient drafts on an open-frame bed-slinger.",
+      "exactFix": "Apply a dedicated PA bed adhesive (Magigoo PA or PVP glue), raise bed to 85°C, utilize a 10 mm brim, and shield the printer with a draft enclosure."
+    },
+    {
+      "issue": "Inconsistent extrusion and rapid nozzle bore erosion",
+      "rootCause": "Milled carbon fibers grinding away the soft stock brass nozzle, expanding orifice diameter and causing irregular backpressure.",
+      "exactFix": "Install a hardened steel or bi-metal hardened nozzle on the Kobra 3 toolhead before running CF composites."
+    },
+    {
+      "issue": "Rough surface finish, oozing, and audible popping at the hotend",
+      "rootCause": "Polyamide moisture saturation from ambient air exposure prior to or during the print.",
+      "exactFix": "Bake filament in an active blast dryer at 80°C for at least 8 to 12 hours and print directly from a sealed dry box."
+    }
+  ],
+  "faq": [
+    {
+      "question": "Can I print eSUN ePA-CF with the stock brass nozzle on the Kobra 3?",
+      "answer": "No. Carbon fiber filaments are extremely abrasive and will ruin the stock brass nozzle within a few hundred grams of extrusion, destroying print accuracy."
+    },
+    {
+      "question": "Can I print functional PA-CF parts on the Kobra 3 without a full enclosure?",
+      "answer": "Small parts under 50 mm are possible without an enclosure if ambient drafts are eliminated, but larger parts will warp or delaminate without a warm chamber environment."
+    },
+    {
+      "question": "Does the Anycubic Color Engine Pro (ACE Pro) get hot enough to dry ePA-CF?",
+      "answer": "The ACE Pro tops out at approximately 55°C, which is insufficient to bake moisture out of saturated ePA-CF. You must pre-dry the spool at 80°C in an active dryer before transferring it."
+    },
+    {
+      "question": "Why is the print speed capped at 131 mm/s when the Kobra 3 is rated for much faster?",
+      "answer": "The 131 mm/s cap is constrained by the melt rate of nylon through a standard melt zone (11 mm³/s at 0.2 mm layer height and 0.42 mm line width); exceeding this will cause under-extrusion."
+    }
+  ]
+}

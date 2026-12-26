@@ -1,0 +1,88 @@
+{
+  "slug": "anycubic-kobra-3-bambu-paht-cf-settings",
+  "status": "completed",
+  "printer": {
+    "name": "Anycubic Kobra 3",
+    "slug": "anycubic-kobra-3",
+    "vendor": "Anycubic",
+    "maxNozzleTempC": 300,
+    "maxBedTempC": 110,
+    "enclosed": false,
+    "extruderType": "Direct Drive",
+    "defaultNozzleMaterial": "Brass",
+    "maxVolumetricFlowBaseline": 24
+  },
+  "filament": {
+    "name": "Bambu PAHT-CF",
+    "slug": "bambu-paht-cf",
+    "brand": "Bambu Lab",
+    "materialType": "PAHT-CF",
+    "minNozzleTempC": 275,
+    "maxNozzleTempC": 295,
+    "minBedTempC": 90,
+    "maxBedTempC": 105,
+    "volumetricFlowLimitMm3s": 11,
+    "isAbrasive": true,
+    "isHygroscopic": true,
+    "requiresEnclosure": true
+  },
+  "deterministicMath": {
+    "recommendedNozzleTempC": 285,
+    "recommendedBedTempC": 98,
+    "effectiveVolumetricFlowMm3s": 11,
+    "calculatedMaxPrintSpeedMmS": 131,
+    "requiresHardenedNozzleUpgrade": true,
+    "requiresFilamentDryer": true,
+    "enclosureWarning": true
+  },
+  "generatedAt": "2026-12-26T12:52:06.865Z",
+  "compatibilityVerdict": "Requires Upgrade",
+  "heroSummary": "The Anycubic Kobra 3 can achieve reliable prints with Bambu PAHT-CF at a safe maximum print speed of 131 mm/s governed by an 11 mm³/s volumetric flow limit. However, operation strictly requires swapping the stock brass nozzle for a hardened steel nozzle and using an external enclosure to prevent warp-induced delamination on this open-frame machine.",
+  "retractionDistanceMm": 0.8,
+  "retractionSpeedMmS": 35,
+  "coolingFanMinPct": 0,
+  "coolingFanMaxPct": 20,
+  "firstLayerSpeedMmS": 25,
+  "bedSurfaceRecommendation": "Textured PEI Plate with PVP-based Glue Stick release agent",
+  "slicerTweaks": [
+    "Cap Maximum Volumetric Speed to 11.0 mm³/s in the Bambu PAHT-CF filament profile to prevent extruder grinding and under-extrusion at higher speeds.",
+    "Set Hotend Temperature to 285°C for all layers and Bed Temperature to 100°C for the initial layer and 98°C for subsequent layers.",
+    "Enable a 5mm outer brim with zero brim-object gap to mechanically restrain corners against warping drafts on the open bed.",
+    "Disable the auxiliary part cooling fan and configure the main part cooling fan to 0% for the first 3 layers, ramping to a maximum of 20% for overhangs only."
+  ],
+  "troubleshootingMatrix": [
+    {
+      "issue": "Severe corner lifting and bed detaching during mid-print",
+      "rootCause": "Thermal contraction of high-temperature nylon due to ambient airflow and draft exposure on an open-frame printer.",
+      "exactFix": "Place a passive enclosure or tent over the Kobra 3, maintain 98°C-100°C bed temperature, apply glue stick as a high-tack interface, and add mouse-ear brims to sharp edges."
+    },
+    {
+      "issue": "Extruder clicking, rough outer perimeters, and nozzle clogging",
+      "rootCause": "Rapid abrasive wear of the stock brass nozzle orifice coupled with carbon fiber particle buildup at the restricted throat.",
+      "exactFix": "Upgrade to a hardened steel or bi-metal nozzle rated for abrasive filaments and ensure retraction distance does not exceed 1.0mm."
+    },
+    {
+      "issue": "Excessive stringing, hissing sounds, and brittle layer bonding",
+      "rootCause": "Moisture absorption; PAHT-CF is highly hygroscopic and hydrolyzes inside the hotend at 285°C.",
+      "exactFix": "Dry the filament in a dedicated filament dryer at 80°C for 8-12 hours before printing, and feed it directly from a sealed dry box."
+    }
+  ],
+  "faq": [
+    {
+      "question": "Can I print Bambu PAHT-CF on the Anycubic Kobra 3 using the factory-installed brass nozzle?",
+      "answer": "No. The chopped carbon fibers in PAHT-CF will erode a stock brass nozzle within a few hundred grams of printing, ruining print tolerances and destroying the nozzle geometry. Install a hardened steel nozzle before starting."
+    },
+    {
+      "question": "Is an enclosure mandatory for printing Bambu PAHT-CF on this printer?",
+      "answer": "Yes for medium-to-large functional parts. While very small parts may succeed in a draft-free room with a 100°C bed, larger PAHT-CF prints develop massive internal thermal stresses and will warp or split along layer lines without an enclosure."
+    },
+    {
+      "question": "Why is the maximum print speed limited to 131 mm/s?",
+      "answer": "Bambu PAHT-CF has a safe volumetric flow ceiling of roughly 11 mm³/s in this hotend class. At standard 0.2mm layer heights and 0.42mm extrusion widths, 131 mm/s corresponds exactly to this 11 mm³/s plastic throughput limit."
+    },
+    {
+      "question": "Why do I need glue stick on a textured PEI sheet for PAHT-CF?",
+      "answer": "PAHT-CF can bond so aggressively to clean PEI coatings at 100°C that it can tear the PEI film off the spring steel plate during removal. Glue stick acts as a necessary sacrificial release barrier."
+    }
+  ]
+}

@@ -1,0 +1,88 @@
+{
+  "slug": "anycubic-kobra-3-esun-abs-plus-settings",
+  "status": "completed",
+  "printer": {
+    "name": "Anycubic Kobra 3",
+    "slug": "anycubic-kobra-3",
+    "vendor": "Anycubic",
+    "maxNozzleTempC": 300,
+    "maxBedTempC": 110,
+    "enclosed": false,
+    "extruderType": "Direct Drive",
+    "defaultNozzleMaterial": "Brass",
+    "maxVolumetricFlowBaseline": 24
+  },
+  "filament": {
+    "name": "eSUN ABS+",
+    "slug": "esun-abs-plus",
+    "brand": "eSUN",
+    "materialType": "ABS+",
+    "minNozzleTempC": 240,
+    "maxNozzleTempC": 260,
+    "minBedTempC": 90,
+    "maxBedTempC": 105,
+    "volumetricFlowLimitMm3s": 18,
+    "isAbrasive": false,
+    "isHygroscopic": true,
+    "requiresEnclosure": true
+  },
+  "deterministicMath": {
+    "recommendedNozzleTempC": 250,
+    "recommendedBedTempC": 98,
+    "effectiveVolumetricFlowMm3s": 18,
+    "calculatedMaxPrintSpeedMmS": 214,
+    "requiresHardenedNozzleUpgrade": false,
+    "requiresFilamentDryer": true,
+    "enclosureWarning": true
+  },
+  "generatedAt": "2026-12-26T12:58:51.580Z",
+  "compatibilityVerdict": "Advanced Setup",
+  "heroSummary": "The Anycubic Kobra 3 handles eSUN ABS+ at speeds up to 214 mm/s backed by an 18 mm³/s volumetric flow limit using its stock direct drive extruder. However, because this printer is open-frame, reliable crack-free prints require a draft shield or external enclosure along with a 98°C bed to prevent severe warping.",
+  "retractionDistanceMm": 0.8,
+  "retractionSpeedMmS": 40,
+  "coolingFanMinPct": 0,
+  "coolingFanMaxPct": 15,
+  "firstLayerSpeedMmS": 30,
+  "bedSurfaceRecommendation": "Textured PEI Plate with PVP glue stick or ABS slurry as an adhesion and thermal barrier aid",
+  "slicerTweaks": [
+    "Set Max Volumetric Speed to 18 mm³/s in the Filament Settings to cap speeds safely at 214 mm/s for 0.2mm layer heights.",
+    "Enable 'Draft Shield' under Others -> Special Mode to protect tall prints from ambient air currents on this open-bed printer.",
+    "Configure Part Cooling Fan thresholds to 0% minimum and 15% maximum, forcing fan speed to 0% for the first 4 layers to maximize layer bonding.",
+    "Add a 6mm outer-and-inner brim with 0.1mm brim-object gap under Others -> Bed Adhesion to prevent sharp corners from lifting."
+  ],
+  "troubleshootingMatrix": [
+    {
+      "issue": "Corner Lifting and Bed Detachment",
+      "rootCause": "Thermal contraction caused by room air drafts and bed temperature drop-off on open bed edges.",
+      "exactFix": "Increase bed temperature to 100°C, clean the PEI sheet with dish soap, apply PVP glue stick, and enable a 6-8mm mouse-ear or full brim."
+    },
+    {
+      "issue": "Interlayer Splitting / Delamination",
+      "rootCause": "Excessive cooling fan speed or cold ambient air chilling extruded layers before polymer chains cross-bond.",
+      "exactFix": "Turn off the part cooling fan entirely (0%), drop print speed by 15%, and install a temporary fabric or cardboard enclosure over the printer."
+    },
+    {
+      "issue": "Stringing and Surface Blobs",
+      "rootCause": "Filament moisture absorption or excessive nozzle oozing during non-print travel moves.",
+      "exactFix": "Dry the eSUN ABS+ spool at 70°C for 6 hours, set retraction distance to 0.8mm at 40 mm/s, and enable 'Wipe while retracting' (2mm) in OrcaSlicer."
+    }
+  ],
+  "faq": [
+    {
+      "question": "Can I print eSUN ABS+ on the Anycubic Kobra 3 without an enclosure?",
+      "answer": "Small parts under 40mm tall print reasonably well using a draft shield and brim, but larger technical components will warp or split without an enclosure to retain ambient heat."
+    },
+    {
+      "question": "Does eSUN ABS+ require a hardened steel nozzle on the Kobra 3?",
+      "answer": "No, eSUN ABS+ is an unmodified, non-abrasive ABS blend, making the factory brass nozzle fully suitable without premature wear."
+    },
+    {
+      "question": "What is the true max volumetric speed I should enter in OrcaSlicer?",
+      "answer": "Set the maximum volumetric speed to 18 mm³/s, which allows the Kobra 3 to reliably reach roughly 214 mm/s at 0.2mm layer height and 0.42mm line width without skipping."
+    },
+    {
+      "question": "Do I need to dry eSUN ABS+ out of the sealed bag?",
+      "answer": "Yes, ABS+ is hygroscopic and frequently holds moisture from manufacturing; dry it at 65-70°C for 4 to 6 hours before critical prints to eliminate stringing and popping."
+    }
+  ]
+}
