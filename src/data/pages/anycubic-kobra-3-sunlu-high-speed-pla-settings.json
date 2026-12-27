@@ -1,0 +1,88 @@
+{
+  "slug": "anycubic-kobra-3-sunlu-high-speed-pla-settings",
+  "status": "completed",
+  "printer": {
+    "name": "Anycubic Kobra 3",
+    "slug": "anycubic-kobra-3",
+    "vendor": "Anycubic",
+    "maxNozzleTempC": 300,
+    "maxBedTempC": 110,
+    "enclosed": false,
+    "extruderType": "Direct Drive",
+    "defaultNozzleMaterial": "Brass",
+    "maxVolumetricFlowBaseline": 24
+  },
+  "filament": {
+    "name": "Sunlu High Speed PLA",
+    "slug": "sunlu-high-speed-pla",
+    "brand": "Sunlu",
+    "materialType": "HS-PLA",
+    "minNozzleTempC": 210,
+    "maxNozzleTempC": 235,
+    "minBedTempC": 55,
+    "maxBedTempC": 65,
+    "volumetricFlowLimitMm3s": 26,
+    "isAbrasive": false,
+    "isHygroscopic": false,
+    "requiresEnclosure": false
+  },
+  "deterministicMath": {
+    "recommendedNozzleTempC": 223,
+    "recommendedBedTempC": 60,
+    "effectiveVolumetricFlowMm3s": 24,
+    "calculatedMaxPrintSpeedMmS": 286,
+    "requiresHardenedNozzleUpgrade": false,
+    "requiresFilamentDryer": false,
+    "enclosureWarning": false
+  },
+  "generatedAt": "2026-12-27T12:56:21.534Z",
+  "compatibilityVerdict": "Optimal Match",
+  "heroSummary": "The Anycubic Kobra 3 effortlessly handles Sunlu High Speed PLA directly out of the box, reaching safe print speeds up to 286 mm/s backed by a 24 mm³/s volumetric flow limit. Thanks to its direct drive extruder and standard brass nozzle, no hardware upgrades or heated enclosures are required for high-speed operation.",
+  "retractionDistanceMm": 0.8,
+  "retractionSpeedMmS": 40,
+  "coolingFanMinPct": 80,
+  "coolingFanMaxPct": 100,
+  "firstLayerSpeedMmS": 35,
+  "bedSurfaceRecommendation": "Textured PEI Plate (clean with Isopropyl Alcohol, no adhesive required)",
+  "slicerTweaks": [
+    "Set Max Volumetric Speed to 24 mm³/s in the filament settings to automatically cap linear moves safely at 286 mm/s without underextrusion.",
+    "Tune Pressure Advance to approximately 0.022-0.028 s to prevent corner bulging and maintain clean seam alignment at speeds over 200 mm/s.",
+    "Configure Nozzle Temperature to 225°C for high-speed infill/inner walls while lowering outer wall temp to 215°C if a glossy finish is preferred.",
+    "Set auxiliary/part cooling fan speed to 100% with a threshold of 3 seconds layer time to solidify overhangs instantly before the next layer arrives."
+  ],
+  "troubleshootingMatrix": [
+    {
+      "issue": "Matte finish and dull striping across fast outer perimeters",
+      "rootCause": "Extruder temperature drops below optimal melting threshold due to rapid thermal draw during high linear speeds.",
+      "exactFix": "Increase printing temperature by 5-10°C (up to 230-235°C) or cap outer wall speed to 150 mm/s to ensure consistent surface gloss."
+    },
+    {
+      "issue": "Stringing and wisps during non-print travel moves",
+      "rootCause": "Sunlu HS-PLA has lower melt viscosity, causing residual nozzle oozing during unretracted or slow travels.",
+      "exactFix": "Enable 'Wipe while retracting' (1-2mm), verify retraction distance is at 0.8mm at 40 mm/s, and increase travel speed to 300 mm/s."
+    },
+    {
+      "issue": "Layer line inconsistency or subtle under-extrusion on long straight infill runs",
+      "rootCause": "Exceeding the hotend's continuous volumetric flow capacity beyond 24 mm³/s at high acceleration.",
+      "exactFix": "Strictly clamp the OrcaSlicer filament 'Max volumetric speed' to 24 mm³/s and lower sparse infill line width to 0.42mm."
+    }
+  ],
+  "faq": [
+    {
+      "question": "Can I print Sunlu High Speed PLA with the stock brass nozzle on the Kobra 3?",
+      "answer": "Yes, Sunlu HS-PLA is completely non-abrasive, making the stock brass nozzle ideal for superior thermal conductivity at high speeds."
+    },
+    {
+      "question": "Does the Anycubic Kobra 3 require an enclosure to print this filament?",
+      "answer": "No, Sunlu HS-PLA does not require an enclosure; open-frame printing is preferred to maximize ambient airflow and rapid part cooling."
+    },
+    {
+      "question": "What is the absolute maximum print speed I should set for 0.2mm layer height?",
+      "answer": "With a standard 0.42mm extrusion width and a 24 mm³/s hotend limit, your safe upper speed limit is 286 mm/s."
+    },
+    {
+      "question": "Do I need to dry Sunlu High Speed PLA before printing?",
+      "answer": "HS-PLA has minimal hygroscopic tendencies, but drying at 45-50°C for 4 hours is recommended if the spool was stored in high ambient humidity."
+    }
+  ]
+}

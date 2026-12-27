@@ -1,0 +1,88 @@
+{
+  "slug": "anycubic-kobra-3-hatchbox-pla-settings",
+  "status": "completed",
+  "printer": {
+    "name": "Anycubic Kobra 3",
+    "slug": "anycubic-kobra-3",
+    "vendor": "Anycubic",
+    "maxNozzleTempC": 300,
+    "maxBedTempC": 110,
+    "enclosed": false,
+    "extruderType": "Direct Drive",
+    "defaultNozzleMaterial": "Brass",
+    "maxVolumetricFlowBaseline": 24
+  },
+  "filament": {
+    "name": "Hatchbox PLA",
+    "slug": "hatchbox-pla",
+    "brand": "Hatchbox",
+    "materialType": "PLA",
+    "minNozzleTempC": 195,
+    "maxNozzleTempC": 215,
+    "minBedTempC": 50,
+    "maxBedTempC": 60,
+    "volumetricFlowLimitMm3s": 19,
+    "isAbrasive": false,
+    "isHygroscopic": false,
+    "requiresEnclosure": false
+  },
+  "deterministicMath": {
+    "recommendedNozzleTempC": 205,
+    "recommendedBedTempC": 55,
+    "effectiveVolumetricFlowMm3s": 19,
+    "calculatedMaxPrintSpeedMmS": 226,
+    "requiresHardenedNozzleUpgrade": false,
+    "requiresFilamentDryer": false,
+    "enclosureWarning": false
+  },
+  "generatedAt": "2026-12-27T12:58:41.593Z",
+  "compatibilityVerdict": "Optimal Match",
+  "heroSummary": "The Anycubic Kobra 3 effortlessly processes standard Hatchbox PLA at speeds up to 226 mm/s backed by a 19 mm³/s maximum volumetric flow rate. With its stock direct drive extruder and brass nozzle, no specialized enclosure or hardware upgrades are required for reliable, high-detail printing.",
+  "retractionDistanceMm": 0.8,
+  "retractionSpeedMmS": 40,
+  "coolingFanMinPct": 80,
+  "coolingFanMaxPct": 100,
+  "firstLayerSpeedMmS": 35,
+  "bedSurfaceRecommendation": "Textured PEI Plate (clean with Isopropyl Alcohol; no adhesive needed)",
+  "slicerTweaks": [
+    "Set Maximum Volumetric Speed to 19 mm³/s in the OrcaSlicer filament profile to prevent underextrusion during high-speed moves.",
+    "Enable Scarf Joint Seam with a 10 mm length to eliminate visible vertical seam lines on curved outer perimeters.",
+    "Configure Pressure Advance to 0.032 s under the direct-drive extruder settings to prevent corner bulging at high acceleration.",
+    "Keep part cooling fan at 0% for layer 1, ramping to 80% at layer 2 and 100% by layer 3 for maximum bed adhesion and fine overhang crispness."
+  ],
+  "troubleshootingMatrix": [
+    {
+      "issue": "Stringing and fine wisps across open travel moves",
+      "rootCause": "Nozzle temperature slightly high for small geometries or travel moves lacking z-hop wiping.",
+      "exactFix": "Reduce nozzle temperature to 200°C and enable 'Wipe while retracting' (2.0 mm) with a 40 mm/s retraction speed in OrcaSlicer."
+    },
+    {
+      "issue": "First layer peeling or corner lifting",
+      "rootCause": "Bed temperature too low or residual finger oils on the PEI spring steel surface.",
+      "exactFix": "Wash the textured PEI sheet with warm water and dish soap, increase initial bed temperature to 60°C, and lower first layer print speed to 30 mm/s."
+    },
+    {
+      "issue": "Matte finish and inconsistent extrusion at peak feedrates",
+      "rootCause": "Extruder exceeding the maximum thermal melt rate when reaching top speeds near 226 mm/s.",
+      "exactFix": "Increase nozzle temperature from 205°C to 215°C for high-speed profiles, or hard-cap the Maximum Volumetric Speed to 18 mm³/s in OrcaSlicer."
+    }
+  ],
+  "faq": [
+    {
+      "question": "Can I use the Anycubic ACE Pro multi-color system with Hatchbox PLA?",
+      "answer": "Yes, standard Hatchbox PLA spools fit and feed seamlessly through the Kobra 3's ACE Pro unit, provided spool rims are round and unwarped."
+    },
+    {
+      "question": "Why does OrcaSlicer cap my print speed around 226 mm/s?",
+      "answer": "The speed limit is dynamically calculated from the filament's 19 mm³/s volumetric melt limit using a standard 0.4 mm nozzle and 0.2 mm layer height to prevent hotend under-extrusion."
+    },
+    {
+      "question": "Do I need an enclosure to print Hatchbox PLA on the Kobra 3?",
+      "answer": "No, an enclosure is not required and is actually discouraged for PLA, as open-frame airflow helps prevent heat creep and ensures rapid layer cooling."
+    },
+    {
+      "question": "Is a hardened steel nozzle necessary for standard Hatchbox PLA?",
+      "answer": "No, standard Hatchbox PLA is non-abrasive, making the stock brass nozzle ideal for superior thermal conductivity and print reliability."
+    }
+  ]
+}

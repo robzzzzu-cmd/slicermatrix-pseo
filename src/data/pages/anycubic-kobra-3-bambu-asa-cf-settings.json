@@ -1,0 +1,88 @@
+{
+  "slug": "anycubic-kobra-3-bambu-asa-cf-settings",
+  "status": "completed",
+  "printer": {
+    "name": "Anycubic Kobra 3",
+    "slug": "anycubic-kobra-3",
+    "vendor": "Anycubic",
+    "maxNozzleTempC": 300,
+    "maxBedTempC": 110,
+    "enclosed": false,
+    "extruderType": "Direct Drive",
+    "defaultNozzleMaterial": "Brass",
+    "maxVolumetricFlowBaseline": 24
+  },
+  "filament": {
+    "name": "Bambu ASA-CF",
+    "slug": "bambu-asa-cf",
+    "brand": "Bambu Lab",
+    "materialType": "ASA-CF",
+    "minNozzleTempC": 255,
+    "maxNozzleTempC": 280,
+    "minBedTempC": 90,
+    "maxBedTempC": 105,
+    "volumetricFlowLimitMm3s": 15,
+    "isAbrasive": true,
+    "isHygroscopic": true,
+    "requiresEnclosure": true
+  },
+  "deterministicMath": {
+    "recommendedNozzleTempC": 268,
+    "recommendedBedTempC": 98,
+    "effectiveVolumetricFlowMm3s": 15,
+    "calculatedMaxPrintSpeedMmS": 179,
+    "requiresHardenedNozzleUpgrade": true,
+    "requiresFilamentDryer": true,
+    "enclosureWarning": true
+  },
+  "generatedAt": "2026-12-27T12:55:00.805Z",
+  "compatibilityVerdict": "Requires Upgrade",
+  "heroSummary": "The Anycubic Kobra 3 can achieve a calculated safe maximum speed of 179 mm/s at a 15 mm³/s volumetric flow limit, but printing Bambu ASA-CF successfully necessitates an external enclosure to combat warping. Furthermore, you must replace the stock brass nozzle with a hardened steel nozzle to avoid catastrophic bore wear from abrasive carbon fibers.",
+  "retractionDistanceMm": 0.8,
+  "retractionSpeedMmS": 35,
+  "coolingFanMinPct": 0,
+  "coolingFanMaxPct": 20,
+  "firstLayerSpeedMmS": 30,
+  "bedSurfaceRecommendation": "Textured PEI Plate with PVP glue stick or specialized adhesive as a release agent",
+  "slicerTweaks": [
+    "Cap Filament Max Volumetric Speed at 15 mm³/s to prevent high-speed extruder grinding and flow bottlenecking.",
+    "Set Nozzle Temperature to 268°C and Bed Temperature to 98°C, boosting the first layer bed temperature to 100°C for initial tack.",
+    "Restrict Part Cooling Fan to 0% minimum and 20% maximum to ensure adequate layer bonding without triggering shrinkage cracks.",
+    "Configure a 5mm to 8mm outer brim with 0mm Brim-object gap, or enable a draft shield to mitigate ambient thermal drafts on the open bed."
+  ],
+  "troubleshootingMatrix": [
+    {
+      "issue": "Corner Lifting and Warping",
+      "rootCause": "Thermal contraction of the ASA matrix aggravated by open-frame convection currents and bed movement.",
+      "exactFix": "Install an external thermal enclosure, apply PVP glue stick to the PEI bed at 100°C, and slice with a 6mm outer brim."
+    },
+    {
+      "issue": "Severe Extrusion Loss and Inconsistent Widths",
+      "rootCause": "Carbon fiber chopped strands rapidly eroding the soft stock brass nozzle, expanding the orifice diameter unevenly.",
+      "exactFix": "Upgrade the printhead with a hardened steel or tungsten carbide nozzle before running fiber-filled filaments."
+    },
+    {
+      "issue": "Z-Axis Layer Delamination under Mechanical Stress",
+      "rootCause": "Excessive part cooling or nozzle printing temperature set below optimal thermal fusion range for ASA.",
+      "exactFix": "Turn off regular part cooling fans entirely, bump printing temperature to 275°C, and shield the printer from air conditioning."
+    }
+  ],
+  "faq": [
+    {
+      "question": "Can I print Bambu ASA-CF on a stock Anycubic Kobra 3 without hardware upgrades?",
+      "answer": "No, because the stock brass nozzle will wear out within a few hundred grams of fiber filament, and the open-frame architecture causes ASA to warp severely without an enclosure."
+    },
+    {
+      "question": "Why does Bambu ASA-CF require glue stick on a Textured PEI bed?",
+      "answer": "While PEI adheres exceptionally well to ASA, the molecular bond can be so strong that removing parts without a release agent will tear chunks of PEI coating off the steel plate."
+    },
+    {
+      "question": "Does Bambu ASA-CF require pre-drying before printing?",
+      "answer": "Yes, ASA is hygroscopic; dry the spool at 75°C to 80°C for at least 8 hours in a blast filament dryer before printing to avoid steam voids and brittle parts."
+    },
+    {
+      "question": "How do I maintain chamber temperature on the open-frame Kobra 3?",
+      "answer": "Place the entire machine inside a flame-retardant tent or rigid external enclosure and allow the 100°C heated bed to preheat the ambient air to at least 40°C to 45°C."
+    }
+  ]
+}

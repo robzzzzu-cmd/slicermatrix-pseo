@@ -1,0 +1,88 @@
+{
+  "slug": "anycubic-kobra-3-elegoo-rapid-pla-plus-settings",
+  "status": "completed",
+  "printer": {
+    "name": "Anycubic Kobra 3",
+    "slug": "anycubic-kobra-3",
+    "vendor": "Anycubic",
+    "maxNozzleTempC": 300,
+    "maxBedTempC": 110,
+    "enclosed": false,
+    "extruderType": "Direct Drive",
+    "defaultNozzleMaterial": "Brass",
+    "maxVolumetricFlowBaseline": 24
+  },
+  "filament": {
+    "name": "Elegoo Rapid PLA+",
+    "slug": "elegoo-rapid-pla-plus",
+    "brand": "Elegoo",
+    "materialType": "HS-PLA+",
+    "minNozzleTempC": 210,
+    "maxNozzleTempC": 230,
+    "minBedTempC": 55,
+    "maxBedTempC": 65,
+    "volumetricFlowLimitMm3s": 25,
+    "isAbrasive": false,
+    "isHygroscopic": false,
+    "requiresEnclosure": false
+  },
+  "deterministicMath": {
+    "recommendedNozzleTempC": 220,
+    "recommendedBedTempC": 60,
+    "effectiveVolumetricFlowMm3s": 24,
+    "calculatedMaxPrintSpeedMmS": 286,
+    "requiresHardenedNozzleUpgrade": false,
+    "requiresFilamentDryer": false,
+    "enclosureWarning": false
+  },
+  "generatedAt": "2026-12-27T13:12:49.367Z",
+  "compatibilityVerdict": "Optimal Match",
+  "heroSummary": "The Anycubic Kobra 3 handles Elegoo Rapid PLA+ natively right out of the box, reaching safe print speeds up to 286 mm/s backed by a 24 mm³/s volumetric flow limit. With standard brass nozzle hardware and an open-frame chassis, no upgrades or enclosed chambers are required to achieve reliable high-speed output.",
+  "retractionDistanceMm": 0.8,
+  "retractionSpeedMmS": 40,
+  "coolingFanMinPct": 80,
+  "coolingFanMaxPct": 100,
+  "firstLayerSpeedMmS": 35,
+  "bedSurfaceRecommendation": "Textured PEI Plate (clean with Isopropyl Alcohol, no adhesive required)",
+  "slicerTweaks": [
+    "Set Max Volumetric Speed to 24 mm³/s in the Filament Settings to prevent under-extrusion at high print velocities.",
+    "Calibrate Pressure Advance (PA) in OrcaSlicer to approximately 0.032 to eliminate bulging corners at speeds approaching 286 mm/s.",
+    "Enable 'Slow down for overhangs' and keep fan speed at 100% with minimum layer time set to 3 seconds for optimal cooling of rapid-cooling polymers.",
+    "Configure First Layer Flow Ratio to 1.02 and set first layer nozzle temperature to 225°C to secure exceptional bed adhesion without warping."
+  ],
+  "troubleshootingMatrix": [
+    {
+      "issue": "Under-extrusion and matte striping during fast infill and outer perimeters",
+      "rootCause": "Extruder exceeding the filament's melt capacity when printing above the maximum volumetric flow threshold.",
+      "exactFix": "Enforce a 24 mm³/s Max Volumetric Speed clamp in OrcaSlicer and raise nozzle temperature to 225°C - 230°C."
+    },
+    {
+      "issue": "Stringing and fine wisps across open travel paths",
+      "rootCause": "High melt fluidity of Rapid PLA+ combined with insufficient direct drive retraction or high nozzle heat.",
+      "exactFix": "Set direct drive retraction distance to 0.8 mm at 40 mm/s, enable wiping on retraction (1.5 mm), and lower travel temperature to 215°C."
+    },
+    {
+      "issue": "First layer peeling or edge lifting on sharp corners",
+      "rootCause": "Oily residue on the PEI surface or draft cooling the initial layer too quickly on an open-frame printer.",
+      "exactFix": "Wash the PEI sheet with warm dish soap and water, set bed temperature to 60°C, and disable the auxiliary cooling fan for the first 3 layers."
+    }
+  ],
+  "faq": [
+    {
+      "question": "Can the Anycubic Kobra 3 achieve its advertised 600 mm/s using Elegoo Rapid PLA+?",
+      "answer": "While the printer can hit high acceleration, physical melt volume limits Elegoo Rapid PLA+ to approximately 286 mm/s at standard 0.2mm layer height and 0.42mm line width (24 mm³/s flow limit)."
+    },
+    {
+      "question": "Do I need a hardened steel nozzle to print Elegoo Rapid PLA+?",
+      "answer": "No, Rapid PLA+ is non-abrasive, meaning the stock brass nozzle on the Anycubic Kobra 3 provides ideal thermal conductivity without accelerated wear."
+    },
+    {
+      "question": "Should I close or enclose my Anycubic Kobra 3 when printing this filament?",
+      "answer": "No, an enclosure is not recommended for Rapid PLA+; printing in an open frame avoids heat creep in the direct drive cold block and ensures optimal cooling."
+    },
+    {
+      "question": "Does Elegoo Rapid PLA+ require active filament drying before printing?",
+      "answer": "Unlike nylon or PETG, PLA+ is not significantly hygroscopic, though drying at 45°C - 50°C for 4 hours is recommended if the spool has been exposed to high humidity for extended periods."
+    }
+  ]
+}

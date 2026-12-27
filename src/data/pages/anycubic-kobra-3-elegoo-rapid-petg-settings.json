@@ -1,0 +1,88 @@
+{
+  "slug": "anycubic-kobra-3-elegoo-rapid-petg-settings",
+  "status": "completed",
+  "printer": {
+    "name": "Anycubic Kobra 3",
+    "slug": "anycubic-kobra-3",
+    "vendor": "Anycubic",
+    "maxNozzleTempC": 300,
+    "maxBedTempC": 110,
+    "enclosed": false,
+    "extruderType": "Direct Drive",
+    "defaultNozzleMaterial": "Brass",
+    "maxVolumetricFlowBaseline": 24
+  },
+  "filament": {
+    "name": "Elegoo Rapid PETG",
+    "slug": "elegoo-rapid-petg",
+    "brand": "Elegoo",
+    "materialType": "PETG",
+    "minNozzleTempC": 230,
+    "maxNozzleTempC": 255,
+    "minBedTempC": 70,
+    "maxBedTempC": 85,
+    "volumetricFlowLimitMm3s": 20,
+    "isAbrasive": false,
+    "isHygroscopic": true,
+    "requiresEnclosure": false
+  },
+  "deterministicMath": {
+    "recommendedNozzleTempC": 243,
+    "recommendedBedTempC": 78,
+    "effectiveVolumetricFlowMm3s": 20,
+    "calculatedMaxPrintSpeedMmS": 238,
+    "requiresHardenedNozzleUpgrade": false,
+    "requiresFilamentDryer": true,
+    "enclosureWarning": false
+  },
+  "generatedAt": "2026-12-27T13:16:02.379Z",
+  "compatibilityVerdict": "Optimal Match",
+  "heroSummary": "The Anycubic Kobra 3 handles Elegoo Rapid PETG out of the box with exceptional throughput, reaching its safe limit of 238 mm/s backed by a 20 mm³/s volumetric flow rate. The stock brass nozzle and open-frame design are perfectly suited for this non-abrasive material without requiring any enclosure or hardware upgrades.",
+  "retractionDistanceMm": 0.8,
+  "retractionSpeedMmS": 40,
+  "coolingFanMinPct": 25,
+  "coolingFanMaxPct": 60,
+  "firstLayerSpeedMmS": 35,
+  "bedSurfaceRecommendation": "Textured PEI Plate with PVP glue stick or liquid release agent",
+  "slicerTweaks": [
+    "Set Max Volumetric Speed to 20 mm³/s in the filament settings to maintain extrusion consistency at high speeds.",
+    "Enable 'Wipe while retracting' with a 1.5 mm distance to prevent PETG nozzle buildup and fine wisps.",
+    "Set Nozzle Temperature to 245°C for standard layers and Bed Temperature to 78°C to ensure strong layer welding without bed warping.",
+    "Configure Fan Cooling threshold: disable fan for the first 3 layers, then scale between 25% min and 60% max to preserve layer adhesion."
+  ],
+  "troubleshootingMatrix": [
+    {
+      "issue": "Stringing and Whisker Artifacts",
+      "rootCause": "PETG's natural tackiness compounded by slight moisture absorption and excessive print temperature.",
+      "exactFix": "Dry filament at 65°C for 6 hours, reduce nozzle temperature to 240°C, and increase retraction speed to 45 mm/s."
+    },
+    {
+      "issue": "PEI Surface Damage / Excessive Bed Adhesion",
+      "rootCause": "PETG chemically fusing directly to the smooth or worn PEI coating during cooling.",
+      "exactFix": "Apply a thin layer of PVP glue stick as a release barrier and allow bed to drop below 35°C before removing parts."
+    },
+    {
+      "issue": "Under-extrusion or Matte Sheen at High Speeds",
+      "rootCause": "Exceeding the melt zone capacity or dropping below the plasticizing threshold at speeds near 238 mm/s.",
+      "exactFix": "Raise hotend temperature to 250°C or cap Outer Wall speed to 180 mm/s in OrcaSlicer speed settings."
+    }
+  ],
+  "faq": [
+    {
+      "question": "Can I print Elegoo Rapid PETG on the Anycubic Kobra 3 without an enclosure?",
+      "answer": "Yes, PETG does not require a heated enclosure, and printing on an open-frame printer like the Kobra 3 helps prevent heat creep while ensuring proper part cooling."
+    },
+    {
+      "question": "Do I need to upgrade to a hardened steel nozzle for Elegoo Rapid PETG?",
+      "answer": "No, standard Elegoo Rapid PETG is non-abrasive, meaning the stock Anycubic brass nozzle provides optimal thermal transfer and durability."
+    },
+    {
+      "question": "Why is glue stick recommended on a textured PEI plate for PETG?",
+      "answer": "PETG adheres aggressively to PEI and can tear the coating upon removal; the glue stick acts as a sacrificial release interface rather than an adhesion promoter."
+    },
+    {
+      "question": "How do I ensure layer strength while printing PETG at high speeds?",
+      "answer": "Keep part cooling fan speeds moderate (30-50%), increase nozzle temperature toward 250°C, and ensure your flow rate does not exceed 20 mm³/s."
+    }
+  ]
+}

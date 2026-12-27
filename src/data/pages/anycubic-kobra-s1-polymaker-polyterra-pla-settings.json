@@ -1,0 +1,88 @@
+{
+  "slug": "anycubic-kobra-s1-polymaker-polyterra-pla-settings",
+  "status": "completed",
+  "printer": {
+    "name": "Anycubic Kobra S1",
+    "slug": "anycubic-kobra-s1",
+    "vendor": "Anycubic",
+    "maxNozzleTempC": 320,
+    "maxBedTempC": 120,
+    "enclosed": true,
+    "extruderType": "Direct Drive",
+    "defaultNozzleMaterial": "Hardened Steel",
+    "maxVolumetricFlowBaseline": 26
+  },
+  "filament": {
+    "name": "Polymaker PolyTerra PLA",
+    "slug": "polymaker-polyterra-pla",
+    "brand": "Polymaker",
+    "materialType": "PLA",
+    "minNozzleTempC": 195,
+    "maxNozzleTempC": 225,
+    "minBedTempC": 50,
+    "maxBedTempC": 60,
+    "volumetricFlowLimitMm3s": 21,
+    "isAbrasive": false,
+    "isHygroscopic": false,
+    "requiresEnclosure": false
+  },
+  "deterministicMath": {
+    "recommendedNozzleTempC": 210,
+    "recommendedBedTempC": 55,
+    "effectiveVolumetricFlowMm3s": 21,
+    "calculatedMaxPrintSpeedMmS": 250,
+    "requiresHardenedNozzleUpgrade": false,
+    "requiresFilamentDryer": false,
+    "enclosureWarning": false
+  },
+  "generatedAt": "2026-12-27T13:48:49.005Z",
+  "compatibilityVerdict": "Optimal Match",
+  "heroSummary": "The Anycubic Kobra S1 handles Polymaker PolyTerra PLA exceptionally well, reliably hitting speeds up to 250 mm/s within its 21 mm³/s volumetric flow threshold. Because the Kobra S1 features an enclosed chamber, you must keep the top lid or front door vented to avoid PLA heat creep and extruder jams.",
+  "retractionDistanceMm": 0.8,
+  "retractionSpeedMmS": 35,
+  "coolingFanMinPct": 80,
+  "coolingFanMaxPct": 100,
+  "firstLayerSpeedMmS": 35,
+  "bedSurfaceRecommendation": "Textured PEI Plate (cleaned with warm water and dish soap, no adhesive required)",
+  "slicerTweaks": [
+    "Cap filament 'Max volumetric speed' at 21 mm³/s in OrcaSlicer to prevent high-speed under-extrusion.",
+    "Tune Pressure Advance to approximately 0.026 s to prevent corner bulging on direct drive rapid moves.",
+    "Lock outer wall speed to 120-150 mm/s to ensure a consistent, uniform matte surface sheen across varying layer geometries.",
+    "Enable chamber exhaust fan at 100% and avoid chamber preheating to keep internal enclosure temperatures under 35°C."
+  ],
+  "troubleshootingMatrix": [
+    {
+      "issue": "Extruder clicking and mid-print heat creep clogs",
+      "rootCause": "Enclosed chamber traps hot air above PolyTerra PLA's glass transition temperature, causing filament to soften prematurely in the cold block.",
+      "exactFix": "Crack the front door or prop open the top lid during printing, and ensure hotend heatsink fan runs at 100%."
+    },
+    {
+      "issue": "Visible sheen banding and uneven matte surface finish",
+      "rootCause": "Variable layer print speeds and flow rates alter the cooling rate and crystalline surface appearance of the organic filler blend.",
+      "exactFix": "Set OrcaSlicer outer wall speed and top surface speed to a static 100 mm/s and fix nozzle temperature to 210°C."
+    },
+    {
+      "issue": "First layer dimensional flare (elephant's foot)",
+      "rootCause": "Excessive bed temperature combined with high first-layer extrusion width causing base layer squish.",
+      "exactFix": "Lower bed temperature to 55°C after layer 1 and set OrcaSlicer 'Elephant foot compensation' to 0.15 mm."
+    }
+  ],
+  "faq": [
+    {
+      "question": "Should I print PolyTerra PLA with the Anycubic Kobra S1 door closed?",
+      "answer": "No, print with the top lid propped open or the door slightly ajar to prevent ambient chamber heat from exceeding 35°C and causing heat creep."
+    },
+    {
+      "question": "Can the Kobra S1 reach the 250 mm/s safe max speed with PolyTerra PLA?",
+      "answer": "Yes, as long as the max volumetric flow rate is clamped to 21 mm³/s and hotend temperature is maintained at 210°C."
+    },
+    {
+      "question": "Does the stock hardened steel nozzle require temperature adjustments for PLA?",
+      "answer": "Hardened steel conducts heat slightly slower than brass, so running PolyTerra PLA at 210°C to 215°C prevents high-speed thermal lag."
+    },
+    {
+      "question": "Do I need to dry PolyTerra PLA before printing on the Kobra S1?",
+      "answer": "PolyTerra PLA is not strictly hygroscopic, but drying at 45°C for 4 hours resolves fine stringing if the spool was stored in high humidity."
+    }
+  ]
+}

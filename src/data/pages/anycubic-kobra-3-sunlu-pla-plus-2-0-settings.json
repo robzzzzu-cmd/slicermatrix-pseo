@@ -1,0 +1,88 @@
+{
+  "slug": "anycubic-kobra-3-sunlu-pla-plus-2-0-settings",
+  "status": "completed",
+  "printer": {
+    "name": "Anycubic Kobra 3",
+    "slug": "anycubic-kobra-3",
+    "vendor": "Anycubic",
+    "maxNozzleTempC": 300,
+    "maxBedTempC": 110,
+    "enclosed": false,
+    "extruderType": "Direct Drive",
+    "defaultNozzleMaterial": "Brass",
+    "maxVolumetricFlowBaseline": 24
+  },
+  "filament": {
+    "name": "Sunlu PLA+ 2.0",
+    "slug": "sunlu-pla-plus-2-0",
+    "brand": "Sunlu",
+    "materialType": "PLA+",
+    "minNozzleTempC": 205,
+    "maxNozzleTempC": 230,
+    "minBedTempC": 55,
+    "maxBedTempC": 65,
+    "volumetricFlowLimitMm3s": 24,
+    "isAbrasive": false,
+    "isHygroscopic": false,
+    "requiresEnclosure": false
+  },
+  "deterministicMath": {
+    "recommendedNozzleTempC": 218,
+    "recommendedBedTempC": 60,
+    "effectiveVolumetricFlowMm3s": 24,
+    "calculatedMaxPrintSpeedMmS": 286,
+    "requiresHardenedNozzleUpgrade": false,
+    "requiresFilamentDryer": false,
+    "enclosureWarning": false
+  },
+  "generatedAt": "2026-12-27T12:56:09.939Z",
+  "compatibilityVerdict": "Optimal Match",
+  "heroSummary": "The Anycubic Kobra 3 pairs seamlessly with Sunlu PLA+ 2.0 out of the box, reaching high-speed print limits of 286 mm/s backed by a 24 mm³/s volumetric flow limit. With no enclosure or hardened nozzle upgrades required, this setup delivers rapid, robust prints directly on the stock hardware.",
+  "retractionDistanceMm": 0.8,
+  "retractionSpeedMmS": 40,
+  "coolingFanMinPct": 80,
+  "coolingFanMaxPct": 100,
+  "firstLayerSpeedMmS": 40,
+  "bedSurfaceRecommendation": "Textured PEI Plate (Clean with warm water and dish soap; no adhesive needed)",
+  "slicerTweaks": [
+    "Set Maximum Volumetric Speed to 24 mm³/s in the Sunlu PLA+ 2.0 filament profile to cap print speed safely at 286 mm/s for a 0.4mm nozzle and 0.2mm layer height.",
+    "Configure Pressure Advance to approximately 0.038 s in OrcaSlicer to prevent bulging on sharp corners during high-speed transitions on the direct drive system.",
+    "Enable Wipe While Retracting with a 1.5mm distance to eliminate micro-stringing characteristic of modified PLA+ blends.",
+    "Set the Part Cooling Fan to ramp from 0% on layer 1 to 100% by layer 3, keeping auxiliary chamber fans at 60% to prevent localized warping."
+  ],
+  "troubleshootingMatrix": [
+    {
+      "issue": "Corner lifting and first-layer curling",
+      "rootCause": "Bed temperature set below the PLA+ glass transition point combined with draft exposure on the open-frame chassis.",
+      "exactFix": "Increase the bed temperature to a stable 60°C and drop the first layer speed to 35-40 mm/s with cooling fans completely off for the first 2 layers."
+    },
+    {
+      "issue": "Extruder clicking and under-extrusion during fast infill",
+      "rootCause": "Exceeding the melt capacity of the hotend beyond 24 mm³/s at high toolhead velocities.",
+      "exactFix": "Raise hotend temperature to 220°C-225°C or reduce maximum volumetric flow to 22 mm³/s within OrcaSlicer filament settings."
+    },
+    {
+      "issue": "Fine wispy stringing across travel moves",
+      "rootCause": "Retraction distance insufficient for heated PLA+ or nozzle idling too hot during non-print movements.",
+      "exactFix": "Adjust retraction distance to 0.8mm at 40 mm/s, enable z-hop when retracting with a spiral z-hop type, and lower nozzle print temp to 215°C."
+    }
+  ],
+  "faq": [
+    {
+      "question": "Does Sunlu PLA+ 2.0 require an enclosure on the Anycubic Kobra 3?",
+      "answer": "No, an enclosure is not required and can cause heat creep with PLA-based materials; open-frame printing provides ideal ambient airflow."
+    },
+    {
+      "question": "Can I use the stock brass nozzle on the Kobra 3 for Sunlu PLA+ 2.0?",
+      "answer": "Yes, Sunlu PLA+ 2.0 is non-abrasive, so the stock brass nozzle handles it without premature bore erosion."
+    },
+    {
+      "question": "What is the true maximum safe print speed for this filament on the Kobra 3?",
+      "answer": "At standard 0.2mm layer height and 0.42mm line width, the 24 mm³/s flow threshold caps your safe maximum print speed at 286 mm/s."
+    },
+    {
+      "question": "Do I need glue or hairspray on the textured PEI sheet?",
+      "answer": "No, Sunlu PLA+ 2.0 adheres firmly to a heated 60°C clean textured PEI plate and releases effortlessly once the bed cools below 35°C."
+    }
+  ]
+}

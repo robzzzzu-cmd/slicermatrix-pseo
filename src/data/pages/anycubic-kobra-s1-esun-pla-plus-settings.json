@@ -1,0 +1,88 @@
+{
+  "slug": "anycubic-kobra-s1-esun-pla-plus-settings",
+  "status": "completed",
+  "printer": {
+    "name": "Anycubic Kobra S1",
+    "slug": "anycubic-kobra-s1",
+    "vendor": "Anycubic",
+    "maxNozzleTempC": 320,
+    "maxBedTempC": 120,
+    "enclosed": true,
+    "extruderType": "Direct Drive",
+    "defaultNozzleMaterial": "Hardened Steel",
+    "maxVolumetricFlowBaseline": 26
+  },
+  "filament": {
+    "name": "eSUN PLA+",
+    "slug": "esun-pla-plus",
+    "brand": "eSUN",
+    "materialType": "PLA+",
+    "minNozzleTempC": 205,
+    "maxNozzleTempC": 225,
+    "minBedTempC": 55,
+    "maxBedTempC": 65,
+    "volumetricFlowLimitMm3s": 22,
+    "isAbrasive": false,
+    "isHygroscopic": false,
+    "requiresEnclosure": false
+  },
+  "deterministicMath": {
+    "recommendedNozzleTempC": 215,
+    "recommendedBedTempC": 60,
+    "effectiveVolumetricFlowMm3s": 22,
+    "calculatedMaxPrintSpeedMmS": 262,
+    "requiresHardenedNozzleUpgrade": false,
+    "requiresFilamentDryer": false,
+    "enclosureWarning": false
+  },
+  "generatedAt": "2026-12-27T13:51:45.982Z",
+  "compatibilityVerdict": "Optimal Match",
+  "heroSummary": "The Anycubic Kobra S1 delivers an optimal out-of-the-box experience with eSUN PLA+, reaching speeds up to 262 mm/s bounded by a safe volumetric flow limit of 22 mm³/s. Its direct drive extruder and factory-installed hardened steel nozzle ensure robust extrusion, though the enclosure door or lid should remain cracked open during extended high-speed runs to prevent heat creep.",
+  "retractionDistanceMm": 0.8,
+  "retractionSpeedMmS": 40,
+  "coolingFanMinPct": 80,
+  "coolingFanMaxPct": 100,
+  "firstLayerSpeedMmS": 35,
+  "bedSurfaceRecommendation": "Textured PEI Plate (clean with Isopropyl Alcohol, no adhesive required)",
+  "slicerTweaks": [
+    "Cap Max Volumetric Speed at 22 mm³/s under the Filament Settings tab to prevent under-extrusion at speeds near 262 mm/s.",
+    "Set Hotend Temperature to 215°C for standard printing and 220°C for the first layer, with the Heated Bed set to 60°C throughout.",
+    "Enable Pressure Advance with an initial baseline value of 0.028s to eliminate corner bulging on high-acceleration toolpaths.",
+    "Set the Part Cooling Fan to reach 100% threshold by layer 3, and keep the chamber fan active or leave the top lid vented to avoid ambient temperatures exceeding 35°C."
+  ],
+  "troubleshootingMatrix": [
+    {
+      "issue": "Extruder clicking and under-extrusion mid-print",
+      "rootCause": "Heat creep caused by a fully sealed enclosure warming PLA+ beyond its glass transition temperature inside the cold zone.",
+      "exactFix": "Vent the top lid or keep the front door slightly open, verify the hotend heatsink cooling fan is functioning properly, and maintain ambient chamber temps below 35°C."
+    },
+    {
+      "issue": "Stringing and whisker formation across open travels",
+      "rootCause": "Direct drive retraction length too short or nozzle temperature slightly high for small, intricate toolpaths.",
+      "exactFix": "Increase retraction distance from 0.8 mm to 1.0 mm, lower printing temperature to 210°C, and enable Wipe While Retracting in OrcaSlicer."
+    },
+    {
+      "issue": "First layer corners lifting or curling upward",
+      "rootCause": "Bed temperature too low or trace grease/fingerprints reducing adhesion on the textured PEI plate.",
+      "exactFix": "Wash the build plate with warm water and dish soap, wipe down with 99% IPA, and increase first layer bed temperature to 65°C with first layer cooling fan disabled."
+    }
+  ],
+  "faq": [
+    {
+      "question": "Can I print eSUN PLA+ with the Anycubic Kobra S1 enclosure fully closed?",
+      "answer": "It is not recommended; PLA+ has a low glass transition temperature of approximately 55-60°C, and an enclosed chamber can cause filament softening in the extruder gears and heat creep clogs. Keep the door propped open or top lid vented."
+    },
+    {
+      "question": "Does the stock hardened steel nozzle affect eSUN PLA+ thermal performance?",
+      "answer": "Yes, hardened steel conducts heat slightly slower than standard brass, which is why a target temperature of 215°C to 220°C is recommended to maintain adequate flow at 22 mm³/s."
+    },
+    {
+      "question": "What is the practical maximum print speed for eSUN PLA+ on this machine?",
+      "answer": "At a standard 0.20mm layer height and 0.42mm extrusion width, the maximum safe linear print speed is approximately 262 mm/s, capped by the 22 mm³/s volumetric flow limit."
+    },
+    {
+      "question": "Do I need glue stick on the textured PEI sheet for eSUN PLA+?",
+      "answer": "No, eSUN PLA+ adheres exceptionally well to clean textured PEI at 60°C without adhesives. Ensure the plate is free of oils by cleaning it regularly with Isopropyl Alcohol."
+    }
+  ]
+}

@@ -1,0 +1,88 @@
+{
+  "slug": "anycubic-kobra-3-amolen-glow-in-the-dark-pla-settings",
+  "status": "completed",
+  "printer": {
+    "name": "Anycubic Kobra 3",
+    "slug": "anycubic-kobra-3",
+    "vendor": "Anycubic",
+    "maxNozzleTempC": 300,
+    "maxBedTempC": 110,
+    "enclosed": false,
+    "extruderType": "Direct Drive",
+    "defaultNozzleMaterial": "Brass",
+    "maxVolumetricFlowBaseline": 24
+  },
+  "filament": {
+    "name": "Amolen Glow in the Dark PLA",
+    "slug": "amolen-glow-in-the-dark-pla",
+    "brand": "Amolen",
+    "materialType": "Glow PLA",
+    "minNozzleTempC": 205,
+    "maxNozzleTempC": 225,
+    "minBedTempC": 55,
+    "maxBedTempC": 65,
+    "volumetricFlowLimitMm3s": 14,
+    "isAbrasive": true,
+    "isHygroscopic": true,
+    "requiresEnclosure": false
+  },
+  "deterministicMath": {
+    "recommendedNozzleTempC": 215,
+    "recommendedBedTempC": 60,
+    "effectiveVolumetricFlowMm3s": 14,
+    "calculatedMaxPrintSpeedMmS": 167,
+    "requiresHardenedNozzleUpgrade": true,
+    "requiresFilamentDryer": true,
+    "enclosureWarning": false
+  },
+  "generatedAt": "2026-12-27T13:25:06.831Z",
+  "compatibilityVerdict": "Requires Upgrade",
+  "heroSummary": "The Anycubic Kobra 3 reliably prints Amolen Glow in the Dark PLA at speeds up to 167 mm/s, strictly governed by a 14 mm³/s volumetric flow threshold. However, you must install a hardened steel nozzle prior to printing because the embedded phosphorescent ceramic particles will rapidly erode the stock brass nozzle.",
+  "retractionDistanceMm": 0.8,
+  "retractionSpeedMmS": 35,
+  "coolingFanMinPct": 80,
+  "coolingFanMaxPct": 100,
+  "firstLayerSpeedMmS": 30,
+  "bedSurfaceRecommendation": "Textured PEI Plate (thoroughly cleaned with Isopropyl Alcohol or warm dish soap water, no adhesive needed)",
+  "slicerTweaks": [
+    "Cap 'Max volumetric speed' in the OrcaSlicer filament profile to 14 mm³/s to prevent hotend starvation during high-speed segments.",
+    "Raise target print temperature to 220°C (a +5°C offset over base PLA) to compensate for the lower thermal conductivity of the required hardened steel nozzle.",
+    "Set direct drive retraction to 0.8 mm at 35 mm/s and enable a 0.2 mm spiral Z-hop to minimize stringing without pulling abrasive particle clusters into the heat break.",
+    "Increase wall loops to 4 or 5 perimeters to maximize phosphorescent pigment density in outer walls for a substantially brighter and longer glow."
+  ],
+  "troubleshootingMatrix": [
+    {
+      "issue": "Sudden severe underextrusion, fluctuating line widths, and dimensional drift mid-spool",
+      "rootCause": "The highly abrasive strontium aluminate glow particles have worn out and enlarged the internal bore of the stock brass nozzle.",
+      "exactFix": "Install an Anycubic Kobra 3 compatible hardened steel or bi-metal nozzle, then re-run automated Z-offset and resonance frequency calibration."
+    },
+    {
+      "issue": "Dull glow brightness and uneven luminescence across finished models",
+      "rootCause": "Thin default perimeter shells (1-2 walls) and low infill allow interior light penetration rather than accumulating dense phosphor pigments.",
+      "exactFix": "Increase wall count to at least 4 perimeters and set gyroid infill to 25% or higher to provide a dense, light-absorbing structural core."
+    },
+    {
+      "issue": "Rough exterior surface finish, stringing, and audible popping at the nozzle",
+      "rootCause": "Amolen Glow PLA's mineral-filled matrix absorbs ambient moisture rapidly, flashing off as micro-steam voids in the 215°C melt zone.",
+      "exactFix": "Dry the filament spool in a forced-air filament dryer at 45°C to 50°C for 6 to 8 hours before printing, and print directly from a sealed dry box if possible."
+    }
+  ],
+  "faq": [
+    {
+      "question": "Can I print Amolen Glow PLA with the stock Anycubic Kobra 3 nozzle?",
+      "answer": "No. The phosphorescent minerals (strontium aluminate) are extremely abrasive and will ruin a stock brass nozzle within a few hundred grams of printing. A hardened steel nozzle upgrade is required."
+    },
+    {
+      "question": "Why is the safe printing speed capped at 167 mm/s on the Kobra 3?",
+      "answer": "Although the Kobra 3 motion system supports higher speeds, Amolen Glow PLA has a viscosity ceiling capping volumetric throughput to 14 mm³/s, which equates to 167 mm/s at standard 0.4mm nozzle and 0.2mm layer dimensions."
+    },
+    {
+      "question": "Does this filament require an enclosure on the Anycubic Kobra 3?",
+      "answer": "No. Glow PLA retains the standard thermal characteristics of PLA and does not warp on an open-frame printer like the Kobra 3, provided bed temperature is maintained between 55°C and 60°C."
+    },
+    {
+      "question": "Why do I need to increase nozzle temperature after switching to a hardened steel nozzle?",
+      "answer": "Hardened steel has a significantly lower thermal conductivity than standard brass. Increasing print temperature to 220°C ensures the melt zone transfers adequate heat into the moving filament core."
+    }
+  ]
+}

@@ -1,0 +1,88 @@
+{
+  "slug": "anycubic-kobra-3-polymaker-fiberon-pa612-cf15-settings",
+  "status": "completed",
+  "printer": {
+    "name": "Anycubic Kobra 3",
+    "slug": "anycubic-kobra-3",
+    "vendor": "Anycubic",
+    "maxNozzleTempC": 300,
+    "maxBedTempC": 110,
+    "enclosed": false,
+    "extruderType": "Direct Drive",
+    "defaultNozzleMaterial": "Brass",
+    "maxVolumetricFlowBaseline": 24
+  },
+  "filament": {
+    "name": "Polymaker Fiberon PA612-CF15",
+    "slug": "polymaker-fiberon-pa612-cf15",
+    "brand": "Polymaker",
+    "materialType": "PA612-CF",
+    "minNozzleTempC": 275,
+    "maxNozzleTempC": 295,
+    "minBedTempC": 45,
+    "maxBedTempC": 55,
+    "volumetricFlowLimitMm3s": 12,
+    "isAbrasive": true,
+    "isHygroscopic": true,
+    "requiresEnclosure": true
+  },
+  "deterministicMath": {
+    "recommendedNozzleTempC": 285,
+    "recommendedBedTempC": 50,
+    "effectiveVolumetricFlowMm3s": 12,
+    "calculatedMaxPrintSpeedMmS": 143,
+    "requiresHardenedNozzleUpgrade": true,
+    "requiresFilamentDryer": true,
+    "enclosureWarning": true
+  },
+  "generatedAt": "2026-12-27T12:54:21.492Z",
+  "compatibilityVerdict": "Requires Upgrade",
+  "heroSummary": "The Anycubic Kobra 3 can achieve up to 143 mm/s (limited by a 12 mm³/s volumetric flow rate) when printing Polymaker Fiberon PA612-CF15, but it strictly requires swapping out the stock brass nozzle for a hardened steel nozzle. Although PA612-CF features lower moisture absorption and warpage than standard PA6, using a draft shield or makeshift enclosure on this open-frame printer is highly advised for large structural prints.",
+  "retractionDistanceMm": 0.8,
+  "retractionSpeedMmS": 40,
+  "coolingFanMinPct": 0,
+  "coolingFanMaxPct": 20,
+  "firstLayerSpeedMmS": 25,
+  "bedSurfaceRecommendation": "Textured PEI Plate + PVP Glue Stick or Magigoo PA release agent",
+  "slicerTweaks": [
+    "Set Maximum Volumetric Speed to 12 mm³/s under Filament Settings > Advanced to prevent under-extrusion at high print speeds.",
+    "Enable Draft Shield (Height: All layers) in Quality settings to protect parts from ambient drafts on this open-frame machine.",
+    "Set Part Cooling Fan to 0% for the first 5 layers, capping maximum fan speed at 20% only for overhangs to preserve interlayer bonding.",
+    "Increase First Layer Flow Ratio to 1.05 and lower First Layer Speed to 25 mm/s to ensure a reliable initial bed bond."
+  ],
+  "troubleshootingMatrix": [
+    {
+      "issue": "Severe nozzle erosion leading to over-extrusion and loss of dimensional accuracy",
+      "rootCause": "The 15% carbon fiber loading rapidly wears down the Anycubic Kobra 3 stock brass nozzle orifice within hours of printing.",
+      "exactFix": "Install a hardened steel or bi-metal wear-resistant quick-swap nozzle assembly before printing with Fiberon PA612-CF."
+    },
+    {
+      "issue": "Corner lifting, bed detachment, or structural delamination on tall prints",
+      "rootCause": "Open-frame construction permits ambient convective cooling drafts that induce thermal contraction stress in nylon polymers.",
+      "exactFix": "Apply a nylon-compatible adhesive (e.g., Magigoo PA or glue stick) to the textured PEI bed at 50°C, and enable an OrcaSlicer Draft Shield or operate in an external enclosure tent."
+    },
+    {
+      "issue": "Severe stringing, rough surface texture, and popping sounds at the hotend",
+      "rootCause": "Polymaker Fiberon PA612-CF15 is hygroscopic and has absorbed ambient atmospheric humidity.",
+      "exactFix": "Dry the filament in a dedicated filament dryer at 80°C for at least 8 to 12 hours before printing and feed directly from an active dry box."
+    }
+  ],
+  "faq": [
+    {
+      "question": "Can I safely print Fiberon PA612-CF15 using the stock brass nozzle on the Kobra 3?",
+      "answer": "No. The chopped carbon fibers will rapidly enlarge the brass nozzle orifice, degrading print quality and destroying dimensional accuracy. Upgrade to a hardened steel nozzle."
+    },
+    {
+      "question": "Is an enclosed chamber mandatory for Polymaker PA612-CF15 on the Kobra 3?",
+      "answer": "While PA612 exhibits lower shrinkage than standard PA6 and can handle small models open-frame, larger prints will warp from drafts unless you use an enclosure or a full-height draft shield in OrcaSlicer."
+    },
+    {
+      "question": "What print speed cap should I configure in OrcaSlicer for this setup?",
+      "answer": "With a standard 0.4mm nozzle, 0.2mm layer height, and 0.42mm line width, cap the linear speed at 143 mm/s to remain within the safe 12 mm³/s maximum volumetric flow rate."
+    },
+    {
+      "question": "Why is glue stick necessary if I am already using a Textured PEI bed plate?",
+      "answer": "Polyamide materials can bond too aggressively to clean PEI coatings, risking surface tear-out upon removal. The glue stick functions as a vital sacrificial release agent."
+    }
+  ]
+}

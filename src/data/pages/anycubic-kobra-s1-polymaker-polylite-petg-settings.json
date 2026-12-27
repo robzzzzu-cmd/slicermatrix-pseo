@@ -1,0 +1,88 @@
+{
+  "slug": "anycubic-kobra-s1-polymaker-polylite-petg-settings",
+  "status": "completed",
+  "printer": {
+    "name": "Anycubic Kobra S1",
+    "slug": "anycubic-kobra-s1",
+    "vendor": "Anycubic",
+    "maxNozzleTempC": 320,
+    "maxBedTempC": 120,
+    "enclosed": true,
+    "extruderType": "Direct Drive",
+    "defaultNozzleMaterial": "Hardened Steel",
+    "maxVolumetricFlowBaseline": 26
+  },
+  "filament": {
+    "name": "Polymaker PolyLite PETG",
+    "slug": "polymaker-polylite-petg",
+    "brand": "Polymaker",
+    "materialType": "PETG",
+    "minNozzleTempC": 230,
+    "maxNozzleTempC": 250,
+    "minBedTempC": 70,
+    "maxBedTempC": 80,
+    "volumetricFlowLimitMm3s": 14,
+    "isAbrasive": false,
+    "isHygroscopic": true,
+    "requiresEnclosure": false
+  },
+  "deterministicMath": {
+    "recommendedNozzleTempC": 240,
+    "recommendedBedTempC": 75,
+    "effectiveVolumetricFlowMm3s": 14,
+    "calculatedMaxPrintSpeedMmS": 167,
+    "requiresHardenedNozzleUpgrade": false,
+    "requiresFilamentDryer": true,
+    "enclosureWarning": false
+  },
+  "generatedAt": "2026-12-27T13:42:59.450Z",
+  "compatibilityVerdict": "Optimal Match",
+  "heroSummary": "The Anycubic Kobra S1 handles Polymaker PolyLite PETG reliably out of the box, utilizing its direct drive extruder and stock hardened steel nozzle to reach a calculated safe print speed of 167 mm/s capped by a 14 mm³/s volumetric flow limit. While the printer features an enclosed chamber, keep the door slightly cracked or the top lid vented to prevent heat creep during prolonged PETG runs.",
+  "retractionDistanceMm": 0.8,
+  "retractionSpeedMmS": 35,
+  "coolingFanMinPct": 20,
+  "coolingFanMaxPct": 50,
+  "firstLayerSpeedMmS": 30,
+  "bedSurfaceRecommendation": "Textured PEI Plate + PVP glue stick (applied as an interface/release agent to avoid surface tearing)",
+  "slicerTweaks": [
+    "Set Maximum Volumetric Speed to 14 mm³/s in OrcaSlicer filament settings to prevent under-extrusion at high travel velocities.",
+    "Enable 'Wipe while retracting' with a distance of 1.0 mm and set Z-hop to 0.2 mm (Normal) to eliminate stringing and nozzle buildup.",
+    "Configure Part Cooling Fan with 0% for the first 3 layers, ramping up to 20% minimum and 50% maximum to maintain layer adhesion without thermal shock.",
+    "Adjust Pressure Advance to roughly 0.038 s (tuned via OrcaSlicer PA line pattern test) to prevent over-extrusion on sharp corners."
+  ],
+  "troubleshootingMatrix": [
+    {
+      "issue": "Severe stringing and fine hair-like webbing across travel moves",
+      "rootCause": "PolyLite PETG absorbs ambient moisture quickly, causing steam-induced oozing, compounded by inadequate retraction or excessive nozzle heat.",
+      "exactFix": "Dry filament in an active dryer at 65°C for 6 hours; set nozzle temp to 240°C and enable 'Avoid Crossing Walls' with 0.8 mm retraction at 35 mm/s."
+    },
+    {
+      "issue": "First layer tearing or PEI coating delamination upon part removal",
+      "rootCause": "PETG bonds aggressively to smooth or unconditioned PEI surfaces, causing direct fusion and mechanical failure during release.",
+      "exactFix": "Apply a uniform layer of PVP glue stick as a sacrificial release agent and increase first layer Z-offset by +0.02 mm to prevent over-squish."
+    },
+    {
+      "issue": "Extruder clicking and mid-print under-extrusion/clogging",
+      "rootCause": "Heat creep occurring inside the fully enclosed chamber, softening the PETG filament before the melt zone in the cold block.",
+      "exactFix": "Crack open the front door or vent the top chamber lid during PETG printing to maintain internal chamber temperatures below 40°C."
+    }
+  ],
+  "faq": [
+    {
+      "question": "Should I print Polymaker PolyLite PETG with the Anycubic Kobra S1 enclosure fully closed?",
+      "answer": "No, it is best to leave the door slightly ajar or remove the top lid. PETG has a low glass transition temperature (~75°C to 80°C), and retaining excessive chamber heat can cause premature softening in the direct drive cold zone, resulting in heat creep clogs."
+    },
+    {
+      "question": "Why is print speed limited to 167 mm/s when the Kobra S1 can move much faster?",
+      "answer": "Polymaker PolyLite PETG requires a conservative volumetric flow ceiling of 14 mm³/s on standard hotends. At a 0.4 mm nozzle, 0.2 mm layer height, and 0.42 mm line width, 14 mm³/s corresponds mathematically to a safe speed limit of 167 mm/s to preserve inter-layer bond strength."
+    },
+    {
+      "question": "Can I print PolyLite PETG directly onto the bare textured PEI sheet?",
+      "answer": "While textured PEI is safer than smooth PEI, PETG still adheres aggressively. Applying a thin, even coat of washable glue stick is strongly recommended as an interface layer to prevent pulling chunks of PEI coating off the steel flex plate."
+    },
+    {
+      "question": "Do I need to dry PolyLite PETG even if it is fresh out of the vacuum-sealed package?",
+      "answer": "Yes, PETG is highly hygroscopic and factory packaging often traps residual moisture. For optimal, string-free results with crisp overhangs, dry the spool at 65°C for 6 to 8 hours before loading it into your printer."
+    }
+  ]
+}
