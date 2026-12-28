@@ -1,0 +1,88 @@
+{
+  "slug": "anycubic-kobra-s1-sunlu-petg-settings",
+  "status": "completed",
+  "printer": {
+    "name": "Anycubic Kobra S1",
+    "slug": "anycubic-kobra-s1",
+    "vendor": "Anycubic",
+    "maxNozzleTempC": 320,
+    "maxBedTempC": 120,
+    "enclosed": true,
+    "extruderType": "Direct Drive",
+    "defaultNozzleMaterial": "Hardened Steel",
+    "maxVolumetricFlowBaseline": 26
+  },
+  "filament": {
+    "name": "Sunlu PETG",
+    "slug": "sunlu-petg",
+    "brand": "Sunlu",
+    "materialType": "PETG",
+    "minNozzleTempC": 230,
+    "maxNozzleTempC": 250,
+    "minBedTempC": 70,
+    "maxBedTempC": 85,
+    "volumetricFlowLimitMm3s": 15,
+    "isAbrasive": false,
+    "isHygroscopic": true,
+    "requiresEnclosure": false
+  },
+  "deterministicMath": {
+    "recommendedNozzleTempC": 240,
+    "recommendedBedTempC": 78,
+    "effectiveVolumetricFlowMm3s": 15,
+    "calculatedMaxPrintSpeedMmS": 179,
+    "requiresHardenedNozzleUpgrade": false,
+    "requiresFilamentDryer": true,
+    "enclosureWarning": false
+  },
+  "generatedAt": "2026-12-28T16:20:55.973Z",
+  "compatibilityVerdict": "Optimal Match",
+  "heroSummary": "The Anycubic Kobra S1 handles Sunlu PETG exceptionally well out of the box with its direct drive extruder and factory-enclosed heated chamber. Operating within a 15 mm³/s volumetric limit, this setup reliably reaches a safe maximum print speed of 179 mm/s without requiring hardware modifications.",
+  "retractionDistanceMm": 0.8,
+  "retractionSpeedMmS": 35,
+  "coolingFanMinPct": 20,
+  "coolingFanMaxPct": 50,
+  "firstLayerSpeedMmS": 30,
+  "bedSurfaceRecommendation": "Textured PEI Plate + Glue Stick (as a release agent)",
+  "slicerTweaks": [
+    "Set Maximum Volumetric Speed to 15 mm³/s under Filament Settings to prevent under-extrusion at high print speeds.",
+    "Enable 'Wipe while retracting' with a 2 mm wipe distance to minimize fine stringing characteristic of molten PETG.",
+    "Adjust Z-hop type to 'Normal' or 'Spiral' with a height of 0.2 mm to stop the nozzle from scarring top surface perimeters during rapid travels.",
+    "Set Chamber Temperature management or crack the top lid slightly if internal ambient temperatures exceed 40°C to avoid heat creep in the direct drive cold side."
+  ],
+  "troubleshootingMatrix": [
+    {
+      "issue": "Stringing and Hairy Cobwebs Across Travel Moves",
+      "rootCause": "PETG absorbs ambient moisture quickly, causing steam micro-explosions in the melt zone that induce oozing even with active retraction.",
+      "exactFix": "Dry the filament in an active dryer at 65°C for 6 hours, then set OrcaSlicer retraction distance to 0.8 mm at 35 mm/s with 2 mm retraction wipe."
+    },
+    {
+      "issue": "Bed Adhesion Tearing PEI Coating (Over-adhesion)",
+      "rootCause": "PETG chemically bonds with bare smooth or textured PEI when squished at high bed temperatures, pulling coating off the spring steel sheet.",
+      "exactFix": "Apply a thin, uniform layer of PVP glue stick to serve as a sacrificial release interface, and adjust First Layer Height to 0.24 mm to avoid excessive squish."
+    },
+    {
+      "issue": "Poor Layer Adhesion / Part Brittleness",
+      "rootCause": "Excessive part cooling fan speeds chilling the extruded PETG bead before it fuses with the underlying layer.",
+      "exactFix": "Cap the maximum part cooling fan speed to 50% in OrcaSlicer Filament Cooling settings, and maintain nozzle temperature at 240°C."
+    }
+  ],
+  "faq": [
+    {
+      "question": "Should I print Sunlu PETG with the Anycubic Kobra S1 enclosure door open or closed?",
+      "answer": "It is best to leave the door cracked or top lid vented. PETG does not require high chamber ambient heat, and venting prevents chamber temperatures from exceeding 40°C, which eliminates the risk of extruder heat creep."
+    },
+    {
+      "question": "Do I need to install a hardened steel nozzle to print Sunlu PETG?",
+      "answer": "No, standard Sunlu PETG is non-abrasive. While the Kobra S1 comes with a hardened steel nozzle that works fine, standard brass or hardened steel nozzles both handle this material without accelerated wear."
+    },
+    {
+      "question": "Why is OrcaSlicer limiting my print speed below the printer's maximum mechanical limit?",
+      "answer": "The speed is throttled by the 15 mm³/s maximum volumetric flow rate of the hotend to prevent under-extrusion. At a 0.2 mm layer height and 0.42 mm line width, the maximum reliable speed equates to 179 mm/s."
+    },
+    {
+      "question": "Does Sunlu PETG require active filament drying straight out of the box?",
+      "answer": "Yes, PETG is hygroscopic and frequently ships with internal moisture from factory water-cooling baths. Drying at 65°C for 4 to 6 hours before printing ensures optimal surface finish and string-free results."
+    }
+  ]
+}

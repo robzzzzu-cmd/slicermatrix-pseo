@@ -1,0 +1,88 @@
+{
+  "slug": "anycubic-kobra-s1-overture-tpu-95a-settings",
+  "status": "completed",
+  "printer": {
+    "name": "Anycubic Kobra S1",
+    "slug": "anycubic-kobra-s1",
+    "vendor": "Anycubic",
+    "maxNozzleTempC": 320,
+    "maxBedTempC": 120,
+    "enclosed": true,
+    "extruderType": "Direct Drive",
+    "defaultNozzleMaterial": "Hardened Steel",
+    "maxVolumetricFlowBaseline": 26
+  },
+  "filament": {
+    "name": "Overture TPU 95A",
+    "slug": "overture-tpu-95a",
+    "brand": "Overture",
+    "materialType": "TPU",
+    "minNozzleTempC": 215,
+    "maxNozzleTempC": 235,
+    "minBedTempC": 40,
+    "maxBedTempC": 60,
+    "volumetricFlowLimitMm3s": 4.5,
+    "isAbrasive": false,
+    "isHygroscopic": true,
+    "requiresEnclosure": false
+  },
+  "deterministicMath": {
+    "recommendedNozzleTempC": 225,
+    "recommendedBedTempC": 50,
+    "effectiveVolumetricFlowMm3s": 4.5,
+    "calculatedMaxPrintSpeedMmS": 54,
+    "requiresHardenedNozzleUpgrade": false,
+    "requiresFilamentDryer": true,
+    "enclosureWarning": false
+  },
+  "generatedAt": "2026-12-28T16:13:46.518Z",
+  "compatibilityVerdict": "Optimal Match",
+  "heroSummary": "The Anycubic Kobra S1 is an optimal match for Overture TPU 95A thanks to its stock direct-drive extruder, printing reliably at a safe speed limit of 54 mm/s capped by a 4.5 mm³/s volumetric flow limit. While the printer features an enclosed chamber, keep the door or top lid vented to prevent heat creep in the cold block during extended flexible prints.",
+  "retractionDistanceMm": 0.8,
+  "retractionSpeedMmS": 30,
+  "coolingFanMinPct": 40,
+  "coolingFanMaxPct": 80,
+  "firstLayerSpeedMmS": 25,
+  "bedSurfaceRecommendation": "Textured PEI Plate with PVP Glue Stick as a release agent",
+  "slicerTweaks": [
+    "Set Maximum Volumetric Speed to 4.5 mm³/s in the filament profile to automatically throttle print speeds to a safe 54 mm/s ceiling.",
+    "Enable 'Avoid Crossing Walls' (Max Detour Length: 0) to keep nozzle travel within infill boundaries and eliminate outer-surface stringing.",
+    "Set Pressure Advance to 0.05 s and disable wipe on retraction to prevent excessive nozzle pressure variations on flexible filament.",
+    "Lower internal and external solid infill speeds to 40 mm/s to ensure consistent extrusion without buckling inside the extruder gears."
+  ],
+  "troubleshootingMatrix": [
+    {
+      "issue": "Filament wrapping around extruder gear or buckling in feed path",
+      "rootCause": "Excessive backpressure from printing too fast or high extruder tension deforming soft filament.",
+      "exactFix": "Enforce 4.5 mm³/s maximum volumetric flow rate in OrcaSlicer and loosen extruder idler tension by 1.5 to 2 turns."
+    },
+    {
+      "issue": "Severe stringing and fine spiderweb hairs across travel moves",
+      "rootCause": "Moisture absorption in hygroscopic TPU expanding as steam at the 225°C nozzle.",
+      "exactFix": "Dry the filament spool in an active filament dryer at 55°C for at least 6 hours prior to printing."
+    },
+    {
+      "issue": "First layer permanently fusing to and destroying the PEI sheet",
+      "rootCause": "Molecular affinity between polyurethane (TPU) and PEI coating creating an over-adhesion bond.",
+      "exactFix": "Apply a uniform layer of washable glue stick or liquid release agent across the textured PEI plate before heating."
+    }
+  ],
+  "faq": [
+    {
+      "question": "Can I print Overture TPU 95A from an automated multi-material system with the Kobra S1?",
+      "answer": "No, flexible filaments like TPU 95A cannot be reliably fed through automated multi-material selector systems due to binding and friction along the feed tubes; feed directly from an external dry spool holder."
+    },
+    {
+      "question": "Should the Anycubic Kobra S1 enclosure be kept closed when printing TPU?",
+      "answer": "Keep the chamber door cracked open or remove the top lid because high ambient temperatures soften TPU in the cold block, leading to heat creep jams."
+    },
+    {
+      "question": "Why is my maximum printing speed capped at 54 mm/s for TPU?",
+      "answer": "At a standard 0.2mm layer height and 0.42mm extrusion width, 54 mm/s precisely utilizes the 4.5 mm³/s volumetric melt capacity of the hotend without building excessive backpressure."
+    },
+    {
+      "question": "Do I need to swap the stock hardened steel nozzle for brass when printing TPU?",
+      "answer": "No, the stock hardened steel nozzle handles non-abrasive TPU fine, though running nozzle temperatures at the upper target of 225°C ensures sufficient thermal transfer."
+    }
+  ]
+}

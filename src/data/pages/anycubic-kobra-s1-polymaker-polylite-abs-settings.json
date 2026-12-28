@@ -1,0 +1,88 @@
+{
+  "slug": "anycubic-kobra-s1-polymaker-polylite-abs-settings",
+  "status": "completed",
+  "printer": {
+    "name": "Anycubic Kobra S1",
+    "slug": "anycubic-kobra-s1",
+    "vendor": "Anycubic",
+    "maxNozzleTempC": 320,
+    "maxBedTempC": 120,
+    "enclosed": true,
+    "extruderType": "Direct Drive",
+    "defaultNozzleMaterial": "Hardened Steel",
+    "maxVolumetricFlowBaseline": 26
+  },
+  "filament": {
+    "name": "Polymaker PolyLite ABS",
+    "slug": "polymaker-polylite-abs",
+    "brand": "Polymaker",
+    "materialType": "ABS",
+    "minNozzleTempC": 245,
+    "maxNozzleTempC": 265,
+    "minBedTempC": 90,
+    "maxBedTempC": 105,
+    "volumetricFlowLimitMm3s": 18,
+    "isAbrasive": false,
+    "isHygroscopic": true,
+    "requiresEnclosure": true
+  },
+  "deterministicMath": {
+    "recommendedNozzleTempC": 255,
+    "recommendedBedTempC": 98,
+    "effectiveVolumetricFlowMm3s": 18,
+    "calculatedMaxPrintSpeedMmS": 214,
+    "requiresHardenedNozzleUpgrade": false,
+    "requiresFilamentDryer": true,
+    "enclosureWarning": false
+  },
+  "generatedAt": "2026-12-28T17:26:00.565Z",
+  "compatibilityVerdict": "Optimal Match",
+  "heroSummary": "The Anycubic Kobra S1 handles Polymaker PolyLite ABS exceptionally well out of the box thanks to its fully enclosed build chamber and high-temperature direct drive extruder. You can reliably achieve print speeds up to 214 mm/s while staying within the filament's 18 mm³/s maximum volumetric flow rate.",
+  "retractionDistanceMm": 0.8,
+  "retractionSpeedMmS": 35,
+  "coolingFanMinPct": 0,
+  "coolingFanMaxPct": 20,
+  "firstLayerSpeedMmS": 30,
+  "bedSurfaceRecommendation": "Textured PEI Plate with PVP Glue Stick or Magigoo Bed Adhesive",
+  "slicerTweaks": [
+    "Set Maximum Volumetric Speed to 18 mm³/s in OrcaSlicer Filament settings to avoid extrusion starvation at high speeds.",
+    "Configure Part Cooling Fan threshold to keep the fan at 0% for standard layers and allow up to 20% only on short layer times under 20 seconds.",
+    "Enable a 5mm outer-only brim with 0.1mm brim-to-object gap to guarantee edge adhesion on wide footprint models.",
+    "Set the First Layer Bed Temperature to 100°C and subsequent layers to 98°C to maintain uniform chamber convection without bottom-layer elephant foot."
+  ],
+  "troubleshootingMatrix": [
+    {
+      "issue": "Corner lifting and base warping",
+      "rootCause": "Excessive thermal gradient between the 98°C bed and chamber air temperature, or premature fan cooling.",
+      "exactFix": "Preheat the enclosed chamber by keeping the bed at 100°C for 10 minutes before starting, keep chamber doors shut, and ensure the part cooling fan remains off for the first 4 layers."
+    },
+    {
+      "issue": "Inter-layer separation or delamination",
+      "rootCause": "Extrusion temperature too low or high part cooling fan speeds preventing polymer chain diffusion between layers.",
+      "exactFix": "Increase nozzle temperature to 260°C and cap the maximum cooling fan speed at 15% across all general layers."
+    },
+    {
+      "issue": "Fine stringing and rough surface pimples",
+      "rootCause": "PolyLite ABS has absorbed atmospheric moisture, vaporizing at the 255°C nozzle.",
+      "exactFix": "Dry the spool in a filament dryer at 70°C for 6 to 8 hours before printing, and verify retraction distance is tuned to 0.8 mm at 35 mm/s."
+    }
+  ],
+  "faq": [
+    {
+      "question": "Can the Anycubic Kobra S1 print Polymaker PolyLite ABS without an enclosure upgrade?",
+      "answer": "Yes, the Kobra S1 features a stock factory-enclosed design that safely retains the convective heat required to prevent ABS shrinkage and warping."
+    },
+    {
+      "question": "Do I need to swap the stock hardened steel nozzle for PolyLite ABS?",
+      "answer": "No, the stock hardened steel nozzle works perfectly for PolyLite ABS; while standard ABS is non-abrasive, the hardened nozzle handles temperatures up to 320°C with ease."
+    },
+    {
+      "question": "Why should I use a glue stick on the textured PEI bed?",
+      "answer": "ABS bonds intensely to hot PEI; a thin layer of PVP glue stick acts as a necessary release agent to prevent permanent surface tears upon part removal while also augmenting adhesion."
+    },
+    {
+      "question": "How do I safely reach the 214 mm/s max speed limit in OrcaSlicer?",
+      "answer": "Cap your Maximum Volumetric Speed to 18 mm³/s in the filament profile and calibrate line width to 0.42 mm at 0.2 mm layer height to keep flow stable at high velocities."
+    }
+  ]
+}

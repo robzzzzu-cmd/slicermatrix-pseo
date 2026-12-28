@@ -1,0 +1,88 @@
+{
+  "slug": "anycubic-kobra-s1-prusament-pc-blend-settings",
+  "status": "completed",
+  "printer": {
+    "name": "Anycubic Kobra S1",
+    "slug": "anycubic-kobra-s1",
+    "vendor": "Anycubic",
+    "maxNozzleTempC": 320,
+    "maxBedTempC": 120,
+    "enclosed": true,
+    "extruderType": "Direct Drive",
+    "defaultNozzleMaterial": "Hardened Steel",
+    "maxVolumetricFlowBaseline": 26
+  },
+  "filament": {
+    "name": "Prusament PC Blend",
+    "slug": "prusament-pc-blend",
+    "brand": "Prusament",
+    "materialType": "PC",
+    "minNozzleTempC": 265,
+    "maxNozzleTempC": 285,
+    "minBedTempC": 105,
+    "maxBedTempC": 115,
+    "volumetricFlowLimitMm3s": 12,
+    "isAbrasive": false,
+    "isHygroscopic": true,
+    "requiresEnclosure": true
+  },
+  "deterministicMath": {
+    "recommendedNozzleTempC": 275,
+    "recommendedBedTempC": 110,
+    "effectiveVolumetricFlowMm3s": 12,
+    "calculatedMaxPrintSpeedMmS": 143,
+    "requiresHardenedNozzleUpgrade": false,
+    "requiresFilamentDryer": true,
+    "enclosureWarning": false
+  },
+  "generatedAt": "2026-12-28T17:15:04.587Z",
+  "compatibilityVerdict": "Advanced Setup",
+  "heroSummary": "The enclosed Anycubic Kobra S1 and its 320°C hotend readily process Prusament PC Blend up to a volumetric flow-limited speed of 143 mm/s (12 mm³/s). As an unreinforced polycarbonate, careful chamber heat retention, low cooling, and bed release agents are mandatory to prevent severe warping and plate damage.",
+  "retractionDistanceMm": 0.8,
+  "retractionSpeedMmS": 35,
+  "coolingFanMinPct": 0,
+  "coolingFanMaxPct": 20,
+  "firstLayerSpeedMmS": 30,
+  "bedSurfaceRecommendation": "Textured PEI Plate with a uniform layer of PVP glue stick (acting strictly as a release agent to prevent PEI tearing)",
+  "slicerTweaks": [
+    "Set Max Volumetric Speed to 12 mm³/s in the filament settings to automatically cap linear moves to safe speeds under 143 mm/s.",
+    "Disable part cooling fan for the first 4 layers, setting min fan speed to 0% and max fan speed to 20% only for overhangs under 25 seconds layer time.",
+    "Configure a 5mm outer brim with 0.05mm brim-object gap to maximize mechanical adhesion on sharp corners.",
+    "Enable Pressure Advance at 0.038s and set first layer nozzle temperature to 280°C with bed at 115°C for maximum initial bed bond."
+  ],
+  "troubleshootingMatrix": [
+    {
+      "issue": "Corner lifting and severe warping from the bed",
+      "rootCause": "Polycarbonate thermal shrinkage due to low chamber temperature or excessive draft/cooling.",
+      "exactFix": "Keep the Kobra S1 door closed, preheat the bed to 115°C for 15 minutes before printing to heat-soak the chamber, reduce cooling fan to 0%, and apply a fresh layer of glue stick."
+    },
+    {
+      "issue": "Interlayer splitting (delamination) along Z-axis",
+      "rootCause": "Extrusion temperature too low or excessive cooling fan speed preventing polymer chain fusion.",
+      "exactFix": "Raise hotend temperature to 280°C or 285°C, turn off auxiliary cooling fans entirely, and decrease print speed to 100 mm/s to maximize thermal transmission."
+    },
+    {
+      "issue": "PEI surface coating ripped off during part removal",
+      "rootCause": "Excessive molecular adhesion between hot Polycarbonate and raw PEI sheet.",
+      "exactFix": "Always coat the bed with PVP glue stick or Magigoo PC before printing to act as a sacrificial release interface, and allow the plate to cool completely below 35°C before removing."
+    }
+  ],
+  "faq": [
+    {
+      "question": "Can the Anycubic Kobra S1 print Prusament PC Blend without hotend modifications?",
+      "answer": "Yes. The Kobra S1 features an enclosed chamber, direct drive extruder, and a hotend capable of 320°C with a hardened steel nozzle, well exceeding the 275°C required for PC Blend."
+    },
+    {
+      "question": "Does Prusament PC Blend require drying prior to printing?",
+      "answer": "Yes. Polycarbonate is extremely hygroscopic. Dry the spool in a filament dryer at 75°C-80°C for at least 6-8 hours before use to eliminate popping, bubbling, and weak layer adhesion."
+    },
+    {
+      "question": "Why is a release agent mandatory on a textured PEI plate?",
+      "answer": "PC adheres so strongly to PEI that shrinking parts can bond permanently and tear the PEI coating off the spring steel sheet upon cooling. Glue stick acts as a release boundary."
+    },
+    {
+      "question": "What print speed cap should I enforce in OrcaSlicer?",
+      "answer": "Limit the Maximum Volumetric Speed to 12 mm³/s in OrcaSlicer, which caps standard 0.2mm layer prints to approximately 143 mm/s to prevent extrusion skipping."
+    }
+  ]
+}

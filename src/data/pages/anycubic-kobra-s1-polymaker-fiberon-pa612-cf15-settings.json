@@ -1,0 +1,88 @@
+{
+  "slug": "anycubic-kobra-s1-polymaker-fiberon-pa612-cf15-settings",
+  "status": "completed",
+  "printer": {
+    "name": "Anycubic Kobra S1",
+    "slug": "anycubic-kobra-s1",
+    "vendor": "Anycubic",
+    "maxNozzleTempC": 320,
+    "maxBedTempC": 120,
+    "enclosed": true,
+    "extruderType": "Direct Drive",
+    "defaultNozzleMaterial": "Hardened Steel",
+    "maxVolumetricFlowBaseline": 26
+  },
+  "filament": {
+    "name": "Polymaker Fiberon PA612-CF15",
+    "slug": "polymaker-fiberon-pa612-cf15",
+    "brand": "Polymaker",
+    "materialType": "PA612-CF",
+    "minNozzleTempC": 275,
+    "maxNozzleTempC": 295,
+    "minBedTempC": 45,
+    "maxBedTempC": 55,
+    "volumetricFlowLimitMm3s": 12,
+    "isAbrasive": true,
+    "isHygroscopic": true,
+    "requiresEnclosure": true
+  },
+  "deterministicMath": {
+    "recommendedNozzleTempC": 285,
+    "recommendedBedTempC": 50,
+    "effectiveVolumetricFlowMm3s": 12,
+    "calculatedMaxPrintSpeedMmS": 143,
+    "requiresHardenedNozzleUpgrade": false,
+    "requiresFilamentDryer": true,
+    "enclosureWarning": false
+  },
+  "generatedAt": "2026-12-28T17:32:52.606Z",
+  "compatibilityVerdict": "Advanced Setup",
+  "heroSummary": "The Anycubic Kobra S1 handles Polymaker Fiberon PA612-CF15 with high mechanical precision using its stock hardened steel nozzle and enclosed build volume. With an effective volumetric flow limit of 12 mm³/s, the safe operational print speed is capped at 143 mm/s for standard 0.2mm layer heights.",
+  "retractionDistanceMm": 0.8,
+  "retractionSpeedMmS": 35,
+  "coolingFanMinPct": 0,
+  "coolingFanMaxPct": 20,
+  "firstLayerSpeedMmS": 30,
+  "bedSurfaceRecommendation": "Textured PEI Plate with thin layer of PVP glue stick or Magigoo PA release agent",
+  "slicerTweaks": [
+    "Set Filament Max Volumetric Speed to 12 mm³/s to restrict the toolhead from exceeding the 143 mm/s threshold and prevent under-extrusion.",
+    "Calibrate Pressure Advance in OrcaSlicer (typically 0.032 to 0.044s) to eliminate carbon-fiber seam blobbing at high-acceleration corners.",
+    "Configure Part Cooling Fan threshold to 0% normal and 20% max for short layer times (<15s) to guarantee maximum inter-layer bond strength.",
+    "Enable Scarf Joint Seam with a 1.5mm wipe distance to conceal start/stop artifacts caused by fiber filler viscosity."
+  ],
+  "troubleshootingMatrix": [
+    {
+      "issue": "Extrusion clicking and micro-clogs during sustained print runs",
+      "rootCause": "Volumetric flow rate exceeding hotend melt capacity (12 mm³/s) with CF particle backpressure",
+      "exactFix": "Enforce a strict 12 mm³/s Maximum Volumetric Speed in the filament profile and keep outer wall speeds at or below 100 mm/s."
+    },
+    {
+      "issue": "Rough fuzzy perimeter texture and popping sounds at nozzle",
+      "rootCause": "Moisture absorption in hygroscopic PA612 polymer matrix creating steam micro-explosions",
+      "exactFix": "Bake the spool at 80°C for 8 to 12 hours in a forced-air filament dryer and print directly from a sealed dry box."
+    },
+    {
+      "issue": "Corner lifting and warping on large footprint components",
+      "rootCause": "Chamber temperature differential or improper bed temperature exceeding the material's low glass transition window",
+      "exactFix": "Set bed temperature precisely to 50°C, keep the printer enclosure fully shut, and apply a uniform layer of PVP glue stick as an interface layer."
+    }
+  ],
+  "faq": [
+    {
+      "question": "Can I print Polymaker Fiberon PA612-CF15 with the stock Anycubic Kobra S1 nozzle?",
+      "answer": "Yes. The Kobra S1 comes standard with a hardened steel nozzle capable of withstanding the abrasive 15% carbon fiber reinforcement without rapid orifice wear."
+    },
+    {
+      "question": "Why is the recommended bed temperature set to only 50°C for a nylon material?",
+      "answer": "Polymaker Fiberon PA612-CF15 utilizes a specialized low-shrinkage PA612 copolymer matrix engineered to adhere optimally around 45°C to 55°C without triggering thermal stress release."
+    },
+    {
+      "question": "Can I print this filament directly from the external spool holder without a drybox?",
+      "answer": "No. PA612 absorbs ambient humidity within hours, which immediately degrades surface quality and layer adhesion; print directly from an active dryer or sealed container with desiccant."
+    },
+    {
+      "question": "What is the mechanical advantage of PA612-CF over traditional PA6-CF?",
+      "answer": "PA612 exhibits substantially lower moisture absorption, preserving higher tensile modulus and dimensional stability under real-world humid operating conditions compared to standard PA6."
+    }
+  ]
+}

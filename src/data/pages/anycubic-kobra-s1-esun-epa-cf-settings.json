@@ -1,0 +1,88 @@
+{
+  "slug": "anycubic-kobra-s1-esun-epa-cf-settings",
+  "status": "completed",
+  "printer": {
+    "name": "Anycubic Kobra S1",
+    "slug": "anycubic-kobra-s1",
+    "vendor": "Anycubic",
+    "maxNozzleTempC": 320,
+    "maxBedTempC": 120,
+    "enclosed": true,
+    "extruderType": "Direct Drive",
+    "defaultNozzleMaterial": "Hardened Steel",
+    "maxVolumetricFlowBaseline": 26
+  },
+  "filament": {
+    "name": "eSUN ePA-CF",
+    "slug": "esun-epa-cf",
+    "brand": "eSUN",
+    "materialType": "PA-CF",
+    "minNozzleTempC": 265,
+    "maxNozzleTempC": 285,
+    "minBedTempC": 75,
+    "maxBedTempC": 90,
+    "volumetricFlowLimitMm3s": 11,
+    "isAbrasive": true,
+    "isHygroscopic": true,
+    "requiresEnclosure": true
+  },
+  "deterministicMath": {
+    "recommendedNozzleTempC": 275,
+    "recommendedBedTempC": 83,
+    "effectiveVolumetricFlowMm3s": 11,
+    "calculatedMaxPrintSpeedMmS": 131,
+    "requiresHardenedNozzleUpgrade": false,
+    "requiresFilamentDryer": true,
+    "enclosureWarning": false
+  },
+  "generatedAt": "2026-12-28T17:46:07.296Z",
+  "compatibilityVerdict": "Advanced Setup",
+  "heroSummary": "The Anycubic Kobra S1 handles eSUN ePA-CF reliably out of the box thanks to its enclosed chamber and stock hardened steel nozzle, achieving a safe maximum print speed of 131 mm/s based on an 11 mm³/s volumetric flow limit. Due to the high hygroscopic nature and bed adhesion challenges of nylon composites, strict filament drying and proper bed prep are mandatory for success.",
+  "retractionDistanceMm": 0.6,
+  "retractionSpeedMmS": 35,
+  "coolingFanMinPct": 0,
+  "coolingFanMaxPct": 20,
+  "firstLayerSpeedMmS": 25,
+  "bedSurfaceRecommendation": "Textured PEI plate coated with Magigoo PA or PVP glue stick as an adhesion and release barrier",
+  "slicerTweaks": [
+    "Set Maximum Volumetric Speed to 11 mm³/s in OrcaSlicer filament settings to prevent under-extrusion at high travel velocities.",
+    "Enable a 5mm outer brim with a 0.1mm brim-object gap to counteract nylon corner lift on larger footprints.",
+    "Set Part Cooling Fan to 0% for standard layers and allow a maximum of 20% only on overhangs exceeding 50 degrees or layer times under 8 seconds.",
+    "Configure Z-hop type to Spiral Z-Hop with a 0.4mm height and 0.8mm retract/unretract wipe to prevent carbon fiber nozzle collisions."
+  ],
+  "troubleshootingMatrix": [
+    {
+      "issue": "Rough, matte surface finish with micro-voids and excessive stringing",
+      "rootCause": "ePA-CF has absorbed ambient moisture, creating steam bursts at the 275°C hotend.",
+      "exactFix": "Dry the filament spool in an active filament dryer at 80°C for at least 8 to 12 hours prior to printing and print directly from a drybox."
+    },
+    {
+      "issue": "Corner warping and lifting off the build plate",
+      "rootCause": "Excessive cooling fan speeds or uneven thermal shrinkage caused by inadequate bed temperature and poor chamber heat retention.",
+      "exactFix": "Raise bed temperature to 83°C, disable part cooling fans entirely for base layers, keep the printer door and lid closed, and apply PVP glue stick or Magigoo PA."
+    },
+    {
+      "issue": "Nozzle clogging or intermittent under-extrusion during long infill passes",
+      "rootCause": "Printing faster than the 11 mm³/s melt rate capacity or carbon fiber agglomeration inside a cold zone.",
+      "exactFix": "Cap the Maximum Volumetric Speed to 11 mm³/s in OrcaSlicer, verify nozzle temperature is at 275°C, and ensure a minimum nozzle diameter of 0.4mm."
+    }
+  ],
+  "faq": [
+    {
+      "question": "Does the Anycubic Kobra S1 require a nozzle swap to print eSUN ePA-CF safely?",
+      "answer": "No, the Kobra S1 comes standard with a hardened steel nozzle capable of handling abrasive carbon fiber composite filaments without premature bore degradation."
+    },
+    {
+      "question": "Can I leave the eSUN ePA-CF spool mounted on the printer between prints?",
+      "answer": "No, PA-CF absorbs atmospheric moisture within hours, leading to severe foaming and brittleness; keep it stored in an active drybox or sealed with desiccant."
+    },
+    {
+      "question": "Should the Anycubic Kobra S1 chamber door be left open or closed during printing?",
+      "answer": "Keep the chamber fully closed to retain ambient heat and prevent draft-induced layer separation and warping common with nylon filaments."
+    },
+    {
+      "question": "Why is glue stick necessary on a textured PEI sheet for ePA-CF?",
+      "answer": "While nylon needs help adhering to the bed initially, it can chemically bond or fuse directly into PEI coatings upon cooling; glue acts as a sacrificial release agent to protect the build plate."
+    }
+  ]
+}

@@ -1,0 +1,88 @@
+{
+  "slug": "anycubic-kobra-s1-sainsmart-glow-tpu-settings",
+  "status": "completed",
+  "printer": {
+    "name": "Anycubic Kobra S1",
+    "slug": "anycubic-kobra-s1",
+    "vendor": "Anycubic",
+    "maxNozzleTempC": 320,
+    "maxBedTempC": 120,
+    "enclosed": true,
+    "extruderType": "Direct Drive",
+    "defaultNozzleMaterial": "Hardened Steel",
+    "maxVolumetricFlowBaseline": 26
+  },
+  "filament": {
+    "name": "Sainsmart Glow TPU",
+    "slug": "sainsmart-glow-tpu",
+    "brand": "SainSmart",
+    "materialType": "Glow TPU",
+    "minNozzleTempC": 215,
+    "maxNozzleTempC": 230,
+    "minBedTempC": 45,
+    "maxBedTempC": 60,
+    "volumetricFlowLimitMm3s": 4,
+    "isAbrasive": true,
+    "isHygroscopic": true,
+    "requiresEnclosure": false
+  },
+  "deterministicMath": {
+    "recommendedNozzleTempC": 223,
+    "recommendedBedTempC": 53,
+    "effectiveVolumetricFlowMm3s": 4,
+    "calculatedMaxPrintSpeedMmS": 48,
+    "requiresHardenedNozzleUpgrade": false,
+    "requiresFilamentDryer": true,
+    "enclosureWarning": false
+  },
+  "generatedAt": "2026-12-28T17:19:34.996Z",
+  "compatibilityVerdict": "Optimal Match",
+  "heroSummary": "The Anycubic Kobra S1 natively handles abrasive Sainsmart Glow TPU out of the box thanks to its stock hardened steel nozzle and direct drive extruder. Print speeds must be strictly capped at 48 mm/s to remain within the safe 4 mm³/s volumetric flow limit and avoid extruder clogs or feeding failure.",
+  "retractionDistanceMm": 0.8,
+  "retractionSpeedMmS": 30,
+  "coolingFanMinPct": 40,
+  "coolingFanMaxPct": 80,
+  "firstLayerSpeedMmS": 25,
+  "bedSurfaceRecommendation": "Textured PEI Plate with PVP glue stick or blue painter's tape applied as a release agent",
+  "slicerTweaks": [
+    "Cap Maximum Volumetric Speed to 4 mm³/s under the Filament Settings > Advanced tab to automatically prevent under-extrusion on all toolpaths.",
+    "Set Retraction Distance to 0.8 mm and Retraction Speed to 30 mm/s in Printer Settings > Extruder to curb stringing without grinding the flexible elastomer.",
+    "Enable 'Avoid Crossing Walls' and set 'Wipe while retracting' to 2 mm with a 100% wipe volume to hide travel zits on outer perimeters.",
+    "Keep chamber door cracked open or top cover vented during prolonged prints to avoid heat creep softening the TPU in the direct drive cold block."
+  ],
+  "troubleshootingMatrix": [
+    {
+      "issue": "Extruder clicking, filament buckling around the drive gears",
+      "rootCause": "Printing speed exceeds the 4 mm³/s maximum volumetric limit or excessive backpressure from printing below 220°C.",
+      "exactFix": "Ensure Max Volumetric Speed is locked at 4 mm³/s in OrcaSlicer, increase nozzle temperature to 225°C, and loosen extruder tension slightly."
+    },
+    {
+      "issue": "Severe hairy stringing and surface blobbing on non-print moves",
+      "rootCause": "Moisture absorption in hygroscopic TPU expanding as steam at the nozzle, aggravated by unoptimized retractions.",
+      "exactFix": "Dry the filament spool at 55°C for 6 to 8 hours before printing, set travel speed to 250 mm/s, and enable retraction wipe."
+    },
+    {
+      "issue": "First layer permanently fusing to the PEI build plate, damaging the sheet",
+      "rootCause": "TPU exhibits extreme chemical adhesion to raw PEI surfaces, creating a bond stronger than the PEI coating.",
+      "exactFix": "Apply an even layer of washable PVP glue stick or liquid release agent across the textured PEI bed before heating to 53°C."
+    }
+  ],
+  "faq": [
+    {
+      "question": "Can I print Sainsmart Glow TPU using the Anycubic Kobra S1 standard brass nozzle profile?",
+      "answer": "The Kobra S1 comes equipped with a stock hardened steel nozzle, which is fully compatible. Do not switch to standard brass, as the phosphorescent glow additives (strontium aluminate) will erode brass within a few hundred grams."
+    },
+    {
+      "question": "Should the Anycubic Kobra S1 enclosure be kept sealed during printing?",
+      "answer": "No. While TPU does not require high chamber temperatures, an overly hot enclosure can cause premature softening and jamming of flexible filament in the cold zone. Keep the front door ajar or top lid vented."
+    },
+    {
+      "question": "Why is the maximum recommended print speed restricted to 48 mm/s?",
+      "answer": "At a standard 0.42 mm line width and 0.20 mm layer height, 48 mm/s corresponds exactly to the 4 mm³/s safe volumetric melt limit of flexible TPU in this hotend, preventing under-extrusion and filament bucking."
+    },
+    {
+      "question": "Do I need to dry Sainsmart Glow TPU if the spool arrived vacuum sealed?",
+      "answer": "Yes, TPU readily absorbs ambient humidity during factory spooling. For optimal phosphorescent clarity, reduced stringing, and minimal bubbling, dry the spool at 55°C for at least 6 hours prior to printing."
+    }
+  ]
+}

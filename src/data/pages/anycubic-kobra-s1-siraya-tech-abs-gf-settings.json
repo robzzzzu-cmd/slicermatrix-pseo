@@ -1,0 +1,88 @@
+{
+  "slug": "anycubic-kobra-s1-siraya-tech-abs-gf-settings",
+  "status": "completed",
+  "printer": {
+    "name": "Anycubic Kobra S1",
+    "slug": "anycubic-kobra-s1",
+    "vendor": "Anycubic",
+    "maxNozzleTempC": 320,
+    "maxBedTempC": 120,
+    "enclosed": true,
+    "extruderType": "Direct Drive",
+    "defaultNozzleMaterial": "Hardened Steel",
+    "maxVolumetricFlowBaseline": 26
+  },
+  "filament": {
+    "name": "Siraya Tech ABS-GF",
+    "slug": "siraya-tech-abs-gf",
+    "brand": "Siraya Tech",
+    "materialType": "ABS-GF",
+    "minNozzleTempC": 250,
+    "maxNozzleTempC": 270,
+    "minBedTempC": 95,
+    "maxBedTempC": 110,
+    "volumetricFlowLimitMm3s": 15,
+    "isAbrasive": true,
+    "isHygroscopic": true,
+    "requiresEnclosure": true
+  },
+  "deterministicMath": {
+    "recommendedNozzleTempC": 260,
+    "recommendedBedTempC": 103,
+    "effectiveVolumetricFlowMm3s": 15,
+    "calculatedMaxPrintSpeedMmS": 179,
+    "requiresHardenedNozzleUpgrade": false,
+    "requiresFilamentDryer": true,
+    "enclosureWarning": false
+  },
+  "generatedAt": "2026-12-28T17:21:56.316Z",
+  "compatibilityVerdict": "Advanced Setup",
+  "heroSummary": "The Anycubic Kobra S1 handles Siraya Tech ABS-GF reliably out of the box thanks to its factory-installed hardened steel nozzle and enclosed chamber. With a maximum volumetric flow rate capped at 15 mm³/s, safe operational print speeds reach up to 179 mm/s without compromising layer adhesion.",
+  "retractionDistanceMm": 0.6,
+  "retractionSpeedMmS": 35,
+  "coolingFanMinPct": 10,
+  "coolingFanMaxPct": 25,
+  "firstLayerSpeedMmS": 30,
+  "bedSurfaceRecommendation": "Textured PEI Plate with PVP glue stick or Magigoo applied as a protective release agent.",
+  "slicerTweaks": [
+    "Cap Maximum Volumetric Speed at 15 mm³/s in OrcaSlicer filament settings to prevent under-extrusion at high line rates.",
+    "Disable the Auxiliary Part Cooling Fan completely to avoid uneven thermal shrinkage and corner warping in the enclosed chamber.",
+    "Calibrate Pressure Advance to roughly 0.038 s for direct drive to eliminate bulges and stringing caused by glass-fiber melt elasticity.",
+    "Enable Scarf Joint Seam with a 15 mm length and inner-wall-first ordering to conceal glass-fiber seam zits."
+  ],
+  "troubleshootingMatrix": [
+    {
+      "issue": "Corner lifting and warping off build surface",
+      "rootCause": "Excessive chamber draft or bed temperature set below the glass transition threshold for filled ABS.",
+      "exactFix": "Increase bed temperature to 103°C, apply a thin coat of glue stick as an interface, and preheat the enclosed chamber for 15 minutes before printing."
+    },
+    {
+      "issue": "Brittle layer splitting or delamination under load",
+      "rootCause": "Excessive part cooling fan speeds chilling the extruded bead before polymer chains can cross-link.",
+      "exactFix": "Set maximum part cooling fan speed to 20-25% and boost nozzle printing temperature to 265°C."
+    },
+    {
+      "issue": "Rough, fuzzy surface finish with micro-voids and popping noises",
+      "rootCause": "Hydrolyzed material due to hygroscopic moisture absorption by the ABS-GF base polymer.",
+      "exactFix": "Bake the filament spool in a dedicated active filament dryer at 70°C for 6 to 8 hours before printing."
+    }
+  ],
+  "faq": [
+    {
+      "question": "Can the Anycubic Kobra S1 print Siraya Tech ABS-GF without nozzle wear?",
+      "answer": "Yes, the Kobra S1 comes equipped with a hardened steel nozzle capable of handling the abrasive glass fiber content without degrading bore geometry."
+    },
+    {
+      "question": "Why is an enclosure necessary for Siraya Tech ABS-GF even with glass fibers added?",
+      "answer": "Although glass fibers reduce isotropic shrinkage, the ABS matrix still experiences significant thermal contraction that causes delamination without an enclosed, warm ambient environment."
+    },
+    {
+      "question": "Is glue stick required on the Kobra S1 textured PEI plate?",
+      "answer": "Yes, glue stick acts primarily as a sacrificial release agent to prevent aggressive ABS bonding from ripping the PEI coating off the spring steel sheet."
+    },
+    {
+      "question": "What is the recommended drying protocol for Siraya Tech ABS-GF?",
+      "answer": "Dry the spool at 70°C for a minimum of 6 hours in an active desiccant or convection filament dryer before use, and feed directly from a drybox if possible."
+    }
+  ]
+}

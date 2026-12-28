@@ -1,0 +1,88 @@
+{
+  "slug": "anycubic-kobra-s1-bambu-petg-hf-settings",
+  "status": "completed",
+  "printer": {
+    "name": "Anycubic Kobra S1",
+    "slug": "anycubic-kobra-s1",
+    "vendor": "Anycubic",
+    "maxNozzleTempC": 320,
+    "maxBedTempC": 120,
+    "enclosed": true,
+    "extruderType": "Direct Drive",
+    "defaultNozzleMaterial": "Hardened Steel",
+    "maxVolumetricFlowBaseline": 26
+  },
+  "filament": {
+    "name": "Bambu PETG HF",
+    "slug": "bambu-petg-hf",
+    "brand": "Bambu Lab",
+    "materialType": "PETG",
+    "minNozzleTempC": 230,
+    "maxNozzleTempC": 260,
+    "minBedTempC": 65,
+    "maxBedTempC": 75,
+    "volumetricFlowLimitMm3s": 21,
+    "isAbrasive": false,
+    "isHygroscopic": true,
+    "requiresEnclosure": false
+  },
+  "deterministicMath": {
+    "recommendedNozzleTempC": 245,
+    "recommendedBedTempC": 70,
+    "effectiveVolumetricFlowMm3s": 21,
+    "calculatedMaxPrintSpeedMmS": 250,
+    "requiresHardenedNozzleUpgrade": false,
+    "requiresFilamentDryer": true,
+    "enclosureWarning": false
+  },
+  "generatedAt": "2026-12-28T17:34:10.425Z",
+  "compatibilityVerdict": "Optimal Match",
+  "heroSummary": "The Anycubic Kobra S1 handles Bambu PETG HF exceptionally well right out of the box, reaching safe print speeds up to 250 mm/s supported by a 21 mm³/s volumetric flow limit. Thanks to its direct-drive extruder and stock hardened steel nozzle, no hardware upgrades are required, though keeping the top lid or door cracked avoids excessive heat creep.",
+  "retractionDistanceMm": 0.8,
+  "retractionSpeedMmS": 35,
+  "coolingFanMinPct": 20,
+  "coolingFanMaxPct": 60,
+  "firstLayerSpeedMmS": 35,
+  "bedSurfaceRecommendation": "Textured PEI Plate with a thin PVP glue stick or liquid release agent coating",
+  "slicerTweaks": [
+    "Cap the Max Volumetric Speed at 21 mm³/s in OrcaSlicer filament settings to prevent under-extrusion at high line speeds.",
+    "Enable 'Wipe while retracting' with a 2 mm wipe distance and 0.2 mm Z-hop to mitigate PETG surface stringing and nozzle buildup.",
+    "Set Chamber Fan to 40-50% or prop open the door/top lid to prevent chamber temperatures from exceeding 45°C and causing filament softening before the melt zone.",
+    "Calibrate Pressure Advance using the OrcaSlicer PA tower pattern; typical direct-drive values for PETG HF range between 0.032 and 0.045 s."
+  ],
+  "troubleshootingMatrix": [
+    {
+      "issue": "Severe fine stringing and web-like filament hairs across open travels",
+      "rootCause": "PETG HF absorbs ambient moisture rapidly, causing internal steam pressure that pushes molten filament out during non-print travel moves.",
+      "exactFix": "Dry the filament spool at 65°C for 6 to 8 hours in an active filament dryer, and increase travel speed to 350 mm/s in OrcaSlicer."
+    },
+    {
+      "issue": "Build plate surface damage or chunks of PEI tearing off upon part removal",
+      "rootCause": "Over-adhesion between raw PETG and PEI coating due to high chemical compatibility at printing temperatures.",
+      "exactFix": "Apply a uniform layer of glue stick or dedicated release agent prior to printing, and allow the bed to cool below 30°C before removing parts."
+    },
+    {
+      "issue": "Extruder gear clicking and mid-print flow starvation after several print hours",
+      "rootCause": "Heat creep caused by fully sealed enclosure operating above the glass transition temperature of PETG (approx. 70°C).",
+      "exactFix": "Crack open the top lid or front door of the Kobra S1 and reduce print temperature to 240°C if high speeds are not critical."
+    }
+  ],
+  "faq": [
+    {
+      "question": "Can I run Bambu PETG HF on the Anycubic Kobra S1 with the enclosure completely sealed?",
+      "answer": "It is not recommended; PETG has a lower heat tolerance than ABS/ASA. A sealed chamber can cause heat creep inside the direct drive assembly, so venting the lid or cracking the door maintains proper cold-zone cooling."
+    },
+    {
+      "question": "Why do I need a release agent on a textured PEI sheet for PETG?",
+      "answer": "PETG bonds aggressively to PEI surfaces at standard bed temperatures (70°C). A thin layer of glue stick acts as an essential release barrier to prevent permanent damage to the PEI sheet during part detachment."
+    },
+    {
+      "question": "Does Bambu PETG HF require drying if taken directly out of the sealed bag?",
+      "answer": "Yes, PETG HF is hygroscopic and factory packaging frequently contains residual moisture. Drying at 65°C for 6 hours guarantees defect-free surfaces, optimal layer adhesion, and minimal stringing."
+    },
+    {
+      "question": "What is the maximum achievable speed for Bambu PETG HF on the Kobra S1?",
+      "answer": "With an effective volumetric flow rate cap of 21 mm³/s on a standard 0.4mm nozzle at 0.2mm layer height and 0.42mm line width, the calculated safe maximum print speed is 250 mm/s."
+    }
+  ]
+}

@@ -1,0 +1,88 @@
+{
+  "slug": "anycubic-kobra-s1-polymaker-pa6-cf-settings",
+  "status": "completed",
+  "printer": {
+    "name": "Anycubic Kobra S1",
+    "slug": "anycubic-kobra-s1",
+    "vendor": "Anycubic",
+    "maxNozzleTempC": 320,
+    "maxBedTempC": 120,
+    "enclosed": true,
+    "extruderType": "Direct Drive",
+    "defaultNozzleMaterial": "Hardened Steel",
+    "maxVolumetricFlowBaseline": 26
+  },
+  "filament": {
+    "name": "Polymaker PA6-CF",
+    "slug": "polymaker-pa6-cf",
+    "brand": "Polymaker",
+    "materialType": "PA6-CF",
+    "minNozzleTempC": 280,
+    "maxNozzleTempC": 300,
+    "minBedTempC": 40,
+    "maxBedTempC": 50,
+    "volumetricFlowLimitMm3s": 11,
+    "isAbrasive": true,
+    "isHygroscopic": true,
+    "requiresEnclosure": true
+  },
+  "deterministicMath": {
+    "recommendedNozzleTempC": 290,
+    "recommendedBedTempC": 45,
+    "effectiveVolumetricFlowMm3s": 11,
+    "calculatedMaxPrintSpeedMmS": 131,
+    "requiresHardenedNozzleUpgrade": false,
+    "requiresFilamentDryer": true,
+    "enclosureWarning": false
+  },
+  "generatedAt": "2026-12-28T16:59:26.230Z",
+  "compatibilityVerdict": "Advanced Setup",
+  "heroSummary": "The Anycubic Kobra S1 handles Polymaker PA6-CF exceptionally well out of the box thanks to its enclosed chamber and factory-installed hardened steel nozzle, reaching a safe max print speed of 131 mm/s at an 11 mm³/s volumetric limit. However, meticulous pre-drying and careful bed adhesion preparation are mandatory to achieve flawless structural parts.",
+  "retractionDistanceMm": 0.8,
+  "retractionSpeedMmS": 35,
+  "coolingFanMinPct": 0,
+  "coolingFanMaxPct": 20,
+  "firstLayerSpeedMmS": 25,
+  "bedSurfaceRecommendation": "Textured PEI Plate + PVP Glue Stick or Magigoo PA release agent",
+  "slicerTweaks": [
+    "Set Maximum Volumetric Speed to 11 mm³/s in the filament profile to cap print speeds safely under 131 mm/s across all features.",
+    "Configure Part Cooling Fan Min/Max to 0% and 20%, keeping the fan completely disabled for the first 5 layers to ensure robust interlayer bonding.",
+    "Enable Wipe While Retracting with a 1.0 mm wipe distance and adjust retraction length to 0.8 mm at 35 mm/s for direct drive to prevent stringing.",
+    "Add a 5 mm outer brim with 0 mm brim-object gap to guarantee reliable corner hold-down during thermal contraction."
+  ],
+  "troubleshootingMatrix": [
+    {
+      "issue": "Severe stringing, rough fuzzy surface finish, and popping sounds at nozzle",
+      "rootCause": "Excess moisture absorbed by the hygroscopic PA6 polymer matrix vaporizing inside the hotend.",
+      "exactFix": "Dry the filament in a dedicated forced-air desiccator or filament dryer at 80-100°C for 8 to 12 hours before printing, and feed directly from an active dry box."
+    },
+    {
+      "issue": "Corner lifting and warping off the build plate mid-print",
+      "rootCause": "Inadequate bed adhesive layer or localized drafts causing rapid differential cooling on the lower layers.",
+      "exactFix": "Apply a uniform layer of PVA/PVP glue stick or dedicated PA adhesive onto the textured PEI sheet, ensure bed temperature is stable at 45-50°C, and keep the chamber door closed."
+    },
+    {
+      "issue": "Layer delamination or poor tensile strength along the Z-axis",
+      "rootCause": "Excessive auxiliary part cooling fan speed preventing adequate polymer chain interdiffusion between layers.",
+      "exactFix": "Disable the auxiliary chamber fan completely and clamp the primary part cooling fan between 0% and 15% maximum in OrcaSlicer cooling parameters."
+    }
+  ],
+  "faq": [
+    {
+      "question": "Can I print Polymaker PA6-CF with the stock nozzle on the Anycubic Kobra S1?",
+      "answer": "Yes, the Anycubic Kobra S1 comes standard with a hardened steel nozzle capable of handling carbon-fiber reinforced abrasives without premature bore erosion."
+    },
+    {
+      "question": "Why is the recommended bed temperature for PA6-CF only 45°C to 50°C?",
+      "answer": "Polymaker PA6-CF utilizes an engineered formulation optimized for moderate bed temperatures; setting the bed above 50°C can actually increase thermal crystallization stress and lead to bed detachment."
+    },
+    {
+      "question": "Is it possible to print this filament without active pre-drying?",
+      "answer": "No. PA6 is extremely hygroscopic and will absorb atmospheric moisture within hours, leading to hydrolytic degradation, severe voids, popping, and catastrophic loss of mechanical strength if printed wet."
+    },
+    {
+      "question": "Should I anneal parts printed in Polymaker PA6-CF after printing?",
+      "answer": "Yes, annealing at 80°C to 90°C for 6 to 8 hours in an oven relieves residual molding stress, boosts crystallinity, and unlocks the material's maximum thermal deflection and mechanical stiffness."
+    }
+  ]
+}

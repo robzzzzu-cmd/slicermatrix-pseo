@@ -1,0 +1,88 @@
+{
+  "slug": "anycubic-kobra-s1-eryone-silk-pla-settings",
+  "status": "completed",
+  "printer": {
+    "name": "Anycubic Kobra S1",
+    "slug": "anycubic-kobra-s1",
+    "vendor": "Anycubic",
+    "maxNozzleTempC": 320,
+    "maxBedTempC": 120,
+    "enclosed": true,
+    "extruderType": "Direct Drive",
+    "defaultNozzleMaterial": "Hardened Steel",
+    "maxVolumetricFlowBaseline": 26
+  },
+  "filament": {
+    "name": "Eryone Silk PLA",
+    "slug": "eryone-silk-pla",
+    "brand": "Eryone",
+    "materialType": "Silk PLA",
+    "minNozzleTempC": 205,
+    "maxNozzleTempC": 225,
+    "minBedTempC": 55,
+    "maxBedTempC": 65,
+    "volumetricFlowLimitMm3s": 12,
+    "isAbrasive": false,
+    "isHygroscopic": false,
+    "requiresEnclosure": false
+  },
+  "deterministicMath": {
+    "recommendedNozzleTempC": 215,
+    "recommendedBedTempC": 60,
+    "effectiveVolumetricFlowMm3s": 12,
+    "calculatedMaxPrintSpeedMmS": 143,
+    "requiresHardenedNozzleUpgrade": false,
+    "requiresFilamentDryer": false,
+    "enclosureWarning": false
+  },
+  "generatedAt": "2026-12-28T16:24:17.560Z",
+  "compatibilityVerdict": "Optimal Match",
+  "heroSummary": "The Anycubic Kobra S1 handles Eryone Silk PLA exceptionally well out of the box with its direct drive extruder, reaching safe print speeds up to 143 mm/s capped at a 12 mm³/s volumetric flow rate. Keep the chamber door or top lid vented to prevent heat creep while utilizing the stock hardened steel nozzle at 215°C.",
+  "retractionDistanceMm": 0.8,
+  "retractionSpeedMmS": 40,
+  "coolingFanMinPct": 80,
+  "coolingFanMaxPct": 100,
+  "firstLayerSpeedMmS": 35,
+  "bedSurfaceRecommendation": "Textured PEI Plate cleaned with dish soap and warm water (no glue required)",
+  "slicerTweaks": [
+    "Set Outer Wall Speed to 50-60 mm/s to ensure a uniform, high-gloss silk finish without matte banding.",
+    "Cap Maximum Volumetric Speed at 12 mm³/s in the filament settings to eliminate under-extrusion at top travel speeds.",
+    "Enable 'Wipe while retracting' (2 mm) with 0.8 mm retraction distance to suppress fine stringing typical of silk additives.",
+    "Increase Inner/Outer Wall overlap to 25% and slightly bump flow to 102% on solid infill to counter poor inter-layer adhesion common with elastomers in Silk PLA."
+  ],
+  "troubleshootingMatrix": [
+    {
+      "issue": "Dull or uneven sheen across the surface of the print",
+      "rootCause": "Varying printing speeds cause different melt rates and crystalline cooling structures, making fast sections look matte and slow sections look glossy.",
+      "exactFix": "Normalize Outer Wall Speed to a fixed 50 mm/s in OrcaSlicer so all visible perimeters are deposited at identical thermal states."
+    },
+    {
+      "issue": "Extruder clicking and hotend clogging mid-print (heat creep)",
+      "rootCause": "Printing PLA inside a fully sealed enclosure traps heat above the glass transition temperature (55-60°C), softening filament in the cold block.",
+      "exactFix": "Keep the Anycubic Kobra S1 front door ajar or remove the top enclosure cover to maintain chamber air temperature below 35°C."
+    },
+    {
+      "issue": "Brittle parts with weak layer adhesion and horizontal splitting",
+      "rootCause": "Elastomer additives that create the silk sheen compromise tensile strength if printed with excessive cooling or insufficient nozzle heat.",
+      "exactFix": "Increase nozzle temperature to 220°C and reduce maximum part cooling fan from 100% to 70% to enhance inter-layer thermal fusing."
+    }
+  ],
+  "faq": [
+    {
+      "question": "Can I print Eryone Silk PLA with the Kobra S1 chamber completely closed?",
+      "answer": "No, it is strongly recommended to vent the enclosure by propping open the front door or removing the top lid to prevent heat creep and clogging from low PLA glass transition temperatures."
+    },
+    {
+      "question": "Why does the Kobra S1 print Silk PLA at 143 mm/s instead of its top speed?",
+      "answer": "Eryone Silk PLA requires slower extrusion rates (limited to 12 mm³/s) to melt the sheen-inducing additives properly; exceeding 143 mm/s causes under-extrusion, matte discoloration, and severe layer delamination."
+    },
+    {
+      "question": "Does the stock hardened steel nozzle negatively affect Silk PLA print quality?",
+      "answer": "Hardened steel conducts heat slightly slower than brass, which is accounted for by targeting 215°C, ensuring optimal melt flow and high-gloss output without thermal deficit."
+    },
+    {
+      "question": "Do I need glue stick on the Anycubic textured PEI sheet for Eryone Silk PLA?",
+      "answer": "No adhesive is needed; Eryone Silk PLA adheres securely to clean textured PEI at 60°C and releases effortlessly once the bed cools below 35°C."
+    }
+  ]
+}

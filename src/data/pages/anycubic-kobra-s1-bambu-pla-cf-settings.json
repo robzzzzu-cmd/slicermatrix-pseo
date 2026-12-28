@@ -1,0 +1,88 @@
+{
+  "slug": "anycubic-kobra-s1-bambu-pla-cf-settings",
+  "status": "completed",
+  "printer": {
+    "name": "Anycubic Kobra S1",
+    "slug": "anycubic-kobra-s1",
+    "vendor": "Anycubic",
+    "maxNozzleTempC": 320,
+    "maxBedTempC": 120,
+    "enclosed": true,
+    "extruderType": "Direct Drive",
+    "defaultNozzleMaterial": "Hardened Steel",
+    "maxVolumetricFlowBaseline": 26
+  },
+  "filament": {
+    "name": "Bambu PLA-CF",
+    "slug": "bambu-pla-cf",
+    "brand": "Bambu Lab",
+    "materialType": "PLA-CF",
+    "minNozzleTempC": 210,
+    "maxNozzleTempC": 240,
+    "minBedTempC": 45,
+    "maxBedTempC": 65,
+    "volumetricFlowLimitMm3s": 16,
+    "isAbrasive": true,
+    "isHygroscopic": true,
+    "requiresEnclosure": false
+  },
+  "deterministicMath": {
+    "recommendedNozzleTempC": 225,
+    "recommendedBedTempC": 55,
+    "effectiveVolumetricFlowMm3s": 16,
+    "calculatedMaxPrintSpeedMmS": 190,
+    "requiresHardenedNozzleUpgrade": false,
+    "requiresFilamentDryer": true,
+    "enclosureWarning": false
+  },
+  "generatedAt": "2026-12-28T16:06:25.524Z",
+  "compatibilityVerdict": "Optimal Match",
+  "heroSummary": "The Anycubic Kobra S1 handles Bambu PLA-CF natively out of the box thanks to its factory-installed hardened steel nozzle and direct-drive extruder. You can reliably achieve safe maximum print speeds up to 190 mm/s capped at a 16 mm³/s volumetric flow rate without hardware modifications.",
+  "retractionDistanceMm": 0.8,
+  "retractionSpeedMmS": 40,
+  "coolingFanMinPct": 60,
+  "coolingFanMaxPct": 100,
+  "firstLayerSpeedMmS": 35,
+  "bedSurfaceRecommendation": "Textured PEI Plate clean with isopropyl alcohol (no adhesive required)",
+  "slicerTweaks": [
+    "Set Maximum Volumetric Speed to 16 mm³/s in OrcaSlicer filament settings to prevent under-extrusion at high line speeds.",
+    "Keep chamber door cracked open or top cover vented during long runs to prevent heat creep in the enclosed frame when printing PLA-based polymers.",
+    "Enable 'Wipe while retracting' set to 2 mm with a 0.2 mm Z-hop when retracting to eliminate carbon fiber whisker stringing.",
+    "Set outer wall speed to 100-120 mm/s while running inner walls up to 190 mm/s to ensure a uniform matte carbon-fiber surface texture."
+  ],
+  "troubleshootingMatrix": [
+    {
+      "issue": "Intermittent nozzle clogging or filament grinding during low-speed/high-retraction segments",
+      "rootCause": "Heat creep caused by running an enclosed chamber for PLA-based materials, softening the polymer in the cold zone.",
+      "exactFix": "Vent the top lid or crack the front door open, and confirm the cold-end heatsink fan is operating at 100%."
+    },
+    {
+      "issue": "Fine hair-like stringing and fuzzy fiber whiskers between non-print moves",
+      "rootCause": "Moisture absorption by the PLA-CF matrix combined with unoptimized direct-drive retraction distance.",
+      "exactFix": "Dry the spool at 55°C for 6 to 8 hours in a filament dryer and set retraction distance to 0.8 mm at 40 mm/s in OrcaSlicer."
+    },
+    {
+      "issue": "Weak layer bonding along the Z-axis under mechanical load",
+      "rootCause": "Excessive part cooling or low nozzle temperature preventing carbon-filled polymer matrix coalescence.",
+      "exactFix": "Increase nozzle temperature to 230°C-235°C and reduce the maximum part cooling fan limit to 70%."
+    }
+  ],
+  "faq": [
+    {
+      "question": "Do I need to replace the Anycubic Kobra S1 nozzle before printing Bambu PLA-CF?",
+      "answer": "No. The Anycubic Kobra S1 comes standard with a wear-resistant hardened steel nozzle capable of handling abrasive carbon-fiber-filled filaments out of the box."
+    },
+    {
+      "question": "Should I print Bambu PLA-CF with the Kobra S1 enclosure fully sealed?",
+      "answer": "No. While the Kobra S1 is enclosed, PLA-CF requires lower ambient temperatures to prevent heat creep. Keep the front door slightly ajar or remove/vent the top cover."
+    },
+    {
+      "question": "Can I use a 0.2 mm or 0.4 mm nozzle size with Bambu PLA-CF?",
+      "answer": "A 0.4 mm nozzle is the recommended minimum; 0.2 mm nozzles will quickly clog due to micro carbon fiber agglomeration inside the orifice."
+    },
+    {
+      "question": "What is the maximum practical volumetric flow rate for Bambu PLA-CF on this machine?",
+      "answer": "Tune OrcaSlicer to a maximum volumetric flow limit of 16 mm³/s, which ensures reliable extrusion up to 190 mm/s with standard 0.2 mm layer heights."
+    }
+  ]
+}
