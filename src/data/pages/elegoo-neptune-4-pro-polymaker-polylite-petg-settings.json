@@ -1,0 +1,88 @@
+{
+  "slug": "elegoo-neptune-4-pro-polymaker-polylite-petg-settings",
+  "status": "completed",
+  "printer": {
+    "name": "Elegoo Neptune 4 Pro",
+    "slug": "elegoo-neptune-4-pro",
+    "vendor": "Elegoo",
+    "maxNozzleTempC": 300,
+    "maxBedTempC": 110,
+    "enclosed": false,
+    "extruderType": "Direct Drive",
+    "defaultNozzleMaterial": "Brass",
+    "maxVolumetricFlowBaseline": 22
+  },
+  "filament": {
+    "name": "Polymaker PolyLite PETG",
+    "slug": "polymaker-polylite-petg",
+    "brand": "Polymaker",
+    "materialType": "PETG",
+    "minNozzleTempC": 230,
+    "maxNozzleTempC": 250,
+    "minBedTempC": 70,
+    "maxBedTempC": 80,
+    "volumetricFlowLimitMm3s": 14,
+    "isAbrasive": false,
+    "isHygroscopic": true,
+    "requiresEnclosure": false
+  },
+  "deterministicMath": {
+    "recommendedNozzleTempC": 240,
+    "recommendedBedTempC": 75,
+    "effectiveVolumetricFlowMm3s": 14,
+    "calculatedMaxPrintSpeedMmS": 167,
+    "requiresHardenedNozzleUpgrade": false,
+    "requiresFilamentDryer": true,
+    "enclosureWarning": false
+  },
+  "generatedAt": "2026-12-29T15:18:26.024Z",
+  "compatibilityVerdict": "Optimal Match",
+  "heroSummary": "The Elegoo Neptune 4 Pro handles Polymaker PolyLite PETG out of the box with zero hardware upgrades needed on its stock brass nozzle and open-frame bed. Operating within the safe volumetric limit of 14 mm³/s yields reliable, clean structural prints at speeds up to 167 mm/s at standard 0.2mm layer heights.",
+  "retractionDistanceMm": 0.6,
+  "retractionSpeedMmS": 40,
+  "coolingFanMinPct": 20,
+  "coolingFanMaxPct": 50,
+  "firstLayerSpeedMmS": 30,
+  "bedSurfaceRecommendation": "Textured PEI Plate with a thin layer of glue stick as a release agent to prevent surface damage",
+  "slicerTweaks": [
+    "Cap Max volumetric speed at 14 mm³/s in the filament profile to prevent extruder gear grinding at high print speeds.",
+    "Set auxiliary cooling fan speed to 0% and keep the primary toolhead fan between 20% and 50% to prevent layer delamination.",
+    "Enable Avoid crossing perimeters and set wipe distance to 1.0mm in travel settings to reduce PETG stringing and nozzle buildup.",
+    "Raise first layer Z-offset slightly by +0.02mm compared to PLA to avoid over-squishing and nozzle dragging."
+  ],
+  "troubleshootingMatrix": [
+    {
+      "issue": "Fine stringing and branching across open perimeters",
+      "rootCause": "Hygroscopic moisture saturation coupled with nozzle pressure during rapid non-print travels.",
+      "exactFix": "Dry filament in a dryer at 65°C for 6 hours, verify retraction distance is 0.6mm at 40 mm/s, and enable 1mm retraction wipe."
+    },
+    {
+      "issue": "Delamination and weak layer-to-layer mechanical strength",
+      "rootCause": "Excessive part cooling from the Neptune 4 Pro fan array dropping the molten bead below thermal fusion temperature.",
+      "exactFix": "Completely shut off the gantry auxiliary cooling fan bar, cap toolhead fan to 40%, and raise nozzle temperature to 245°C."
+    },
+    {
+      "issue": "PEI coating damage or parts fusing to the build plate",
+      "rootCause": "PETG creates a molecular bond with bare PEI when deposited with heavy initial layer squish.",
+      "exactFix": "Apply a uniform layer of PVA glue stick as a release barrier and relieve initial layer Z-offset by +0.03mm."
+    }
+  ],
+  "faq": [
+    {
+      "question": "Should I use the large rear auxiliary fan assembly on the Neptune 4 Pro for PolyLite PETG?",
+      "answer": "No, turn the auxiliary fan completely off in OrcaSlicer. Aggressive auxiliary cooling prevents proper layer bonding in PETG, leading to brittle prints and layer splitting."
+    },
+    {
+      "question": "Do I need an all-metal hotend upgrade to print this PETG on the Neptune 4 Pro?",
+      "answer": "No, the Elegoo Neptune 4 Pro already comes equipped with an all-metal hotend rated up to 300°C, making it fully compatible with the 240°C target temperature out of the box."
+    },
+    {
+      "question": "Why does PETG require a release agent on a textured PEI plate?",
+      "answer": "PETG has high chemical affinity for PEI at bed temperatures around 75°C. Without a sacrificial interface like PVA glue stick, removing finished prints can pull the PEI coating off the spring steel."
+    },
+    {
+      "question": "Can I print PolyLite PETG faster than the recommended 167 mm/s limit?",
+      "answer": "Pushing past 167 mm/s at 0.2mm layer height exceeds the hotend's 14 mm³/s reliable volumetric melting threshold for PETG, resulting in under-extrusion and cold extrusion skipping."
+    }
+  ]
+}

@@ -1,0 +1,88 @@
+{
+  "slug": "anycubic-kobra-s1-polymaker-polymax-petg-settings",
+  "status": "completed",
+  "printer": {
+    "name": "Anycubic Kobra S1",
+    "slug": "anycubic-kobra-s1",
+    "vendor": "Anycubic",
+    "maxNozzleTempC": 320,
+    "maxBedTempC": 120,
+    "enclosed": true,
+    "extruderType": "Direct Drive",
+    "defaultNozzleMaterial": "Hardened Steel",
+    "maxVolumetricFlowBaseline": 26
+  },
+  "filament": {
+    "name": "Polymaker PolyMax PETG",
+    "slug": "polymaker-polymax-petg",
+    "brand": "Polymaker",
+    "materialType": "PETG",
+    "minNozzleTempC": 235,
+    "maxNozzleTempC": 250,
+    "minBedTempC": 70,
+    "maxBedTempC": 80,
+    "volumetricFlowLimitMm3s": 14,
+    "isAbrasive": false,
+    "isHygroscopic": true,
+    "requiresEnclosure": false
+  },
+  "deterministicMath": {
+    "recommendedNozzleTempC": 243,
+    "recommendedBedTempC": 75,
+    "effectiveVolumetricFlowMm3s": 14,
+    "calculatedMaxPrintSpeedMmS": 167,
+    "requiresHardenedNozzleUpgrade": false,
+    "requiresFilamentDryer": true,
+    "enclosureWarning": false
+  },
+  "generatedAt": "2026-12-29T14:50:11.541Z",
+  "compatibilityVerdict": "Optimal Match",
+  "heroSummary": "The Anycubic Kobra S1 handles Polymaker PolyMax PETG exceptionally well out of the box, achieving a reliable maximum print speed of 167 mm/s governed by its 14 mm³/s volumetric flow limit. With its direct drive extruder and factory-installed hardened steel nozzle, no hardware upgrades are required, though venting the enclosed chamber is recommended to prevent heat creep.",
+  "retractionDistanceMm": 0.6,
+  "retractionSpeedMmS": 35,
+  "coolingFanMinPct": 20,
+  "coolingFanMaxPct": 50,
+  "firstLayerSpeedMmS": 30,
+  "bedSurfaceRecommendation": "Textured PEI Plate with a PVP glue stick applied as a sacrificial release agent",
+  "slicerTweaks": [
+    "Cap the Filament Profile Max Volumetric Speed at 14 mm³/s to prevent high-speed under-extrusion.",
+    "Set the target print temperature to 243°C for all layers and bed temperature to 75°C to maximize inter-layer bonding.",
+    "Enable 'Wipe while retracting' set to 2.0 mm with a 0.2 mm spiral Z-hop to curb PETG nozzle accumulation and fine stringing.",
+    "Configure part cooling fan threshold to 0% for the first 3 layers, ramping between 20% min and 50% max for standard perimeters."
+  ],
+  "troubleshootingMatrix": [
+    {
+      "issue": "Stringing, oozing, and surface blobs",
+      "rootCause": "PolyMax PETG is hygroscopic and exhibits high melt elasticity when saturated with ambient moisture.",
+      "exactFix": "Dehydrate filament in a dry box at 65°C for 6 hours; in OrcaSlicer, set retraction to 0.6mm at 35 mm/s and enable wipe on retraction."
+    },
+    {
+      "issue": "First layer welding or ripping the PEI coating",
+      "rootCause": "Extremely high direct chemical affinity between hot PETG and PEI surfaces without a separation barrier.",
+      "exactFix": "Apply a uniform layer of washable glue stick to serve as a release agent and allow the bed to cool below 35°C before part removal."
+    },
+    {
+      "issue": "Interlayer splitting or reduced impact toughness",
+      "rootCause": "Excessive part cooling or printing below the polymer's thermal diffusion threshold.",
+      "exactFix": "Raise nozzle temperature to 245°C, reduce maximum fan speed to 40%, and slightly vent the chamber to stabilize ambient conditions."
+    }
+  ],
+  "faq": [
+    {
+      "question": "Should I print PolyMax PETG with the Anycubic Kobra S1 chamber fully enclosed?",
+      "answer": "Vent the chamber by cracking the front door or tilting the top glass lid, as internal ambient temperatures above 40°C can cause direct-drive heat creep with PETG."
+    },
+    {
+      "question": "Why is the print speed capped at 167 mm/s when the printer can move faster?",
+      "answer": "At a standard 0.42mm line width and 0.2mm layer height, 167 mm/s precisely hits the 14 mm³/s maximum volumetric flow rate that the hotend can reliably melt."
+    },
+    {
+      "question": "Do I need to swap the stock hardened steel nozzle for brass?",
+      "answer": "No, the stock hardened steel nozzle handles PolyMax PETG effectively, provided the print temperature is maintained at the recommended 243°C baseline."
+    },
+    {
+      "question": "Can I remove finished PolyMax PETG parts immediately after printing?",
+      "answer": "No, let the textured PEI bed cool down completely to room temperature (below 35°C) to allow the part to self-release and avoid damaging the build plate."
+    }
+  ]
+}

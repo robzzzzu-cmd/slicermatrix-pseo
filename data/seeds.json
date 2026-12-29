@@ -24815,7 +24815,7 @@
   },
   {
     "slug": "anycubic-kobra-s1-polymaker-polymax-petg-settings",
-    "status": "pending",
+    "status": "completed",
     "printer": {
       "name": "Anycubic Kobra S1",
       "slug": "anycubic-kobra-s1",
@@ -24929,7 +24929,7 @@
   },
   {
     "slug": "anycubic-kobra-s1-bambu-petg-cf-settings",
-    "status": "pending",
+    "status": "completed",
     "printer": {
       "name": "Anycubic Kobra S1",
       "slug": "anycubic-kobra-s1",
@@ -25841,7 +25841,7 @@
   },
   {
     "slug": "elegoo-neptune-4-pro-polymaker-polylite-petg-settings",
-    "status": "pending",
+    "status": "completed",
     "printer": {
       "name": "Elegoo Neptune 4 Pro",
       "slug": "elegoo-neptune-4-pro",

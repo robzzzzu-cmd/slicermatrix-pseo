@@ -1,0 +1,88 @@
+{
+  "slug": "anycubic-kobra-s1-bambu-petg-cf-settings",
+  "status": "completed",
+  "printer": {
+    "name": "Anycubic Kobra S1",
+    "slug": "anycubic-kobra-s1",
+    "vendor": "Anycubic",
+    "maxNozzleTempC": 320,
+    "maxBedTempC": 120,
+    "enclosed": true,
+    "extruderType": "Direct Drive",
+    "defaultNozzleMaterial": "Hardened Steel",
+    "maxVolumetricFlowBaseline": 26
+  },
+  "filament": {
+    "name": "Bambu PETG-CF",
+    "slug": "bambu-petg-cf",
+    "brand": "Bambu Lab",
+    "materialType": "PETG-CF",
+    "minNozzleTempC": 240,
+    "maxNozzleTempC": 270,
+    "minBedTempC": 65,
+    "maxBedTempC": 80,
+    "volumetricFlowLimitMm3s": 15,
+    "isAbrasive": true,
+    "isHygroscopic": true,
+    "requiresEnclosure": false
+  },
+  "deterministicMath": {
+    "recommendedNozzleTempC": 255,
+    "recommendedBedTempC": 73,
+    "effectiveVolumetricFlowMm3s": 15,
+    "calculatedMaxPrintSpeedMmS": 179,
+    "requiresHardenedNozzleUpgrade": false,
+    "requiresFilamentDryer": true,
+    "enclosureWarning": false
+  },
+  "generatedAt": "2026-12-29T14:55:56.065Z",
+  "compatibilityVerdict": "Optimal Match",
+  "heroSummary": "The Anycubic Kobra S1 is equipped with a stock hardened steel nozzle and direct drive extruder, allowing it to print Bambu PETG-CF straight out of the box with zero hardware upgrades. Operating within a 15 mm³/s volumetric flow limit, the machine safely reaches up to 179 mm/s while maintaining excellent structural rigidity and fiber alignment.",
+  "retractionDistanceMm": 0.8,
+  "retractionSpeedMmS": 35,
+  "coolingFanMinPct": 20,
+  "coolingFanMaxPct": 45,
+  "firstLayerSpeedMmS": 30,
+  "bedSurfaceRecommendation": "Textured PEI Plate with PVP glue stick release agent",
+  "slicerTweaks": [
+    "Cap the Max Volumetric Speed at 15 mm³/s in the filament profile to prevent intermittent under-extrusion at high travel rates.",
+    "Set Seam Gap to 10% and enable 'Wipe While Retracting' with a 1.5 mm wipe distance to suppress oozing and carbon fiber surface tagging.",
+    "Configure Part Cooling Fan to 0% for the first 3 layers, ramping between 20% and 45% thereafter to ensure maximum inter-layer bonding without warping.",
+    "Adjust Z-hop type to 'Spiral' or 'Auto' at 0.4 mm height to prevent abrasive nozzle drag across freshly deposited carbon fiber infill."
+  ],
+  "troubleshootingMatrix": [
+    {
+      "issue": "Severe stringing, rough hair-like branching, and nozzle blob accumulation",
+      "rootCause": "PETG-CF is extremely hygroscopic and absorbs ambient moisture rapidly, causing internal steam expansion during extrusion.",
+      "exactFix": "Dry the filament in a dedicated active dryer at 65°C for at least 8 hours prior to printing, and print directly from a sealed drybox."
+    },
+    {
+      "issue": "Chunks of PEI coating ripped off during part removal",
+      "rootCause": "PETG-CF forms a chemical bond directly to PEI sheet coatings, resulting in bonding strength higher than the plate substrate.",
+      "exactFix": "Apply a thin, uniform layer of PVP glue stick or liquid adhesive barrier onto the textured PEI sheet before printing to act as a sacrificial release interface."
+    },
+    {
+      "issue": "Inter-layer separation or brittle structural failure along the Z-axis",
+      "rootCause": "Excessive part cooling fan speeds chilling the carbon-fiber composite matrix too quickly between subsequent layers.",
+      "exactFix": "Lower maximum part cooling fan speed to 40%, keep the chamber door cracked open if internal ambient temps exceed 40°C, and increase nozzle temperature to 260°C."
+    }
+  ],
+  "faq": [
+    {
+      "question": "Can the stock Anycubic Kobra S1 nozzle handle Bambu PETG-CF without wearing out?",
+      "answer": "Yes. The Kobra S1 comes standard with a hardened steel nozzle capable of resisting the high abrasiveness of chopped carbon fibers without premature bore dilation."
+    },
+    {
+      "question": "Should I keep the Kobra S1 enclosure fully closed when printing PETG-CF?",
+      "answer": "It is best to leave the top lid vented or front door slightly cracked. PETG does not require high chamber heat like ABS; excessive ambient heat in a sealed enclosure can lead to heat creep and extruder gear jams."
+    },
+    {
+      "question": "Why is a glue stick necessary if the textured PEI plate provides great adhesion?",
+      "answer": "Glue stick acts primarily as a release agent rather than an adhesive. Without a separator, PETG fuses aggressively to hot PEI and can permanently damage the build plate coating upon removal."
+    },
+    {
+      "question": "How do I calculate the 179 mm/s safe print speed cap in OrcaSlicer?",
+      "answer": "Dividing the safe volumetric limit of 15 mm³/s by the layer cross-section (0.2 mm layer height multiplied by 0.42 mm extrusion width) yields 178.57 mm/s, rounded safely to 179 mm/s."
+    }
+  ]
+}
