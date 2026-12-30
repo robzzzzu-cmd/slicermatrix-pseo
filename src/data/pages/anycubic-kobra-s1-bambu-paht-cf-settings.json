@@ -1,0 +1,88 @@
+{
+  "slug": "anycubic-kobra-s1-bambu-paht-cf-settings",
+  "status": "completed",
+  "printer": {
+    "name": "Anycubic Kobra S1",
+    "slug": "anycubic-kobra-s1",
+    "vendor": "Anycubic",
+    "maxNozzleTempC": 320,
+    "maxBedTempC": 120,
+    "enclosed": true,
+    "extruderType": "Direct Drive",
+    "defaultNozzleMaterial": "Hardened Steel",
+    "maxVolumetricFlowBaseline": 26
+  },
+  "filament": {
+    "name": "Bambu PAHT-CF",
+    "slug": "bambu-paht-cf",
+    "brand": "Bambu Lab",
+    "materialType": "PAHT-CF",
+    "minNozzleTempC": 275,
+    "maxNozzleTempC": 295,
+    "minBedTempC": 90,
+    "maxBedTempC": 105,
+    "volumetricFlowLimitMm3s": 11,
+    "isAbrasive": true,
+    "isHygroscopic": true,
+    "requiresEnclosure": true
+  },
+  "deterministicMath": {
+    "recommendedNozzleTempC": 285,
+    "recommendedBedTempC": 98,
+    "effectiveVolumetricFlowMm3s": 11,
+    "calculatedMaxPrintSpeedMmS": 131,
+    "requiresHardenedNozzleUpgrade": false,
+    "requiresFilamentDryer": true,
+    "enclosureWarning": false
+  },
+  "generatedAt": "2026-12-30T14:51:18.147Z",
+  "compatibilityVerdict": "Advanced Setup",
+  "heroSummary": "The Anycubic Kobra S1 handles Bambu PAHT-CF reliably out of the box thanks to its enclosed build volume and stock hardened steel nozzle. Due to high melt viscosity, print speeds are capped at an engineering limit of 131 mm/s under a maximum volumetric flow rate of 11 mm³/s.",
+  "retractionDistanceMm": 0.6,
+  "retractionSpeedMmS": 35,
+  "coolingFanMinPct": 0,
+  "coolingFanMaxPct": 20,
+  "firstLayerSpeedMmS": 30,
+  "bedSurfaceRecommendation": "Textured PEI plate coated with a thin layer of PVP glue stick or liquid PA adhesive as a sacrificial release agent.",
+  "slicerTweaks": [
+    "Set Maximum Volumetric Speed to 11 mm³/s in the filament settings to strictly enforce flow saturation and prevent extruder skipping.",
+    "Configure Part Cooling Fan to 0% for standard layers, allowing a threshold of up to 20% only on overhangs and bridges over 50%.",
+    "Enable Wipe While Retracting with a 1.5 mm wipe distance to suppress carbon-fiber nozzle accumulation and seam zits.",
+    "Set Chamber Temperature monitoring or preheat bed to 98°C for 15 minutes before printing to heat-soak the enclosure above 45°C."
+  ],
+  "troubleshootingMatrix": [
+    {
+      "issue": "Severe stringing and rough surface finish with popping sounds",
+      "rootCause": "Atmospheric moisture absorption into the hygroscopic polyamide matrix causing steam expansion during extrusion.",
+      "exactFix": "Bake the spool in a filament dryer at 80°C for 8 to 12 hours and print directly from a sealed dry box maintaining under 15% RH."
+    },
+    {
+      "issue": "Corner lifting and catastrophic part warping from build plate",
+      "rootCause": "High thermal contraction stress in semi-crystalline nylon combined with low chamber ambient temperature.",
+      "exactFix": "Increase bed temperature to 100°C, apply liquid PVA/PVP adhesive, preheat the enclosed chamber for 20 minutes, and disable auxiliary chamber fans."
+    },
+    {
+      "issue": "Extruder gear clicking and partial under-extrusion on long straight perimeters",
+      "rootCause": "Print speed requesting volumetric flow exceeding the 11 mm³/s limit of the hotend assembly with dense CF loading.",
+      "exactFix": "Clamp maximum volumetric speed to 11 mm³/s in OrcaSlicer and raise nozzle temperature from 280°C to 290°C."
+    }
+  ],
+  "faq": [
+    {
+      "question": "Can the Anycubic Kobra S1 print Bambu PAHT-CF with its stock nozzle?",
+      "answer": "Yes, the Kobra S1 comes equipped with a stock hardened steel nozzle rated up to 320°C, fully capable of resisting the abrasive carbon fibers without requiring a nozzle swap."
+    },
+    {
+      "question": "Why is the print speed capped at 131 mm/s when the Kobra S1 can move faster?",
+      "answer": "The heavy carbon fiber fill and high glass transition temperature of PAHT-CF restrict melt processing to 11 mm³/s; at a 0.4 mm line width and 0.2 mm layer height, 131 mm/s is the absolute volumetric threshold."
+    },
+    {
+      "question": "Is an adhesive required when using the textured PEI plate?",
+      "answer": "Yes, PAHT-CF can bond excessively to bare PEI and rip the coating off during cooling. A glue stick or dedicated nylon release agent protects the PEI sheet while aiding adhesion."
+    },
+    {
+      "question": "Do I need to anneal Bambu PAHT-CF parts after printing on the Kobra S1?",
+      "answer": "Annealing at 80-100°C for 4 to 8 hours is recommended for structural components to relieve internal printing stresses, increase crystallinity, and maximize heat resistance."
+    }
+  ]
+}

@@ -1,0 +1,88 @@
+{
+  "slug": "anycubic-kobra-s1-bambu-asa-cf-settings",
+  "status": "completed",
+  "printer": {
+    "name": "Anycubic Kobra S1",
+    "slug": "anycubic-kobra-s1",
+    "vendor": "Anycubic",
+    "maxNozzleTempC": 320,
+    "maxBedTempC": 120,
+    "enclosed": true,
+    "extruderType": "Direct Drive",
+    "defaultNozzleMaterial": "Hardened Steel",
+    "maxVolumetricFlowBaseline": 26
+  },
+  "filament": {
+    "name": "Bambu ASA-CF",
+    "slug": "bambu-asa-cf",
+    "brand": "Bambu Lab",
+    "materialType": "ASA-CF",
+    "minNozzleTempC": 255,
+    "maxNozzleTempC": 280,
+    "minBedTempC": 90,
+    "maxBedTempC": 105,
+    "volumetricFlowLimitMm3s": 15,
+    "isAbrasive": true,
+    "isHygroscopic": true,
+    "requiresEnclosure": true
+  },
+  "deterministicMath": {
+    "recommendedNozzleTempC": 268,
+    "recommendedBedTempC": 98,
+    "effectiveVolumetricFlowMm3s": 15,
+    "calculatedMaxPrintSpeedMmS": 179,
+    "requiresHardenedNozzleUpgrade": false,
+    "requiresFilamentDryer": true,
+    "enclosureWarning": false
+  },
+  "generatedAt": "2026-12-30T14:57:56.355Z",
+  "compatibilityVerdict": "Optimal Match",
+  "heroSummary": "The Anycubic Kobra S1 is fully equipped out of the box to run Bambu ASA-CF thanks to its factory hardened steel nozzle and enclosed build volume. Operating reliably at an effective volumetric flow cap of 15 mm³/s, the system achieves print speeds up to 179 mm/s without layer delamination or excessive warping.",
+  "retractionDistanceMm": 0.6,
+  "retractionSpeedMmS": 35,
+  "coolingFanMinPct": 10,
+  "coolingFanMaxPct": 25,
+  "firstLayerSpeedMmS": 30,
+  "bedSurfaceRecommendation": "Textured PEI Plate + PVP glue stick release agent",
+  "slicerTweaks": [
+    "Set Max Volumetric Speed to 15 mm³/s in the filament profile to cap material delivery safely and prevent extruder grinding on carbon fibers.",
+    "Configure printing temperature to 268°C nozzle and 98°C bed, allowing a 15-minute chamber preheat soak before starting the print.",
+    "Disable the auxiliary side fan entirely and set the primary part cooling fan between 10% min and 25% max to preserve layer adhesion.",
+    "Enable a 6 mm outer brim with a 0 mm brim-object gap in OrcaSlicer to suppress sharp corner lifting on technical parts."
+  ],
+  "troubleshootingMatrix": [
+    {
+      "issue": "Interlayer Delamination and Cracking",
+      "rootCause": "Excessive part cooling or insufficient chamber heat leading to thermal contraction along Z-plane bond lines.",
+      "exactFix": "Turn off auxiliary fans, drop part cooling fan ceiling to 20%, raise nozzle temperature to 272°C, and keep the chamber tightly sealed."
+    },
+    {
+      "issue": "First Layer Warping and Corner Lifting",
+      "rootCause": "Inadequate bed surface bonding combined with thermal shrinkage stress at 90°C+ bed temperatures.",
+      "exactFix": "Wash the PEI sheet with dish soap, apply an even PVP glue stick boundary layer, increase bed temp to 100°C, and use a 6mm mouse-ear or full brim."
+    },
+    {
+      "issue": "Micro-clogging and Extruder Clicking",
+      "rootCause": "Excessive retraction length pulling carbon-fiber-laden molten polymer into the cold break zone.",
+      "exactFix": "Reduce retraction distance to 0.5-0.6 mm, verify heatsink fan is running at 100%, and ensure the filament is thoroughly dried below 15% RH."
+    }
+  ],
+  "faq": [
+    {
+      "question": "Do I need to upgrade to a hardened steel nozzle on the Anycubic Kobra S1 for ASA-CF?",
+      "answer": "No, the Kobra S1 comes standard with a hardened steel nozzle assembly that safely withstands the abrasiveness of chopped carbon fiber."
+    },
+    {
+      "question": "Does Bambu ASA-CF require pre-drying before printing?",
+      "answer": "Yes, ASA is inherently hygroscopic. Bake the spool in a filament dryer at 75°C to 80°C for 6 to 8 hours prior to printing to prevent voids and surface roughness."
+    },
+    {
+      "question": "Why is glue stick necessary on a textured PEI plate when printing ASA?",
+      "answer": "At elevated bed temperatures (95-100°C), ASA forms an aggressive bond with PEI; a thin PVP glue layer functions as a sacrificial release agent to prevent tearing the PEI coating."
+    },
+    {
+      "question": "Can I use the auxiliary chamber cooling fan on the Kobra S1 for this material?",
+      "answer": "No, keep the auxiliary fan disabled. Direct room-temperature air drafts cause instant thermal shock, massive dimensional warp, and split layer seams in ASA-CF."
+    }
+  ]
+}

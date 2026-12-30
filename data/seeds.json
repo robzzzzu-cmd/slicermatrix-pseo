@@ -24967,7 +24967,7 @@
   },
   {
     "slug": "anycubic-kobra-s1-bambu-paht-cf-settings",
-    "status": "pending",
+    "status": "completed",
     "printer": {
       "name": "Anycubic Kobra S1",
       "slug": "anycubic-kobra-s1",
@@ -25005,7 +25005,7 @@
   },
   {
     "slug": "anycubic-kobra-s1-bambu-asa-cf-settings",
-    "status": "pending",
+    "status": "completed",
     "printer": {
       "name": "Anycubic Kobra S1",
       "slug": "anycubic-kobra-s1",
@@ -25461,7 +25461,7 @@
   },
   {
     "slug": "anycubic-kobra-s1-prusament-petg-settings",
-    "status": "pending",
+    "status": "completed",
     "printer": {
       "name": "Anycubic Kobra S1",
       "slug": "anycubic-kobra-s1",
