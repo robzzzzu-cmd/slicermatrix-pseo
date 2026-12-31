@@ -1,0 +1,88 @@
+{
+  "slug": "anycubic-kobra-s1-polymaker-polylite-asa-settings",
+  "status": "completed",
+  "printer": {
+    "name": "Anycubic Kobra S1",
+    "slug": "anycubic-kobra-s1",
+    "vendor": "Anycubic",
+    "maxNozzleTempC": 320,
+    "maxBedTempC": 120,
+    "enclosed": true,
+    "extruderType": "Direct Drive",
+    "defaultNozzleMaterial": "Hardened Steel",
+    "maxVolumetricFlowBaseline": 26
+  },
+  "filament": {
+    "name": "Polymaker PolyLite ASA",
+    "slug": "polymaker-polylite-asa",
+    "brand": "Polymaker",
+    "materialType": "ASA",
+    "minNozzleTempC": 240,
+    "maxNozzleTempC": 260,
+    "minBedTempC": 90,
+    "maxBedTempC": 105,
+    "volumetricFlowLimitMm3s": 17,
+    "isAbrasive": false,
+    "isHygroscopic": true,
+    "requiresEnclosure": true
+  },
+  "deterministicMath": {
+    "recommendedNozzleTempC": 250,
+    "recommendedBedTempC": 98,
+    "effectiveVolumetricFlowMm3s": 17,
+    "calculatedMaxPrintSpeedMmS": 202,
+    "requiresHardenedNozzleUpgrade": false,
+    "requiresFilamentDryer": true,
+    "enclosureWarning": false
+  },
+  "generatedAt": "2026-12-31T14:07:15.740Z",
+  "compatibilityVerdict": "Optimal Match",
+  "heroSummary": "The Anycubic Kobra S1 handles Polymaker PolyLite ASA exceptionally well out of the box thanks to its enclosed chamber, hardened steel nozzle, and capable direct drive extruder. Tuned for a maximum volumetric flow rate of 17 mm³/s, the system achieves reliable print speeds of up to 202 mm/s without layer delamination.",
+  "retractionDistanceMm": 0.6,
+  "retractionSpeedMmS": 35,
+  "coolingFanMinPct": 0,
+  "coolingFanMaxPct": 20,
+  "firstLayerSpeedMmS": 30,
+  "bedSurfaceRecommendation": "Textured PEI Plate + PVP glue stick (applied as an interface release agent)",
+  "slicerTweaks": [
+    "Set Max Volumetric Speed to 17 mm³/s in the filament profile to cap rapid infill and wall speeds at 202 mm/s safely.",
+    "Disable the part cooling fan for the first 3 layers, maintaining 0% baseline fan speed and capping overhang/bridge cooling at 20% to avoid thermal shock.",
+    "Configure a 5mm outer brim with 0.1mm brim-object gap in OrcaSlicer to reinforce sharp corners against thermal contraction lift.",
+    "Set nozzle temperature to 250°C and heated bed to 98°C, ensuring the chamber warms up for at least 15 minutes prior to initiating extrusion."
+  ],
+  "troubleshootingMatrix": [
+    {
+      "issue": "Corner lifting and print edge warping",
+      "rootCause": "Excessive temperature differential between the build plate and ambient chamber air causing thermal shrink stress.",
+      "exactFix": "Preheat the bed at 100°C with the door closed for 15-20 minutes to heat-soak the chamber, add a 5mm outer brim, and ensure cooling fans are set to 0%."
+    },
+    {
+      "issue": "Inter-layer cracking or splitting along the Z-axis",
+      "rootCause": "Overcooling from the auxiliary or part fan preventing sufficient molecular diffusion between layers.",
+      "exactFix": "Turn off the auxiliary chamber fan completely in OrcaSlicer and clamp the print head cooling fan maximum threshold to 15-20% only on short layer times."
+    },
+    {
+      "issue": "Surface bubbling, popping sounds, and stringing blobs",
+      "rootCause": "PolyLite ASA is hygroscopic and has absorbed ambient moisture, flashing into steam within the 250°C melt zone.",
+      "exactFix": "Dry the filament spool in an active filament dryer at 70°C for 6 to 8 hours prior to printing and store in a sealed dry box."
+    }
+  ],
+  "faq": [
+    {
+      "question": "Does printing PolyLite ASA on the Anycubic Kobra S1 produce hazardous fumes?",
+      "answer": "Yes, ASA contains styrene and emits volatile organic compounds (VOCs) and ultrafine particles during printing; print with the enclosure closed in a well-ventilated space or exhaust through a carbon/HEPA filter."
+    },
+    {
+      "question": "Why is a glue stick recommended on a textured PEI plate for ASA?",
+      "answer": "ASA bonds aggressively to hot PEI and can rip off patches of the PEI coating upon cooling; PVP glue acts primarily as a sacrificial release agent rather than an adhesion promoter."
+    },
+    {
+      "question": "Can I push speeds beyond 202 mm/s with this configuration?",
+      "answer": "Printing faster than 202 mm/s at 0.2mm layer height and 0.42mm line width will exceed the 17 mm³/s volumetric melt capacity of the hotend, leading to under-extrusion and reduced layer adhesion."
+    },
+    {
+      "question": "What chamber temperature should I aim for during PolyLite ASA prints?",
+      "answer": "Aim for an internal passive chamber temperature between 45°C and 55°C, achieved by keeping the top lid and front door sealed while running the heated bed at 98°C."
+    }
+  ]
+}

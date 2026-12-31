@@ -1,0 +1,88 @@
+{
+  "slug": "anycubic-kobra-s1-overture-rock-pla-settings",
+  "status": "completed",
+  "printer": {
+    "name": "Anycubic Kobra S1",
+    "slug": "anycubic-kobra-s1",
+    "vendor": "Anycubic",
+    "maxNozzleTempC": 320,
+    "maxBedTempC": 120,
+    "enclosed": true,
+    "extruderType": "Direct Drive",
+    "defaultNozzleMaterial": "Hardened Steel",
+    "maxVolumetricFlowBaseline": 26
+  },
+  "filament": {
+    "name": "Overture Rock PLA",
+    "slug": "overture-rock-pla",
+    "brand": "Overture",
+    "materialType": "Matte PLA",
+    "minNozzleTempC": 195,
+    "maxNozzleTempC": 220,
+    "minBedTempC": 50,
+    "maxBedTempC": 60,
+    "volumetricFlowLimitMm3s": 16,
+    "isAbrasive": true,
+    "isHygroscopic": false,
+    "requiresEnclosure": false
+  },
+  "deterministicMath": {
+    "recommendedNozzleTempC": 208,
+    "recommendedBedTempC": 55,
+    "effectiveVolumetricFlowMm3s": 16,
+    "calculatedMaxPrintSpeedMmS": 190,
+    "requiresHardenedNozzleUpgrade": false,
+    "requiresFilamentDryer": false,
+    "enclosureWarning": false
+  },
+  "generatedAt": "2026-12-31T14:12:40.508Z",
+  "compatibilityVerdict": "Optimal Match",
+  "heroSummary": "The Anycubic Kobra S1 handles Overture Rock PLA right out of the box with its stock hardened steel nozzle, safely hitting up to 190 mm/s based on a 16 mm³/s volumetric flow ceiling. Because it is a PLA blend printed inside an enclosed frame, simply crack the door or top lid open to avoid heat creep while maintaining optimal surface matte quality.",
+  "retractionDistanceMm": 0.8,
+  "retractionSpeedMmS": 40,
+  "coolingFanMinPct": 80,
+  "coolingFanMaxPct": 100,
+  "firstLayerSpeedMmS": 35,
+  "bedSurfaceRecommendation": "Textured PEI Plate (clean with Isopropyl Alcohol, no adhesive required)",
+  "slicerTweaks": [
+    "Set Max Volumetric Speed to 16 mm³/s under Filament Settings > Advanced to prevent under-extrusion at peak toolhead speeds.",
+    "Keep chamber door cracked open or top cover vented during PLA printing to prevent heat creep inside the direct drive toolhead.",
+    "Set outer wall speed to 100-120 mm/s to ensure consistent matte surface diffusion and conceal subtle mineral grain texture variations.",
+    "Configure Retraction to 0.8 mm at 40 mm/s with 0.4 mm Z-hop when retracted to avoid nozzle drag across particulate-filled layers."
+  ],
+  "troubleshootingMatrix": [
+    {
+      "issue": "Extruder clicking and under-extrusion mid-print",
+      "rootCause": "Heat creep caused by printing low-temp PLA inside a closed chamber, softening the composite filament in the cold block.",
+      "exactFix": "Open the front door or prop the top lid open, ensure the hotend heatsink cooling fan is running at 100%, and verify nozzle temp does not exceed 210°C."
+    },
+    {
+      "issue": "Rough, chalky layer adhesion or brittle parts",
+      "rootCause": "Extrusion temperature too low for the particulate additive content at elevated flow rates.",
+      "exactFix": "Increase nozzle temperature from 200°C to 212°C in OrcaSlicer to improve layer bond strength, or lower inner wall print speed below 150 mm/s."
+    },
+    {
+      "issue": "Sparse stringing and particulate whiskers between travels",
+      "rootCause": "Mineral-filled rock additives reducing melt strength, causing ooze during non-retracted rapid travels.",
+      "exactFix": "Enable 'Wipe while retracting' (2 mm distance), turn on 'Avoid crossing walls', and bump retraction travel speed to 250 mm/s."
+    }
+  ],
+  "faq": [
+    {
+      "question": "Does Overture Rock PLA wear out the Anycubic Kobra S1 stock nozzle?",
+      "answer": "No. The Kobra S1 comes standard with a hardened steel nozzle that easily resists the abrasive mineral and rock particulate additives in this filament."
+    },
+    {
+      "question": "Should I print Overture Rock PLA with the Kobra S1 enclosure fully closed?",
+      "answer": "No. Printing PLA in an enclosed printer raises chamber temperatures above PLA's low glass transition point (approx. 55°C), leading to heat creep and direct drive jams. Keep the enclosure door ajar."
+    },
+    {
+      "question": "Can I print faster than 190 mm/s with this filament on the Kobra S1?",
+      "answer": "While the printer motion system can move faster, printing beyond 190 mm/s at 0.2mm layer height exceeds the 16 mm³/s volumetric limit, causing severe under-extrusion and matte sheen banding."
+    },
+    {
+      "question": "Do I need to dry Overture Rock PLA before printing?",
+      "answer": "Unlike nylon or PETG, Rock PLA is relatively non-hygroscopic. Routine drying is generally unnecessary unless exposed to extreme ambient humidity for several months."
+    }
+  ]
+}

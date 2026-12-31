@@ -1,0 +1,88 @@
+{
+  "slug": "anycubic-kobra-s1-prusament-pla-settings",
+  "status": "completed",
+  "printer": {
+    "name": "Anycubic Kobra S1",
+    "slug": "anycubic-kobra-s1",
+    "vendor": "Anycubic",
+    "maxNozzleTempC": 320,
+    "maxBedTempC": 120,
+    "enclosed": true,
+    "extruderType": "Direct Drive",
+    "defaultNozzleMaterial": "Hardened Steel",
+    "maxVolumetricFlowBaseline": 26
+  },
+  "filament": {
+    "name": "Prusament PLA",
+    "slug": "prusament-pla",
+    "brand": "Prusament",
+    "materialType": "PLA",
+    "minNozzleTempC": 205,
+    "maxNozzleTempC": 220,
+    "minBedTempC": 55,
+    "maxBedTempC": 60,
+    "volumetricFlowLimitMm3s": 20,
+    "isAbrasive": false,
+    "isHygroscopic": false,
+    "requiresEnclosure": false
+  },
+  "deterministicMath": {
+    "recommendedNozzleTempC": 213,
+    "recommendedBedTempC": 58,
+    "effectiveVolumetricFlowMm3s": 20,
+    "calculatedMaxPrintSpeedMmS": 238,
+    "requiresHardenedNozzleUpgrade": false,
+    "requiresFilamentDryer": false,
+    "enclosureWarning": false
+  },
+  "generatedAt": "2026-12-31T14:13:47.369Z",
+  "compatibilityVerdict": "Optimal Match",
+  "heroSummary": "The Anycubic Kobra S1 handles Prusament PLA exceptionally well straight out of the box, reaching safe print speeds up to 238 mm/s backed by a 20 mm³/s volumetric flow limit. While the printer features an enclosed chamber, printing PLA requires keeping the front door or top lid open to avoid heat creep within the direct drive toolhead.",
+  "retractionDistanceMm": 0.8,
+  "retractionSpeedMmS": 40,
+  "coolingFanMinPct": 100,
+  "coolingFanMaxPct": 100,
+  "firstLayerSpeedMmS": 35,
+  "bedSurfaceRecommendation": "Textured PEI Plate cleaned with isopropyl alcohol (no adhesive required)",
+  "slicerTweaks": [
+    "Set Max Volumetric Speed to 20 mm³/s under Filament Settings > Basic Information to automatically cap print speeds at the safe 238 mm/s threshold.",
+    "Configure Nozzle Temperature to 215°C for the first layer and 213°C for subsequent layers to compensate for high-speed thermal transfer.",
+    "Enable Keep Fan Always On with 100% cooling threshold and a 1-layer fan disable delay to ensure sharp overhangs and bridge integrity.",
+    "Tune Pressure Advance to roughly 0.028 s in OrcaSlicer calibration to prevent bulging corners at 238 mm/s travel speeds."
+  ],
+  "troubleshootingMatrix": [
+    {
+      "issue": "Extruder clicking and mid-print under-extrusion (Heat Creep)",
+      "rootCause": "Trapped chamber heat softening PLA in the direct drive cold zone before reaching the heater block.",
+      "exactFix": "Open the front door or remove the top enclosure cover entirely, and ensure the hotend heatsink cooling fan runs at 100%."
+    },
+    {
+      "issue": "Stringing and light whisps across travel paths",
+      "rootCause": "Retraction distance slightly too low or nozzle temperature remaining above 215°C on low-speed sections.",
+      "exactFix": "Increase retraction distance from 0.8 mm to 1.0 mm and enable 'Wipe while retracting' (2 mm wipe distance) in Extruder settings."
+    },
+    {
+      "issue": "Corner lifting or warping on wide flat parts",
+      "rootCause": "Bed surface contamination or excessive draft combined with an overly hot 65°C+ print bed.",
+      "exactFix": "Wash PEI sheet thoroughly with warm water and dish soap, set bed temperature to exactly 58°C, and calibrate first layer z-offset."
+    }
+  ],
+  "faq": [
+    {
+      "question": "Can I print Prusament PLA with the Anycubic Kobra S1 chamber fully closed?",
+      "answer": "No, printing PLA with a sealed enclosure raises ambient temperatures above 40°C, causing low-glass-transition PLA to soften prematurely in the direct drive gears and clog."
+    },
+    {
+      "question": "Does the stock hardened steel nozzle on the Kobra S1 require higher temperatures for PLA?",
+      "answer": "Yes, hardened steel has lower thermal conductivity than brass, so running Prusament PLA at 213°C to 215°C maintains sufficient melt rate at 238 mm/s."
+    },
+    {
+      "question": "Do I need glue stick on the textured PEI plate for Prusament PLA?",
+      "answer": "No, Prusament PLA adheres firmly to clean textured PEI at 58°C and releases automatically once the bed cools below 35°C."
+    },
+    {
+      "question": "What is the recommended Z-hop setting for high-speed PLA on this direct drive setup?",
+      "answer": "Use a Spiral Z-hop of 0.2 mm to 0.4 mm in OrcaSlicer to prevent the nozzle from knocking against rapidly cooled, curled overhangs."
+    }
+  ]
+}

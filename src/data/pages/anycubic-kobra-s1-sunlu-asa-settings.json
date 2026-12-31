@@ -1,0 +1,88 @@
+{
+  "slug": "anycubic-kobra-s1-sunlu-asa-settings",
+  "status": "completed",
+  "printer": {
+    "name": "Anycubic Kobra S1",
+    "slug": "anycubic-kobra-s1",
+    "vendor": "Anycubic",
+    "maxNozzleTempC": 320,
+    "maxBedTempC": 120,
+    "enclosed": true,
+    "extruderType": "Direct Drive",
+    "defaultNozzleMaterial": "Hardened Steel",
+    "maxVolumetricFlowBaseline": 26
+  },
+  "filament": {
+    "name": "Sunlu ASA",
+    "slug": "sunlu-asa",
+    "brand": "Sunlu",
+    "materialType": "ASA",
+    "minNozzleTempC": 245,
+    "maxNozzleTempC": 265,
+    "minBedTempC": 90,
+    "maxBedTempC": 105,
+    "volumetricFlowLimitMm3s": 17,
+    "isAbrasive": false,
+    "isHygroscopic": true,
+    "requiresEnclosure": true
+  },
+  "deterministicMath": {
+    "recommendedNozzleTempC": 255,
+    "recommendedBedTempC": 98,
+    "effectiveVolumetricFlowMm3s": 17,
+    "calculatedMaxPrintSpeedMmS": 202,
+    "requiresHardenedNozzleUpgrade": false,
+    "requiresFilamentDryer": true,
+    "enclosureWarning": false
+  },
+  "generatedAt": "2026-12-31T14:13:34.910Z",
+  "compatibilityVerdict": "Optimal Match",
+  "heroSummary": "The Anycubic Kobra S1 is an optimal match for Sunlu ASA out of the box, leveraging its factory-enclosed heated environment and hardened steel nozzle to sustain speeds up to 202 mm/s at a 17 mm³/s volumetric limit. Stable chamber temperatures prevent corner lifting and maintain strong inter-layer bonding across high-speed toolpaths.",
+  "retractionDistanceMm": 0.8,
+  "retractionSpeedMmS": 40,
+  "coolingFanMinPct": 10,
+  "coolingFanMaxPct": 25,
+  "firstLayerSpeedMmS": 30,
+  "bedSurfaceRecommendation": "Textured PEI Plate + PVA Glue Stick release barrier",
+  "slicerTweaks": [
+    "Set Max Volumetric Speed cap to 17 mm³/s in the filament profile to prevent extrusion starvation during high-speed runs.",
+    "Configure part cooling fan to 0% for the first 3 layers, ramping up to a minimum of 10% and maximum 25% only for short layer times under 15 seconds.",
+    "Enable a 5mm outer-only brim with a 0.1mm brim-object gap to guarantee edge adhesion on larger footprints.",
+    "Set Pressure Advance to 0.038 s and calibrate flow ratio to 0.96 to prevent corner bulging on sharp accelerations."
+  ],
+  "troubleshootingMatrix": [
+    {
+      "issue": "Corner warping and bed detachment",
+      "rootCause": "Excessive thermal contraction due to draft exposure or inadequate chamber heat soak before starting the print.",
+      "exactFix": "Preheat the bed to 100°C with the door closed for 15 minutes before printing, disable auxiliary part cooling, and apply a thin layer of PVA glue stick."
+    },
+    {
+      "issue": "Interlayer delamination and layer cracking",
+      "rootCause": "Excessive cooling fan speed combined with sub-optimal hotend extrusion temperature reducing polymer cross-linking.",
+      "exactFix": "Raise nozzle temperature to 260°C, restrict maximum part cooling fan to 20%, and ensure the chamber door remains fully closed."
+    },
+    {
+      "issue": "Stringing and rough surface finish",
+      "rootCause": "Moisture absorption in the hygroscopic ASA filament along with unoptimized direct-drive retraction settings.",
+      "exactFix": "Dry the filament at 70°C for 6 to 8 hours in an active filament dryer and set retraction to 0.8 mm at 40 mm/s with wiping enabled."
+    }
+  ],
+  "faq": [
+    {
+      "question": "Can I print Sunlu ASA on the Anycubic Kobra S1 without chamber modifications?",
+      "answer": "Yes, the Kobra S1 includes an enclosed chamber and hardened steel hotend natively, which provides the necessary thermal retention and heat resistance for Sunlu ASA."
+    },
+    {
+      "question": "Why is PVA glue stick recommended on a textured PEI sheet for ASA?",
+      "answer": "PVA glue stick acts primarily as a sacrificial release interface to prevent the aggressive bonding of ASA from tearing the PEI coating upon part removal."
+    },
+    {
+      "question": "What is the maximum reliable print speed for Sunlu ASA on this setup?",
+      "answer": "With a standard 0.4mm nozzle, 0.2mm layer height, and a 17 mm³/s volumetric flow ceiling, the safe maximum linear speed is 202 mm/s."
+    },
+    {
+      "question": "Do I need to run an air filter when printing Sunlu ASA?",
+      "answer": "Yes, ASA emits styrene volatile organic compounds and fine particulates during printing, so using an internal carbon filter or exhausting into a ventilated space is highly recommended."
+    }
+  ]
+}

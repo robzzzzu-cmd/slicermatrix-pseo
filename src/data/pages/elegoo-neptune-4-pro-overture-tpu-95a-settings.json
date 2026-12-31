@@ -1,0 +1,88 @@
+{
+  "slug": "elegoo-neptune-4-pro-overture-tpu-95a-settings",
+  "status": "completed",
+  "printer": {
+    "name": "Elegoo Neptune 4 Pro",
+    "slug": "elegoo-neptune-4-pro",
+    "vendor": "Elegoo",
+    "maxNozzleTempC": 300,
+    "maxBedTempC": 110,
+    "enclosed": false,
+    "extruderType": "Direct Drive",
+    "defaultNozzleMaterial": "Brass",
+    "maxVolumetricFlowBaseline": 22
+  },
+  "filament": {
+    "name": "Overture TPU 95A",
+    "slug": "overture-tpu-95a",
+    "brand": "Overture",
+    "materialType": "TPU",
+    "minNozzleTempC": 215,
+    "maxNozzleTempC": 235,
+    "minBedTempC": 40,
+    "maxBedTempC": 60,
+    "volumetricFlowLimitMm3s": 4.5,
+    "isAbrasive": false,
+    "isHygroscopic": true,
+    "requiresEnclosure": false
+  },
+  "deterministicMath": {
+    "recommendedNozzleTempC": 225,
+    "recommendedBedTempC": 50,
+    "effectiveVolumetricFlowMm3s": 4.5,
+    "calculatedMaxPrintSpeedMmS": 54,
+    "requiresHardenedNozzleUpgrade": false,
+    "requiresFilamentDryer": true,
+    "enclosureWarning": false
+  },
+  "generatedAt": "2026-12-31T14:36:54.487Z",
+  "compatibilityVerdict": "Optimal Match",
+  "heroSummary": "The Elegoo Neptune 4 Pro handles Overture TPU 95A out of the box using its dual-gear direct drive extruder without needing an enclosure or hardened nozzle. Due to melt-zone backpressure and elasticity, safe printing is capped at 54 mm/s to remain within the 4.5 mm³/s maximum volumetric flow rate.",
+  "retractionDistanceMm": 0.8,
+  "retractionSpeedMmS": 30,
+  "coolingFanMinPct": 30,
+  "coolingFanMaxPct": 60,
+  "firstLayerSpeedMmS": 25,
+  "bedSurfaceRecommendation": "Textured PEI Plate with PVP Glue Stick as a release agent",
+  "slicerTweaks": [
+    "Set Maximum Volumetric Speed to 4.5 mm³/s under Filament Settings to prevent extruder clogging and buckling.",
+    "Disable 'Reduce infill retraction' and enable 'Avoid crossing walls' to prevent oozing and unsightly travel stringing across open perimeters.",
+    "Turn off the rear gantry auxiliary fan array entirely, relying only on the print head fan at 30-60% to avoid severe layer delamination.",
+    "Set the First Layer Height to 0.24 mm and First Layer Flow Ratio to 1.05 to avoid over-compression and permanent bonding to the PEI sheet."
+  ],
+  "troubleshootingMatrix": [
+    {
+      "issue": "Extruder jamming, clicking, or filament wrapping around the drive gears",
+      "rootCause": "Excessive volumetric speed exceeding 4.5 mm³/s or too much tension on the extruder idler arm compressing the flexible TPU filament.",
+      "exactFix": "Loosen the extruder tension screw slightly until it grips without deforming the filament, and hard-cap print speed to 54 mm/s in OrcaSlicer."
+    },
+    {
+      "issue": "Severe stringing and fine cobwebbing across travel paths",
+      "rootCause": "Filament moisture absorption (TPU is highly hygroscopic) combined with suboptimal pressure release on travel moves.",
+      "exactFix": "Dry the spool at 55°C for 6 to 8 hours in an active filament dryer, set retraction to 0.8 mm at 30 mm/s, and enable 0.4 mm wipe on retract."
+    },
+    {
+      "issue": "Print permanently bonded to the PEI sheet or tearing the coating upon removal",
+      "rootCause": "TPU chemically adheres aggressively to smooth or hot PEI surfaces, creating excessive adhesion when cooled.",
+      "exactFix": "Apply a uniform layer of PVP glue stick to act as an interface release barrier, keep bed temp at 50°C, and let the bed cool below 30°C before removal."
+    }
+  ],
+  "faq": [
+    {
+      "question": "Can I print Overture TPU 95A faster than 54 mm/s on the Neptune 4 Pro?",
+      "answer": "No. Exceeding 54 mm/s pushes past the 4.5 mm³/s volumetric flow limit of flexible filament, causing the filament to buckle inside the direct drive path or slip on the gears."
+    },
+    {
+      "question": "Should I use the large rear auxiliary cooling fan bar on the Neptune 4 Pro for TPU?",
+      "answer": "No, completely disable the auxiliary fan. Excessive directed cooling on TPU causes rapid thermal contraction, leading to poor inter-layer adhesion and warping."
+    },
+    {
+      "question": "Do I need to dry Overture TPU 95A if it was fresh out of the vacuum-sealed bag?",
+      "answer": "Yes, factory vacuum seals often contain residual ambient moisture. For pristine, string-free surface finishes, dry it at 55°C for at least 6 hours before printing."
+    },
+    {
+      "question": "Is a hardened steel nozzle required for Overture TPU 95A?",
+      "answer": "No, standard unmodified TPU 95A is non-abrasive, making the stock brass nozzle on the Neptune 4 Pro fully optimal for printing this material."
+    }
+  ]
+}

@@ -1,0 +1,88 @@
+{
+  "slug": "anycubic-kobra-s1-proto-pasta-high-temp-carbon-fiber-pla-settings",
+  "status": "completed",
+  "printer": {
+    "name": "Anycubic Kobra S1",
+    "slug": "anycubic-kobra-s1",
+    "vendor": "Anycubic",
+    "maxNozzleTempC": 320,
+    "maxBedTempC": 120,
+    "enclosed": true,
+    "extruderType": "Direct Drive",
+    "defaultNozzleMaterial": "Hardened Steel",
+    "maxVolumetricFlowBaseline": 26
+  },
+  "filament": {
+    "name": "Proto-pasta High Temp Carbon Fiber PLA",
+    "slug": "proto-pasta-high-temp-carbon-fiber-pla",
+    "brand": "Proto-pasta",
+    "materialType": "PLA-CF",
+    "minNozzleTempC": 210,
+    "maxNozzleTempC": 230,
+    "minBedTempC": 55,
+    "maxBedTempC": 65,
+    "volumetricFlowLimitMm3s": 13,
+    "isAbrasive": true,
+    "isHygroscopic": true,
+    "requiresEnclosure": false
+  },
+  "deterministicMath": {
+    "recommendedNozzleTempC": 220,
+    "recommendedBedTempC": 60,
+    "effectiveVolumetricFlowMm3s": 13,
+    "calculatedMaxPrintSpeedMmS": 155,
+    "requiresHardenedNozzleUpgrade": false,
+    "requiresFilamentDryer": true,
+    "enclosureWarning": false
+  },
+  "generatedAt": "2026-12-31T14:31:55.407Z",
+  "compatibilityVerdict": "Optimal Match",
+  "heroSummary": "The Anycubic Kobra S1 handles Proto-pasta High Temp Carbon Fiber PLA natively without hardware modifications due to its factory-installed hardened steel nozzle and direct-drive extruder. By capping the volumetric flow rate at 13 mm³/s, the system achieves dimensionally stable, matte prints at a calculated safe max speed of 155 mm/s.",
+  "retractionDistanceMm": 0.6,
+  "retractionSpeedMmS": 35,
+  "coolingFanMinPct": 60,
+  "coolingFanMaxPct": 100,
+  "firstLayerSpeedMmS": 30,
+  "bedSurfaceRecommendation": "Textured PEI Plate with a clean surface or thin PVA glue stick as a release barrier",
+  "slicerTweaks": [
+    "Cap 'Max volumetric speed' at 13 mm³/s under the Filament profile to enforce the calculated safe limit of 155 mm/s at standard line settings.",
+    "Enable 'Wipe while Retracting' with a 0.5 mm wipe distance to eliminate wispy carbon-fiber stringing across open travels.",
+    "Set the Auxiliary/Chamber exhaust fan behavior to maintain an internal chamber temperature below 35°C, or vent the enclosure door to prevent PLA heat creep.",
+    "Use the Arachne Wall Generator with an outer wall speed limited to 100 mm/s for a uniform, premium matte surface finish."
+  ],
+  "troubleshootingMatrix": [
+    {
+      "issue": "Under-extrusion or extruder clicking 30-45 minutes into the print",
+      "rootCause": "Heat creep softening the PLA filament inside the direct-drive cold zone caused by printing PLA in a sealed enclosure",
+      "exactFix": "Crack open the front door or remove the top chamber lid during printing to drop the enclosure ambient temperature below 35°C."
+    },
+    {
+      "issue": "Intermittent nozzle clogs and extrusion stopping during detailed features",
+      "rootCause": "Milled carbon fibers agglomerating at low layer heights or excessively slow extrusion speeds",
+      "exactFix": "Maintain a minimum layer height of 0.16 mm and increase printing temperature from 220°C to 225°C to lower melt viscosity."
+    },
+    {
+      "issue": "Brittle inter-layer adhesion or fuzzy, uneven outer perimeters",
+      "rootCause": "Moisture absorption in the hygroscopic composite matrix creating steam pockets at the nozzle",
+      "exactFix": "Dry the filament spool in a forced-air filament dryer at 50°C for 6 to 8 hours prior to printing."
+    }
+  ],
+  "faq": [
+    {
+      "question": "Do I need to replace the Anycubic Kobra S1 nozzle before printing Proto-pasta PLA-CF?",
+      "answer": "No. The Anycubic Kobra S1 features a stock hardened steel nozzle that is rated to handle abrasive carbon fiber composites out of the box."
+    },
+    {
+      "question": "Why should I vent the chamber if the printer is enclosed?",
+      "answer": "Proto-pasta PLA-CF is PLA-based with a low glass transition temperature (~55°C-60°C). Trapped heat inside a fully sealed enclosure causes the filament to soften prematurely in the cold block, inducing severe jams."
+    },
+    {
+      "question": "How do I maximize the heat resistance of Proto-pasta High Temp PLA?",
+      "answer": "Anneal the completed print in a laboratory or kitchen convection oven at 95°C to 110°C for 30 to 60 minutes, accounting for roughly 0.5% to 1.5% dimensional shrinkage in the X/Y axes."
+    },
+    {
+      "question": "What is the recommended Pressure Advance setting for this material on the Kobra S1?",
+      "answer": "Calibrate Pressure Advance in OrcaSlicer starting at 0.028s; typical optimal values for this filament on the Kobra S1 direct-drive unit range between 0.025s and 0.035s."
+    }
+  ]
+}

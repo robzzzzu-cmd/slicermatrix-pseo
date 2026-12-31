@@ -1,0 +1,88 @@
+{
+  "slug": "anycubic-kobra-s1-overture-petg-settings",
+  "status": "completed",
+  "printer": {
+    "name": "Anycubic Kobra S1",
+    "slug": "anycubic-kobra-s1",
+    "vendor": "Anycubic",
+    "maxNozzleTempC": 320,
+    "maxBedTempC": 120,
+    "enclosed": true,
+    "extruderType": "Direct Drive",
+    "defaultNozzleMaterial": "Hardened Steel",
+    "maxVolumetricFlowBaseline": 26
+  },
+  "filament": {
+    "name": "Overture PETG",
+    "slug": "overture-petg",
+    "brand": "Overture",
+    "materialType": "PETG",
+    "minNozzleTempC": 230,
+    "maxNozzleTempC": 250,
+    "minBedTempC": 75,
+    "maxBedTempC": 85,
+    "volumetricFlowLimitMm3s": 14,
+    "isAbrasive": false,
+    "isHygroscopic": true,
+    "requiresEnclosure": false
+  },
+  "deterministicMath": {
+    "recommendedNozzleTempC": 240,
+    "recommendedBedTempC": 80,
+    "effectiveVolumetricFlowMm3s": 14,
+    "calculatedMaxPrintSpeedMmS": 167,
+    "requiresHardenedNozzleUpgrade": false,
+    "requiresFilamentDryer": true,
+    "enclosureWarning": false
+  },
+  "generatedAt": "2026-12-31T14:12:27.139Z",
+  "compatibilityVerdict": "Optimal Match",
+  "heroSummary": "The Anycubic Kobra S1 handles Overture PETG natively straight out of the box, reaching safe print speeds up to 167 mm/s constrained by a 14 mm³/s maximum volumetric flow rate. Utilizing its direct drive extruder and hardened steel nozzle allows robust extrusion, provided the chamber is ventilated to prevent heat creep.",
+  "retractionDistanceMm": 0.8,
+  "retractionSpeedMmS": 35,
+  "coolingFanMinPct": 20,
+  "coolingFanMaxPct": 50,
+  "firstLayerSpeedMmS": 30,
+  "bedSurfaceRecommendation": "Textured PEI Plate with PVP glue stick or liquid release agent to prevent permanent PEI tear-out",
+  "slicerTweaks": [
+    "Set Maximum Volumetric Speed to 14 mm³/s under Filament Settings to prevent underextrusion at high speeds.",
+    "Enable 'Wipe while retracting' with a 2 mm wipe distance to minimize PETG nozzle buildup and fine stringing.",
+    "Set Chamber Fan to run or keep top lid vented during long prints to keep ambient temp below 40°C and prevent direct drive heat creep.",
+    "Configure Z-hop type to 'Spiral' or 'Normal' at 0.2 mm to stop the hardened steel nozzle from dragging across hardened PETG infill."
+  ],
+  "troubleshootingMatrix": [
+    {
+      "issue": "Severe stringing and fine cobwebbing across travel moves",
+      "rootCause": "Overture PETG is hygroscopic and retains moisture, combined with excessive nozzle temperature or unoptimized retraction.",
+      "exactFix": "Dry filament in a dedicated dryer at 65°C for 6 hours; set retraction to 0.8 mm at 35 mm/s and drop nozzle temperature to 235°C."
+    },
+    {
+      "issue": "First layer tearing PEI coating upon part removal",
+      "rootCause": "PETG chemically bonds aggressively to clean PEI sheets when printed with excessive squish.",
+      "exactFix": "Apply a thin layer of PVA glue stick or specialized bed adhesive as a sacrificial release agent, and adjust Z-offset up by +0.02 mm."
+    },
+    {
+      "issue": "Intermittent extrusion or clicking extruder 1-2 hours into print",
+      "rootCause": "Chamber heat buildup inside the enclosed Kobra S1 softening low-glass-transition PETG in the direct drive heatbreak (heat creep).",
+      "exactFix": "Crack open the top lid or front door during printing to keep chamber ambient temperature below 40°C."
+    }
+  ],
+  "faq": [
+    {
+      "question": "Should I print Overture PETG with the Anycubic Kobra S1 fully enclosed?",
+      "answer": "No, it is recommended to keep the top cover vented or door slightly ajar. PETG has a low heat deflection temperature (~70°C), and an enclosed chamber can cause premature filament softening and heat creep in the extruder."
+    },
+    {
+      "question": "Why does my print fail when attempting to print faster than 167 mm/s?",
+      "answer": "At standard 0.2mm layer height and 0.42mm line width, exceeding 167 mm/s surpases the 14 mm³/s volumetric melt limit of standard PETG, resulting in under-extrusion and skipped extruder steps."
+    },
+    {
+      "question": "Do I need to change the stock hardened steel nozzle for PETG?",
+      "answer": "No, the stock hardened steel nozzle handles non-abrasive Overture PETG easily; just ensure temperatures are kept around 240°C to account for the slightly lower thermal conductivity of steel compared to brass."
+    },
+    {
+      "question": "What part cooling fan speed gives the best layer adhesion vs detail on PETG?",
+      "answer": "Run cooling fans at 20-30% for standard structural walls and increase up to 50% for overhangs and bridging to maintain maximum inter-layer bonding strength."
+    }
+  ]
+}

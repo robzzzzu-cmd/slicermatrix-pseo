@@ -1,0 +1,88 @@
+{
+  "slug": "anycubic-kobra-s1-amolen-glow-in-the-dark-pla-settings",
+  "status": "completed",
+  "printer": {
+    "name": "Anycubic Kobra S1",
+    "slug": "anycubic-kobra-s1",
+    "vendor": "Anycubic",
+    "maxNozzleTempC": 320,
+    "maxBedTempC": 120,
+    "enclosed": true,
+    "extruderType": "Direct Drive",
+    "defaultNozzleMaterial": "Hardened Steel",
+    "maxVolumetricFlowBaseline": 26
+  },
+  "filament": {
+    "name": "Amolen Glow in the Dark PLA",
+    "slug": "amolen-glow-in-the-dark-pla",
+    "brand": "Amolen",
+    "materialType": "Glow PLA",
+    "minNozzleTempC": 205,
+    "maxNozzleTempC": 225,
+    "minBedTempC": 55,
+    "maxBedTempC": 65,
+    "volumetricFlowLimitMm3s": 14,
+    "isAbrasive": true,
+    "isHygroscopic": true,
+    "requiresEnclosure": false
+  },
+  "deterministicMath": {
+    "recommendedNozzleTempC": 215,
+    "recommendedBedTempC": 60,
+    "effectiveVolumetricFlowMm3s": 14,
+    "calculatedMaxPrintSpeedMmS": 167,
+    "requiresHardenedNozzleUpgrade": false,
+    "requiresFilamentDryer": true,
+    "enclosureWarning": false
+  },
+  "generatedAt": "2026-12-31T14:31:18.567Z",
+  "compatibilityVerdict": "Optimal Match",
+  "heroSummary": "The Anycubic Kobra S1 handles Amolen Glow in the Dark PLA natively thanks to its stock hardened steel nozzle, reaching reliable print speeds up to 167 mm/s capped by a 14 mm³/s volumetric flow limit. Because this phosphorescent filament is highly abrasive, the stock wear-resistant toolhead allows continuous production without requiring hardware modifications.",
+  "retractionDistanceMm": 0.8,
+  "retractionSpeedMmS": 35,
+  "coolingFanMinPct": 80,
+  "coolingFanMaxPct": 100,
+  "firstLayerSpeedMmS": 35,
+  "bedSurfaceRecommendation": "Textured PEI Plate cleaned with isopropyl alcohol (no adhesive required)",
+  "slicerTweaks": [
+    "Set Max Volumetric Speed to 14 mm³/s in the OrcaSlicer filament profile to prevent underextrusion during high-speed runs.",
+    "Lower outer wall speed to 100 mm/s and set inner walls to 150 mm/s to ensure consistent surface luminescence and fine detail reproduction.",
+    "Enable Wipe While Retracting with a 1.0 mm wipe distance to eliminate stringing caused by heavy phosphorescent particulate loading.",
+    "Keep the printer door or top lid cracked open to maintain chamber ambient temperatures below 35°C and prevent PLA heat creep."
+  ],
+  "troubleshootingMatrix": [
+    {
+      "issue": "Extruder clicking and severe intermittent underextrusion",
+      "rootCause": "Heat creep softened the PLA within the enclosed chamber or inorganic phosphorescent particles caused micro-clogs in the nozzle.",
+      "exactFix": "Crack the top lid/front door to lower chamber temperature and perform a cold pull at 90°C to purge particulate buildup."
+    },
+    {
+      "issue": "Rough outer surface texture and poor layer bonding",
+      "rootCause": "Moisture absorption by the hygroscopic PLA matrix coupled with excessive travel speed exceeding the melt capacity.",
+      "exactFix": "Dry the spool at 45°C for 6 hours in a filament dryer and verify print temperature is set to 215°C with volumetric cap at 14 mm³/s."
+    },
+    {
+      "issue": "Corners lifting and warping off the textured build plate",
+      "rootCause": "Bed temperature set too low or draft cooling caused by excessive part cooling on initial layers.",
+      "exactFix": "Raise bed temperature to 60°C, disable the part cooling fan for the first 3 layers, and wash the PEI sheet thoroughly with warm soapy water."
+    }
+  ],
+  "faq": [
+    {
+      "question": "Can the Anycubic Kobra S1 print Amolen Glow PLA without destroying the stock nozzle?",
+      "answer": "Yes. The Kobra S1 comes standard with a hardened steel nozzle capable of handling the abrasive strontium aluminate glow particles without premature orifice wear."
+    },
+    {
+      "question": "Should I print this PLA with the Kobra S1 enclosure fully sealed?",
+      "answer": "No. While the Kobra S1 is enclosed, printing standard PLA with the chamber sealed risks heat creep clogs; keep the door cracked or top lid vented."
+    },
+    {
+      "question": "Why is the top print speed capped at 167 mm/s?",
+      "answer": "The glow-in-the-dark additive limits safe volumetric melt flow to 14 mm³/s; at a standard 0.2mm layer height and 0.42mm line width, 167 mm/s represents the volumetric flow limit."
+    },
+    {
+      "question": "Does Amolen Glow in the Dark PLA absorb moisture quickly?",
+      "answer": "Yes. Phosphorescent additives increase hygroscopic sensitivity, so store the spool in a sealed dry box and dry it at 45-50°C if stringing or popping sounds occur."
+    }
+  ]
+}

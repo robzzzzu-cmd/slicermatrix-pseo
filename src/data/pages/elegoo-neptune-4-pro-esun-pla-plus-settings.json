@@ -1,0 +1,88 @@
+{
+  "slug": "elegoo-neptune-4-pro-esun-pla-plus-settings",
+  "status": "completed",
+  "printer": {
+    "name": "Elegoo Neptune 4 Pro",
+    "slug": "elegoo-neptune-4-pro",
+    "vendor": "Elegoo",
+    "maxNozzleTempC": 300,
+    "maxBedTempC": 110,
+    "enclosed": false,
+    "extruderType": "Direct Drive",
+    "defaultNozzleMaterial": "Brass",
+    "maxVolumetricFlowBaseline": 22
+  },
+  "filament": {
+    "name": "eSUN PLA+",
+    "slug": "esun-pla-plus",
+    "brand": "eSUN",
+    "materialType": "PLA+",
+    "minNozzleTempC": 205,
+    "maxNozzleTempC": 225,
+    "minBedTempC": 55,
+    "maxBedTempC": 65,
+    "volumetricFlowLimitMm3s": 22,
+    "isAbrasive": false,
+    "isHygroscopic": false,
+    "requiresEnclosure": false
+  },
+  "deterministicMath": {
+    "recommendedNozzleTempC": 215,
+    "recommendedBedTempC": 60,
+    "effectiveVolumetricFlowMm3s": 22,
+    "calculatedMaxPrintSpeedMmS": 262,
+    "requiresHardenedNozzleUpgrade": false,
+    "requiresFilamentDryer": false,
+    "enclosureWarning": false
+  },
+  "generatedAt": "2026-12-31T14:33:51.518Z",
+  "compatibilityVerdict": "Optimal Match",
+  "heroSummary": "The Elegoo Neptune 4 Pro handles eSUN PLA+ exceptionally well right out of the box, utilizing its direct drive extruder and high-flow hotend to reach up to 262 mm/s at 22 mm³/s volumetric flow. Because eSUN PLA+ is non-abrasive and dimensionally stable, no hardened nozzle or heated enclosure is required.",
+  "retractionDistanceMm": 0.5,
+  "retractionSpeedMmS": 40,
+  "coolingFanMinPct": 80,
+  "coolingFanMaxPct": 100,
+  "firstLayerSpeedMmS": 35,
+  "bedSurfaceRecommendation": "Textured PEI Plate (clean with Isopropyl Alcohol, no adhesive required)",
+  "slicerTweaks": [
+    "Set Max Volumetric Speed to 22 mm³/s under Filament Settings > Advanced to prevent under-extrusion at high feedrates.",
+    "Tune Pressure Advance to approximately 0.032 s in OrcaSlicer to sharpen corners and eliminate bulges at rapid transitions.",
+    "Enable Neptune auxiliary cooling fan bank at 60-80% for bridge and overhang speeds above 150 mm/s.",
+    "Set outer wall speed to 120 mm/s and inner wall speed to 200 mm/s to balance surface finish with peak volumetric efficiency."
+  ],
+  "troubleshootingMatrix": [
+    {
+      "issue": "Fine stringing and wisps across travel moves",
+      "rootCause": "Nozzle temperature slightly too high for travel dwell times or slight moisture absorption in filament.",
+      "exactFix": "Reduce nozzle temperature by 5°C (to 210°C) and enable 'Wipe while retracting' with 1mm wipe distance in OrcaSlicer."
+    },
+    {
+      "issue": "Corners lifting or warping on large prints",
+      "rootCause": "Excessive cooling from the auxiliary fan bar chilling the lower layers too fast.",
+      "exactFix": "Turn off the auxiliary cooling fan for the first 5 layers and ensure bed temperature remains at a stable 60°C."
+    },
+    {
+      "issue": "Under-extrusion or clicking extruder on rapid infill moves",
+      "rootCause": "Print speed demanding a flow rate that exceeds the 22 mm³/s threshold at the current melt zone temperature.",
+      "exactFix": "Cap infill speed at 250 mm/s or increase hotend temperature to 220°C to lower viscosity."
+    }
+  ],
+  "faq": [
+    {
+      "question": "Does eSUN PLA+ require an enclosure on the Neptune 4 Pro?",
+      "answer": "No, eSUN PLA+ prints best in an open-frame printer with strong ambient airflow to prevent heat creep and preserve sharp overhangs."
+    },
+    {
+      "question": "Can the stock brass nozzle on the Neptune 4 Pro handle eSUN PLA+?",
+      "answer": "Yes, eSUN PLA+ contains non-abrasive impact modifiers, meaning the factory brass nozzle provides optimal thermal transfer with no premature wear."
+    },
+    {
+      "question": "What is the primary benefit of PLA+ over standard PLA on this machine?",
+      "answer": "PLA+ has higher impact strength, less brittleness, and superior interlayer bonding, which prevents layer splitting at the Neptune 4 Pro's high print speeds."
+    },
+    {
+      "question": "Should I run the large auxiliary fan bar continuously for eSUN PLA+?",
+      "answer": "Run the auxiliary fan bank at 60-80% for high-speed layers (>150 mm/s), but disable it for the first 3-5 layers to avoid thermal shock and edge warping."
+    }
+  ]
+}

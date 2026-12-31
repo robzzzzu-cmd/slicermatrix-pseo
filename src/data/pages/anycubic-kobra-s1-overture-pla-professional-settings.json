@@ -1,0 +1,88 @@
+{
+  "slug": "anycubic-kobra-s1-overture-pla-professional-settings",
+  "status": "completed",
+  "printer": {
+    "name": "Anycubic Kobra S1",
+    "slug": "anycubic-kobra-s1",
+    "vendor": "Anycubic",
+    "maxNozzleTempC": 320,
+    "maxBedTempC": 120,
+    "enclosed": true,
+    "extruderType": "Direct Drive",
+    "defaultNozzleMaterial": "Hardened Steel",
+    "maxVolumetricFlowBaseline": 26
+  },
+  "filament": {
+    "name": "Overture PLA Professional",
+    "slug": "overture-pla-professional",
+    "brand": "Overture",
+    "materialType": "PLA+",
+    "minNozzleTempC": 200,
+    "maxNozzleTempC": 220,
+    "minBedTempC": 50,
+    "maxBedTempC": 65,
+    "volumetricFlowLimitMm3s": 21,
+    "isAbrasive": false,
+    "isHygroscopic": false,
+    "requiresEnclosure": false
+  },
+  "deterministicMath": {
+    "recommendedNozzleTempC": 210,
+    "recommendedBedTempC": 58,
+    "effectiveVolumetricFlowMm3s": 21,
+    "calculatedMaxPrintSpeedMmS": 250,
+    "requiresHardenedNozzleUpgrade": false,
+    "requiresFilamentDryer": false,
+    "enclosureWarning": false
+  },
+  "generatedAt": "2026-12-31T14:12:03.494Z",
+  "compatibilityVerdict": "Optimal Match",
+  "heroSummary": "The Anycubic Kobra S1 seamlessly runs Overture PLA Professional out of the box, reaching calculated print speeds up to 250 mm/s based on its 21 mm³/s volumetric flow limit. While the stock hardened steel nozzle provides excellent durability, remember to vent or crack open the enclosed chamber during long runs to prevent heat creep.",
+  "retractionDistanceMm": 0.8,
+  "retractionSpeedMmS": 40,
+  "coolingFanMinPct": 80,
+  "coolingFanMaxPct": 100,
+  "firstLayerSpeedMmS": 35,
+  "bedSurfaceRecommendation": "Textured PEI Plate (clean with Isopropyl Alcohol, no adhesive required)",
+  "slicerTweaks": [
+    "Cap the Max Volumetric Speed at 21 mm³/s in the OrcaSlicer filament profile to prevent under-extrusion at high print speeds.",
+    "Set the Pressure Advance (PA) value to 0.028 s to ensure sharp, non-bulging corners with the Kobra S1 direct-drive extruder.",
+    "Enable 'Keep fan always on' and set Part Cooling Fan to 100% with the Chamber Fan active to keep the build environment below 35°C.",
+    "Set the First Layer Print Speed to 35 mm/s with zero cooling fan for the initial layer, ramping up to full cooling over 3 layers."
+  ],
+  "troubleshootingMatrix": [
+    {
+      "issue": "Heat Creep & Extruder Clogging",
+      "rootCause": "Trapped chamber heat in the enclosed Kobra S1 softens Overture PLA Pro inside the cold block before the melt zone.",
+      "exactFix": "Keep the printer top lid propped or front door slightly ajar during printing, and ensure hotend heatsink cooling fan operates at 100%."
+    },
+    {
+      "issue": "Corner Ringing / Ghosting at High Speeds",
+      "rootCause": "High acceleration rates exceeding 8000 mm/s² near the 250 mm/s limit induce mechanical resonance.",
+      "exactFix": "Run the onboard Anycubic input shaping resonance calibration and clamp outer wall acceleration to 5000 mm/s² in OrcaSlicer."
+    },
+    {
+      "issue": "First Layer Detachment or Warping",
+      "rootCause": "PEI bed surface contaminated with oils or bed temperature set below the PLA+ glass transition threshold.",
+      "exactFix": "Wash the Textured PEI sheet thoroughly with warm water and dish soap, and maintain a bed temperature of 58°C to 60°C."
+    }
+  ],
+  "faq": [
+    {
+      "question": "Can I print Overture PLA Pro with the Kobra S1 chamber fully closed?",
+      "answer": "It is not recommended. PLA melts at relatively low temperatures, and an enclosed chamber can easily exceed 35-40°C, leading to heat creep and extruder jams. Keep the door cracked or the top lid vented."
+    },
+    {
+      "question": "Does the stock hardened steel nozzle affect printing temperatures for PLA+?",
+      "answer": "Yes, hardened steel has lower thermal conductivity than brass. Printing at the target of 210°C to 215°C ensures sufficient melt throughput at high volumetric rates up to 21 mm³/s."
+    },
+    {
+      "question": "Is glue stick necessary on the Anycubic Kobra S1 PEI sheet for this filament?",
+      "answer": "No, Overture PLA Professional adheres exceptionally well to a clean Textured PEI plate at 58°C and releases easily once the plate cools below 35°C."
+    },
+    {
+      "question": "What is the primary speed bottleneck for this setup?",
+      "answer": "The hotend flow capacity limits safe printing to roughly 21 mm³/s, which caps travel speed at approximately 250 mm/s with a standard 0.4mm nozzle at 0.2mm layer height."
+    }
+  ]
+}

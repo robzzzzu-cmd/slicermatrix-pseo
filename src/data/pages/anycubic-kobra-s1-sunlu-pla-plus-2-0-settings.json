@@ -1,0 +1,88 @@
+{
+  "slug": "anycubic-kobra-s1-sunlu-pla-plus-2-0-settings",
+  "status": "completed",
+  "printer": {
+    "name": "Anycubic Kobra S1",
+    "slug": "anycubic-kobra-s1",
+    "vendor": "Anycubic",
+    "maxNozzleTempC": 320,
+    "maxBedTempC": 120,
+    "enclosed": true,
+    "extruderType": "Direct Drive",
+    "defaultNozzleMaterial": "Hardened Steel",
+    "maxVolumetricFlowBaseline": 26
+  },
+  "filament": {
+    "name": "Sunlu PLA+ 2.0",
+    "slug": "sunlu-pla-plus-2-0",
+    "brand": "Sunlu",
+    "materialType": "PLA+",
+    "minNozzleTempC": 205,
+    "maxNozzleTempC": 230,
+    "minBedTempC": 55,
+    "maxBedTempC": 65,
+    "volumetricFlowLimitMm3s": 24,
+    "isAbrasive": false,
+    "isHygroscopic": false,
+    "requiresEnclosure": false
+  },
+  "deterministicMath": {
+    "recommendedNozzleTempC": 218,
+    "recommendedBedTempC": 60,
+    "effectiveVolumetricFlowMm3s": 24,
+    "calculatedMaxPrintSpeedMmS": 286,
+    "requiresHardenedNozzleUpgrade": false,
+    "requiresFilamentDryer": false,
+    "enclosureWarning": false
+  },
+  "generatedAt": "2026-12-31T14:12:59.412Z",
+  "compatibilityVerdict": "Optimal Match",
+  "heroSummary": "The Anycubic Kobra S1 handles Sunlu PLA+ 2.0 effortlessly out of the box, reaching safe print speeds up to 286 mm/s backed by an effective volumetric flow rate of 24 mm³/s. Because the Kobra S1 is enclosed, keep the top lid vented or door ajar to prevent heat creep with PLA+.",
+  "retractionDistanceMm": 0.8,
+  "retractionSpeedMmS": 40,
+  "coolingFanMinPct": 80,
+  "coolingFanMaxPct": 100,
+  "firstLayerSpeedMmS": 35,
+  "bedSurfaceRecommendation": "Textured PEI Plate (no adhesive required, clean with Isopropyl Alcohol)",
+  "slicerTweaks": [
+    "Set Maximum Volumetric Speed to 24 mm³/s in OrcaSlicer to prevent under-extrusion at high speeds.",
+    "Enable Pressure Advance and set to roughly 0.024 s for crisp corners with the direct drive extruder.",
+    "Set nozzle temperature to 218°C for outer/inner walls and 225°C for high-speed infill paths to maintain melt flow.",
+    "Configure Part Cooling Fan threshold to keep auxiliary cooling at 50% minimum to prevent sagging on steep overhangs."
+  ],
+  "troubleshootingMatrix": [
+    {
+      "issue": "Extruder clicking and mid-print clogging (Heat Creep)",
+      "rootCause": "Ambient chamber temperatures exceeding 35°C inside the fully enclosed printer, causing PLA+ softening above the heat break.",
+      "exactFix": "Print with the front door slightly cracked open or top lid propped open, and ensure the hotend cooling fan is running at 100%."
+    },
+    {
+      "issue": "Corner lifting / Warping off build plate",
+      "rootCause": "Bed temperature too low or uneven cooling from high drafts across the textured PEI plate.",
+      "exactFix": "Increase initial layer bed temperature to 65°C, thoroughly clean the PEI sheet with dish soap and warm water, and lower first layer print speed to 30 mm/s."
+    },
+    {
+      "issue": "Stringing and fine wisps across travels",
+      "rootCause": "Slight moisture uptake or inadequate retraction tuning for enhanced-flow PLA+ 2.0 formulation.",
+      "exactFix": "Increase retraction distance from 0.8mm to 1.0mm, enable 'Wipe on Loops' in OrcaSlicer, and dry spool at 45°C for 4 hours."
+    }
+  ],
+  "faq": [
+    {
+      "question": "Do I need to leave the Anycubic Kobra S1 enclosure door open when printing Sunlu PLA+ 2.0?",
+      "answer": "Yes, PLA+ has a low glass transition temperature (~55-60°C). Keeping the chamber vented prevents the enclosure from trapping hot air and causing heat creep clogs."
+    },
+    {
+      "question": "Can I hit the full 286 mm/s print speed on stock firmware?",
+      "answer": "Yes, provided the OrcaSlicer Maximum Volumetric Flow is capped at 24 mm³/s, the hotend and direct-drive extruder can comfortably maintain 286 mm/s on 0.2mm standard layers."
+    },
+    {
+      "question": "Does the stock hardened steel nozzle hurt PLA+ 2.0 thermal performance?",
+      "answer": "Hardened steel conducts heat slightly slower than brass; running Sunlu PLA+ 2.0 at 218°C compensates completely for this thermal delta without losing print speed."
+    },
+    {
+      "question": "Is glue stick necessary for printing Sunlu PLA+ 2.0 on the Kobra S1 PEI plate?",
+      "answer": "No, Sunlu PLA+ 2.0 adheres firmly to a clean textured PEI plate at 60°C and releases automatically once cooled below 35°C."
+    }
+  ]
+}

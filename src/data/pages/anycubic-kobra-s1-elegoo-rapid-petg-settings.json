@@ -1,0 +1,88 @@
+{
+  "slug": "anycubic-kobra-s1-elegoo-rapid-petg-settings",
+  "status": "completed",
+  "printer": {
+    "name": "Anycubic Kobra S1",
+    "slug": "anycubic-kobra-s1",
+    "vendor": "Anycubic",
+    "maxNozzleTempC": 320,
+    "maxBedTempC": 120,
+    "enclosed": true,
+    "extruderType": "Direct Drive",
+    "defaultNozzleMaterial": "Hardened Steel",
+    "maxVolumetricFlowBaseline": 26
+  },
+  "filament": {
+    "name": "Elegoo Rapid PETG",
+    "slug": "elegoo-rapid-petg",
+    "brand": "Elegoo",
+    "materialType": "PETG",
+    "minNozzleTempC": 230,
+    "maxNozzleTempC": 255,
+    "minBedTempC": 70,
+    "maxBedTempC": 85,
+    "volumetricFlowLimitMm3s": 20,
+    "isAbrasive": false,
+    "isHygroscopic": true,
+    "requiresEnclosure": false
+  },
+  "deterministicMath": {
+    "recommendedNozzleTempC": 243,
+    "recommendedBedTempC": 78,
+    "effectiveVolumetricFlowMm3s": 20,
+    "calculatedMaxPrintSpeedMmS": 238,
+    "requiresHardenedNozzleUpgrade": false,
+    "requiresFilamentDryer": true,
+    "enclosureWarning": false
+  },
+  "generatedAt": "2026-12-31T14:31:03.057Z",
+  "compatibilityVerdict": "Optimal Match",
+  "heroSummary": "The Anycubic Kobra S1 handles Elegoo Rapid PETG natively with its direct drive extruder, reaching safe print speeds up to 238 mm/s at a 20 mm³/s volumetric flow limit. While the printer is enclosed and includes a hardened steel nozzle, keep the top lid or door cracked during printing to prevent heat creep and maintain clean extrusion.",
+  "retractionDistanceMm": 0.8,
+  "retractionSpeedMmS": 35,
+  "coolingFanMinPct": 25,
+  "coolingFanMaxPct": 60,
+  "firstLayerSpeedMmS": 30,
+  "bedSurfaceRecommendation": "Textured PEI Plate with PVP glue stick or liquid release agent",
+  "slicerTweaks": [
+    "Set Max Volumetric Speed to 20 mm³/s under Filament Settings to prevent under-extrusion at high line speeds.",
+    "Enable Wipe While Retracting with a 1.5 mm distance to prevent PETG nozzle buildup and stringing.",
+    "Set First Layer Flow Ratio to 0.98 to avoid excessive squish and nozzle dragging on the first layer.",
+    "Configure Part Cooling Fan Threshold to ramp between 25% min and 60% max, with fan disabled for the first 3 layers."
+  ],
+  "troubleshootingMatrix": [
+    {
+      "issue": "Stringing and Wisps Across Travel Moves",
+      "rootCause": "PETG absorbs moisture rapidly or retraction wipe parameters are unoptimized for high-flow printing.",
+      "exactFix": "Dry the filament at 65°C for 6 hours; set retraction to 0.8 mm at 35 mm/s and enable 'Avoid Crossing Walls' with 2 mm Z-hop."
+    },
+    {
+      "issue": "PEI Plate Coating Damage / Over-Adhesion",
+      "rootCause": "PETG chemically welds to raw PEI surfaces at bed temperatures above 70°C.",
+      "exactFix": "Apply a uniform layer of glue stick or dedicated bed release agent before printing, and wait until the bed cools under 35°C before removing parts."
+    },
+    {
+      "issue": "Heat Creep and Extruder Clogging",
+      "rootCause": "Enclosed chamber heat accumulation softening low-glass-transition PETG in the cold zone during long prints.",
+      "exactFix": "Open the front door or crack the top lid of the Anycubic Kobra S1 during PETG jobs to keep internal chamber temps below 40°C."
+    }
+  ],
+  "faq": [
+    {
+      "question": "Should I print Elegoo Rapid PETG with the Anycubic Kobra S1 chamber fully closed?",
+      "answer": "No, print with the top lid propped or front door ajar. Rapid PETG softens at around 75°C, and enclosed heat accumulation can lead to cold-zone softening and heat creep clogs."
+    },
+    {
+      "question": "Do I need to worry about wearing out the nozzle with Elegoo Rapid PETG?",
+      "answer": "No, standard Elegoo Rapid PETG is non-abrasive, and the Anycubic Kobra S1 comes standard with a hardened steel nozzle which provides more than enough wear resistance."
+    },
+    {
+      "question": "Why is my first layer tearing or dragging on the nozzle?",
+      "answer": "PETG requires slightly less squish than PLA. Ensure your Z-offset is raised by approximately 0.02-0.04 mm, print the first layer at 30 mm/s, and keep the nozzle clean to prevent snagging."
+    },
+    {
+      "question": "How do I achieve full 238 mm/s speeds without sacrificing layer adhesion?",
+      "answer": "Set the nozzle temperature to 243°C-248°C, cap maximum volumetric speed at 20 mm³/s in OrcaSlicer, and keep cooling fan speeds around 40-50% to ensure thorough inter-layer bonding."
+    }
+  ]
+}

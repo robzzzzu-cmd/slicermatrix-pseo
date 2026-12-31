@@ -1,0 +1,88 @@
+{
+  "slug": "anycubic-kobra-s1-hatchbox-wood-pla-settings",
+  "status": "completed",
+  "printer": {
+    "name": "Anycubic Kobra S1",
+    "slug": "anycubic-kobra-s1",
+    "vendor": "Anycubic",
+    "maxNozzleTempC": 320,
+    "maxBedTempC": 120,
+    "enclosed": true,
+    "extruderType": "Direct Drive",
+    "defaultNozzleMaterial": "Hardened Steel",
+    "maxVolumetricFlowBaseline": 26
+  },
+  "filament": {
+    "name": "Hatchbox Wood PLA",
+    "slug": "hatchbox-wood-pla",
+    "brand": "Hatchbox",
+    "materialType": "Wood PLA",
+    "minNozzleTempC": 195,
+    "maxNozzleTempC": 220,
+    "minBedTempC": 50,
+    "maxBedTempC": 60,
+    "volumetricFlowLimitMm3s": 11,
+    "isAbrasive": true,
+    "isHygroscopic": true,
+    "requiresEnclosure": false
+  },
+  "deterministicMath": {
+    "recommendedNozzleTempC": 208,
+    "recommendedBedTempC": 55,
+    "effectiveVolumetricFlowMm3s": 11,
+    "calculatedMaxPrintSpeedMmS": 131,
+    "requiresHardenedNozzleUpgrade": false,
+    "requiresFilamentDryer": true,
+    "enclosureWarning": false
+  },
+  "generatedAt": "2026-12-31T14:19:33.961Z",
+  "compatibilityVerdict": "Optimal Match",
+  "heroSummary": "The Anycubic Kobra S1 handles Hatchbox Wood PLA exceptionally well straight out of the box thanks to its standard hardened steel nozzle and direct drive extruder. Print speeds cap out reliably at 131 mm/s based on an 11 mm³/s maximum volumetric flow rate to avoid clogs and maintain authentic wood grain finish.",
+  "retractionDistanceMm": 0.8,
+  "retractionSpeedMmS": 35,
+  "coolingFanMinPct": 80,
+  "coolingFanMaxPct": 100,
+  "firstLayerSpeedMmS": 30,
+  "bedSurfaceRecommendation": "Textured PEI Plate cleaned with isopropyl alcohol (no adhesive required)",
+  "slicerTweaks": [
+    "Cap 'Max volumetric speed' at 11 mm³/s in the Filament Settings to prevent under-extrusion and heat creep.",
+    "Set outer wall speed to 80 mm/s and inner walls to 130 mm/s to preserve surface finish and minimize wood fiber sheer.",
+    "Enable 'Avoid crossing perimeters' (travel setting) to prevent stringing artifacts across visible wood surfaces.",
+    "Keep chamber door or top lid cracked open to maintain internal enclosure temperature below 35°C and prevent premature filament softening."
+  ],
+  "troubleshootingMatrix": [
+    {
+      "issue": "Nozzle Clogging / Grinding at Extruder",
+      "rootCause": "Wood particulate accumulation combined with chamber heat creep causing filament swelling in the cold zone.",
+      "exactFix": "Keep the printer enclosure door/lid cracked open during printing and maintain a print temperature of 205-210°C without letting volumetric speed exceed 11 mm³/s."
+    },
+    {
+      "issue": "Excessive Oozing and Fine Stringing",
+      "rootCause": "Wood fibers absorbing ambient moisture rapidly, causing internal steam expansion during extrusion.",
+      "exactFix": "Dry filament at 50°C for 6 to 8 hours prior to printing, set retraction to 0.8mm at 35 mm/s, and increase travel speed to 250 mm/s."
+    },
+    {
+      "issue": "Brittle Layer Adhesion",
+      "rootCause": "Part cooling fan running at maximum on small layers causing poor thermal bonding between organic composite strands.",
+      "exactFix": "Lower maximum fan cooling threshold to 80% and raise the nozzle print temperature by 5°C (up to 215°C maximum)."
+    }
+  ],
+  "faq": [
+    {
+      "question": "Can I print Hatchbox Wood PLA with the stock 0.4mm nozzle on the Anycubic Kobra S1?",
+      "answer": "Yes, the Kobra S1 comes standard with a wear-resistant hardened steel nozzle capable of handling wood composites, though a 0.6mm nozzle is recommended for heavily detailed or high-speed runs to further reduce clog risks."
+    },
+    {
+      "question": "Should I keep the Kobra S1 enclosure fully closed when printing Wood PLA?",
+      "answer": "No, keep the top cover or front door ajar. Wood PLA has a low glass transition temperature (~55-60°C); enclosing it fully traps heat, leading to heat creep and extruder clogs."
+    },
+    {
+      "question": "Can I stain or sand parts printed with Hatchbox Wood PLA?",
+      "answer": "Yes, parts printed with this composite contain real wood fibers and can be sanded with 120-400 grit sandpaper and finished using conventional oil- or water-based wood stains."
+    },
+    {
+      "question": "Why is my print speed capped at 131 mm/s in OrcaSlicer?",
+      "answer": "Wood-filled PLA features higher melt viscosity due to cellulose particles, capping safe volumetric flow at 11 mm³/s. At a standard 0.2mm layer height and 0.42mm line width, 131 mm/s is the calculated physical limit to prevent under-extrusion."
+    }
+  ]
+}

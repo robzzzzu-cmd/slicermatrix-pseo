@@ -1,0 +1,88 @@
+{
+  "slug": "anycubic-kobra-s1-elegoo-rapid-pla-plus-settings",
+  "status": "completed",
+  "printer": {
+    "name": "Anycubic Kobra S1",
+    "slug": "anycubic-kobra-s1",
+    "vendor": "Anycubic",
+    "maxNozzleTempC": 320,
+    "maxBedTempC": 120,
+    "enclosed": true,
+    "extruderType": "Direct Drive",
+    "defaultNozzleMaterial": "Hardened Steel",
+    "maxVolumetricFlowBaseline": 26
+  },
+  "filament": {
+    "name": "Elegoo Rapid PLA+",
+    "slug": "elegoo-rapid-pla-plus",
+    "brand": "Elegoo",
+    "materialType": "HS-PLA+",
+    "minNozzleTempC": 210,
+    "maxNozzleTempC": 230,
+    "minBedTempC": 55,
+    "maxBedTempC": 65,
+    "volumetricFlowLimitMm3s": 25,
+    "isAbrasive": false,
+    "isHygroscopic": false,
+    "requiresEnclosure": false
+  },
+  "deterministicMath": {
+    "recommendedNozzleTempC": 220,
+    "recommendedBedTempC": 60,
+    "effectiveVolumetricFlowMm3s": 25,
+    "calculatedMaxPrintSpeedMmS": 298,
+    "requiresHardenedNozzleUpgrade": false,
+    "requiresFilamentDryer": false,
+    "enclosureWarning": false
+  },
+  "generatedAt": "2026-12-31T14:30:17.500Z",
+  "compatibilityVerdict": "Optimal Match",
+  "heroSummary": "The Anycubic Kobra S1 pairs seamlessly with Elegoo Rapid PLA+, easily hitting print speeds up to 298 mm/s backed by a 25 mm³/s max volumetric flow rate. Because the Kobra S1 is enclosed, keep the door or top lid cracked open to prevent heat creep while taking full advantage of its direct drive extruder and hardened steel nozzle.",
+  "retractionDistanceMm": 0.8,
+  "retractionSpeedMmS": 40,
+  "coolingFanMinPct": 80,
+  "coolingFanMaxPct": 100,
+  "firstLayerSpeedMmS": 35,
+  "bedSurfaceRecommendation": "Textured PEI Plate (clean with Isopropyl Alcohol; no adhesive needed)",
+  "slicerTweaks": [
+    "Set Maximum Volumetric Speed to 25 mm³/s in OrcaSlicer filament settings to unlock high-speed printing up to 298 mm/s without underextrusion.",
+    "Configure Printing Temperature to 220°C for all layers, with First Layer at 225°C to compensate for the thermal inertia of the stock hardened steel nozzle.",
+    "Enable Pressure Advance calibration with an initial direct drive baseline value of 0.022 s to eliminate corner bulging at high speeds.",
+    "Turn off chamber heating and set Auxiliary Fan speed to 50-70% to ensure rapid solidification of bridge perimeters and steep overhangs."
+  ],
+  "troubleshootingMatrix": [
+    {
+      "issue": "Extruder clicking and heat creep jamming during long prints",
+      "rootCause": "The enclosed chamber of the Kobra S1 traps excess ambient heat, softening the low-Tg Rapid PLA+ prematurely in the cold block.",
+      "exactFix": "Keep the front door ajar or remove the top enclosure cover when printing PLA+, and verify hotend heatsink fan is operating at 100%."
+    },
+    {
+      "issue": "Fine stringing and wisps across travel moves",
+      "rootCause": "High melt flow rate of HS-PLA+ at 220°C combined with insufficient direct drive retraction or disabled wipe.",
+      "exactFix": "Set retraction distance to 0.8 mm, retraction speed to 40 mm/s, and enable 'Wipe while retracting' with a 2 mm wipe distance in OrcaSlicer."
+    },
+    {
+      "issue": "Matte finish and weak layer adhesion on high-speed sections",
+      "rootCause": "Nozzle temperature dropping below effective melt temperature at maximum volumetric flow rates (approaching 25 mm³/s).",
+      "exactFix": "Increase nozzle temperature by 5°C (to 225°C-230°C) or reduce outer wall speed to 150 mm/s to allow uniform plasticization."
+    }
+  ],
+  "faq": [
+    {
+      "question": "Can I print Elegoo Rapid PLA+ with the Kobra S1 fully enclosed?",
+      "answer": "It is strongly recommended to crack the front door open or remove the top acrylic panel. Fully enclosing PLA can raise chamber temperatures above 40°C, causing filament softening and heat creep clogs in the direct drive assembly."
+    },
+    {
+      "question": "Does the stock hardened steel nozzle on the Kobra S1 affect PLA+ temperature settings?",
+      "answer": "Yes, hardened steel has lower thermal conductivity than brass. Run Elegoo Rapid PLA+ at 220°C (near the middle-upper end of its range) to ensure complete melting at high flow rates."
+    },
+    {
+      "question": "What is the maximum achievable speed for this combination without quality loss?",
+      "answer": "At a standard 0.2mm layer height and 0.42mm line width, the 25 mm³/s flow limit safely caps sustained print speed at approximately 298 mm/s."
+    },
+    {
+      "question": "Do I need glue stick on the Kobra S1 textured PEI sheet for Rapid PLA+?",
+      "answer": "No, Rapid PLA+ adheres exceptionally well to clean textured PEI at 60°C. Simply wash the sheet with warm water and dish soap or wipe with 99% IPA before printing."
+    }
+  ]
+}

@@ -1,0 +1,88 @@
+{
+  "slug": "anycubic-kobra-3-colorfabb-xt-cf20-settings",
+  "status": "completed",
+  "printer": {
+    "name": "Anycubic Kobra 3",
+    "slug": "anycubic-kobra-3",
+    "vendor": "Anycubic",
+    "maxNozzleTempC": 300,
+    "maxBedTempC": 110,
+    "enclosed": false,
+    "extruderType": "Direct Drive",
+    "defaultNozzleMaterial": "Brass",
+    "maxVolumetricFlowBaseline": 24
+  },
+  "filament": {
+    "name": "ColorFabb XT-CF20",
+    "slug": "colorfabb-xt-cf20",
+    "brand": "ColorFabb",
+    "materialType": "PETG-CF",
+    "minNozzleTempC": 245,
+    "maxNozzleTempC": 265,
+    "minBedTempC": 70,
+    "maxBedTempC": 80,
+    "volumetricFlowLimitMm3s": 12,
+    "isAbrasive": true,
+    "isHygroscopic": true,
+    "requiresEnclosure": false
+  },
+  "deterministicMath": {
+    "recommendedNozzleTempC": 255,
+    "recommendedBedTempC": 75,
+    "effectiveVolumetricFlowMm3s": 12,
+    "calculatedMaxPrintSpeedMmS": 143,
+    "requiresHardenedNozzleUpgrade": true,
+    "requiresFilamentDryer": true,
+    "enclosureWarning": false
+  },
+  "generatedAt": "2026-12-31T14:06:37.373Z",
+  "compatibilityVerdict": "Requires Upgrade",
+  "heroSummary": "The Anycubic Kobra 3 can achieve clean structural prints with ColorFabb XT-CF20 up to a safe maximum print speed of 143 mm/s constrained by its 12 mm³/s volumetric flow limit. However, you must upgrade the stock brass nozzle to hardened steel before printing to prevent rapid abrasive bore wear from the 20% carbon fiber loading.",
+  "retractionDistanceMm": 0.8,
+  "retractionSpeedMmS": 35,
+  "coolingFanMinPct": 20,
+  "coolingFanMaxPct": 40,
+  "firstLayerSpeedMmS": 30,
+  "bedSurfaceRecommendation": "Textured PEI Plate with PVP glue stick or Magigoo release agent",
+  "slicerTweaks": [
+    "Set Max Volumetric Speed to 12 mm³/s in the Filament Settings to automatically cap print speeds at 143 mm/s on standard line widths.",
+    "Enable Wipe While Retracting (set to 2 mm) with Retract Amount Before Wipe at 70% to eliminate oozing caused by the high thermal conductivity of carbon fibers.",
+    "Set Part Cooling Fan to 0% for the first 3 layers, then maintain a fixed 20-30% range to maximize interlayer adhesion and avoid embrittlement.",
+    "Increase Line Width to 0.45 mm for perimeters and 0.50 mm for infill to improve carbon fiber strand alignment and reduce nozzle backpressure."
+  ],
+  "troubleshootingMatrix": [
+    {
+      "issue": "Extruder clicking and severe underextrusion mid-print",
+      "rootCause": "20% micro-carbon fibers accumulating in a standard 0.4mm nozzle opening or thermal creep causing pre-melt swelling in the heatbreak.",
+      "exactFix": "Increase nozzle temperature from 250°C to 260°C, inspect hardened nozzle for partial clogs using a cold pull, or upgrade to a 0.6mm hardened nozzle."
+    },
+    {
+      "issue": "Glassy surface tears or build plate damage upon part removal",
+      "rootCause": "PETG-based copolyester fusing excessively to the bare PEI coating without a release barrier.",
+      "exactFix": "Apply a uniform layer of PVP glue stick or liquid release agent across the textured PEI bed prior to printing at 75°C, and let cool below 35°C before removing."
+    },
+    {
+      "issue": "Fuzzy, brittle perimeters with heavy stringing and popping sounds",
+      "rootCause": "ColorFabb XT-CF20 has absorbed atmospheric moisture, vaporizing during extrusion and creating void pockets.",
+      "exactFix": "Dry the filament spool in an active filament dryer at 65°C to 70°C for at least 6 to 8 hours before printing, and print directly from a drybox."
+    }
+  ],
+  "faq": [
+    {
+      "question": "Can I print ColorFabb XT-CF20 with the stock brass nozzle on the Anycubic Kobra 3?",
+      "answer": "No. The 20% carbon fiber fill is intensely abrasive and will erode a stock brass nozzle's internal geometry and orifice within a single spool, causing catastrophic extrusion failures. Install an Anycubic-compatible hardened steel nozzle before printing."
+    },
+    {
+      "question": "Does ColorFabb XT-CF20 require an enclosure on the open-frame Kobra 3?",
+      "answer": "No, an enclosure is not strictly required. XT-CF20 is an Amphora-based PETG copolyester that exhibits minimal shrinkage and warping, making it print reliably on an open-frame printer provided drafts are minimized."
+    },
+    {
+      "question": "Why is the safe printing speed capped at 143 mm/s?",
+      "answer": "ColorFabb XT-CF20 has a safe volumetric melt flow limit of 12 mm³/s in standard hotends. At a standard 0.2 mm layer height and 0.42 mm line width, 12 mm³/s restricts linear travel speed to 143 mm/s to prevent hotend backpressure and under-extrusion."
+    },
+    {
+      "question": "Can I use the Anycubic ACE Pro multi-material unit with XT-CF20?",
+      "answer": "Caution is advised. Abrasive carbon fiber filaments wear down standard plastic feeder gears, internal PTFE tubes, and filament funnels over time; feeding XT-CF20 directly from an external dry spool holder with short, direct PTFE routing is recommended."
+    }
+  ]
+}

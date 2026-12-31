@@ -1,0 +1,88 @@
+{
+  "slug": "anycubic-kobra-s1-esun-abs-plus-settings",
+  "status": "completed",
+  "printer": {
+    "name": "Anycubic Kobra S1",
+    "slug": "anycubic-kobra-s1",
+    "vendor": "Anycubic",
+    "maxNozzleTempC": 320,
+    "maxBedTempC": 120,
+    "enclosed": true,
+    "extruderType": "Direct Drive",
+    "defaultNozzleMaterial": "Hardened Steel",
+    "maxVolumetricFlowBaseline": 26
+  },
+  "filament": {
+    "name": "eSUN ABS+",
+    "slug": "esun-abs-plus",
+    "brand": "eSUN",
+    "materialType": "ABS+",
+    "minNozzleTempC": 240,
+    "maxNozzleTempC": 260,
+    "minBedTempC": 90,
+    "maxBedTempC": 105,
+    "volumetricFlowLimitMm3s": 18,
+    "isAbrasive": false,
+    "isHygroscopic": true,
+    "requiresEnclosure": true
+  },
+  "deterministicMath": {
+    "recommendedNozzleTempC": 250,
+    "recommendedBedTempC": 98,
+    "effectiveVolumetricFlowMm3s": 18,
+    "calculatedMaxPrintSpeedMmS": 214,
+    "requiresHardenedNozzleUpgrade": false,
+    "requiresFilamentDryer": true,
+    "enclosureWarning": false
+  },
+  "generatedAt": "2026-12-31T14:08:27.053Z",
+  "compatibilityVerdict": "Optimal Match",
+  "heroSummary": "The enclosed Anycubic Kobra S1 handles eSUN ABS+ out of the box with exceptional thermal stability, reaching maximum print speeds of up to 214 mm/s capped at an 18 mm³/s volumetric flow limit. Thanks to its stock direct drive extruder and native heated enclosure capabilities, warping is minimized without requiring hardware modifications.",
+  "retractionDistanceMm": 0.8,
+  "retractionSpeedMmS": 40,
+  "coolingFanMinPct": 0,
+  "coolingFanMaxPct": 25,
+  "firstLayerSpeedMmS": 30,
+  "bedSurfaceRecommendation": "Textured PEI Plate + PVA Glue Stick release agent",
+  "slicerTweaks": [
+    "Set Maximum Volumetric Speed to 18 mm³/s in the Filament Settings to prevent underextrusion at high travel velocities.",
+    "Disable part cooling fan for the first 3 layers, then set cooling threshold to 15-25% only for layer times below 15 seconds.",
+    "Enable a 5mm outer-and-inner brim with 0.1mm brim-object gap to enhance edge adhesion on wide footprints.",
+    "Set Pressure Advance to approximately 0.038 s (tuned via OrcaSlicer line calibration) to eliminate corner bulging on high-acceleration perimeters."
+  ],
+  "troubleshootingMatrix": [
+    {
+      "issue": "Corner lifting and bed detachment (warping)",
+      "rootCause": "Chamber temperature drop from premature opening or draft, or inadequate initial layer adhesion on bare PEI.",
+      "exactFix": "Preheat the bed to 100°C for 10 minutes with the chamber door closed before printing, and apply a thin layer of PVP/PVA glue stick."
+    },
+    {
+      "issue": "Inter-layer separation or delamination",
+      "rootCause": "Excessive part cooling fan speed or hotend temperature set below optimal melt zone threshold.",
+      "exactFix": "Increase nozzle temperature to 255°C, cap the auxiliary and part cooling fan to a maximum of 20%, and keep the chamber enclosed."
+    },
+    {
+      "issue": "Fine stringing and oozing across travel moves",
+      "rootCause": "Moisture absorption by the hygroscopic ABS+ resin or suboptimal travel wipe settings.",
+      "exactFix": "Dry the filament in a dedicated dryer at 65°C for 6 hours and enable Wipe While Retracting with a 2mm wipe distance in OrcaSlicer."
+    }
+  ],
+  "faq": [
+    {
+      "question": "Does eSUN ABS+ require an active chamber heater on the Anycubic Kobra S1?",
+      "answer": "No, the passive chamber heated by the 98°C-100°C bed inside the Kobra S1 enclosure provides sufficient ambient heat (45-55°C) to prevent delamination."
+    },
+    {
+      "question": "Can I print eSUN ABS+ with the stock hardened steel nozzle?",
+      "answer": "Yes, while ABS+ is non-abrasive, the stock hardened steel nozzle on the Kobra S1 handles 250°C easily without requiring a nozzle swap."
+    },
+    {
+      "question": "Why is a glue stick recommended on a textured PEI plate?",
+      "answer": "ABS bonds aggressively to hot PEI; the glue stick acts primarily as a release agent to prevent tearing the PEI coating upon part removal."
+    },
+    {
+      "question": "What is the maximum reliable volumetric flow rate for eSUN ABS+ on this hotend?",
+      "answer": "The Kobra S1 hotend reliably melts eSUN ABS+ up to 18 mm³/s, which supports safe print speeds up to 214 mm/s at a 0.2mm layer height."
+    }
+  ]
+}

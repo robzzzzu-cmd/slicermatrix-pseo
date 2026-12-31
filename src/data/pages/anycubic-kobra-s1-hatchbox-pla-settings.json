@@ -1,0 +1,88 @@
+{
+  "slug": "anycubic-kobra-s1-hatchbox-pla-settings",
+  "status": "completed",
+  "printer": {
+    "name": "Anycubic Kobra S1",
+    "slug": "anycubic-kobra-s1",
+    "vendor": "Anycubic",
+    "maxNozzleTempC": 320,
+    "maxBedTempC": 120,
+    "enclosed": true,
+    "extruderType": "Direct Drive",
+    "defaultNozzleMaterial": "Hardened Steel",
+    "maxVolumetricFlowBaseline": 26
+  },
+  "filament": {
+    "name": "Hatchbox PLA",
+    "slug": "hatchbox-pla",
+    "brand": "Hatchbox",
+    "materialType": "PLA",
+    "minNozzleTempC": 195,
+    "maxNozzleTempC": 215,
+    "minBedTempC": 50,
+    "maxBedTempC": 60,
+    "volumetricFlowLimitMm3s": 19,
+    "isAbrasive": false,
+    "isHygroscopic": false,
+    "requiresEnclosure": false
+  },
+  "deterministicMath": {
+    "recommendedNozzleTempC": 205,
+    "recommendedBedTempC": 55,
+    "effectiveVolumetricFlowMm3s": 19,
+    "calculatedMaxPrintSpeedMmS": 226,
+    "requiresHardenedNozzleUpgrade": false,
+    "requiresFilamentDryer": false,
+    "enclosureWarning": false
+  },
+  "generatedAt": "2026-12-31T14:14:08.982Z",
+  "compatibilityVerdict": "Optimal Match",
+  "heroSummary": "The Anycubic Kobra S1 handles Hatchbox PLA exceptionally well out of the box, reaching safe print speeds up to 226 mm/s governed by a 19 mm³/s maximum volumetric flow rate. The factory direct drive extruder and hardened steel nozzle ensure reliable feeding, though the chamber door or top lid should be vented to prevent PLA heat creep.",
+  "retractionDistanceMm": 0.6,
+  "retractionSpeedMmS": 35,
+  "coolingFanMinPct": 80,
+  "coolingFanMaxPct": 100,
+  "firstLayerSpeedMmS": 30,
+  "bedSurfaceRecommendation": "Textured PEI Plate (clean with warm water and dish soap, no adhesive required)",
+  "slicerTweaks": [
+    "Cap the Max Volumetric Speed at 19 mm³/s in OrcaSlicer filament settings to prevent underextrusion at high speeds.",
+    "Set printing temperature to 205°C (210°C for the first layer) and the heated bed to 55°C for optimal PEI adhesion.",
+    "Vent the enclosure by propping the front door slightly open or lifting the top lid to keep internal chamber temperatures below 35°C.",
+    "Calibrate Pressure Advance to approximately 0.022s and enable a 2 mm wipe on retraction to eliminate travel seam blips."
+  ],
+  "troubleshootingMatrix": [
+    {
+      "issue": "Extruder clicking and under-extrusion mid-print",
+      "rootCause": "Heat creep caused by running PLA inside a fully sealed enclosure, softening filament in the heatbreak.",
+      "exactFix": "Keep the chamber door or top lid ajar during printing and confirm the hotend heatsink fan is operating uninhibited."
+    },
+    {
+      "issue": "Fine wispy stringing across non-print travel moves",
+      "rootCause": "Oozing caused by excessive nozzle temperature or unoptimized retraction timing on rapid direct drive travels.",
+      "exactFix": "Drop nozzle temperature by 5°C (to 200°C), set retraction to 0.6 mm at 35 mm/s, and enable 'Wipe while retracting'."
+    },
+    {
+      "issue": "Curled corners on steep overhangs and small perimeters",
+      "rootCause": "Insufficient cooling duration before the next layer is deposited at high print speeds.",
+      "exactFix": "Set part cooling fan to 100% and enable 'Slow down for overhangs' with a 4-second minimum layer time threshold."
+    }
+  ],
+  "faq": [
+    {
+      "question": "Should I print Hatchbox PLA with the Anycubic Kobra S1 chamber closed?",
+      "answer": "No. PLA has a low glass transition temperature (~55°C) and an enclosed chamber can cause thermal expansion in the cold zone, leading to extruder clogs. Keep the door or top glass vented."
+    },
+    {
+      "question": "Does the stock hardened steel nozzle require temperature adjustments for Hatchbox PLA?",
+      "answer": "Hardened steel has lower thermal conductivity than brass. A target nozzle temperature of 205°C to 210°C provides the necessary heat transfer for high-speed printing without thermal lag."
+    },
+    {
+      "question": "How is the 226 mm/s print speed calculated for this setup?",
+      "answer": "It is based on a standard 0.4mm nozzle with 0.2mm layer height and 0.42mm line width, dividing the safe 19 mm³/s volumetric flow limit by the extruded cross-sectional area (0.084 mm²)."
+    },
+    {
+      "question": "Do I need adhesive glues or release agents on the Kobra S1 PEI sheet?",
+      "answer": "No adhesives are required. Clean the textured PEI sheet with isopropyl alcohol or dish soap; Hatchbox PLA adheres securely at 55°C and self-releases once cooled below 35°C."
+    }
+  ]
+}

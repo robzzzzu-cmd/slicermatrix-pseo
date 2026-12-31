@@ -1,0 +1,88 @@
+{
+  "slug": "anycubic-kobra-s1-sunlu-high-speed-pla-settings",
+  "status": "completed",
+  "printer": {
+    "name": "Anycubic Kobra S1",
+    "slug": "anycubic-kobra-s1",
+    "vendor": "Anycubic",
+    "maxNozzleTempC": 320,
+    "maxBedTempC": 120,
+    "enclosed": true,
+    "extruderType": "Direct Drive",
+    "defaultNozzleMaterial": "Hardened Steel",
+    "maxVolumetricFlowBaseline": 26
+  },
+  "filament": {
+    "name": "Sunlu High Speed PLA",
+    "slug": "sunlu-high-speed-pla",
+    "brand": "Sunlu",
+    "materialType": "HS-PLA",
+    "minNozzleTempC": 210,
+    "maxNozzleTempC": 235,
+    "minBedTempC": 55,
+    "maxBedTempC": 65,
+    "volumetricFlowLimitMm3s": 26,
+    "isAbrasive": false,
+    "isHygroscopic": false,
+    "requiresEnclosure": false
+  },
+  "deterministicMath": {
+    "recommendedNozzleTempC": 223,
+    "recommendedBedTempC": 60,
+    "effectiveVolumetricFlowMm3s": 26,
+    "calculatedMaxPrintSpeedMmS": 310,
+    "requiresHardenedNozzleUpgrade": false,
+    "requiresFilamentDryer": false,
+    "enclosureWarning": false
+  },
+  "generatedAt": "2026-12-31T14:13:22.777Z",
+  "compatibilityVerdict": "Optimal Match",
+  "heroSummary": "The Anycubic Kobra S1 delivers an optimal printing experience with Sunlu High Speed PLA, achieving speeds up to 310 mm/s supported by a robust 26 mm³/s volumetric flow rate. The stock direct-drive extruder and hardened steel nozzle handle this material effortlessly, though venting the chamber is recommended to prevent heat creep.",
+  "retractionDistanceMm": 0.6,
+  "retractionSpeedMmS": 40,
+  "coolingFanMinPct": 80,
+  "coolingFanMaxPct": 100,
+  "firstLayerSpeedMmS": 35,
+  "bedSurfaceRecommendation": "Textured PEI Plate cleaned with isopropyl alcohol (no adhesive required)",
+  "slicerTweaks": [
+    "Set Maximum Volumetric Speed to 26 mm³/s in the filament settings to automatically cap linear moves safely at 310 mm/s without under-extruding.",
+    "Configure Hotend Target Temperature to 223°C and Heated Bed to 60°C to maximize melt flow during high-speed moves while preserving layer bonding.",
+    "Calibrate Pressure Advance within OrcaSlicer to approximately 0.024 s to eliminate corner bulging and seam blobbing at high decelerations.",
+    "Set Part Cooling Fan to 100% after layer 2 and keep the printer door or top lid cracked to maintain an internal chamber temperature below 35°C."
+  ],
+  "troubleshootingMatrix": [
+    {
+      "issue": "Heat creep and nozzle clogs during extended prints",
+      "rootCause": "Trapped ambient heat within the fully enclosed Kobra S1 chamber softens PLA above its glass transition temperature before reaching the melt zone.",
+      "exactFix": "Crack open the front door or prop open the top lid during printing to ensure internal chamber temperatures remain well below 35°C."
+    },
+    {
+      "issue": "Under-extrusion or matte tearing on high-speed infill",
+      "rootCause": "Hotend melt rate is falling behind extruder feed demand when attempting to exceed 26 mm³/s.",
+      "exactFix": "Increase print temperature to 230°C-235°C or reduce infill print speed until volumetric throughput stays under 26 mm³/s."
+    },
+    {
+      "issue": "Corner rounding and inconsistent seam quality at 310 mm/s",
+      "rootCause": "Pressure build-up inside the nozzle during rapid acceleration/deceleration transitions.",
+      "exactFix": "Run OrcaSlicer PA Line/Pattern calibration and ensure Pressure Advance is applied (typical range: 0.020 - 0.028 s)."
+    }
+  ],
+  "faq": [
+    {
+      "question": "Can I print Sunlu HS-PLA with the Kobra S1 enclosure completely sealed?",
+      "answer": "It is not recommended. Sealing the chamber causes internal temperatures to rise toward PLA's glass transition threshold (around 55°C-60°C), triggering heat creep clogs in the cold block."
+    },
+    {
+      "question": "Does the stock hardened steel nozzle require higher printing temperatures for HS-PLA?",
+      "answer": "Yes, hardened steel has lower thermal conductivity than brass, which is why a target temperature of 223°C (rather than standard 205°C-210°C) is ideal to maintain high flow rates."
+    },
+    {
+      "question": "What is the maximum volumetric speed setting for Sunlu HS-PLA on the Kobra S1?",
+      "answer": "Set your filament volumetric speed limit to 26 mm³/s in OrcaSlicer, which cleanly caps 0.2mm layer height and 0.42mm line width moves at 310 mm/s."
+    },
+    {
+      "question": "Does Sunlu HS-PLA require drying before use on this machine?",
+      "answer": "Sunlu HS-PLA is not highly hygroscopic and can typically be printed straight out of the box, though drying at 45°C for 4 hours will yield the best surface finish if exposed to ambient humidity."
+    }
+  ]
+}

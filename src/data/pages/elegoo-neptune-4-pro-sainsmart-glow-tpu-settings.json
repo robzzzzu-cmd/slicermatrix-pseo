@@ -1,0 +1,88 @@
+{
+  "slug": "elegoo-neptune-4-pro-sainsmart-glow-tpu-settings",
+  "status": "completed",
+  "printer": {
+    "name": "Elegoo Neptune 4 Pro",
+    "slug": "elegoo-neptune-4-pro",
+    "vendor": "Elegoo",
+    "maxNozzleTempC": 300,
+    "maxBedTempC": 110,
+    "enclosed": false,
+    "extruderType": "Direct Drive",
+    "defaultNozzleMaterial": "Brass",
+    "maxVolumetricFlowBaseline": 22
+  },
+  "filament": {
+    "name": "Sainsmart Glow TPU",
+    "slug": "sainsmart-glow-tpu",
+    "brand": "SainSmart",
+    "materialType": "Glow TPU",
+    "minNozzleTempC": 215,
+    "maxNozzleTempC": 230,
+    "minBedTempC": 45,
+    "maxBedTempC": 60,
+    "volumetricFlowLimitMm3s": 4,
+    "isAbrasive": true,
+    "isHygroscopic": true,
+    "requiresEnclosure": false
+  },
+  "deterministicMath": {
+    "recommendedNozzleTempC": 223,
+    "recommendedBedTempC": 53,
+    "effectiveVolumetricFlowMm3s": 4,
+    "calculatedMaxPrintSpeedMmS": 48,
+    "requiresHardenedNozzleUpgrade": true,
+    "requiresFilamentDryer": true,
+    "enclosureWarning": false
+  },
+  "generatedAt": "2026-12-31T14:43:56.171Z",
+  "compatibilityVerdict": "Requires Upgrade",
+  "heroSummary": "The Elegoo Neptune 4 Pro prints Sainsmart Glow TPU effectively up to a safe maximum speed of 48 mm/s constrained by the 4 mm³/s volumetric flow limit. However, the abrasive phosphorescent glow particles will rapidly destroy the stock brass nozzle, necessitating an immediate upgrade to a hardened steel nozzle.",
+  "retractionDistanceMm": 0.6,
+  "retractionSpeedMmS": 25,
+  "coolingFanMinPct": 40,
+  "coolingFanMaxPct": 70,
+  "firstLayerSpeedMmS": 25,
+  "bedSurfaceRecommendation": "Textured PEI Plate coated with a thin layer of PVA glue stick as a release agent",
+  "slicerTweaks": [
+    "Cap Filament > Max volumetric speed at 4.0 mm³/s to restrict printing velocities dynamically below 48 mm/s.",
+    "Turn off the Neptune 4 Pro auxiliary cooling fan bar (set Aux Fan to 0%) to prevent cold drafts from ruining TPU layer adhesion.",
+    "Set Retraction distance to 0.6 mm and Retraction speed to 25 mm/s, while disabling Z-hop to minimize stringing.",
+    "Enable 'Avoid crossing walls' under Travel settings and set Max detour length to reduce string artifacts across exposed shells."
+  ],
+  "troubleshootingMatrix": [
+    {
+      "issue": "Extruder grinding, gear clicking, or filament buckling inside the drive path",
+      "rootCause": "Extruder tension is overly tight or print speeds exceed the 4 mm³/s volumetric melting capacity of flexible TPU.",
+      "exactFix": "Loosen the extruder idler tension thumb screw until the gears lightly grip the filament, and enforce the 4 mm³/s volumetric cap."
+    },
+    {
+      "issue": "Rapid nozzle bore enlargement causing uncontrolled over-extrusion and fuzzy layer lines",
+      "rootCause": "Strontium aluminate glow pigments eroded the stock brass nozzle opening within a few hundred grams of printing.",
+      "exactFix": "Swap out the brass nozzle for a hardened steel nozzle and re-level the bed with a revised Z-offset calibration."
+    },
+    {
+      "issue": "Excessive oozing, branch-like stringing, and popping noises at the hotend",
+      "rootCause": "The hygroscopic TPU filament has absorbed atmospheric moisture, vaporizing in the melt zone.",
+      "exactFix": "Dehydrate the filament spool in an active dryer at 55°C for 6 to 8 hours and print straight from a dry box."
+    }
+  ],
+  "faq": [
+    {
+      "question": "Why is a glue stick required if TPU naturally adheres well to textured PEI?",
+      "answer": "TPU adheres too aggressively to PEI and can permanently bond or rip the textured coating off upon removal; glue stick acts as an indispensable sacrificial release barrier."
+    },
+    {
+      "question": "Can I run the Neptune 4 Pro large rear auxiliary fan array for this filament?",
+      "answer": "No, auxiliary gantry cooling causes severe interlayer separation and edge curling in flexible TPU; keep the auxiliary fan set to 0% throughout the entire job."
+    },
+    {
+      "question": "Does Sainsmart Glow TPU require a distinct Pressure Advance value?",
+      "answer": "Yes, TPU requires an independent PA calibration (typically 0.04 to 0.08 s) due to its elastic modulus, which is vastly different from rigid PLA."
+    },
+    {
+      "question": "What print temperatures are optimal for the Neptune 4 Pro hotend with this filament?",
+      "answer": "Target a nozzle temperature of 223°C (adjusted to 228°C if using a hardened steel nozzle due to lower thermal conductivity) and a bed temperature of 53°C."
+    }
+  ]
+}

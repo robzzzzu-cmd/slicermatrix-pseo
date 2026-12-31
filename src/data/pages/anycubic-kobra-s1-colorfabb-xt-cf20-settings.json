@@ -1,0 +1,88 @@
+{
+  "slug": "anycubic-kobra-s1-colorfabb-xt-cf20-settings",
+  "status": "completed",
+  "printer": {
+    "name": "Anycubic Kobra S1",
+    "slug": "anycubic-kobra-s1",
+    "vendor": "Anycubic",
+    "maxNozzleTempC": 320,
+    "maxBedTempC": 120,
+    "enclosed": true,
+    "extruderType": "Direct Drive",
+    "defaultNozzleMaterial": "Hardened Steel",
+    "maxVolumetricFlowBaseline": 26
+  },
+  "filament": {
+    "name": "ColorFabb XT-CF20",
+    "slug": "colorfabb-xt-cf20",
+    "brand": "ColorFabb",
+    "materialType": "PETG-CF",
+    "minNozzleTempC": 245,
+    "maxNozzleTempC": 265,
+    "minBedTempC": 70,
+    "maxBedTempC": 80,
+    "volumetricFlowLimitMm3s": 12,
+    "isAbrasive": true,
+    "isHygroscopic": true,
+    "requiresEnclosure": false
+  },
+  "deterministicMath": {
+    "recommendedNozzleTempC": 255,
+    "recommendedBedTempC": 75,
+    "effectiveVolumetricFlowMm3s": 12,
+    "calculatedMaxPrintSpeedMmS": 143,
+    "requiresHardenedNozzleUpgrade": false,
+    "requiresFilamentDryer": true,
+    "enclosureWarning": false
+  },
+  "generatedAt": "2026-12-31T14:32:22.090Z",
+  "compatibilityVerdict": "Optimal Match",
+  "heroSummary": "The Anycubic Kobra S1 handles ColorFabb XT-CF20 natively out of the box thanks to its standard hardened steel nozzle and fully enclosed build chamber. It reliably caps at a safe maximum print speed of 143 mm/s constrained by the filament's 12 mm³/s volumetric flow limit at standard layer dimensions.",
+  "retractionDistanceMm": 0.8,
+  "retractionSpeedMmS": 35,
+  "coolingFanMinPct": 20,
+  "coolingFanMaxPct": 40,
+  "firstLayerSpeedMmS": 30,
+  "bedSurfaceRecommendation": "Textured PEI Plate with PVP glue stick applied as a sacrificial release agent",
+  "slicerTweaks": [
+    "Set Max Volumetric Speed to 12 mm³/s in the filament profile to cap continuous throughput safely below the extrusion melt limit.",
+    "Enable Wipe While Retracting (set to 1.5 mm) with Retract Amount Before Wipe at 0% to control PETG stringing and carbon fiber oozing.",
+    "Configure Extrusion Width to 0.45 mm for perimeters and 0.50 mm for solid infill to boost interlayer bonding and fiber packing density.",
+    "Lower the cooling fan threshold: keep fan disabled for the first 3 layers, then maintain part cooling between 20% and 40% to prevent delamination."
+  ],
+  "troubleshootingMatrix": [
+    {
+      "issue": "Interlayer split or poor z-strength under mechanical load",
+      "rootCause": "Excessive part cooling or printing below the optimal polymer crosslinking temperature for PETG-CF.",
+      "exactFix": "Increase nozzle temperature to 260°C, reduce cooling fan maximum to 25%, and keep the chamber door closed during printing."
+    },
+    {
+      "issue": "Severe bed adhesion causing PEI coating tear-out upon part removal",
+      "rootCause": "The PET copolyester matrix forms an aggressive chemical bond directly with heated PEI surfaces.",
+      "exactFix": "Apply a uniform layer of PVP glue stick or liquid adhesive barrier prior to heating, and allow the bed to cool below 35°C before removing."
+    },
+    {
+      "issue": "Rough outer walls and surface fuzziness / micro-pitting",
+      "rootCause": "Moisture absorption boiling in the melt zone combined with uneven fiber disbursement.",
+      "exactFix": "Dry the spool at 70°C for 6 to 8 hours in an active filament dryer, and lower outer wall speed to 60 mm/s."
+    }
+  ],
+  "faq": [
+    {
+      "question": "Does the Anycubic Kobra S1 require a nozzle upgrade to print ColorFabb XT-CF20?",
+      "answer": "No, the Anycubic Kobra S1 comes standard with a wear-resistant hardened steel nozzle capable of processing abrasive 20% carbon fiber reinforced filaments without premature bore degradation."
+    },
+    {
+      "question": "Can I print XT-CF20 at 300 mm/s on the Kobra S1?",
+      "answer": "No, due to the high viscosity and fiber loading of ColorFabb XT-CF20, volumetric throughput is capped at 12 mm³/s, which restricts your maximum safe linear print speed to approximately 143 mm/s at 0.2mm layer height."
+    },
+    {
+      "question": "Should the chamber door be open or closed when printing this material?",
+      "answer": "Keep the chamber door and top lid closed; retaining passive ambient heat mitigates PETG-CF shrinkage and ensures optimal layer lamination."
+    },
+    {
+      "question": "Why is a release agent mandatory on a textured PEI sheet?",
+      "answer": "PETG derivatives physically weld to PEI coatings when heated to 75°C; using a thin layer of glue stick acts as an interfacial release barrier to avoid stripping the PEI surface."
+    }
+  ]
+}

@@ -1,0 +1,88 @@
+{
+  "slug": "anycubic-kobra-s1-hatchbox-petg-settings",
+  "status": "completed",
+  "printer": {
+    "name": "Anycubic Kobra S1",
+    "slug": "anycubic-kobra-s1",
+    "vendor": "Anycubic",
+    "maxNozzleTempC": 320,
+    "maxBedTempC": 120,
+    "enclosed": true,
+    "extruderType": "Direct Drive",
+    "defaultNozzleMaterial": "Hardened Steel",
+    "maxVolumetricFlowBaseline": 26
+  },
+  "filament": {
+    "name": "Hatchbox PETG",
+    "slug": "hatchbox-petg",
+    "brand": "Hatchbox",
+    "materialType": "PETG",
+    "minNozzleTempC": 230,
+    "maxNozzleTempC": 245,
+    "minBedTempC": 70,
+    "maxBedTempC": 85,
+    "volumetricFlowLimitMm3s": 14,
+    "isAbrasive": false,
+    "isHygroscopic": true,
+    "requiresEnclosure": false
+  },
+  "deterministicMath": {
+    "recommendedNozzleTempC": 238,
+    "recommendedBedTempC": 78,
+    "effectiveVolumetricFlowMm3s": 14,
+    "calculatedMaxPrintSpeedMmS": 167,
+    "requiresHardenedNozzleUpgrade": false,
+    "requiresFilamentDryer": true,
+    "enclosureWarning": false
+  },
+  "generatedAt": "2026-12-31T14:14:42.147Z",
+  "compatibilityVerdict": "Optimal Match",
+  "heroSummary": "The Anycubic Kobra S1 prints Hatchbox PETG natively with exceptional layer adhesion and reliability at a calculated safe max speed of 167 mm/s (14 mm³/s volumetric flow limit). Its direct drive extruder and enclosed chamber provide solid thermal control, though the top lid or door should be vented to avoid heat creep during prolonged runs.",
+  "retractionDistanceMm": 0.8,
+  "retractionSpeedMmS": 35,
+  "coolingFanMinPct": 20,
+  "coolingFanMaxPct": 50,
+  "firstLayerSpeedMmS": 30,
+  "bedSurfaceRecommendation": "Textured PEI Plate + PVA Glue Stick release agent",
+  "slicerTweaks": [
+    "Cap Maximum Volumetric Speed to 14 mm³/s under Filament Settings > Basic Information to prevent under-extrusion at high travel speeds.",
+    "Enable 'Wipe while retracting' (1.5 mm distance) and activate 'Avoid Crossing Walls' to mitigate PETG stringing and nozzle accumulation.",
+    "Set Bed Temperature to 78°C and Nozzle Temperature to 238°C with First Layer Temperature at 240°C for optimal initial wet-out.",
+    "Configure Part Cooling Fan thresholds to min 20% and max 50%, with fan disabled for the first 3 layers to preserve high interlayer bonding."
+  ],
+  "troubleshootingMatrix": [
+    {
+      "issue": "Severe stringing and fine hair webbing across open travel paths",
+      "rootCause": "PETG moisture absorption or excessive nozzle heat combined with non-optimal retraction.",
+      "exactFix": "Dry filament at 65°C for 6-8 hours, adjust retraction distance to 0.8 mm at 35 mm/s, and lower print temperature by 5°C."
+    },
+    {
+      "issue": "Chunks of PEI coating tearing off during part removal",
+      "rootCause": "PETG chemically fuses to smooth and lightly textured PEI surfaces when bed temperatures exceed 70°C without a barrier.",
+      "exactFix": "Always apply a thin layer of PVA glue stick or specialized bed release agent as a sacrificial separation boundary before printing."
+    },
+    {
+      "issue": "Extruder clicking and under-extrusion on long, repetitive print sections",
+      "rootCause": "Heat creep caused by maintaining an entirely closed enclosure for standard PETG, softening filament in the cold block.",
+      "exactFix": "Prop the top enclosure lid open or crack the front door to keep internal chamber ambient temperature below 35°C."
+    }
+  ],
+  "faq": [
+    {
+      "question": "Should I keep the Anycubic Kobra S1 enclosure fully closed when printing Hatchbox PETG?",
+      "answer": "No, it is recommended to keep the lid vented or the front door cracked. PETG has a lower glass transition temperature (~75°C) than ABS/ASA, and excessive internal ambient chamber heat can induce heat creep and extruder clogging."
+    },
+    {
+      "question": "Can I push the print speed past 167 mm/s on the Kobra S1?",
+      "answer": "Not reliably with standard 0.4 mm line width and 0.2 mm layer height. Hatchbox PETG reaches its melting viscosity threshold at roughly 14 mm³/s in this hotend, meaning speeds above 167 mm/s will cause severe under-extrusion and matte, weak layer bonds."
+    },
+    {
+      "question": "Is glue stick mandatory on the Kobra S1 textured PEI sheet for PETG?",
+      "answer": "Yes, but strictly as a release agent rather than an adhesion promoter. PETG forms extremely aggressive bonds with PEI that can permanently rip the coating off the spring steel plate during removal if no release layer is applied."
+    },
+    {
+      "question": "Does Hatchbox PETG require pre-drying before running on the Kobra S1?",
+      "answer": "Yes. PETG is hygroscopic and begins absorbing atmospheric moisture within hours. For minimal stringing and maximum structural integrity, dry the spool at 65°C for 6 hours prior to critical prints."
+    }
+  ]
+}

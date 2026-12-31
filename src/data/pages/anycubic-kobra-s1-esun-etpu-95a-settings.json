@@ -1,0 +1,88 @@
+{
+  "slug": "anycubic-kobra-s1-esun-etpu-95a-settings",
+  "status": "completed",
+  "printer": {
+    "name": "Anycubic Kobra S1",
+    "slug": "anycubic-kobra-s1",
+    "vendor": "Anycubic",
+    "maxNozzleTempC": 320,
+    "maxBedTempC": 120,
+    "enclosed": true,
+    "extruderType": "Direct Drive",
+    "defaultNozzleMaterial": "Hardened Steel",
+    "maxVolumetricFlowBaseline": 26
+  },
+  "filament": {
+    "name": "eSUN eTPU-95A",
+    "slug": "esun-etpu-95a",
+    "brand": "eSUN",
+    "materialType": "TPU",
+    "minNozzleTempC": 210,
+    "maxNozzleTempC": 230,
+    "minBedTempC": 45,
+    "maxBedTempC": 60,
+    "volumetricFlowLimitMm3s": 4.5,
+    "isAbrasive": false,
+    "isHygroscopic": true,
+    "requiresEnclosure": false
+  },
+  "deterministicMath": {
+    "recommendedNozzleTempC": 220,
+    "recommendedBedTempC": 53,
+    "effectiveVolumetricFlowMm3s": 4.5,
+    "calculatedMaxPrintSpeedMmS": 54,
+    "requiresHardenedNozzleUpgrade": false,
+    "requiresFilamentDryer": true,
+    "enclosureWarning": false
+  },
+  "generatedAt": "2026-12-31T14:10:15.111Z",
+  "compatibilityVerdict": "Optimal Match",
+  "heroSummary": "The Anycubic Kobra S1's direct drive extruder effortlessly handles eSUN eTPU-95A out of the box at a safe maximum print speed of 54 mm/s based on a 4.5 mm³/s volumetric flow limit. While the printer is enclosed and features a hardened steel nozzle, keep the chamber vented to prevent heat creep with flexible TPU.",
+  "retractionDistanceMm": 0.8,
+  "retractionSpeedMmS": 30,
+  "coolingFanMinPct": 40,
+  "coolingFanMaxPct": 80,
+  "firstLayerSpeedMmS": 25,
+  "bedSurfaceRecommendation": "Textured PEI Plate with PVP glue stick or liquid adhesive as a release agent",
+  "slicerTweaks": [
+    "Cap 'Max volumetric speed' at exactly 4.5 mm³/s in the filament settings to eliminate extruder clicking and nozzle clogs.",
+    "Set 'Avoid crossing walls' to enabled and keep retraction distance strictly at 0.8 mm at 30 mm/s to minimize TPU stringing without buckling in the gears.",
+    "Reduce 'Pressure Advance' to 0.04s or recalibrate, and disable wipe on retract to maintain consistent extrusion pressure on flexible material.",
+    "Open the enclosure door or top lid during printing to avoid chamber thermal buildup that softens TPU before the heatbreak."
+  ],
+  "troubleshootingMatrix": [
+    {
+      "issue": "Filament wrapping around extruder drive gears or jamming",
+      "rootCause": "Excessive volumetric speed, high retraction speed, or chamber heat creep causing TPU to buckle before entering the meltzone.",
+      "exactFix": "Lower maximum volumetric speed to 4.5 mm³/s, reduce retraction speed to 30 mm/s, and keep the enclosure door cracked open."
+    },
+    {
+      "issue": "Severe stringing and fine cobwebbing across travel paths",
+      "rootCause": "Moisture absorption in eSUN eTPU-95A combined with unoptimized travel movements.",
+      "exactFix": "Dry the spool at 65°C for 6 to 8 hours before printing, enable 'Avoid crossing walls', and set z-hop to 0 mm."
+    },
+    {
+      "issue": "Excessive bed adhesion tearing the PEI sheet during removal",
+      "rootCause": "TPU bonds aggressively to raw PEI coatings, forming a chemical bond that can strip the sheet surface upon cooling.",
+      "exactFix": "Apply an even layer of washable glue stick or release agent to the PEI bed before starting the print."
+    }
+  ],
+  "faq": [
+    {
+      "question": "Can I print eSUN eTPU-95A at high speeds on the Anycubic Kobra S1?",
+      "answer": "No, flexible filaments are limited by their elastic nature and melt flow; printing must be restricted to a maximum volumetric flow of 4.5 mm³/s (around 54 mm/s for 0.2mm layers)."
+    },
+    {
+      "question": "Should I keep the Kobra S1 chamber fully closed when printing TPU?",
+      "answer": "No, keep the top lid or front door propped open to prevent internal chamber temperatures from rising and causing heat creep or gear jamming."
+    },
+    {
+      "question": "Is it safe to print TPU directly on the textured PEI sheet?",
+      "answer": "No, TPU adheres excessively to clean PEI and can rip off the surface coating; always apply a thin barrier layer of glue stick."
+    },
+    {
+      "question": "Why is my eSUN eTPU popping and oozing heavily even with 0.8mm retraction?",
+      "answer": "TPU-95A is highly hygroscopic; moisture turns to steam in the hotend causing popping and oozing. Dry the spool in a filament dryer at 65°C for at least 6 hours."
+    }
+  ]
+}
