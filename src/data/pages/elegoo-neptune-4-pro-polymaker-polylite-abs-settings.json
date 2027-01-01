@@ -1,0 +1,88 @@
+{
+  "slug": "elegoo-neptune-4-pro-polymaker-polylite-abs-settings",
+  "status": "completed",
+  "printer": {
+    "name": "Elegoo Neptune 4 Pro",
+    "slug": "elegoo-neptune-4-pro",
+    "vendor": "Elegoo",
+    "maxNozzleTempC": 300,
+    "maxBedTempC": 110,
+    "enclosed": false,
+    "extruderType": "Direct Drive",
+    "defaultNozzleMaterial": "Brass",
+    "maxVolumetricFlowBaseline": 22
+  },
+  "filament": {
+    "name": "Polymaker PolyLite ABS",
+    "slug": "polymaker-polylite-abs",
+    "brand": "Polymaker",
+    "materialType": "ABS",
+    "minNozzleTempC": 245,
+    "maxNozzleTempC": 265,
+    "minBedTempC": 90,
+    "maxBedTempC": 105,
+    "volumetricFlowLimitMm3s": 18,
+    "isAbrasive": false,
+    "isHygroscopic": true,
+    "requiresEnclosure": true
+  },
+  "deterministicMath": {
+    "recommendedNozzleTempC": 255,
+    "recommendedBedTempC": 98,
+    "effectiveVolumetricFlowMm3s": 18,
+    "calculatedMaxPrintSpeedMmS": 214,
+    "requiresHardenedNozzleUpgrade": false,
+    "requiresFilamentDryer": true,
+    "enclosureWarning": true
+  },
+  "generatedAt": "2027-01-01T14:55:58.353Z",
+  "compatibilityVerdict": "Advanced Setup",
+  "heroSummary": "The Elegoo Neptune 4 Pro easily reaches the 255°C nozzle and 98°C bed temperatures needed for Polymaker PolyLite ABS, delivering reliable flow up to 18 mm³/s for a calculated top speed of 214 mm/s. However, because the printer has an open frame, an enclosure and draft protection are strictly required to prevent catastrophic warping and layer delamination.",
+  "retractionDistanceMm": 0.6,
+  "retractionSpeedMmS": 40,
+  "coolingFanMinPct": 0,
+  "coolingFanMaxPct": 15,
+  "firstLayerSpeedMmS": 30,
+  "bedSurfaceRecommendation": "Textured PEI Plate with PVP glue stick or ABS slurry as an adhesive and thermal barrier",
+  "slicerTweaks": [
+    "Turn off the Neptune 4 Pro auxiliary cooling fan bar entirely and cap the toolhead part cooling fan to 15% maximum for bridging.",
+    "Set a 6-8mm wide outer brim with a 0.0mm brim-object gap to aggressively anchor corner geometries against warping forces.",
+    "Configure Max Volumetric Speed to 18 mm³/s in the filament settings to maintain safe extrusion limits at speeds approaching 214 mm/s.",
+    "Enable a 3-layer draft shield in the Others tab if operating without an external physical tent or enclosure."
+  ],
+  "troubleshootingMatrix": [
+    {
+      "issue": "Corner lifting and bed detachment",
+      "rootCause": "Severe thermal shrinkage caused by ambient air currents and open-frame heat dissipation across the PEI plate.",
+      "exactFix": "Increase initial bed temperature to 105°C, apply a uniform layer of glue stick, and place the printer inside an insulated enclosure."
+    },
+    {
+      "issue": "Inter-layer separation and cracking (delamination)",
+      "rootCause": "Excessive cooling from the auxiliary blower bar or ambient air drafts freezing the polymer chains before proper molecular fusion occurs.",
+      "exactFix": "Disable the Neptune 4 Pro rear auxiliary fan bar completely in Klipper/OrcaSlicer and set toolhead fan speed to 0% for standard perimeters."
+    },
+    {
+      "issue": "Surface bubbling, popping sounds, and heavy stringing",
+      "rootCause": "Polymaker PolyLite ABS has absorbed atmospheric moisture, vaporizing in the 255°C melt zone.",
+      "exactFix": "Dry the filament spool in an active filament dryer at 70°C for 6 to 8 hours before printing, then print directly from a drybox."
+    }
+  ],
+  "faq": [
+    {
+      "question": "Can I print Polymaker PolyLite ABS on the Neptune 4 Pro without an enclosure?",
+      "answer": "Small parts under 30mm with rounded profiles can sometimes succeed with a tall brim and draft shield, but medium-to-large mechanical models will inevitably warp, crack, or pull off the PEI sheet without a draft-blocking enclosure."
+    },
+    {
+      "question": "Should I keep the massive rear auxiliary cooling fan array turned on?",
+      "answer": "No. The auxiliary fan bar should be kept at 0% power throughout the entire print because strong cold air currents immediately cause ABS to crack and delaminate across layer lines."
+    },
+    {
+      "question": "Does PolyLite ABS require a hardened steel nozzle on the Neptune 4 Pro?",
+      "answer": "No, standard PolyLite ABS is non-abrasive, so the stock Neptune 4 Pro brass nozzle has sufficient thermal performance and will not suffer premature bore wear."
+    },
+    {
+      "question": "Why is my first layer failing to stick despite heating the bed to 100°C?",
+      "answer": "The open bed experiences significant thermal drop toward the perimeter. Clean the textured PEI plate with hot water and dish soap, apply PVP glue stick to increase hold, and lower the Z-offset by 0.02mm for extra squish."
+    }
+  ]
+}

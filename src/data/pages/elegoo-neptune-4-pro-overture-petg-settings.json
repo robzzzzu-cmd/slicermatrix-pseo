@@ -1,0 +1,88 @@
+{
+  "slug": "elegoo-neptune-4-pro-overture-petg-settings",
+  "status": "completed",
+  "printer": {
+    "name": "Elegoo Neptune 4 Pro",
+    "slug": "elegoo-neptune-4-pro",
+    "vendor": "Elegoo",
+    "maxNozzleTempC": 300,
+    "maxBedTempC": 110,
+    "enclosed": false,
+    "extruderType": "Direct Drive",
+    "defaultNozzleMaterial": "Brass",
+    "maxVolumetricFlowBaseline": 22
+  },
+  "filament": {
+    "name": "Overture PETG",
+    "slug": "overture-petg",
+    "brand": "Overture",
+    "materialType": "PETG",
+    "minNozzleTempC": 230,
+    "maxNozzleTempC": 250,
+    "minBedTempC": 75,
+    "maxBedTempC": 85,
+    "volumetricFlowLimitMm3s": 14,
+    "isAbrasive": false,
+    "isHygroscopic": true,
+    "requiresEnclosure": false
+  },
+  "deterministicMath": {
+    "recommendedNozzleTempC": 240,
+    "recommendedBedTempC": 80,
+    "effectiveVolumetricFlowMm3s": 14,
+    "calculatedMaxPrintSpeedMmS": 167,
+    "requiresHardenedNozzleUpgrade": false,
+    "requiresFilamentDryer": true,
+    "enclosureWarning": false
+  },
+  "generatedAt": "2027-01-01T15:26:00.810Z",
+  "compatibilityVerdict": "Optimal Match",
+  "heroSummary": "The Elegoo Neptune 4 Pro handles Overture PETG straight out of the box with its all-metal direct-drive hotend reaching up to 167 mm/s based on a 14 mm³/s volumetric flow limit. No heated enclosure or nozzle upgrade is required, but keeping the filament thoroughly dry is vital for clean results.",
+  "retractionDistanceMm": 0.8,
+  "retractionSpeedMmS": 40,
+  "coolingFanMinPct": 20,
+  "coolingFanMaxPct": 50,
+  "firstLayerSpeedMmS": 35,
+  "bedSurfaceRecommendation": "Textured PEI Plate with glue stick or hairspray as a release agent to prevent permanent bonding",
+  "slicerTweaks": [
+    "Cap the Max Volumetric Speed at 14 mm³/s in OrcaSlicer Filament Settings to prevent underextrusion at high speeds.",
+    "Set Retraction Distance to 0.8 mm and Retraction Speed to 40 mm/s with 1.5 mm wiping on retraction to mitigate PETG oozing.",
+    "Disable the auxiliary gantry cooling fan bar entirely, keeping part cooling fan between 20% and 50% to prevent layer delamination.",
+    "Set the First Layer Height to 0.24 mm or add a +0.02 mm Z-offset in the slicer to avoid over-squishing the molten PETG into the textured plate."
+  ],
+  "troubleshootingMatrix": [
+    {
+      "issue": "Stringing and Webbing",
+      "rootCause": "Overture PETG absorbs ambient moisture quickly, and direct-drive temperatures above 235°C increase oozing if retraction lacks wiping.",
+      "exactFix": "Dry the filament at 65°C for 6 hours; in OrcaSlicer, enable Wipe While Retracting (1.5 mm) and lower nozzle temperature by 5°C."
+    },
+    {
+      "issue": "Bed Over-Adhesion and PEI Tearing",
+      "rootCause": "PETG chemically welds to raw PEI surfaces when compressed by standard first-layer squish.",
+      "exactFix": "Apply a thin, uniform layer of PVA glue stick as a sacrificial barrier and increase first layer Z-offset by 0.02-0.04 mm."
+    },
+    {
+      "issue": "Poor Layer Adhesion and Brittleness",
+      "rootCause": "Excessive cooling from the Neptune 4 Pro's auxiliary cross-flow fan array freezing PETG before proper polymer interdiffusion.",
+      "exactFix": "Turn off the auxiliary cooling fan bank in hardware or Klipper, and cap the primary hotend part fan at 50% maximum."
+    }
+  ],
+  "faq": [
+    {
+      "question": "Can I use the auxiliary cooling fan on the Neptune 4 Pro with Overture PETG?",
+      "answer": "No, you should disable the large auxiliary fan bar. PETG requires minimal cooling (20-50%) to achieve maximum layer bonding; excessive airflow causes severe brittleness and delamination."
+    },
+    {
+      "question": "Why is Overture PETG sticking too aggressively to the textured PEI bed?",
+      "answer": "PETG has high molecular affinity for PEI coatings and can rip off fragments upon removal. Always use a PVA glue stick or specialized bed release agent as a sacrificial layer."
+    },
+    {
+      "question": "What is the true maximum speed I should print Overture PETG on this machine?",
+      "answer": "With the stock hotend melting PETG at approximately 14 mm³/s, the safe maximum speed is 167 mm/s for standard 0.4 mm line width and 0.2 mm layer height."
+    },
+    {
+      "question": "Do I need to calibrate Pressure Advance specifically for this filament?",
+      "answer": "Yes, PETG is more viscous and elastic than PLA. Run the OrcaSlicer Pressure Advance line test; typical Klipper PA values on the Neptune 4 Pro direct extruder fall between 0.035 and 0.055."
+    }
+  ]
+}

@@ -1,0 +1,88 @@
+{
+  "slug": "elegoo-neptune-4-pro-esun-epa-cf-settings",
+  "status": "completed",
+  "printer": {
+    "name": "Elegoo Neptune 4 Pro",
+    "slug": "elegoo-neptune-4-pro",
+    "vendor": "Elegoo",
+    "maxNozzleTempC": 300,
+    "maxBedTempC": 110,
+    "enclosed": false,
+    "extruderType": "Direct Drive",
+    "defaultNozzleMaterial": "Brass",
+    "maxVolumetricFlowBaseline": 22
+  },
+  "filament": {
+    "name": "eSUN ePA-CF",
+    "slug": "esun-epa-cf",
+    "brand": "eSUN",
+    "materialType": "PA-CF",
+    "minNozzleTempC": 265,
+    "maxNozzleTempC": 285,
+    "minBedTempC": 75,
+    "maxBedTempC": 90,
+    "volumetricFlowLimitMm3s": 11,
+    "isAbrasive": true,
+    "isHygroscopic": true,
+    "requiresEnclosure": true
+  },
+  "deterministicMath": {
+    "recommendedNozzleTempC": 275,
+    "recommendedBedTempC": 83,
+    "effectiveVolumetricFlowMm3s": 11,
+    "calculatedMaxPrintSpeedMmS": 131,
+    "requiresHardenedNozzleUpgrade": true,
+    "requiresFilamentDryer": true,
+    "enclosureWarning": true
+  },
+  "generatedAt": "2027-01-01T15:24:21.407Z",
+  "compatibilityVerdict": "Requires Upgrade",
+  "heroSummary": "The Elegoo Neptune 4 Pro requires a hardened steel nozzle upgrade and ideally an enclosure to reliably process abrasive, warp-prone eSUN ePA-CF. Under an 11 mm³/s volumetric flow limit at standard 0.2mm layer geometry, the printer reaches a safe maximum print speed of 131 mm/s.",
+  "retractionDistanceMm": 0.8,
+  "retractionSpeedMmS": 35,
+  "coolingFanMinPct": 0,
+  "coolingFanMaxPct": 20,
+  "firstLayerSpeedMmS": 25,
+  "bedSurfaceRecommendation": "Textured PEI Plate + PVA Glue Stick or Magigoo PA release agent",
+  "slicerTweaks": [
+    "Cap 'Max volumetric speed' at 11 mm³/s in the Filament Settings to prevent extruder skipping and underextrusion at high speeds.",
+    "Disable the rear auxiliary gantry cooling fan entirely and set part cooling fan to 0% for standard layers, allowing a maximum of 20% only on overhangs under 30 seconds layer time.",
+    "Enable a 6-8mm outer brim with 0.1mm brim-object gap to combat corner lifting caused by the open-bed thermal contraction.",
+    "Set nozzle temperature to 275°C and bed temperature to 85°C, ensuring Pressure Advance is calibrated (start baseline: 0.038s) with retraction set to 0.8mm at 35mm/s."
+  ],
+  "troubleshootingMatrix": [
+    {
+      "issue": "Severe corner warping and print detachment from bed",
+      "rootCause": "Excessive cooling from open ambient drafts and aggressive thermal shrinkage typical of nylon polymers.",
+      "exactFix": "Place a draft shield or enclosure around the printer, disable the auxiliary cooling fan bank, apply PVA glue stick to the PEI sheet, and raise bed temperature to 85°C."
+    },
+    {
+      "issue": "Rough surface finish, foaming, and extreme stringing",
+      "rootCause": "Moisture absorption; nylon is aggressively hygroscopic and absorbs ambient humidity within hours.",
+      "exactFix": "Dry the filament spool in an active blast dryer at 80°C for at least 8 to 12 hours and print directly from a sealed dry box."
+    },
+    {
+      "issue": "Rapid nozzle bore enlargement and inconsistent extrusion width mid-print",
+      "rootCause": "Carbon fiber particles rapidly abrading the stock brass nozzle on the Neptune 4 Pro.",
+      "exactFix": "Replace the stock brass nozzle with a hardened steel or bi-metal hardened nozzle rated for abrasive filaments before running PA-CF."
+    }
+  ],
+  "faq": [
+    {
+      "question": "Can I print eSUN ePA-CF using the stock Neptune 4 Pro nozzle?",
+      "answer": "No. The stock nozzle is standard brass, which abrasive carbon fiber will erode within a few hundred grams of printing, ruining tolerances and print quality. You must install a hardened steel nozzle."
+    },
+    {
+      "question": "Do I need an enclosure to print ePA-CF on the Neptune 4 Pro?",
+      "answer": "While small parts under 50mm can succeed with a draft shield and brim on an open bed, medium-to-large structural components require an enclosure to prevent severe warping and inter-layer delamination."
+    },
+    {
+      "question": "Should I keep the Neptune 4 Pro's large rear auxiliary cooling fan running?",
+      "answer": "No, completely turn off the rear auxiliary fan bank. High airflow cools nylon too quickly, leading to poor layer adhesion, severe part warping, and cracking."
+    },
+    {
+      "question": "Why is my maximum print speed limited to 131 mm/s?",
+      "answer": "Based on the 11 mm³/s maximum reliable volumetric flow limit of the hotend for viscous PA-CF, standard 0.42mm line width and 0.2mm layer height dictate a theoretical upper speed limit of 131 mm/s to prevent underextrusion."
+    }
+  ]
+}

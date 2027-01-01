@@ -1,0 +1,88 @@
+{
+  "slug": "elegoo-neptune-4-pro-polymaker-polylite-asa-settings",
+  "status": "completed",
+  "printer": {
+    "name": "Elegoo Neptune 4 Pro",
+    "slug": "elegoo-neptune-4-pro",
+    "vendor": "Elegoo",
+    "maxNozzleTempC": 300,
+    "maxBedTempC": 110,
+    "enclosed": false,
+    "extruderType": "Direct Drive",
+    "defaultNozzleMaterial": "Brass",
+    "maxVolumetricFlowBaseline": 22
+  },
+  "filament": {
+    "name": "Polymaker PolyLite ASA",
+    "slug": "polymaker-polylite-asa",
+    "brand": "Polymaker",
+    "materialType": "ASA",
+    "minNozzleTempC": 240,
+    "maxNozzleTempC": 260,
+    "minBedTempC": 90,
+    "maxBedTempC": 105,
+    "volumetricFlowLimitMm3s": 17,
+    "isAbrasive": false,
+    "isHygroscopic": true,
+    "requiresEnclosure": true
+  },
+  "deterministicMath": {
+    "recommendedNozzleTempC": 250,
+    "recommendedBedTempC": 98,
+    "effectiveVolumetricFlowMm3s": 17,
+    "calculatedMaxPrintSpeedMmS": 202,
+    "requiresHardenedNozzleUpgrade": false,
+    "requiresFilamentDryer": true,
+    "enclosureWarning": true
+  },
+  "generatedAt": "2027-01-01T14:55:25.184Z",
+  "compatibilityVerdict": "Advanced Setup",
+  "heroSummary": "The Elegoo Neptune 4 Pro handles Polymaker PolyLite ASA reliably up to 202 mm/s based on its 17 mm³/s maximum volumetric flow rate. However, because the printer has an open frame, an enclosure is strictly necessary to prevent thermal delamination and warping.",
+  "retractionDistanceMm": 0.6,
+  "retractionSpeedMmS": 40,
+  "coolingFanMinPct": 0,
+  "coolingFanMaxPct": 15,
+  "firstLayerSpeedMmS": 30,
+  "bedSurfaceRecommendation": "Textured PEI Plate + PVP Glue Stick or Magigoo release/adhesion agent",
+  "slicerTweaks": [
+    "Turn off the rear auxiliary fan bar entirely in printer start G-code or OrcaSlicer cooling overrides, as ambient cross-drafts cause catastrophic ASA split lines.",
+    "Set Max Volumetric Speed to 17 mm³/s in the filament settings to automatically cap linear extrusion speed around 202 mm/s for a 0.2mm layer height.",
+    "Enable a 5mm to 8mm outer brim with 0mm brim-to-object gap to combat corner lifting on larger footprints.",
+    "Configure cooling threshold so the print head part cooling fan stays at 0% for layers under 25s, ramping up to a maximum of 15% only for short overhang layers."
+  ],
+  "troubleshootingMatrix": [
+    {
+      "issue": "Severe bed warping and corner lifting",
+      "rootCause": "High thermal shrinkage coefficient combined with ambient drafts on an open-bed printer.",
+      "exactFix": "Operate inside a draft shield or dedicated enclosure, raise the heated bed to 100°C, and apply a thin, even coat of PVP glue stick to the textured PEI plate."
+    },
+    {
+      "issue": "Interlayer splitting or layer separation (cracking)",
+      "rootCause": "Excessive cooling from the high-output auxiliary fan bar causing poor molecular adhesion between layers.",
+      "exactFix": "Disable the large gantry auxiliary cooling fan completely and limit primary part cooling to 0-10%."
+    },
+    {
+      "issue": "Rough surface finish with micro-blobs and popping sounds",
+      "rootCause": "Moisture absorption by the hygroscopic ASA polymer boiling during extrusion.",
+      "exactFix": "Dry the filament spool in a dedicated active dryer at 70°C for at least 6 hours before printing."
+    }
+  ],
+  "faq": [
+    {
+      "question": "Can I print Polymaker PolyLite ASA on the Neptune 4 Pro without an enclosure?",
+      "answer": "Small parts under 30mm tall may succeed using a tall draft shield, but an enclosure is mandatory for standard and large models to retain ambient heat and prevent cracking."
+    },
+    {
+      "question": "Should I use the Neptune 4 Pro auxiliary cooling fan bar for ASA?",
+      "answer": "No, completely disable the rear multi-fan auxiliary bar; any aggressive directional airflow will immediately cause ASA prints to delaminate and crack."
+    },
+    {
+      "question": "Do I need to upgrade to a hardened steel nozzle to print PolyLite ASA?",
+      "answer": "No, unmodified PolyLite ASA is non-abrasive, so the stock brass nozzle on the Neptune 4 Pro is completely safe to use."
+    },
+    {
+      "question": "Are fumes a safety concern when printing ASA with this printer?",
+      "answer": "Yes, ASA off-gasses styrene compounds during printing. You must operate the printer in an enclosure vented outside or run an active carbon and HEPA air filter in a well-ventilated room."
+    }
+  ]
+}

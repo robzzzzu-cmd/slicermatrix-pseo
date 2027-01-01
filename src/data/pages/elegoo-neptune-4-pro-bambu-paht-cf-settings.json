@@ -1,0 +1,88 @@
+{
+  "slug": "elegoo-neptune-4-pro-bambu-paht-cf-settings",
+  "status": "completed",
+  "printer": {
+    "name": "Elegoo Neptune 4 Pro",
+    "slug": "elegoo-neptune-4-pro",
+    "vendor": "Elegoo",
+    "maxNozzleTempC": 300,
+    "maxBedTempC": 110,
+    "enclosed": false,
+    "extruderType": "Direct Drive",
+    "defaultNozzleMaterial": "Brass",
+    "maxVolumetricFlowBaseline": 22
+  },
+  "filament": {
+    "name": "Bambu PAHT-CF",
+    "slug": "bambu-paht-cf",
+    "brand": "Bambu Lab",
+    "materialType": "PAHT-CF",
+    "minNozzleTempC": 275,
+    "maxNozzleTempC": 295,
+    "minBedTempC": 90,
+    "maxBedTempC": 105,
+    "volumetricFlowLimitMm3s": 11,
+    "isAbrasive": true,
+    "isHygroscopic": true,
+    "requiresEnclosure": true
+  },
+  "deterministicMath": {
+    "recommendedNozzleTempC": 285,
+    "recommendedBedTempC": 98,
+    "effectiveVolumetricFlowMm3s": 11,
+    "calculatedMaxPrintSpeedMmS": 131,
+    "requiresHardenedNozzleUpgrade": true,
+    "requiresFilamentDryer": true,
+    "enclosureWarning": true
+  },
+  "generatedAt": "2027-01-01T15:17:09.315Z",
+  "compatibilityVerdict": "Requires Upgrade",
+  "heroSummary": "The Elegoo Neptune 4 Pro requires a hardened steel nozzle upgrade and ideally an enclosure to reliably process Bambu PAHT-CF without rapid wear or severe warping. Operating within an 11 mm³/s volumetric flow limit restricts safe printing speeds to a maximum of 131 mm/s at standard 0.2mm layer heights.",
+  "retractionDistanceMm": 0.8,
+  "retractionSpeedMmS": 35,
+  "coolingFanMinPct": 0,
+  "coolingFanMaxPct": 20,
+  "firstLayerSpeedMmS": 25,
+  "bedSurfaceRecommendation": "Textured PEI Plate + PVP Glue Stick or Magigoo PA release agent",
+  "slicerTweaks": [
+    "Cap 'Max volumetric speed' at 11 mm³/s under the Filament Settings to prevent extruder skipping and severe underextrusion at high speeds.",
+    "Completely disable the auxiliary rear gantry cooling fan bar and restrict the toolhead part cooling fan to 0-20% to prevent layer delamination.",
+    "Set the First Layer Bed Temperature to 100°C and subsequent layers to 95°C to counter heat loss on the unenclosed open bed.",
+    "Configure a 5-8mm brim width with 0mm brim-object gap to aggressively combat sharp-corner lifting caused by ambient drafts."
+  ],
+  "troubleshootingMatrix": [
+    {
+      "issue": "Corner warping and bed detachment mid-print",
+      "rootCause": "Thermal contraction stresses due to draft exposure on an open-frame printer and differential bed cooling.",
+      "exactFix": "Apply a uniform layer of PVP glue stick, set bed temp to 100°C, add an outer enclosure (e.g. tent enclosure), and add a 5mm outer brim."
+    },
+    {
+      "issue": "Severe layer splitting and brittle Z-axis strength",
+      "rootCause": "Excessive part cooling or low hotend temperature preventing proper polymer chain fusion between layers.",
+      "exactFix": "Raise hotend temperature to 285°C-290°C, turn off the auxiliary cooling fan array entirely, and cap primary fan speed at 15%."
+    },
+    {
+      "issue": "Extruder clicking, stringing, and rapid nozzle orifice widening",
+      "rootCause": "The abrasive carbon fibers eroded the stock brass nozzle, altering extrusion geometry and causing backpressure.",
+      "exactFix": "Replace the stock brass nozzle with a hardened steel or bi-metal hardened nozzle, and thoroughly dry the filament at 80°C for 8-12 hours."
+    }
+  ],
+  "faq": [
+    {
+      "question": "Can I print Bambu PAHT-CF using the stock brass nozzle on the Neptune 4 Pro?",
+      "answer": "No. The chopped carbon fibers in PAHT-CF will wear down a brass nozzle within a few hundred grams of printing, drastically enlarging the orifice and ruining dimensional accuracy."
+    },
+    {
+      "question": "Is an enclosure strictly necessary for printing PAHT-CF on the Neptune 4 Pro?",
+      "answer": "While small, flat objects may succeed without an enclosure if ambient drafts are eliminated, parts with height or mass will suffer warping and layer splitting without a chamber or draft shield enclosure."
+    },
+    {
+      "question": "Why does my PAHT-CF hiss and create fuzzy, stringy outer perimeters?",
+      "answer": "High-temperature polyamide is extremely hygroscopic and absorbs moisture within hours of exposure. Dry the spool in a filament dryer at 80°C for 8-12 hours before printing, and print directly from a drybox."
+    },
+    {
+      "question": "Why must the auxiliary gantry fan bar be disabled for this material?",
+      "answer": "The high airflow from the rear fan array induces rapid quenching of the molten nylon, drastically undermining layer adhesion and triggering massive warping."
+    }
+  ]
+}

@@ -1,0 +1,88 @@
+{
+  "slug": "anycubic-kobra-s1-ninjatek-ninjaflex-85a-settings",
+  "status": "completed",
+  "printer": {
+    "name": "Anycubic Kobra S1",
+    "slug": "anycubic-kobra-s1",
+    "vendor": "Anycubic",
+    "maxNozzleTempC": 320,
+    "maxBedTempC": 120,
+    "enclosed": true,
+    "extruderType": "Direct Drive",
+    "defaultNozzleMaterial": "Hardened Steel",
+    "maxVolumetricFlowBaseline": 26
+  },
+  "filament": {
+    "name": "NinjaTek NinjaFlex 85A",
+    "slug": "ninjatek-ninjaflex-85a",
+    "brand": "NinjaTek",
+    "materialType": "TPU 85A",
+    "minNozzleTempC": 225,
+    "maxNozzleTempC": 240,
+    "minBedTempC": 40,
+    "maxBedTempC": 55,
+    "volumetricFlowLimitMm3s": 2.8,
+    "isAbrasive": false,
+    "isHygroscopic": true,
+    "requiresEnclosure": false
+  },
+  "deterministicMath": {
+    "recommendedNozzleTempC": 233,
+    "recommendedBedTempC": 48,
+    "effectiveVolumetricFlowMm3s": 2.8,
+    "calculatedMaxPrintSpeedMmS": 33,
+    "requiresHardenedNozzleUpgrade": false,
+    "requiresFilamentDryer": true,
+    "enclosureWarning": false
+  },
+  "generatedAt": "2027-01-01T14:43:59.025Z",
+  "compatibilityVerdict": "Optimal Match",
+  "heroSummary": "The Anycubic Kobra S1 handles NinjaTek NinjaFlex 85A out of the box thanks to its direct drive extruder, maintaining a calculated safe maximum print speed of 33 mm/s (2.8 mm³/s max volumetric flow). Although the machine features an enclosure and hardened steel nozzle, keep the chamber vented or top cover open to avoid heat creep with this low-temperature flexible elastomer.",
+  "retractionDistanceMm": 0.6,
+  "retractionSpeedMmS": 25,
+  "coolingFanMinPct": 30,
+  "coolingFanMaxPct": 60,
+  "firstLayerSpeedMmS": 18,
+  "bedSurfaceRecommendation": "Textured PEI Plate with a thin layer of PVA glue stick or blue painter's tape as a release agent",
+  "slicerTweaks": [
+    "Cap 'Max volumetric speed' at strictly 2.8 mm³/s in the filament settings to eliminate extruder buckling and skipping on 85A shore hardness.",
+    "Disable 'Reduce retraction before travel' and ensure retraction distance is set to 0.6 mm at 25 mm/s to prevent filament wrapping around the drive gears.",
+    "Set 'Wipe distance' to 1.5 mm with 'Wipe while retracting' enabled to control surface oozing without relying on aggressive pressure release.",
+    "Lower internal and external solid infill speeds to match the outer wall speed (25-30 mm/s) for consistent nozzle backpressure throughout the print."
+  ],
+  "troubleshootingMatrix": [
+    {
+      "issue": "Filament wrapping around dual drive gears or buckling in the cold zone",
+      "rootCause": "Excessive volumetric feed rate or chamber heat creep softening 85A TPU before entering the melt zone.",
+      "exactFix": "Keep the printer front door propped open, loosen extruder tension slightly, and enforce a strict 2.8 mm³/s maximum volumetric speed limit in OrcaSlicer."
+    },
+    {
+      "issue": "Severe stringing and branch-like whiskers across open travels",
+      "rootCause": "Filament has absorbed atmospheric moisture or hotend temperature is excessively high for the slow print speeds.",
+      "exactFix": "Dry the spool at 55°C for at least 8 hours in an active filament dryer and lower print temperature to 230°C."
+    },
+    {
+      "issue": "Print permanently fusing to the PEI bed surface tearing the coating upon removal",
+      "rootCause": "Extremely high chemical adhesion between molten polyurethane and hot PEI sheet.",
+      "exactFix": "Apply a uniform layer of washable glue stick to serve as a sacrificial release interface and drop bed temperature to 45°C."
+    }
+  ],
+  "faq": [
+    {
+      "question": "Can I feed NinjaFlex 85A through the Anycubic Kobra S1 reverse Bowden tube setup?",
+      "answer": "No, flexible 85A TPU experiences significant friction inside long PTFE tubes; mount the spool directly above the toolhead or feed it from an external drybox placed right beside the extruder."
+    },
+    {
+      "question": "Should the Kobra S1 enclosure door be closed when printing NinjaFlex 85A?",
+      "answer": "No, keep the top cover off or the door ajar because chamber temperatures above 35°C will cause 85A TPU to soften prematurely in the cold block, leading to catastrophic feeding jams."
+    },
+    {
+      "question": "Does NinjaTek NinjaFlex 85A need to be dried before printing?",
+      "answer": "Yes, TPU is highly hygroscopic; wet filament creates steam voids, severe stringing, and extruder popping, requiring 6-8 hours of drying at 50-55°C prior to printing."
+    },
+    {
+      "question": "Why is the print speed limited to 33 mm/s on a high-speed printer like the Kobra S1?",
+      "answer": "Due to its soft 85A Shore durometer, pushing faster than 2.8 mm³/s volumetric flow causes the elastic filament to compress and buckle out of the drive gear path rather than extrude through the nozzle."
+    }
+  ]
+}

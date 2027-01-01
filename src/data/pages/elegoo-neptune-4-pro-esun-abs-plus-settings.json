@@ -1,0 +1,88 @@
+{
+  "slug": "elegoo-neptune-4-pro-esun-abs-plus-settings",
+  "status": "completed",
+  "printer": {
+    "name": "Elegoo Neptune 4 Pro",
+    "slug": "elegoo-neptune-4-pro",
+    "vendor": "Elegoo",
+    "maxNozzleTempC": 300,
+    "maxBedTempC": 110,
+    "enclosed": false,
+    "extruderType": "Direct Drive",
+    "defaultNozzleMaterial": "Brass",
+    "maxVolumetricFlowBaseline": 22
+  },
+  "filament": {
+    "name": "eSUN ABS+",
+    "slug": "esun-abs-plus",
+    "brand": "eSUN",
+    "materialType": "ABS+",
+    "minNozzleTempC": 240,
+    "maxNozzleTempC": 260,
+    "minBedTempC": 90,
+    "maxBedTempC": 105,
+    "volumetricFlowLimitMm3s": 18,
+    "isAbrasive": false,
+    "isHygroscopic": true,
+    "requiresEnclosure": true
+  },
+  "deterministicMath": {
+    "recommendedNozzleTempC": 250,
+    "recommendedBedTempC": 98,
+    "effectiveVolumetricFlowMm3s": 18,
+    "calculatedMaxPrintSpeedMmS": 214,
+    "requiresHardenedNozzleUpgrade": false,
+    "requiresFilamentDryer": true,
+    "enclosureWarning": true
+  },
+  "generatedAt": "2027-01-01T15:23:34.501Z",
+  "compatibilityVerdict": "Advanced Setup",
+  "heroSummary": "The Elegoo Neptune 4 Pro handles eSUN ABS+ at speeds up to 214 mm/s capped by an 18 mm³/s volumetric flow limit using its high-temperature hotend and segmented bed. However, because the machine is an open-frame printer, an enclosure or thermal tent is strictly required to prevent severe shrinkage, warping, and layer delamination.",
+  "retractionDistanceMm": 0.6,
+  "retractionSpeedMmS": 35,
+  "coolingFanMinPct": 0,
+  "coolingFanMaxPct": 15,
+  "firstLayerSpeedMmS": 25,
+  "bedSurfaceRecommendation": "Textured PEI Plate + PVP Glue Stick release agent",
+  "slicerTweaks": [
+    "Set Maximum Volumetric Speed to 18 mm³/s in Filament Settings to enforce the safe 214 mm/s speed threshold.",
+    "Completely disable the rear gantry auxiliary cooling fan bar (Auxiliary Part Cooling Fan = 0%) to prevent localized thermal shock.",
+    "Enable an Outer Brim with a width of 8-10 mm and a brim-object gap of 0.1 mm to counteract corner lifting.",
+    "Set Pressure Advance to approximately 0.038 s in OrcaSlicer to prevent corner bulging on high-acceleration perimeter transitions."
+  ],
+  "troubleshootingMatrix": [
+    {
+      "issue": "Bed Detachment and Corner Lifting",
+      "rootCause": "High thermal contraction of ABS+ accelerated by ambient drafts on the open-frame chassis",
+      "exactFix": "Enclose the printer or enable a multi-layer Draft Shield, bump bed temp to 100°C, and apply a thin layer of PVP glue stick onto the textured PEI plate."
+    },
+    {
+      "issue": "Interlayer Delamination and Splitting",
+      "rootCause": "Excessive part cooling or draft exposure causing poor polymer bond strength between layers",
+      "exactFix": "Limit the primary part cooling fan to 0-15%, keep auxiliary fan bar disabled, and increase nozzle print temperature to 255°C."
+    },
+    {
+      "issue": "Extruder Clicking and Surface Blobbing",
+      "rootCause": "Internal filament moisture creating steam bursts or heat creep during slow solid infill sections",
+      "exactFix": "Dry eSUN ABS+ at 70°C for 6 to 8 hours prior to printing, verify retraction distance is 0.6 mm, and maintain a constant volumetric speed."
+    }
+  ],
+  "faq": [
+    {
+      "question": "Can I print eSUN ABS+ on the Neptune 4 Pro without an enclosure?",
+      "answer": "Small functional parts under 40mm tall can succeed open-air using a tall draft shield, but medium-to-large prints will warp off the bed or delaminate without a thermal enclosure."
+    },
+    {
+      "question": "Should I use the Neptune 4 Pro auxiliary cooling fan bar for eSUN ABS+?",
+      "answer": "No, the auxiliary cooling fan bar must remain completely turned off (0%) because aggressive air currents cause instant thermal shock and catastrophic layer separation."
+    },
+    {
+      "question": "Do I need a hardened steel nozzle to print eSUN ABS+?",
+      "answer": "No, eSUN ABS+ is non-abrasive, making the stock brass nozzle fully compatible and thermally advantageous over steel."
+    },
+    {
+      "question": "What are the ideal bed temperatures for the Neptune 4 Pro segmented bed with ABS+?",
+      "answer": "Set the bed temperature to 98°C–100°C for both the center and outer zones to provide uniform radiant heat and eliminate cold-edge warping."
+    }
+  ]
+}

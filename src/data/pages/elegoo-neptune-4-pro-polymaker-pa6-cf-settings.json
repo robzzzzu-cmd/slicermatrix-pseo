@@ -1,0 +1,88 @@
+{
+  "slug": "elegoo-neptune-4-pro-polymaker-pa6-cf-settings",
+  "status": "completed",
+  "printer": {
+    "name": "Elegoo Neptune 4 Pro",
+    "slug": "elegoo-neptune-4-pro",
+    "vendor": "Elegoo",
+    "maxNozzleTempC": 300,
+    "maxBedTempC": 110,
+    "enclosed": false,
+    "extruderType": "Direct Drive",
+    "defaultNozzleMaterial": "Brass",
+    "maxVolumetricFlowBaseline": 22
+  },
+  "filament": {
+    "name": "Polymaker PA6-CF",
+    "slug": "polymaker-pa6-cf",
+    "brand": "Polymaker",
+    "materialType": "PA6-CF",
+    "minNozzleTempC": 280,
+    "maxNozzleTempC": 300,
+    "minBedTempC": 40,
+    "maxBedTempC": 50,
+    "volumetricFlowLimitMm3s": 11,
+    "isAbrasive": true,
+    "isHygroscopic": true,
+    "requiresEnclosure": true
+  },
+  "deterministicMath": {
+    "recommendedNozzleTempC": 290,
+    "recommendedBedTempC": 45,
+    "effectiveVolumetricFlowMm3s": 11,
+    "calculatedMaxPrintSpeedMmS": 131,
+    "requiresHardenedNozzleUpgrade": true,
+    "requiresFilamentDryer": true,
+    "enclosureWarning": true
+  },
+  "generatedAt": "2027-01-01T14:49:33.024Z",
+  "compatibilityVerdict": "Requires Upgrade",
+  "heroSummary": "The Elegoo Neptune 4 Pro can print Polymaker PA6-CF at speeds up to 131 mm/s based on an 11 mm³/s volumetric flow limit, but you must replace the stock brass nozzle with hardened steel or bi-metal to prevent rapid bore erosion. Additionally, an external enclosure or draft shield is strongly advised alongside active filament drying to prevent severe warping and moisture-induced print failure.",
+  "retractionDistanceMm": 0.6,
+  "retractionSpeedMmS": 35,
+  "coolingFanMinPct": 0,
+  "coolingFanMaxPct": 15,
+  "firstLayerSpeedMmS": 25,
+  "bedSurfaceRecommendation": "Textured PEI sheet coated with Magigoo PA or a heavy PVA glue stick barrier layer",
+  "slicerTweaks": [
+    "Set Max Volumetric Speed to 11 mm³/s in OrcaSlicer filament settings to strictly enforce flow rate limits across all features.",
+    "Disable the large auxiliary gantry cooling fan bar entirely and cap the toolhead fan between 0% and 15% to maintain critical layer adhesion.",
+    "Enable a 5mm to 8mm outer brim with a 0.0mm brim-object gap to counteract high thermal contraction and lift at sharp corners.",
+    "Increase First Layer Flow to 105% and line width to 0.5mm to ensure reliable mechanical anchoring without tearing the bed surface."
+  ],
+  "troubleshootingMatrix": [
+    {
+      "issue": "Severe Corner Warping and Bed Delamination",
+      "rootCause": "Open-frame draft exposure combined with nylon thermal shrinkage forces pulling the print away from the bed.",
+      "exactFix": "Enclose the printer or enable Draft Shield in OrcaSlicer, use Magigoo PA adhesive, and maintain bed temperature at 45°C to 50°C without auxiliary cooling."
+    },
+    {
+      "issue": "Extruder Clicking and Rapid Under-extrusion Mid-Print",
+      "rootCause": "Abrasive carbon fibers expanding stock brass nozzle orifice or causing partial clogs in narrow melt zones.",
+      "exactFix": "Swap the stock brass nozzle for a 0.4mm or 0.6mm hardened steel nozzle and set print temperature to 290°C."
+    },
+    {
+      "issue": "Hairy Stringing, Surface Popping, and Brittle Layer Adhesion",
+      "rootCause": "Polymaker PA6-CF is hyper-hygroscopic and has absorbed ambient humidity prior to or during the print.",
+      "exactFix": "Dry the spool in a filament oven at 80°C to 100°C for at least 8 to 12 hours and print directly from an active dry box."
+    }
+  ],
+  "faq": [
+    {
+      "question": "Can I print Polymaker PA6-CF with the stock Elegoo Neptune 4 Pro nozzle?",
+      "answer": "No, the factory brass nozzle will degrade within a few hundred grams of carbon fiber printing, destroying dimensional accuracy and causing severe extrusion inconsistency. Install a hardened steel or bi-metal nozzle before starting."
+    },
+    {
+      "question": "Is an enclosure strictly necessary on the Neptune 4 Pro for PA6-CF?",
+      "answer": "While small, low-profile parts can succeed with a slicer draft shield, medium-to-large structural components will warp and detach without a passive enclosure to retain ambient heat and block room drafts."
+    },
+    {
+      "question": "Should I run the Neptune 4 Pro auxiliary cooling fan bar for PA6-CF?",
+      "answer": "No, turn the rear auxiliary fan completely off. High airflow severely degrades inter-layer adhesion in nylon, making parts brittle and drastically increasing thermal shrinkage warping."
+    },
+    {
+      "question": "Do I need to anneal Polymaker PA6-CF after printing?",
+      "answer": "Annealing at 80°C to 100°C for 6 hours is strongly recommended to achieve maximum tensile strength, heat deflection resistance (up to 215°C), and dimensional stability."
+    }
+  ]
+}

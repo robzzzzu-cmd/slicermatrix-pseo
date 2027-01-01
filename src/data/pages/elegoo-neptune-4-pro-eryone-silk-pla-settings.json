@@ -1,0 +1,88 @@
+{
+  "slug": "elegoo-neptune-4-pro-eryone-silk-pla-settings",
+  "status": "completed",
+  "printer": {
+    "name": "Elegoo Neptune 4 Pro",
+    "slug": "elegoo-neptune-4-pro",
+    "vendor": "Elegoo",
+    "maxNozzleTempC": 300,
+    "maxBedTempC": 110,
+    "enclosed": false,
+    "extruderType": "Direct Drive",
+    "defaultNozzleMaterial": "Brass",
+    "maxVolumetricFlowBaseline": 22
+  },
+  "filament": {
+    "name": "Eryone Silk PLA",
+    "slug": "eryone-silk-pla",
+    "brand": "Eryone",
+    "materialType": "Silk PLA",
+    "minNozzleTempC": 205,
+    "maxNozzleTempC": 225,
+    "minBedTempC": 55,
+    "maxBedTempC": 65,
+    "volumetricFlowLimitMm3s": 12,
+    "isAbrasive": false,
+    "isHygroscopic": false,
+    "requiresEnclosure": false
+  },
+  "deterministicMath": {
+    "recommendedNozzleTempC": 215,
+    "recommendedBedTempC": 60,
+    "effectiveVolumetricFlowMm3s": 12,
+    "calculatedMaxPrintSpeedMmS": 143,
+    "requiresHardenedNozzleUpgrade": false,
+    "requiresFilamentDryer": false,
+    "enclosureWarning": false
+  },
+  "generatedAt": "2027-01-01T14:46:38.091Z",
+  "compatibilityVerdict": "Optimal Match",
+  "heroSummary": "The Elegoo Neptune 4 Pro handles Eryone Silk PLA out of the box with exceptional surface finish on its stock textured PEI sheet and brass nozzle. Due to melt-pool rheology and silk additives, throughput is capped at 12 mm³/s, yielding a safe maximum print speed of 143 mm/s at a 0.2mm layer height.",
+  "retractionDistanceMm": 0.5,
+  "retractionSpeedMmS": 40,
+  "coolingFanMinPct": 60,
+  "coolingFanMaxPct": 100,
+  "firstLayerSpeedMmS": 35,
+  "bedSurfaceRecommendation": "Textured PEI sheet with clean surface (isopropyl alcohol wipe); no glue stick required.",
+  "slicerTweaks": [
+    "Cap Maximum Volumetric Speed to 12 mm³/s in the Eryone Silk PLA filament profile to avoid under-extrusion and matte banding.",
+    "Set outer wall speed to 50-60 mm/s and inner wall/infill to 143 mm/s to preserve high-gloss silk sheen on external surfaces.",
+    "Enable Wipe While Retracting with a 1.0mm wipe distance to eliminate surface zits caused by silk PLA's inherent die swell.",
+    "Set the auxiliary gantry cooling fan to 40% or turn off entirely, relying on the printhead dual fans to prevent poor layer adhesion."
+  ],
+  "troubleshootingMatrix": [
+    {
+      "issue": "Inconsistent sheen with alternating glossy and matte bands",
+      "rootCause": "Fluctuating print speeds and acceleration causing varying melt residence times inside the hotend.",
+      "exactFix": "Lock outer wall speed to a constant 50 mm/s and ensure outer wall acceleration is capped at 2500 mm/s² in OrcaSlicer."
+    },
+    {
+      "issue": "Weak inter-layer bonding or brittle prints along layer lines",
+      "rootCause": "Excessive cooling from the Neptune 4 Pro auxiliary cooling bar coupled with low nozzle temperature.",
+      "exactFix": "Raise hotend temperature to 220°C and disable or reduce the rear auxiliary cooling bar below 30%."
+    },
+    {
+      "issue": "Fine stringing and spider-webbing across open travels",
+      "rootCause": "Elastomeric/gloss additives in silk filament creating ooze combined with high travel dwell times.",
+      "exactFix": "Set direct drive retraction to 0.5mm at 40 mm/s, increase travel speed to 300 mm/s, and enable OrcaSlicer Avoid Crossing Walls."
+    }
+  ],
+  "faq": [
+    {
+      "question": "Can I push the Neptune 4 Pro to its advertised 500 mm/s using Eryone Silk PLA?",
+      "answer": "No. Eryone Silk PLA is limited to 12 mm³/s volumetric flow to maintain gloss and strength, capping standard 0.2mm layer line speeds at 143 mm/s."
+    },
+    {
+      "question": "Do I need to run the massive auxiliary rear fan bar for Eryone Silk PLA?",
+      "answer": "Generally no; the aggressive cooling from the rear fan bar can overcool silk PLA and destroy layer adhesion. Keep it off or below 40%."
+    },
+    {
+      "question": "Does Eryone Silk PLA cause wear on the stock brass nozzle?",
+      "answer": "No, Eryone Silk PLA uses polymer-based gloss additives rather than abrasive particles, making it completely safe for the stock brass nozzle."
+    },
+    {
+      "question": "Why does my silk print look dull instead of shiny?",
+      "answer": "Printing too fast, printing at too low of an extruder temperature, or applying excessive part cooling will drastically reduce silk filament sheen."
+    }
+  ]
+}

@@ -1,0 +1,88 @@
+{
+  "slug": "elegoo-neptune-4-pro-prusament-pc-blend-settings",
+  "status": "completed",
+  "printer": {
+    "name": "Elegoo Neptune 4 Pro",
+    "slug": "elegoo-neptune-4-pro",
+    "vendor": "Elegoo",
+    "maxNozzleTempC": 300,
+    "maxBedTempC": 110,
+    "enclosed": false,
+    "extruderType": "Direct Drive",
+    "defaultNozzleMaterial": "Brass",
+    "maxVolumetricFlowBaseline": 22
+  },
+  "filament": {
+    "name": "Prusament PC Blend",
+    "slug": "prusament-pc-blend",
+    "brand": "Prusament",
+    "materialType": "PC",
+    "minNozzleTempC": 265,
+    "maxNozzleTempC": 285,
+    "minBedTempC": 105,
+    "maxBedTempC": 115,
+    "volumetricFlowLimitMm3s": 12,
+    "isAbrasive": false,
+    "isHygroscopic": true,
+    "requiresEnclosure": true
+  },
+  "deterministicMath": {
+    "recommendedNozzleTempC": 275,
+    "recommendedBedTempC": 110,
+    "effectiveVolumetricFlowMm3s": 12,
+    "calculatedMaxPrintSpeedMmS": 143,
+    "requiresHardenedNozzleUpgrade": false,
+    "requiresFilamentDryer": true,
+    "enclosureWarning": true
+  },
+  "generatedAt": "2027-01-01T14:51:56.900Z",
+  "compatibilityVerdict": "Advanced Setup",
+  "heroSummary": "The Elegoo Neptune 4 Pro possesses the 300°C all-metal hotend and 110°C bed needed for Prusament PC Blend, achieving a safe maximum speed of 143 mm/s capped at a 12 mm³/s volumetric flow limit. However, reliable printing requires a dedicated thermal enclosure to prevent severe warping and delamination on this open-frame bed slinger.",
+  "retractionDistanceMm": 0.6,
+  "retractionSpeedMmS": 40,
+  "coolingFanMinPct": 0,
+  "coolingFanMaxPct": 20,
+  "firstLayerSpeedMmS": 25,
+  "bedSurfaceRecommendation": "Textured PEI Plate + PVP Glue Stick release agent",
+  "slicerTweaks": [
+    "Cap Max Volumetric Speed at 12 mm³/s to prevent underextrusion and feeder grinding at high feed rates.",
+    "Completely disable the rear auxiliary fan bar in the machine start G-code and set the printhead cooling fan to 0% for base layers and 15-20% max for short layer times.",
+    "Configure a 5mm to 10mm wide Mouse Ears or outer brim with a 0.0mm brim-object gap to mechanically constrain sharp corners.",
+    "Set the First Layer Bed Temperature to the printer's hardware maximum of 110°C, maintaining 110°C for all subsequent layers."
+  ],
+  "troubleshootingMatrix": [
+    {
+      "issue": "Corner Lifting and Bed Detachment",
+      "rootCause": "Severe thermal contraction of Polycarbonate cooled by ambient drafts on an open-frame printer.",
+      "exactFix": "Enclose the printer in a draft-free tent enclosure, apply a uniform PVP glue stick layer as a release agent/binder, and utilize an 8mm brim."
+    },
+    {
+      "issue": "Interlayer Separation (Delamination)",
+      "rootCause": "Excessive cooling fan activity or cool chamber temperatures preventing polymer chain diffusion across layer boundaries.",
+      "exactFix": "Turn off the auxiliary cooling fan bar, limit the primary part fan to 0-10%, and raise the nozzle temperature to 280°C."
+    },
+    {
+      "issue": "Rough Surface Texture and Extruder Popping",
+      "rootCause": "Prusament PC Blend absorbs ambient moisture rapidly, flashing to steam within the 275°C melt zone.",
+      "exactFix": "Dry the spool in a filament dryer at 80°C for at least 8 hours prior to printing and print directly from a drybox."
+    }
+  ],
+  "faq": [
+    {
+      "question": "Can I print Prusament PC Blend on the Neptune 4 Pro without an enclosure?",
+      "answer": "Only very small, thin structural parts with generous rounding might succeed; standard or large functional parts will warp violently and detach due to ambient air drafts without a heated or passive enclosure."
+    },
+    {
+      "question": "Why is PVP glue stick mandatory on the textured PEI sheet?",
+      "answer": "Polycarbonate has an intense molecular affinity for PEI; without a PVA/PVP glue layer acting as an interfacial release boundary, the cooling part will rip chunks of PEI coating off the spring steel sheet."
+    },
+    {
+      "question": "Do I need to upgrade to a hardened steel nozzle for standard Prusament PC Blend?",
+      "answer": "No, standard Prusament PC Blend is an unfilled polycarbonate copolymer and is not abrasive, making the stock brass nozzle safe from premature wear."
+    },
+    {
+      "question": "Should I use the massive rear gantry auxiliary fan bar for PC Blend?",
+      "answer": "No, completely disable the auxiliary fan array; any strong localized forced convection will instantly induce severe layer separation and part cracking in Polycarbonate."
+    }
+  ]
+}

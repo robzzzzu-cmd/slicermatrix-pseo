@@ -1,0 +1,88 @@
+{
+  "slug": "elegoo-neptune-4-pro-siraya-tech-abs-gf-settings",
+  "status": "completed",
+  "printer": {
+    "name": "Elegoo Neptune 4 Pro",
+    "slug": "elegoo-neptune-4-pro",
+    "vendor": "Elegoo",
+    "maxNozzleTempC": 300,
+    "maxBedTempC": 110,
+    "enclosed": false,
+    "extruderType": "Direct Drive",
+    "defaultNozzleMaterial": "Brass",
+    "maxVolumetricFlowBaseline": 22
+  },
+  "filament": {
+    "name": "Siraya Tech ABS-GF",
+    "slug": "siraya-tech-abs-gf",
+    "brand": "Siraya Tech",
+    "materialType": "ABS-GF",
+    "minNozzleTempC": 250,
+    "maxNozzleTempC": 270,
+    "minBedTempC": 95,
+    "maxBedTempC": 110,
+    "volumetricFlowLimitMm3s": 15,
+    "isAbrasive": true,
+    "isHygroscopic": true,
+    "requiresEnclosure": true
+  },
+  "deterministicMath": {
+    "recommendedNozzleTempC": 260,
+    "recommendedBedTempC": 103,
+    "effectiveVolumetricFlowMm3s": 15,
+    "calculatedMaxPrintSpeedMmS": 179,
+    "requiresHardenedNozzleUpgrade": true,
+    "requiresFilamentDryer": true,
+    "enclosureWarning": true
+  },
+  "generatedAt": "2027-01-01T14:55:00.667Z",
+  "compatibilityVerdict": "Requires Upgrade",
+  "heroSummary": "The Elegoo Neptune 4 Pro requires a hardened steel nozzle upgrade and a draft enclosure to handle Siraya Tech ABS-GF reliably without rapid nozzle erosion or warping. With a volumetric flow limit of 15 mm³/s, the safe maximum printing speed tops out at 179 mm/s using standard layer heights.",
+  "retractionDistanceMm": 0.6,
+  "retractionSpeedMmS": 40,
+  "coolingFanMinPct": 0,
+  "coolingFanMaxPct": 15,
+  "firstLayerSpeedMmS": 30,
+  "bedSurfaceRecommendation": "Textured PEI Plate with a thin layer of PVA glue stick or Magigoo as a release agent",
+  "slicerTweaks": [
+    "Set Maximum Volumetric Speed to 15 mm³/s under the Filament > Flow Ratio settings to avoid under-extrusion at high speeds.",
+    "Disable the auxiliary rear fan bar entirely and cap the toolhead part cooling fan to 0-15% to maintain layer bonding.",
+    "Add a 5-8 mm outer brim with a 0.1 mm brim-object gap to mitigate bed corner lifting on the open-frame bed.",
+    "Configure nozzle temperature to 260°C and bed temperature to 105°C, ensuring the segmented inner/outer bed heater covers the part footprint."
+  ],
+  "troubleshootingMatrix": [
+    {
+      "issue": "Severe corner lifting and bed detachment",
+      "rootCause": "Ambient drafts and thermal shock from open-frame airflow causing rapid differential thermal contraction of the ABS matrix.",
+      "exactFix": "Place the printer inside an insulated tent enclosure, boost bed temperature to 105°C, and use a 6 mm outer brim with glue stick."
+    },
+    {
+      "issue": "Interlayer splitting and weak Z-axis strength",
+      "rootCause": "Excessive part cooling or printing below the glass transition annealing threshold preventing chain entanglement.",
+      "exactFix": "Turn off the auxiliary cooling fan bar, limit printhead fan to 0% (max 10% on bridges >50mm), and raise hotend temp to 265°C."
+    },
+    {
+      "issue": "Rapid under-extrusion and inconsistent line widths mid-print",
+      "rootCause": "Glass fiber abrasion wearing out the stock brass nozzle orifice, coupled with minor heat creep or volumetric flow overload.",
+      "exactFix": "Swap the factory brass nozzle for a hardened steel nozzle and clamp the slicer volumetric flow rate to 15 mm³/s."
+    }
+  ],
+  "faq": [
+    {
+      "question": "Can I print Siraya Tech ABS-GF on the Neptune 4 Pro with the stock brass nozzle?",
+      "answer": "No. Glass fibers are highly abrasive and will enlarge a brass nozzle orifice within a few hundred grams of printing; install a hardened steel nozzle before printing."
+    },
+    {
+      "question": "Is an enclosure strictly necessary for printing ABS-GF on this printer?",
+      "answer": "Yes. While glass fiber reduces shrinking compared to standard ABS, ambient temperature fluctuations on an open-frame Neptune 4 Pro will still cause layer delamination and warping."
+    },
+    {
+      "question": "Do I need to dry Siraya Tech ABS-GF before printing?",
+      "answer": "Yes, ABS-GF is hygroscopic. Dry the spool in a filament dryer at 70°C for 6 to 8 hours prior to printing to prevent foaming, stringing, and brittle layer bonds."
+    },
+    {
+      "question": "How should I configure the Neptune 4 Pro auxiliary cooling fans for ABS-GF?",
+      "answer": "Turn off the auxiliary cooling fan rail completely in Klipper or OrcaSlicer, as excessive cross-drafts will instantly crack ABS-GF layer interfaces."
+    }
+  ]
+}

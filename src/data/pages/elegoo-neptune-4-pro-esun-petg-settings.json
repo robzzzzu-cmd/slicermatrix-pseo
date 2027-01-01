@@ -1,0 +1,88 @@
+{
+  "slug": "elegoo-neptune-4-pro-esun-petg-settings",
+  "status": "completed",
+  "printer": {
+    "name": "Elegoo Neptune 4 Pro",
+    "slug": "elegoo-neptune-4-pro",
+    "vendor": "Elegoo",
+    "maxNozzleTempC": 300,
+    "maxBedTempC": 110,
+    "enclosed": false,
+    "extruderType": "Direct Drive",
+    "defaultNozzleMaterial": "Brass",
+    "maxVolumetricFlowBaseline": 22
+  },
+  "filament": {
+    "name": "eSUN PETG",
+    "slug": "esun-petg",
+    "brand": "eSUN",
+    "materialType": "PETG",
+    "minNozzleTempC": 230,
+    "maxNozzleTempC": 250,
+    "minBedTempC": 70,
+    "maxBedTempC": 85,
+    "volumetricFlowLimitMm3s": 14,
+    "isAbrasive": false,
+    "isHygroscopic": true,
+    "requiresEnclosure": false
+  },
+  "deterministicMath": {
+    "recommendedNozzleTempC": 240,
+    "recommendedBedTempC": 78,
+    "effectiveVolumetricFlowMm3s": 14,
+    "calculatedMaxPrintSpeedMmS": 167,
+    "requiresHardenedNozzleUpgrade": false,
+    "requiresFilamentDryer": true,
+    "enclosureWarning": false
+  },
+  "generatedAt": "2027-01-01T15:21:55.741Z",
+  "compatibilityVerdict": "Optimal Match",
+  "heroSummary": "The Elegoo Neptune 4 Pro handles eSUN PETG exceptionally well right out of the box using its stock brass nozzle and open-frame configuration. Capping the volumetric flow rate at 14 mm³/s delivers a dependable safe maximum print speed of 167 mm/s without hotend skipping.",
+  "retractionDistanceMm": 0.8,
+  "retractionSpeedMmS": 40,
+  "coolingFanMinPct": 20,
+  "coolingFanMaxPct": 50,
+  "firstLayerSpeedMmS": 30,
+  "bedSurfaceRecommendation": "Textured PEI Plate with PVP glue stick or liquid release agent",
+  "slicerTweaks": [
+    "Set Max Volumetric Speed to 14 mm³/s in OrcaSlicer filament settings to prevent exceeding hotend melting capacity.",
+    "Disable the large auxiliary gantry cooling fan entirely; keep the print head part cooling fan between 20% and 50% for optimal layer bonding.",
+    "Configure Z-hop when retracting to 0.2 mm with a Spiral or Normal type to prevent the nozzle from clipping curled PETG infill.",
+    "Set the pressure advance to roughly 0.038 s (tune via OrcaSlicer calibration line) and enable wipe on retract by 1.0 mm to reduce stringing."
+  ],
+  "troubleshootingMatrix": [
+    {
+      "issue": "Severe stringing and wispy filament hairs across travel moves",
+      "rootCause": "PETG is hygroscopic and absorbed ambient moisture, or retraction and travel wiping are improperly configured.",
+      "exactFix": "Dry the spool at 65°C for 6 to 8 hours; in OrcaSlicer, set retraction to 0.8 mm at 40 mm/s and enable 'Wipe while retracting'."
+    },
+    {
+      "issue": "Bed adhesion is too aggressive, risking tearing or bubbling the PEI sheet coating",
+      "rootCause": "PETG forms an excessively strong molecular bond directly to clean PEI surfaces at operating temperatures around 75-80°C.",
+      "exactFix": "Apply a thin layer of washable PVP glue stick as an interface release agent, and adjust Z-offset slightly higher (+0.02 mm) to lay filament rather than squish it."
+    },
+    {
+      "issue": "Brittle parts and poor layer-to-layer adhesion",
+      "rootCause": "Excessive part cooling or printing below the optimal melt temperature for PETG.",
+      "exactFix": "Turn off the rear gantry auxiliary fan array, limit the printhead fan to 30%, and increase nozzle temperature to 240°C-245°C."
+    }
+  ],
+  "faq": [
+    {
+      "question": "Do I need an enclosure to print eSUN PETG on the Neptune 4 Pro?",
+      "answer": "No, an enclosure is not required. PETG does not warp heavily like ABS/ASA, but you should prevent strong drafts and turn off the rear auxiliary fan array to avoid layer delamination."
+    },
+    {
+      "question": "Can I use the stock brass nozzle on the Neptune 4 Pro with eSUN PETG?",
+      "answer": "Yes, standard eSUN PETG is non-abrasive and works perfectly with the stock brass nozzle at the target 240°C printing temperature."
+    },
+    {
+      "question": "Why is my Neptune 4 Pro under-extruding when printing faster than 170 mm/s?",
+      "answer": "The hotend flow capacity limits eSUN PETG to roughly 14 mm³/s, which equates to a maximum speed of 167 mm/s at 0.2 mm layer height and 0.42 mm line width. Printing faster will cause the extruder to skip steps."
+    },
+    {
+      "question": "Should I run the massive rear auxiliary cooling fan for PETG?",
+      "answer": "No, turn off the auxiliary fan bank completely. PETG requires minimal cooling (20-50%) to preserve high tensile strength and interlayer adhesion; the rear blower cools the extruded plastic far too aggressively."
+    }
+  ]
+}
