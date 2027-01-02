@@ -1,0 +1,88 @@
+{
+  "slug": "elegoo-neptune-4-max-polymaker-polylite-petg-settings",
+  "status": "completed",
+  "printer": {
+    "name": "Elegoo Neptune 4 Max",
+    "slug": "elegoo-neptune-4-max",
+    "vendor": "Elegoo",
+    "maxNozzleTempC": 300,
+    "maxBedTempC": 85,
+    "enclosed": false,
+    "extruderType": "Direct Drive",
+    "defaultNozzleMaterial": "Brass",
+    "maxVolumetricFlowBaseline": 22
+  },
+  "filament": {
+    "name": "Polymaker PolyLite PETG",
+    "slug": "polymaker-polylite-petg",
+    "brand": "Polymaker",
+    "materialType": "PETG",
+    "minNozzleTempC": 230,
+    "maxNozzleTempC": 250,
+    "minBedTempC": 70,
+    "maxBedTempC": 80,
+    "volumetricFlowLimitMm3s": 14,
+    "isAbrasive": false,
+    "isHygroscopic": true,
+    "requiresEnclosure": false
+  },
+  "deterministicMath": {
+    "recommendedNozzleTempC": 240,
+    "recommendedBedTempC": 75,
+    "effectiveVolumetricFlowMm3s": 14,
+    "calculatedMaxPrintSpeedMmS": 167,
+    "requiresHardenedNozzleUpgrade": false,
+    "requiresFilamentDryer": true,
+    "enclosureWarning": false
+  },
+  "generatedAt": "2027-01-02T13:38:53.384Z",
+  "compatibilityVerdict": "Optimal Match",
+  "heroSummary": "The Elegoo Neptune 4 Max handles Polymaker PolyLite PETG exceptionally well out of the box using its stock brass nozzle and open-frame architecture. You can safely achieve print speeds up to 167 mm/s capped by an effective volumetric flow limit of 14 mm³/s without requiring an enclosure.",
+  "retractionDistanceMm": 0.8,
+  "retractionSpeedMmS": 40,
+  "coolingFanMinPct": 20,
+  "coolingFanMaxPct": 50,
+  "firstLayerSpeedMmS": 30,
+  "bedSurfaceRecommendation": "Textured PEI Plate with a thin layer of PVA glue stick as a release agent to prevent permanent surface bonding.",
+  "slicerTweaks": [
+    "Cap 'Max volumetric speed' at 14 mm³/s in the filament settings to automatically limit print moves to a reliable 167 mm/s.",
+    "Completely disable the large gantry-mounted auxiliary cooling fan bar in cooling settings to avoid layer delamination and warping.",
+    "Enable 'Wipe while retracting' (2 mm) and set a 0.2 mm Z-hop to mitigate sticky PETG ooze and nozzle buildup.",
+    "Tune Pressure Advance in OrcaSlicer to approximately 0.038 s to eliminate corner swelling and stringy seam retractions."
+  ],
+  "troubleshootingMatrix": [
+    {
+      "issue": "Severe stringing and fine cobwebs across travel moves",
+      "rootCause": "PolyLite PETG absorbs ambient humidity rapidly, causing steam expansion and ooze within the hotend melt zone.",
+      "exactFix": "Dry the filament in a dedicated dryer at 65°C for at least 6 hours, and ensure OrcaSlicer has 'Wipe while retracting' enabled."
+    },
+    {
+      "issue": "Print tearing chunks out of the PEI build surface upon removal",
+      "rootCause": "PETG naturally forms an aggressive molecular bond directly to smooth or textured PEI when applied without a barrier.",
+      "exactFix": "Apply a uniform layer of washable glue stick before printing to serve as a sacrificial release agent, and let the bed drop below 30°C before removal."
+    },
+    {
+      "issue": "Weak interlayer bonding or parts splitting along layer lines",
+      "rootCause": "Excessive part cooling airflow, typically caused by the stock auxiliary fan bar blowing cold air over the large 420x420mm bed.",
+      "exactFix": "Turn off the auxiliary rear fan entirely and constrain the main printhead fan to 20% minimum and 50% maximum."
+    }
+  ],
+  "faq": [
+    {
+      "question": "Does the Elegoo Neptune 4 Max need an enclosure to print Polymaker PolyLite PETG?",
+      "answer": "No, an enclosure is not required. PETG maintains adequate dimensional stability at standard room temperatures, but drafty environments should be avoided."
+    },
+    {
+      "question": "Can I use the auxiliary cross-flow fan array on the Neptune 4 Max for PETG?",
+      "answer": "No, keep the auxiliary fan bar turned off. PETG requires slow, moderate cooling to achieve maximum layer tensile strength; aggressive cooling induces brittle layer splits."
+    },
+    {
+      "question": "Why is glue stick required on a textured PEI sheet for PETG?",
+      "answer": "Glue stick acts as a release barrier rather than an adhesive; bare PETG adheres so strongly to PEI that it can permanently fuse and strip the PEI coating upon part removal."
+    },
+    {
+      "question": "What bed temperature is optimal for PolyLite PETG on this printer's large heatbed?",
+      "answer": "Set the bed temperature to 75°C. Due to the Neptune 4 Max's massive 420x420mm aluminum plate, allow 5 to 10 minutes of preheating so surface temperature stabilizes evenly across the zones."
+    }
+  ]
+}

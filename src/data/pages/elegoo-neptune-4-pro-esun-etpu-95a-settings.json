@@ -1,0 +1,88 @@
+{
+  "slug": "elegoo-neptune-4-pro-esun-etpu-95a-settings",
+  "status": "completed",
+  "printer": {
+    "name": "Elegoo Neptune 4 Pro",
+    "slug": "elegoo-neptune-4-pro",
+    "vendor": "Elegoo",
+    "maxNozzleTempC": 300,
+    "maxBedTempC": 110,
+    "enclosed": false,
+    "extruderType": "Direct Drive",
+    "defaultNozzleMaterial": "Brass",
+    "maxVolumetricFlowBaseline": 22
+  },
+  "filament": {
+    "name": "eSUN eTPU-95A",
+    "slug": "esun-etpu-95a",
+    "brand": "eSUN",
+    "materialType": "TPU",
+    "minNozzleTempC": 210,
+    "maxNozzleTempC": 230,
+    "minBedTempC": 45,
+    "maxBedTempC": 60,
+    "volumetricFlowLimitMm3s": 4.5,
+    "isAbrasive": false,
+    "isHygroscopic": true,
+    "requiresEnclosure": false
+  },
+  "deterministicMath": {
+    "recommendedNozzleTempC": 220,
+    "recommendedBedTempC": 53,
+    "effectiveVolumetricFlowMm3s": 4.5,
+    "calculatedMaxPrintSpeedMmS": 54,
+    "requiresHardenedNozzleUpgrade": false,
+    "requiresFilamentDryer": true,
+    "enclosureWarning": false
+  },
+  "generatedAt": "2027-01-02T13:18:20.377Z",
+  "compatibilityVerdict": "Optimal Match",
+  "heroSummary": "The Elegoo Neptune 4 Pro handles eSUN eTPU-95A straight out of the box using its dual-gear direct drive extruder without needing an enclosure or hardened nozzle upgrade. Expect reliable extrusion capped at a safe maximum print speed of 54 mm/s based on the material's 4.5 mm³/s volumetric flow limit.",
+  "retractionDistanceMm": 0.8,
+  "retractionSpeedMmS": 30,
+  "coolingFanMinPct": 40,
+  "coolingFanMaxPct": 80,
+  "firstLayerSpeedMmS": 25,
+  "bedSurfaceRecommendation": "Textured PEI Plate + Glue Stick release agent",
+  "slicerTweaks": [
+    "Set Max Volumetric Speed to 4.5 mm³/s under the Filament > Advanced tab to automatically enforce the 54 mm/s speed ceiling.",
+    "Enable 'Wipe while retracting' (2 mm wipe distance) and turn off 'Retract on layer change' to reduce stringing and prevent filament binding.",
+    "Switch the auxiliary rear cooling fan bar to OFF or 0% in OrcaSlicer to prevent excessive cross-breeze layer delamination on small parts.",
+    "Lower Pressure Advance to 0.04-0.06 s under Device/Filament settings or calibrate via line test to avoid under-extrusion at seam corners."
+  ],
+  "troubleshootingMatrix": [
+    {
+      "issue": "Severe stringing and fine webbing across travel moves",
+      "rootCause": "High hygroscopicity causing moisture vapor expansion, or overly aggressive travel without wiping.",
+      "exactFix": "Dry the spool at 55°C for 6-8 hours, enable 'Avoid crossing walls' in OrcaSlicer, and set travel speed to 250 mm/s."
+    },
+    {
+      "issue": "Filament wrapping around the extruder gears or jamming before the heatbreak",
+      "rootCause": "Excessive extruder drive tension or trying to push TPU faster than the 4.5 mm³/s flow limit.",
+      "exactFix": "Loosen the Neptune 4 Pro extruder tension thumbscrew by 1.5 to 2 turns and strictly enforce the 54 mm/s speed cap."
+    },
+    {
+      "issue": "Tearing the PEI coating when removing finished prints",
+      "rootCause": "TPU forms an excessively strong molecular bond with bare PEI sheets.",
+      "exactFix": "Apply a uniform layer of PVP glue stick as a sacrificial release barrier, and wait until the bed cools completely below 30°C."
+    }
+  ],
+  "faq": [
+    {
+      "question": "Can I print eSUN eTPU-95A directly from the stock spool holder without snagging?",
+      "answer": "Yes, but ensure the spool rotates smoothly with low resistance, or mount the spool on ball bearings so the extruder does not stretch the flexible filament during feeds."
+    },
+    {
+      "question": "Why must I use a glue stick on a textured PEI plate for TPU?",
+      "answer": "TPU adheres too aggressively to PEI and can permanently rip the coating off during part removal; the glue stick acts as an essential release agent."
+    },
+    {
+      "question": "Should I use the Neptune 4 Pro auxiliary cooling fan bar for this material?",
+      "answer": "Keep the large rear auxiliary fan turned off; the stock dual printhead fans running at 40-80% provide plenty of targeted cooling without compromising interlayer adhesion."
+    },
+    {
+      "question": "How do I know if my eSUN eTPU-95A requires drying before printing?",
+      "answer": "If you hear popping or crackling at the nozzle, observe fuzzy surface textures, or experience intense spider-web stringing, dry the filament at 55°C for at least 6 hours."
+    }
+  ]
+}

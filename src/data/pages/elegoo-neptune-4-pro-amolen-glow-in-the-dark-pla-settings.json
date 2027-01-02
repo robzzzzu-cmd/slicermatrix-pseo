@@ -1,0 +1,88 @@
+{
+  "slug": "elegoo-neptune-4-pro-amolen-glow-in-the-dark-pla-settings",
+  "status": "completed",
+  "printer": {
+    "name": "Elegoo Neptune 4 Pro",
+    "slug": "elegoo-neptune-4-pro",
+    "vendor": "Elegoo",
+    "maxNozzleTempC": 300,
+    "maxBedTempC": 110,
+    "enclosed": false,
+    "extruderType": "Direct Drive",
+    "defaultNozzleMaterial": "Brass",
+    "maxVolumetricFlowBaseline": 22
+  },
+  "filament": {
+    "name": "Amolen Glow in the Dark PLA",
+    "slug": "amolen-glow-in-the-dark-pla",
+    "brand": "Amolen",
+    "materialType": "Glow PLA",
+    "minNozzleTempC": 205,
+    "maxNozzleTempC": 225,
+    "minBedTempC": 55,
+    "maxBedTempC": 65,
+    "volumetricFlowLimitMm3s": 14,
+    "isAbrasive": true,
+    "isHygroscopic": true,
+    "requiresEnclosure": false
+  },
+  "deterministicMath": {
+    "recommendedNozzleTempC": 215,
+    "recommendedBedTempC": 60,
+    "effectiveVolumetricFlowMm3s": 14,
+    "calculatedMaxPrintSpeedMmS": 167,
+    "requiresHardenedNozzleUpgrade": true,
+    "requiresFilamentDryer": true,
+    "enclosureWarning": false
+  },
+  "generatedAt": "2027-01-02T13:36:34.332Z",
+  "compatibilityVerdict": "Requires Upgrade",
+  "heroSummary": "The Elegoo Neptune 4 Pro can reliably run Amolen Glow in the Dark PLA at up to 167 mm/s capped by its 14 mm³/s volumetric flow limit. However, printing this abrasive phosphorescent composite requires swapping the stock brass nozzle for a hardened steel or bi-metal nozzle to prevent rapid bore erosion.",
+  "retractionDistanceMm": 0.6,
+  "retractionSpeedMmS": 40,
+  "coolingFanMinPct": 60,
+  "coolingFanMaxPct": 100,
+  "firstLayerSpeedMmS": 35,
+  "bedSurfaceRecommendation": "Textured PEI Plate with a clean, degreased surface (wash with warm water and dish soap)",
+  "slicerTweaks": [
+    "Set Maximum Volumetric Speed to 14 mm³/s in OrcaSlicer filament settings to prevent high-speed under-extrusion.",
+    "Increase nozzle printing temperature by 5°C to 10°C (target 220°C-225°C) to compensate for the lower thermal conductivity of a hardened steel nozzle.",
+    "Set Wall Generator to Arachne and enable Seam Gap tuning to prevent visible z-seam defects caused by abrasive filler loading.",
+    "Limit outer wall speed to 80-100 mm/s to ensure consistent extrusion quality and smooth particle distribution along visible perimeters."
+  ],
+  "troubleshootingMatrix": [
+    {
+      "issue": "Extruder clicking and severe under-extrusion mid-print",
+      "rootCause": "Abrasive particles and thermal creep causing partial clog in the heatbreak, or volumetric limit exceeded.",
+      "exactFix": "Perform a cold pull to clear the nozzle, drop printing speed below 167 mm/s, and reduce retraction distance to 0.5 mm to prevent pulling warm molten core into the transition zone."
+    },
+    {
+      "issue": "Bore diameter enlargement leading to over-extrusion and loss of dimensional accuracy",
+      "rootCause": "Strontium aluminate phosphorescent crystals acting as an abrasive cutting agent against the factory brass nozzle.",
+      "exactFix": "Immediately replace the stock brass nozzle with a hardened steel or wear-resistant DLC-coated nozzle compatible with the Neptune 4 Pro heater block."
+    },
+    {
+      "issue": "First layer lifting or corner warping off the bed",
+      "rootCause": "Finger oils on the textured PEI sheet or insufficient bed adhesion temperature for filled PLA.",
+      "exactFix": "Scrub the PEI sheet with warm water and dawn dish soap, ensure bed temperature is set to 60°C-65°C, and print the first layer at 35 mm/s with zero part cooling."
+    }
+  ],
+  "faq": [
+    {
+      "question": "Why can't I use the stock nozzle that came with my Elegoo Neptune 4 Pro?",
+      "answer": "The Neptune 4 Pro comes standard with a brass nozzle. Amolen Glow PLA contains strontium aluminate particles which are harder than brass and will enlarge the nozzle orifice within a few hundred grams of printing, ruining print quality."
+    },
+    {
+      "question": "Do I need an enclosure to print Amolen Glow PLA on the Neptune 4 Pro?",
+      "answer": "No, an enclosure is not required. Amolen Glow PLA is a modified PLA base material and prints exceptionally well in open-frame environments with active part cooling."
+    },
+    {
+      "question": "Does Amolen Glow PLA need to be dried before printing?",
+      "answer": "Yes, the mineral additives in glow-in-the-dark filament make it noticeably more hygroscopic than standard PLA. Dry the spool in a filament dryer at 45°C-50°C for 4 to 6 hours before printing to prevent popping, stringing, and weak layer bonds."
+    },
+    {
+      "question": "How can I maximize the glow brightness of finished parts?",
+      "answer": "Increase the number of wall loops (perimeters) to 3 or 4 and print at 20-25% infill, as thicker solid outer shells store and emit more light after charging under UV or sunlight."
+    }
+  ]
+}

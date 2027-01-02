@@ -1,0 +1,88 @@
+{
+  "slug": "elegoo-neptune-4-pro-sunlu-pla-plus-2-0-settings",
+  "status": "completed",
+  "printer": {
+    "name": "Elegoo Neptune 4 Pro",
+    "slug": "elegoo-neptune-4-pro",
+    "vendor": "Elegoo",
+    "maxNozzleTempC": 300,
+    "maxBedTempC": 110,
+    "enclosed": false,
+    "extruderType": "Direct Drive",
+    "defaultNozzleMaterial": "Brass",
+    "maxVolumetricFlowBaseline": 22
+  },
+  "filament": {
+    "name": "Sunlu PLA+ 2.0",
+    "slug": "sunlu-pla-plus-2-0",
+    "brand": "Sunlu",
+    "materialType": "PLA+",
+    "minNozzleTempC": 205,
+    "maxNozzleTempC": 230,
+    "minBedTempC": 55,
+    "maxBedTempC": 65,
+    "volumetricFlowLimitMm3s": 24,
+    "isAbrasive": false,
+    "isHygroscopic": false,
+    "requiresEnclosure": false
+  },
+  "deterministicMath": {
+    "recommendedNozzleTempC": 218,
+    "recommendedBedTempC": 60,
+    "effectiveVolumetricFlowMm3s": 22,
+    "calculatedMaxPrintSpeedMmS": 262,
+    "requiresHardenedNozzleUpgrade": false,
+    "requiresFilamentDryer": false,
+    "enclosureWarning": false
+  },
+  "generatedAt": "2027-01-02T13:24:46.061Z",
+  "compatibilityVerdict": "Optimal Match",
+  "heroSummary": "The Elegoo Neptune 4 Pro handles Sunlu PLA+ 2.0 effortlessly out of the box, reaching safe print speeds up to 262 mm/s sustained by an effective volumetric flow rate of 22 mm³/s. Its open-frame design and stock brass nozzle are perfectly suited for this non-abrasive material without requiring any hardware upgrades.",
+  "retractionDistanceMm": 0.5,
+  "retractionSpeedMmS": 40,
+  "coolingFanMinPct": 80,
+  "coolingFanMaxPct": 100,
+  "firstLayerSpeedMmS": 35,
+  "bedSurfaceRecommendation": "Textured PEI sheet cleaned with warm water and dish soap (no adhesive required)",
+  "slicerTweaks": [
+    "Set the Maximum Volumetric Speed cap to 22 mm³/s under the Filament Settings to prevent under-extrusion at high travel rates.",
+    "Configure Pressure Advance to 0.028 s in the printer or filament profile to maintain sharp, consistent corners at 250+ mm/s.",
+    "Engage the rear auxiliary cooling fan array via the cooling tab, capping it at 60-70% to prevent warping tiny features while stabilizing high-speed bridging.",
+    "Set Outer Wall Speed to 120 mm/s and Inner Wall Speed to 220 mm/s to balance surface finish with peak volumetric efficiency."
+  ],
+  "troubleshootingMatrix": [
+    {
+      "issue": "Corner lifting and first-layer detachment on large footprints",
+      "rootCause": "Localized drafts over the open-frame chassis combined with excessive auxiliary fan airflow cooling the lower layers too rapidly.",
+      "exactFix": "Keep bed temperature at 60°C, turn off the rear auxiliary cooling fan for the first 5 layers, and ensure the PEI plate is thoroughly degreased."
+    },
+    {
+      "issue": "Fine stringing and oozing across open travel moves",
+      "rootCause": "Slight over-temperature combined with direct drive retraction distance set too low for high-flow PLA+ melt zones.",
+      "exactFix": "Enable wipe while retracting (2 mm distance), drop printing temperature from 218°C to 212°C, and increase retraction speed to 45 mm/s."
+    },
+    {
+      "issue": "Dull banding or rough exterior walls during high-speed sections",
+      "rootCause": "Volumetric flow limit exceeded on infill-to-perimeter transitions, leading to partial micro-under-extrusion.",
+      "exactFix": "Lower outer wall acceleration to 3000 mm/s² and cap volumetric flow strictly at 22 mm³/s in OrcaSlicer filament settings."
+    }
+  ],
+  "faq": [
+    {
+      "question": "Do I need an enclosure to print Sunlu PLA+ 2.0 on the Neptune 4 Pro?",
+      "answer": "No, an enclosure is not required and is actually discouraged for PLA+; open-frame airflow helps prevent heat creep and ensures rapid layer solidification."
+    },
+    {
+      "question": "Can I use the stock brass nozzle or do I need to upgrade to hardened steel?",
+      "answer": "The stock brass nozzle is ideal because Sunlu PLA+ 2.0 is completely non-abrasive and brass offers superior thermal conductivity for high flow rates."
+    },
+    {
+      "question": "How fast can I realistically push Sunlu PLA+ 2.0 on this machine?",
+      "answer": "With a standard 0.4mm nozzle and 0.2mm layer height, the Neptune 4 Pro hotend safely sustains up to 262 mm/s based on its 22 mm³/s flow capability."
+    },
+    {
+      "question": "Should I run the large auxiliary cooling fan at 100% for this filament?",
+      "answer": "Running the auxiliary fan at 50-70% is usually sufficient; 100% fan power can cause excessive cooling, leading to layer adhesion loss or localized warping."
+    }
+  ]
+}

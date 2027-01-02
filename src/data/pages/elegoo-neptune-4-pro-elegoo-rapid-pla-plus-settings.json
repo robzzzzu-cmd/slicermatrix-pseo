@@ -1,0 +1,88 @@
+{
+  "slug": "elegoo-neptune-4-pro-elegoo-rapid-pla-plus-settings",
+  "status": "completed",
+  "printer": {
+    "name": "Elegoo Neptune 4 Pro",
+    "slug": "elegoo-neptune-4-pro",
+    "vendor": "Elegoo",
+    "maxNozzleTempC": 300,
+    "maxBedTempC": 110,
+    "enclosed": false,
+    "extruderType": "Direct Drive",
+    "defaultNozzleMaterial": "Brass",
+    "maxVolumetricFlowBaseline": 22
+  },
+  "filament": {
+    "name": "Elegoo Rapid PLA+",
+    "slug": "elegoo-rapid-pla-plus",
+    "brand": "Elegoo",
+    "materialType": "HS-PLA+",
+    "minNozzleTempC": 210,
+    "maxNozzleTempC": 230,
+    "minBedTempC": 55,
+    "maxBedTempC": 65,
+    "volumetricFlowLimitMm3s": 25,
+    "isAbrasive": false,
+    "isHygroscopic": false,
+    "requiresEnclosure": false
+  },
+  "deterministicMath": {
+    "recommendedNozzleTempC": 220,
+    "recommendedBedTempC": 60,
+    "effectiveVolumetricFlowMm3s": 22,
+    "calculatedMaxPrintSpeedMmS": 262,
+    "requiresHardenedNozzleUpgrade": false,
+    "requiresFilamentDryer": false,
+    "enclosureWarning": false
+  },
+  "generatedAt": "2027-01-02T13:35:41.396Z",
+  "compatibilityVerdict": "Optimal Match",
+  "heroSummary": "The Elegoo Neptune 4 Pro is an optimal out-of-the-box match for Elegoo Rapid PLA+, effortlessly achieving high-speed production up to 262 mm/s bounded by its 22 mm³/s volumetric flow limit. With its dual-gear direct drive extruder and aggressive auxiliary cooling bar, no hardware upgrades or heated enclosure are necessary.",
+  "retractionDistanceMm": 0.5,
+  "retractionSpeedMmS": 45,
+  "coolingFanMinPct": 80,
+  "coolingFanMaxPct": 100,
+  "firstLayerSpeedMmS": 35,
+  "bedSurfaceRecommendation": "Textured PEI sheet cleaned with dish soap and isopropyl alcohol (no adhesive required)",
+  "slicerTweaks": [
+    "Cap Maximum Volumetric Speed at 22 mm³/s in the filament profile to prevent under-extrusion at high print velocities.",
+    "Enable Auxiliary Part Cooling Fan at 60-80% for print speeds exceeding 200 mm/s to solidify rapid PLA+ bridge sections instantly.",
+    "Set Pressure Advance to 0.028 s in OrcaSlicer to sharpen corners and eliminate bulges at high accelerations.",
+    "Configure First Layer Height to 0.24 mm with First Layer Speed at 35 mm/s to ensure robust adhesion on the textured PEI surface."
+  ],
+  "troubleshootingMatrix": [
+    {
+      "issue": "Under-extrusion or matte banding during high-speed infill passes",
+      "rootCause": "Volumetric flow demand exceeding the melting capacity of the hotend at default print temperatures",
+      "exactFix": "Increase nozzle temperature from 210°C to 225°C-230°C and ensure OrcaSlicer max volumetric flow is clamped to 22 mm³/s."
+    },
+    {
+      "issue": "Corner lifting or warping on wide prints",
+      "rootCause": "Excessive auxiliary cooling fan draft chilling lower layers unevenly, coupled with improper dual-zone bed temperature delta",
+      "exactFix": "Turn off the auxiliary cooling fan bar for the first 5 layers and ensure the Neptune 4 Pro inner and outer bed zones are both set to 60°C."
+    },
+    {
+      "issue": "Stringing and nozzle oozing during non-print travel moves",
+      "rootCause": "Low melt viscosity of Rapid PLA+ compounded by insufficient retraction speed on direct drive",
+      "exactFix": "Increase retraction speed to 45 mm/s, keep retraction distance at 0.5 mm, and enable Wipe While Retracting with a 1 mm wipe distance."
+    }
+  ],
+  "faq": [
+    {
+      "question": "Does printing Elegoo Rapid PLA+ at high speed require an enclosure on the Neptune 4 Pro?",
+      "answer": "No, an enclosure is not required and is actually discouraged for Rapid PLA+. Open-air conditions allow the Neptune 4 Pro high-output cooling fans to rapidly cool molten layers, avoiding heat creep and poor overhang performance."
+    },
+    {
+      "question": "Can the stock brass nozzle on the Neptune 4 Pro handle Elegoo Rapid PLA+?",
+      "answer": "Yes, standard Elegoo Rapid PLA+ contains no abrasive additives such as carbon fiber or glow pigments, so the factory-installed brass nozzle will print hundreds of hours without premature wear."
+    },
+    {
+      "question": "Why does OrcaSlicer calculate a top print speed limit of 262 mm/s?",
+      "answer": "At a standard 0.4 mm line width and 0.2 mm layer height, a speed of 262 mm/s equates directly to the material volumetric limit of 22 mm³/s (0.42 mm extrusion width * 0.20 mm * 262 mm/s ≈ 22 mm³/s)."
+    },
+    {
+      "question": "Should I activate the large gantry-mounted auxiliary cooling fan bar for every print?",
+      "answer": "Activate the auxiliary fan bar only when printing above 150 mm/s or on prints with steep overhangs. For smaller, slower prints, the toolhead dual 4015 fans provide adequate cooling while reducing noise and draft-induced warping."
+    }
+  ]
+}

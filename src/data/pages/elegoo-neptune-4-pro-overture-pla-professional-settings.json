@@ -1,0 +1,88 @@
+{
+  "slug": "elegoo-neptune-4-pro-overture-pla-professional-settings",
+  "status": "completed",
+  "printer": {
+    "name": "Elegoo Neptune 4 Pro",
+    "slug": "elegoo-neptune-4-pro",
+    "vendor": "Elegoo",
+    "maxNozzleTempC": 300,
+    "maxBedTempC": 110,
+    "enclosed": false,
+    "extruderType": "Direct Drive",
+    "defaultNozzleMaterial": "Brass",
+    "maxVolumetricFlowBaseline": 22
+  },
+  "filament": {
+    "name": "Overture PLA Professional",
+    "slug": "overture-pla-professional",
+    "brand": "Overture",
+    "materialType": "PLA+",
+    "minNozzleTempC": 200,
+    "maxNozzleTempC": 220,
+    "minBedTempC": 50,
+    "maxBedTempC": 65,
+    "volumetricFlowLimitMm3s": 21,
+    "isAbrasive": false,
+    "isHygroscopic": false,
+    "requiresEnclosure": false
+  },
+  "deterministicMath": {
+    "recommendedNozzleTempC": 210,
+    "recommendedBedTempC": 58,
+    "effectiveVolumetricFlowMm3s": 21,
+    "calculatedMaxPrintSpeedMmS": 250,
+    "requiresHardenedNozzleUpgrade": false,
+    "requiresFilamentDryer": false,
+    "enclosureWarning": false
+  },
+  "generatedAt": "2027-01-02T13:19:11.313Z",
+  "compatibilityVerdict": "Optimal Match",
+  "heroSummary": "The Elegoo Neptune 4 Pro handles Overture PLA Professional effortlessly right out of the box, reaching safe print speeds up to 250 mm/s backed by a 21 mm³/s maximum volumetric flow rate. No hardened nozzle or enclosure upgrades are required, allowing full exploitation of the high-flow hotend and auxiliary cooling fan array.",
+  "retractionDistanceMm": 0.6,
+  "retractionSpeedMmS": 40,
+  "coolingFanMinPct": 80,
+  "coolingFanMaxPct": 100,
+  "firstLayerSpeedMmS": 35,
+  "bedSurfaceRecommendation": "Textured PEI Plate (clean with Isopropyl Alcohol or warm soapy water, no adhesive required)",
+  "slicerTweaks": [
+    "Set Max Volumetric Speed to 21 mm³/s in the filament profile to cap travel speed automatically and prevent under-extrusion at high layer heights.",
+    "Enable Pressure Advance in OrcaSlicer and calibrate to around 0.026 - 0.034 s to eliminate corner bulging caused by the dual-gear direct drive extruder.",
+    "Configure Auxiliary Fan control to 60-80% for high-speed overhangs and bridge walls exceeding 200 mm/s, while turning it off completely for the first 3 layers.",
+    "Tune the outer wall speed to 120-150 mm/s and inner walls to 250 mm/s to balance superior surface finish with rapid cycle times."
+  ],
+  "troubleshootingMatrix": [
+    {
+      "issue": "Stringing and fine wisps across open travel paths",
+      "rootCause": "Overture PLA Professional contains impact modifiers reducing melt viscosity, causing oozing when travel moves lack z-hop or wipe distance.",
+      "exactFix": "Increase wipe distance to 2.0 mm, enable 'Wipe while retracting', and lower nozzle print temperature from 215°C to 205°C."
+    },
+    {
+      "issue": "First layer peeling or corner warping on sharp geometry",
+      "rootCause": "PEI surface contamination from skin oils or auxiliary fan blowing excessively on low layer heights.",
+      "exactFix": "Scrub the PEI sheet with dish soap and warm water, raise bed temperature to 60°C, and ensure the auxiliary cooling fan stays at 0% for the first 4 layers."
+    },
+    {
+      "issue": "Rough matte banding or localized under-extrusion at top speed",
+      "rootCause": "Exceeding the melt capacity of the hotend during sustained infill runs over 250 mm/s.",
+      "exactFix": "Enforce a hard 21 mm³/s volumetric speed limit in OrcaSlicer and increase nozzle temperature to 215°C to lower melt viscosity."
+    }
+  ],
+  "faq": [
+    {
+      "question": "Does Overture PLA Professional require a hardened steel nozzle on the Neptune 4 Pro?",
+      "answer": "No, Overture PLA Professional is an impact-modified polymer containing no abrasive fibers (such as carbon fiber or glow-in-the-dark particles), making the stock brass nozzle completely safe and optimal for thermal conductivity."
+    },
+    {
+      "question": "Can I reach 500 mm/s printing Overture PLA Pro on the Neptune 4 Pro?",
+      "answer": "While the machine firmware advertises 500 mm/s acceleration peaks, practical flow mechanics limit safe continuous speeds to roughly 250 mm/s at 0.2mm layer height and 0.42mm line width to stay within the 21 mm³/s volumetric flow ceiling."
+    },
+    {
+      "question": "Should I use the rear auxiliary fan bar when printing this filament?",
+      "answer": "Yes, but keep it between 50% and 80% once above layer 4. Running it at 100% can cause layer adhesion loss or localized draft-induced warping on larger footprints."
+    },
+    {
+      "question": "Do I need an enclosure for Overture PLA Pro on the Neptune 4 Pro?",
+      "answer": "No, an enclosure is not recommended. PLA Professional requires rapid heat dissipation; enclosing the printer can induce heat creep inside the direct drive heatsink, leading to extruder jams."
+    }
+  ]
+}

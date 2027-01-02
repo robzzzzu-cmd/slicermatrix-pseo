@@ -1,0 +1,88 @@
+{
+  "slug": "elegoo-neptune-4-pro-hatchbox-petg-settings",
+  "status": "completed",
+  "printer": {
+    "name": "Elegoo Neptune 4 Pro",
+    "slug": "elegoo-neptune-4-pro",
+    "vendor": "Elegoo",
+    "maxNozzleTempC": 300,
+    "maxBedTempC": 110,
+    "enclosed": false,
+    "extruderType": "Direct Drive",
+    "defaultNozzleMaterial": "Brass",
+    "maxVolumetricFlowBaseline": 22
+  },
+  "filament": {
+    "name": "Hatchbox PETG",
+    "slug": "hatchbox-petg",
+    "brand": "Hatchbox",
+    "materialType": "PETG",
+    "minNozzleTempC": 230,
+    "maxNozzleTempC": 245,
+    "minBedTempC": 70,
+    "maxBedTempC": 85,
+    "volumetricFlowLimitMm3s": 14,
+    "isAbrasive": false,
+    "isHygroscopic": true,
+    "requiresEnclosure": false
+  },
+  "deterministicMath": {
+    "recommendedNozzleTempC": 238,
+    "recommendedBedTempC": 78,
+    "effectiveVolumetricFlowMm3s": 14,
+    "calculatedMaxPrintSpeedMmS": 167,
+    "requiresHardenedNozzleUpgrade": false,
+    "requiresFilamentDryer": true,
+    "enclosureWarning": false
+  },
+  "generatedAt": "2027-01-02T13:33:40.442Z",
+  "compatibilityVerdict": "Optimal Match",
+  "heroSummary": "The Elegoo Neptune 4 Pro handles Hatchbox PETG natively right out of the box with its all-metal hotend and dual-gear direct drive extruder. Capable of hitting a calculated safe max print speed of 167 mm/s at a 14 mm³/s volumetric flow limit, no enclosure or hardened nozzle upgrade is required.",
+  "retractionDistanceMm": 0.8,
+  "retractionSpeedMmS": 40,
+  "coolingFanMinPct": 20,
+  "coolingFanMaxPct": 50,
+  "firstLayerSpeedMmS": 35,
+  "bedSurfaceRecommendation": "Textured PEI Plate with PVP glue stick or liquid release agent",
+  "slicerTweaks": [
+    "Cap Maximum Volumetric Speed to 14 mm³/s under Filament Settings to ensure the hotend does not exceed its flow capability at higher print speeds.",
+    "Set the gantry auxiliary cooling fan bank to disabled or under 20% to prevent severe layer separation and warping typical of excessive PETG cooling.",
+    "Enable Wipe While Retracting (set to 2 mm) and apply 0.2 mm retraction z-hop to minimize nozzle buildup and hair-like stringing.",
+    "Adjust Z-offset slightly higher by +0.02 mm to +0.04 mm compared to PLA to lay down PETG without squishing or gouging into the textured PEI."
+  ],
+  "troubleshootingMatrix": [
+    {
+      "issue": "Severe stringing and fine cobwebs across travel moves",
+      "rootCause": "PETG is hygroscopic and oozes easily when exposed to ambient moisture or excessive nozzle dwell times.",
+      "exactFix": "Dry Hatchbox PETG at 65°C for 6 hours, lower nozzle temperature to 235°C, and enable 'Avoid Crossing Wall' in OrcaSlicer Quality settings."
+    },
+    {
+      "issue": "Part tearing or chunking off PEI coating upon removal",
+      "rootCause": "PETG chemically bonds too strongly to clean PEI at elevated bed temperatures (78°C).",
+      "exactFix": "Apply a uniform layer of PVA glue stick or dedicated bed release agent before printing to act as a sacrificial release interface."
+    },
+    {
+      "issue": "Brittle prints and poor interlayer adhesion",
+      "rootCause": "Overcooling from the Neptune 4 Pro's large rear auxiliary cross-flow fan array.",
+      "exactFix": "Turn off the auxiliary cooling fan switch completely on the printhead/printer menu and set OrcaSlicer part cooling to 20-40% maximum."
+    }
+  ],
+  "faq": [
+    {
+      "question": "Can I use the rear auxiliary fan bar on the Neptune 4 Pro with Hatchbox PETG?",
+      "answer": "No, it is highly recommended to turn off the auxiliary fan bar for PETG, as excessive air currents cause severe delamination and warping."
+    },
+    {
+      "question": "Does Hatchbox PETG need an enclosure on the open-frame Neptune 4 Pro?",
+      "answer": "No, PETG prints exceptionally well in open-frame environments as long as room drafts are minimized and bed temperatures remain around 75-80°C."
+    },
+    {
+      "question": "Why is my first layer ripping up textured PEI when removing prints?",
+      "answer": "PETG adheres excessively to bare PEI; always use a thin layer of glue stick or a specialized release barrier to prevent permanent bed damage."
+    },
+    {
+      "question": "What is the true max volumetric speed I can achieve with this setup?",
+      "answer": "Hatchbox PETG reaches a safe volumetric flow ceiling of approximately 14 mm³/s on the Neptune 4 Pro stock hotend, allowing speeds up to 167 mm/s at 0.2 mm layer height."
+    }
+  ]
+}

@@ -1,0 +1,88 @@
+{
+  "slug": "elegoo-neptune-4-pro-polymaker-fiberon-pa612-cf15-settings",
+  "status": "completed",
+  "printer": {
+    "name": "Elegoo Neptune 4 Pro",
+    "slug": "elegoo-neptune-4-pro",
+    "vendor": "Elegoo",
+    "maxNozzleTempC": 300,
+    "maxBedTempC": 110,
+    "enclosed": false,
+    "extruderType": "Direct Drive",
+    "defaultNozzleMaterial": "Brass",
+    "maxVolumetricFlowBaseline": 22
+  },
+  "filament": {
+    "name": "Polymaker Fiberon PA612-CF15",
+    "slug": "polymaker-fiberon-pa612-cf15",
+    "brand": "Polymaker",
+    "materialType": "PA612-CF",
+    "minNozzleTempC": 275,
+    "maxNozzleTempC": 295,
+    "minBedTempC": 45,
+    "maxBedTempC": 55,
+    "volumetricFlowLimitMm3s": 12,
+    "isAbrasive": true,
+    "isHygroscopic": true,
+    "requiresEnclosure": true
+  },
+  "deterministicMath": {
+    "recommendedNozzleTempC": 285,
+    "recommendedBedTempC": 50,
+    "effectiveVolumetricFlowMm3s": 12,
+    "calculatedMaxPrintSpeedMmS": 143,
+    "requiresHardenedNozzleUpgrade": true,
+    "requiresFilamentDryer": true,
+    "enclosureWarning": true
+  },
+  "generatedAt": "2027-01-02T13:16:57.906Z",
+  "compatibilityVerdict": "Requires Upgrade",
+  "heroSummary": "The Elegoo Neptune 4 Pro requires an upgrade to a hardened steel nozzle and an enclosure to reliably print abrasive Polymaker Fiberon PA612-CF15 without severe wear or warping. Operating within a 12 mm³/s volumetric flow limit allows safe print speeds up to 143 mm/s at standard 0.2mm layer heights.",
+  "retractionDistanceMm": 0.6,
+  "retractionSpeedMmS": 35,
+  "coolingFanMinPct": 0,
+  "coolingFanMaxPct": 20,
+  "firstLayerSpeedMmS": 25,
+  "bedSurfaceRecommendation": "Textured PEI Plate with PVP glue stick or Magigoo PA",
+  "slicerTweaks": [
+    "Cap Max Volumetric Speed at 12 mm³/s in the filament profile to prevent extruder skipping on high-speed moves.",
+    "Disable the rear auxiliary cooling fan bar entirely and set print head fan to 0% min, 20% max only for bridges and short layer times.",
+    "Set nozzle temperature to 285°C and bed temperature to 50°C, adding a 5mm outer brim to mitigate edge lift in open ambient air.",
+    "Enable Wipe While Retracting (2.0mm) and set Retraction Distance to 0.6mm at 35 mm/s to reduce CF-induced stringing."
+  ],
+  "troubleshootingMatrix": [
+    {
+      "issue": "Severe under-extrusion and rapid nozzle bore widening after short print runs",
+      "rootCause": "The 15% carbon fiber loading rapidly erodes the Neptune 4 Pro stock brass nozzle.",
+      "exactFix": "Install a hardened steel or bi-metal hardened nozzle rated for temperatures up to 300°C before printing."
+    },
+    {
+      "issue": "Extensive stringing, rough surface texture, and hissing or popping during extrusion",
+      "rootCause": "High moisture absorption by the PA612 matrix prior to or during the print session.",
+      "exactFix": "Dry filament in a dedicated active dryer at 80°C for at least 8 to 12 hours and print directly from a sealed dry box."
+    },
+    {
+      "issue": "Corner lifting and layer separation on medium to large structural parts",
+      "rootCause": "Thermal contraction caused by drafty open-frame environment and excessive auxiliary cooling fan airflow.",
+      "exactFix": "Turn off the auxiliary fan bar completely, apply PVP glue stick on textured PEI, and enclose the printer with a draft cover or tent."
+    }
+  ],
+  "faq": [
+    {
+      "question": "Can I print Fiberon PA612-CF15 with the stock Neptune 4 Pro brass nozzle?",
+      "answer": "No, carbon fibers will abrade a brass nozzle within hours, ruining dimensional accuracy and causing severe extrusion defects; install a hardened steel nozzle."
+    },
+    {
+      "question": "Why is the bed temperature only set to 50°C for this nylon blend?",
+      "answer": "Polymaker Fiberon PA612-CF15 is specially formulated to print on lower bed temps (45°C-55°C) to prevent thermal degradation of specialized adhesives while minimizing internal warp stresses."
+    },
+    {
+      "question": "Is an enclosure strictly necessary for the Neptune 4 Pro when printing PA612-CF?",
+      "answer": "While PA612 warps significantly less than standard PA6, an enclosure or draft shield is strongly recommended for parts taller than 30mm to prevent ambient temperature swings from causing layer delamination."
+    },
+    {
+      "question": "How do I achieve the maximum safe speed of 143 mm/s in OrcaSlicer?",
+      "answer": "Set your Max Volumetric Speed to 12 mm³/s in filament settings; OrcaSlicer will automatically clamp high-speed inner walls and infill to 143 mm/s at 0.2mm layer height and 0.42mm line width."
+    }
+  ]
+}

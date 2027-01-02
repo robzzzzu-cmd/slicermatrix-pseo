@@ -1,0 +1,88 @@
+{
+  "slug": "elegoo-neptune-4-pro-bambu-petg-hf-settings",
+  "status": "completed",
+  "printer": {
+    "name": "Elegoo Neptune 4 Pro",
+    "slug": "elegoo-neptune-4-pro",
+    "vendor": "Elegoo",
+    "maxNozzleTempC": 300,
+    "maxBedTempC": 110,
+    "enclosed": false,
+    "extruderType": "Direct Drive",
+    "defaultNozzleMaterial": "Brass",
+    "maxVolumetricFlowBaseline": 22
+  },
+  "filament": {
+    "name": "Bambu PETG HF",
+    "slug": "bambu-petg-hf",
+    "brand": "Bambu Lab",
+    "materialType": "PETG",
+    "minNozzleTempC": 230,
+    "maxNozzleTempC": 260,
+    "minBedTempC": 65,
+    "maxBedTempC": 75,
+    "volumetricFlowLimitMm3s": 21,
+    "isAbrasive": false,
+    "isHygroscopic": true,
+    "requiresEnclosure": false
+  },
+  "deterministicMath": {
+    "recommendedNozzleTempC": 245,
+    "recommendedBedTempC": 70,
+    "effectiveVolumetricFlowMm3s": 21,
+    "calculatedMaxPrintSpeedMmS": 250,
+    "requiresHardenedNozzleUpgrade": false,
+    "requiresFilamentDryer": true,
+    "enclosureWarning": false
+  },
+  "generatedAt": "2027-01-02T13:17:11.308Z",
+  "compatibilityVerdict": "Optimal Match",
+  "heroSummary": "The Elegoo Neptune 4 Pro handles Bambu PETG HF exceptionally well right out of the box, reaching safe speeds up to 250 mm/s supported by a 21 mm³/s volumetric flow limit. Thanks to its all-metal high-temp hotend and open-frame design, no hardware upgrades or heated enclosures are required for high-speed printing.",
+  "retractionDistanceMm": 0.8,
+  "retractionSpeedMmS": 40,
+  "coolingFanMinPct": 20,
+  "coolingFanMaxPct": 60,
+  "firstLayerSpeedMmS": 35,
+  "bedSurfaceRecommendation": "Textured PEI Plate with PVP glue stick applied as a release agent to prevent permanent surface bonding.",
+  "slicerTweaks": [
+    "Set Maximum Volumetric Speed to 21 mm³/s in the Bambu PETG HF filament profile to prevent extruder skipping at high travel rates.",
+    "Enable 'Wipe while retracting' with a 2 mm wipe distance to minimize oozing and wispy stringing common to high-flow PETG.",
+    "Configure auxiliary cooling fan on the Neptune 4 Pro gantry to a maximum of 30% to prevent excessive warping and layer delamination.",
+    "Set Pressure Advance to approximately 0.038 s (tune via OrcaSlicer PA Pattern test) to prevent bulging at corners at 250 mm/s speeds."
+  ],
+  "troubleshootingMatrix": [
+    {
+      "issue": "Severe fine stringing and nozzle boogers",
+      "rootCause": "Bambu PETG HF is highly hygroscopic and tends to drool when moisture vaporizes in the melt zone, exacerbated by excessive travel heat.",
+      "exactFix": "Dry the filament in a blast/dehydrator oven at 65°C for at least 8 hours, increase travel speed to 350 mm/s, and enable z-hop only over printed surfaces."
+    },
+    {
+      "issue": "Bed adhesion failure or PETG tearing PEI coating upon removal",
+      "rootCause": "PETG adheres excessively well to smooth/bare PEI surfaces without an interface layer, or first-layer z-offset is overly squished.",
+      "exactFix": "Apply a uniform layer of glue stick as a sacrificial release barrier, increase initial layer height to 0.24 mm, and adjust Z-offset up by +0.02 mm."
+    },
+    {
+      "issue": "Inter-layer delamination or weak part strength",
+      "rootCause": "Overcooling from the Neptune 4 Pro's rear auxiliary fan bar freezing the molten PETG before polymer chain diffusion occurs.",
+      "exactFix": "Lower primary part cooling fan to 20-40%, disable or cap the auxiliary rear fan at 20%, and increase nozzle print temperature to 250°C."
+    }
+  ],
+  "faq": [
+    {
+      "question": "Can I print Bambu PETG HF on the Neptune 4 Pro using the stock brass nozzle?",
+      "answer": "Yes. Bambu PETG HF is non-abrasive and does not contain carbon or glass fibers, making the stock brass nozzle entirely safe and fully capable of reaching its 245°C print temperature."
+    },
+    {
+      "question": "Why is glue stick recommended on a textured PEI plate for PETG?",
+      "answer": "PETG has an aggressive chemical affinity to PEI; without a release agent like glue stick or hairspray, it can fuse directly to the coating and tear chunks out of the PEI bed upon part removal."
+    },
+    {
+      "question": "Do I need an enclosure to print Bambu PETG HF on the Neptune 4 Pro?",
+      "answer": "No, an enclosure is not recommended. PETG prints best in ambient open-air conditions to prevent heat creep in the extruder and preserve structural detail."
+    },
+    {
+      "question": "What is the recommended drying temperature and time for Bambu PETG HF?",
+      "answer": "Dry Bambu PETG HF in a dedicated filament dryer at 65°C for 8 to 12 hours prior to printing, as moisture is the leading cause of stringing and rough surface finishes."
+    }
+  ]
+}
